@@ -215,8 +215,59 @@ def etf_flows():
     return {'rows': n, 'last': last, 'src': 'Farside Investors'}
 
 
+# ---------- 6. Настоящая дельта: спот и фьючерсы Binance (архив data.binance.vision) ----------
+# Дельта = покупки по рынку (taker buy) − продажи по рынку = 2·taker_buy − объём. Гипотеза Игоря 01.12.2026:
+# расхождение спотовой и фьючерсной дельты (спот покупает + фьючерсы продают = тихий набор; наоборот = рост на плече).
+import io, zipfile
+def binance_archive(market, months_from):
+    """Дневные свечи BTCUSDT из архива Binance: месячные zip + дневные zip за текущий месяц."""
+    base = 'https://data.binance.vision/data/' + ('spot' if market == 'spot' else 'futures/um')
+    out = {}
+    def take(url):
+        req = urllib.request.Request(url, headers=UA)
+        with urllib.request.urlopen(req, timeout=60) as r:
+            z = zipfile.ZipFile(io.BytesIO(r.read()))
+        for line in z.read(z.namelist()[0]).decode().splitlines():
+            c = line.split(',')
+            if not c[0].isdigit():
+                continue
+            ts = int(c[0]); ts = ts // 1000 if ts > 1e14 else ts  # новые архивы спота — в микросекундах
+            out[day(ts / 1000)] = [float(c[5]), float(c[9]), float(c[7]), float(c[10])]  # объём BTC, taker buy BTC, объём $, taker buy $
+    y, m = months_from
+    today = dt.date.today()
+    while (y, m) < (today.year, today.month):
+        try: take(f'{base}/monthly/klines/BTCUSDT/1d/BTCUSDT-1d-{y}-{m:02d}.zip')
+        except Exception: pass
+        m += 1
+        if m > 12: y, m = y + 1, 1
+    d = dt.date(today.year, today.month, 1)
+    while d < today:
+        try: take(f'{base}/daily/klines/BTCUSDT/1d/BTCUSDT-1d-{d.isoformat()}.zip')
+        except Exception: pass
+        d += dt.timedelta(days=1)
+    return out
+
+@source('delta')
+def delta():
+    path = os.path.join(DATA, 'delta_binance_daily.csv')
+    full = not os.path.exists(path)
+    t = dt.date.today() - dt.timedelta(days=62)
+    sp = binance_archive('spot', (2017, 8) if full else (t.year, t.month))
+    fu = binance_archive('fut', (2019, 9) if full else (t.year, t.month))
+    rows = []
+    for d in sorted(set(sp) | set(fu)):
+        s = sp.get(d); f = fu.get(d)
+        rows.append([d,
+                     round(s[2]) if s else '', round(2 * s[3] - s[2]) if s else '',
+                     round(f[2]) if f else '', round(2 * f[3] - f[2]) if f else ''])
+    if not rows:
+        raise RuntimeError('архив Binance не ответил')
+    n, last = save_csv('delta_binance_daily.csv', ['date', 'spot_vol_usd', 'spot_delta_usd', 'fut_vol_usd', 'fut_delta_usd'], rows)
+    return {'rows': n, 'last': last, 'src': 'Binance data.binance.vision (BTCUSDT спот и USDT-фьючерс)'}
+
+
 if __name__ == '__main__':
-    for fn in (btc_daily, btc_4h, funding, open_interest, long_short, fred, stablecoins, etf_flows):
+    for fn in (btc_daily, btc_4h, funding, open_interest, long_short, fred, stablecoins, etf_flows, delta):
         fn()
     with open(os.path.join(DATA, 'status.json'), 'w') as f:
         json.dump(STATUS, f, ensure_ascii=False, indent=1)

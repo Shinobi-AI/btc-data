@@ -14,6 +14,7 @@
 | `fred_*.csv` | доходности, реальная ставка, доллар, ставка ФРС | FRED |
 | `stablecoins_total.csv` | капитализация стейблкоинов | DefiLlama |
 | `etf_flows_farside.csv` | потоки спотовых BTC-ETF по фондам | Farside |
+| `delta_binance_daily.csv` | настоящая дельта спота и фьючерсов (taker buy), $ | Binance архив |
 | `status.json` | что сработало в последнем запуске, что нет | — |
 
 Ключ FRED лежит только в секретах репозитория (`FRED_KEY`), в коде его нет.
