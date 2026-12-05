@@ -323,7 +323,7 @@ details summary{color:var(--m)}
 <pre id="fcjson" hidden></pre>
 </section>
 <section class="pane" data-t="news" hidden>
-<div id="newsBox"></div>
+<div id="liveNews"></div><div id="newsBox"></div>
 <div class="card" id="evl" style="font-size:10.5px;line-height:1.9"></div>
 <div class="card" id="anl" style="font-size:10.5px;line-height:1.9"></div>
 </section>
@@ -1457,4 +1457,19 @@ async function run(){
  document.querySelectorAll('#tf button').forEach(b=>b.className=b.dataset.tf==='1M'?'on':'');
  renderInfo();document.getElementById('status').innerHTML='встроенные данные · подключаюсь к Binance…';draw();})();
 run().then(()=>{if(S.live&&S.tf==='1M')setTf('1w');livePrice();}); setInterval(run,10*60*1000); setInterval(livePrice,60*1000);
+
+// ═══ ЖИВЫЕ НОВОСТИ (06.12.2026) — только на своём сайте (GitHub Pages): файлы робота лежат рядом со страницей.
+// news_verified.json — проверено Kairos по первоисточникам (раз в час); news_raw.json — сырые заголовки (каждые 30 мин), НЕ проверено.
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function liveNews(){const el=document.getElementById('liveNews');if(!el)return;
+  try{const [v,r]=await Promise.all(['data/news_verified.json','data/news_raw.json'].map(u=>fetch(u+'?t='+Date.now()).then(x=>x.ok?x.json():null).catch(()=>null)));
+    if(!v&&!r){el.innerHTML='';return;}
+    const V=(v&&v.items)||[],R=(r||[]).slice(0,12),vl=new Set(V.map(x=>x.link));
+    const tl=t=>{if(!t)return'';const d=new Date(t.replace(' ','T')+'Z');return d.toLocaleString('ru',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});};
+    const vc={'правда':'#20b26c','частично':'#f7a600','фейк':'#ef454a','не подтверждено':'#81858c'};
+    el.innerHTML=`<div class=sig style="border:1px solid #2a2d35;border-radius:10px;padding:12px;margin-bottom:12px"><b style="color:#f7a600;letter-spacing:2px">ЖИВЫЕ НОВОСТИ</b> <small style=color:#81858c>${v&&v.updated?'проверено Kairos: '+esc(v.updated):''}</small>
+    ${V.length?V.slice(0,10).map(x=>`<div style="margin-top:8px"><b style=color:${vc[x.verdict]||'#81858c'}>${esc(x.verdict||'')}</b> · <small style=color:#81858c>${esc(tl(x.t))} · ${esc(x.src)}</small><br>${esc(x.title_ru||x.title)}${x.note?`<br><small style=color:#81858c>${esc(x.note)}</small>`:''} ${x.link?`<a href="${esc(x.link)}" target=_blank rel=noopener style=color:#5c9df5>источник</a>`:''}</div>`).join(''):'<div style=margin-top:6px><small style=color:#81858c>Проверенных пока нет.</small></div>'}
+    ${R.filter(x=>!vl.has(x.link)).length?`<details style=margin-top:10px><summary style=color:#81858c>Свежие заголовки — НЕ проверено (${R.filter(x=>!vl.has(x.link)).length})</summary>${R.filter(x=>!vl.has(x.link)).map(x=>`<div style="margin-top:6px"><small style=color:#81858c>${esc(tl(x.t))} · ${esc(x.src)}</small><br>${esc(x.title)} <a href="${esc(x.link)}" target=_blank rel=noopener style=color:#5c9df5>↗</a></div>`).join('')}</details>`:''}</div>`;
+  }catch(e){el.innerHTML='';}}
+liveNews();setInterval(liveNews,5*60*1000);
 </script></body></html>
