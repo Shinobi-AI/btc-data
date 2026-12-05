@@ -1291,12 +1291,13 @@ function markTf(){document.getElementById('tfnote').hidden=S.live;document.query
 function draw(){{const _pb=document.getElementById('ppb');if(_pb)_pb.className=S.ppo?'on':'';}markTf();etfRow();
   const M=S.M, tf=S.tf, rows=S.view[tf]; if(!rows)return;
   const N=rows.length, long=(tf==='1w'||tf==='1M');
-  const fut=long?M.fan:[];
+  // запас «пустоты будущего» справа на 4ч/1Д (просьба Игоря 06.12.2026): ~8% ширины, от 10 до 40 свечей
+  const fut=long?M.fan:(()=>{if(N<2)return[];const st=rows[N-1].t-rows[N-2].t,k=Math.max(10,Math.min(40,Math.round(N*0.08)));return Array.from({length:k},(_,j)=>({t:rows[N-1].t+st*(j+1),_pad:1}));})();
   const T=rows.map(r=>r.t).concat(fut.map(f=>f.t));
   const L=T.map(t=>lab(t,tf));
   const F=T.map(t=>M.floor(dOf(t))), TP=T.map(t=>M.top(dOf(t))), FR=T.map(t=>M.fair(dOf(t)));
   const price=T.map((t,i)=>i<N?rows[i].c:null);
-  const fanS=k=>T.map((t,i)=>i===N-1&&fut.length?M.last.c:(i<N?null:fut[i-N][k]));
+  const fanS=k=>T.map((t,i)=>i===N-1&&fut.length&&!fut[0]._pad?M.last.c:(i<N||fut[i-N]._pad?null:fut[i-N][k]));
   // 200W MA на свечи вида: берём значение последнего дня не позже свечи
   const span=(tf==='1M'?28:tf==='1w'?6:tf==='1d'?0.9:0.16)*864e5;
   const wma=T.map((t,i)=>i<N?WMA.w200(t+span):null), wma50=T.map((t,i)=>i<N?WMA.w50(t+span):null);
