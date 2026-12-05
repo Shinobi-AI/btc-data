@@ -1,0 +1,29 @@
+# Каждую ночь в 01:20 UTC собирает данные и сохраняет их в репозиторий.
+# Запустить вручную: вкладка Actions → «Сбор данных BTC» → Run workflow.
+name: Сбор данных BTC
+on:
+  schedule:
+    - cron: '20 1 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Сбор
+        env:
+          FRED_KEY: ${{ secrets.FRED_KEY }}
+        run: python collect.py
+      - name: Сохранить данные
+        run: |
+          git config user.name "btc-data robot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "данные $(date -u +%Y-%m-%d)"
+          git push
