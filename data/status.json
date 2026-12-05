@@ -1,40 +1,40 @@
 {
- "run_utc": "2026-12-05 22:00",
+ "run_utc": "2026-12-05 22:26",
  "sources": {
   "btc_daily": {
    "ok": true,
    "rows": 4391,
    "last": "2026-12-05",
    "src": "Bitstamp BTC/USD",
-   "sec": 6.5
+   "sec": 1.3
   },
   "btc_4h": {
    "ok": true,
    "rows": 721,
    "last": "2026-12-05T20",
    "src": "Bitstamp BTC/USD",
-   "sec": 1.1
+   "sec": 1.5
   },
   "funding": {
    "ok": true,
    "rows": 283,
    "last": "2026-12-05T16",
    "src": "OKX BTC-USDT-SWAP",
-   "sec": 1.7
+   "sec": 1.5
   },
   "open_interest": {
    "ok": true,
    "rows": 180,
    "last": "2026-12-05",
    "src": "OKX rubik (все контракты BTC)",
-   "sec": 0.2
+   "sec": 0.1
   },
   "long_short": {
    "ok": true,
    "rows": 180,
    "last": "2026-12-05",
    "src": "OKX rubik",
-   "sec": 0.2
+   "sec": 0.1
   },
   "fred": {
    "ok": true,
@@ -46,21 +46,28 @@
     "T10Y2Y": "2026-12-04"
    },
    "src": "FRED (St. Louis Fed)",
-   "sec": 12.5
+   "sec": 3.0
   },
   "stablecoins": {
    "ok": true,
    "rows": 3294,
    "last": "2026-12-05",
    "src": "DefiLlama",
-   "sec": 0.1
+   "sec": 0.2
   },
   "etf_flows": {
    "ok": true,
    "rows": 744,
    "last": "2026-12-04",
    "src": "Farside Investors",
-   "sec": 0.8
+   "sec": 1.0
+  },
+  "delta": {
+   "ok": true,
+   "rows": 3397,
+   "last": "2026-12-04",
+   "src": "Binance data.binance.vision (BTCUSDT спот и USDT-фьючерс)",
+   "sec": 49.0
   }
  }
 }
