@@ -285,6 +285,28 @@ details summary{color:var(--m)}
 #lpx{font-size:11.5px!important;line-height:1.5;background:#17181e;border-radius:10px;padding:8px 10px;text-align:left!important;margin:6px 0!important}
 #lpx:empty{display:none}
 #status{text-align:left;font-size:11px;line-height:1.5;background:#17181e;border-radius:10px;padding:8px 10px;margin-bottom:6px}
+.pc{background:var(--s2,#1e2027);border-radius:12px;border-left:4px solid #20b26c;padding:10px 10px 12px;margin:8px 0;font-size:12px;line-height:1.4}
+.pc.sh{border-left-color:#ef454a}
+.pc .ph{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.pc .bd{font-weight:800;font-size:12px;padding:3px 8px;border-radius:6px;background:rgba(32,178,108,.15);color:#20b26c}
+.pc.sh .bd{background:rgba(239,69,74,.15);color:#ef454a}
+.pc .pnl{margin-left:auto;text-align:right;font-weight:800;font-size:17px}
+.pc .pnl i{display:block;font-style:normal;font-weight:400;font-size:10px;color:var(--m)}
+.pc .pg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.pc .pg div{background:var(--s,#17181e);border-radius:8px;padding:6px 2px;text-align:center}
+.pc .pg span{display:block;font-size:9.5px;color:var(--m)}
+.pc .pg b{display:block;font-size:12.5px;margin-top:2px}
+.pc .pi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pc .pi label{display:block;font-size:10.5px;color:var(--m);margin:0}
+.pc .pi input{width:100%;box-sizing:border-box;background:var(--s,#17181e);border:1px solid var(--b);border-radius:8px;color:var(--txt);font:inherit;font-size:15px;font-weight:700;padding:8px;margin-top:3px}
+#simBox .pc .pi input,.pc .pi input{background:var(--s,#17181e);font-size:15px;font-weight:700;border-radius:8px}.pc .pi label.st2 input{color:#ef454a!important}.pc .pi label.tk2 input{color:#20b26c!important}#simBox .pc .pi label{margin:0}
+.rq{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:4px 8px;align-items:center;font-size:11.5px;margin-top:8px;background:var(--s2,#1e2027);border-radius:10px;padding:8px 10px}
+.rq i{font-style:normal;color:var(--m);font-size:10px}
+.pc .pi em{display:block;font-style:normal;font-size:10px;color:var(--m);margin-top:2px}
+.pc .pb{display:flex;gap:8px;margin-top:10px}
+.pc .pb button{flex:1;padding:9px;border-radius:8px;font-weight:700}
+.pc .pb .cx{background:rgba(239,69,74,.12);color:#ef454a;border:1px solid rgba(239,69,74,.4)}
+.pc .th{color:var(--m);font-size:11px;margin-top:6px}
 </style>
 <h1>BTC · КАРТА ЦИКЛА</h1>
 <div class="sub">линии через минимумы и пики циклов · 50W/200W MA · Mayer · Pi Cycle · дельта · сигналы разворота</div>
@@ -886,14 +908,20 @@ function renderQuick(){const el=document.getElementById('quick');if(!el||!S.M)re
   const f=v=>'$'+Math.round(v).toLocaleString('ru'),pc=v=>(v>=0?'+':'')+(v*100).toFixed(1)+'%';
   const L=recommend(1),Sh=recommend(-1);
   el.innerHTML=`<div class=qrow><button class="qb lg" onclick="quickTrade(1)">▲ КУПИТЬ</button><button class="qb sh" onclick="quickTrade(-1)">▼ ПРОДАТЬ</button></div>
-  <div class=qhint><b style=color:#20b26c>LONG</b>: стоп ${f(L.st)} <i>${pc(L.st/P-1)}</i> · тейк ${f(L.tk)} <i>${pc(L.tk/P-1)}</i> · прибыль/риск ${L.rr.toFixed(1)}<br>
-  <b style=color:#ef454a>SHORT</b>: стоп ${f(Sh.st)} <i>${pc(Sh.st/P-1)}</i> · тейк ${f(Sh.tk)} <i>${pc(Sh.tk/P-1)}</i> · прибыль/риск ${Sh.rr.toFixed(1)}<br>
-  <span style=color:#81858c>Стоп — за «шумом недели» и ближайшим уровнем модели, тейк — ближайший уровень с прибылью/риском ≥ 1,5. Пунктир на графике — рекомендация, сплошные линии — твои демо-позиции. Демо-счёт: ${f(SIM.bal)}, открыто ${SIM.pos.length}.</span></div>${posBlock(P,f,pc)}`;}
+  <div class=rq><b style=color:#20b26c>LONG</b><span>стоп <b>${f(L.st)}</b> <i>${pc(L.st/P-1)}</i></span><span>тейк <b>${f(L.tk)}</b> <i>${pc(L.tk/P-1)}</i></span><i>П/Р ${L.rr.toFixed(1)}</i>
+  <b style=color:#ef454a>SHORT</b><span>стоп <b>${f(Sh.st)}</b> <i>${pc(Sh.st/P-1)}</i></span><span>тейк <b>${f(Sh.tk)}</b> <i>${pc(Sh.tk/P-1)}</i></span><i>П/Р ${Sh.rr.toFixed(1)}</i></div>
+  <div style="color:var(--m);font-size:10px;margin-top:4px">Рекомендация (пунктир на графике), не сигнал на вход — вход решает Совет. Демо-счёт: ${f(SIM.bal)}.</div>${posBlock(P,f,pc)}`;}
+function posCard(p,P){const f=v=>v==null||!isFinite(v)?'—':'$'+Math.round(v).toLocaleString('ru'),pc=v=>(v>=0?'+':'')+(v*100).toFixed(1)+'%';
+  const u=p.side*(P-p.e)*p.q-p.N*FEE*2,col=u>=0?'#20b26c':'#ef454a',rk=p.st?p.side*(p.st-p.e)*p.q:null,gn=p.tk?p.side*(p.tk-p.e)*p.q:null;
+  return `<div class="pc ${p.side>0?'':'sh'}"><div class=ph><span class=bd>${p.side>0?'▲ LONG':'▼ SHORT'} ${p.L}×</span><span style="color:var(--m);font-size:10.5px">${p.date||''}</span>
+   <div class=pnl style=color:${col}>${u>=0?'+':'−'}${f(Math.abs(u))}<i>${pc(u/p.m)} к марже</i></div></div>
+   <div class=pg><div><span>Вход</span><b>${f(p.e)}</b></div><div><span>Сейчас</span><b>${f(P)}</b></div><div><span>Маржа</span><b>${f(p.m)}</b></div><div><span>Ликвидация</span><b style=color:#ef454a>${f(p.liq)}</b></div></div>
+   <div class=pi><label class=st2>Стоп<input type=number inputmode=decimal value="${p.st||''}" onchange="simEdit(${p.id},'st',this.value)"><em>${p.st?pc(p.st/P-1)+' от цены · '+(rk>=0?'+':'−')+f(Math.abs(rk)):'не стоит'}</em></label>
+   <label class=tk2>Тейк<input type=number inputmode=decimal value="${p.tk||''}" onchange="simEdit(${p.id},'tk',this.value)"><em>${p.tk?pc(p.tk/P-1)+' от цены · +'+f(gn):'не стоит'}</em></label></div>
+   ${p.th?`<div class=th>Тезис: ${p.th.replace(/</g,'&lt;')}</div>`:''}
+   <div class=pb><button class=cx onclick="simCloseId(${p.id});renderQuick()">Закрыть по рынку</button></div></div>`;}
 function posBlock(P,f,pc){if(!SIM.pos.length)return'';
-  return `<div class=card style="margin-top:6px"><b class=ttl>МОИ СДЕЛКИ (демо)</b> <span style=color:#81858c>стоп и тейк можно тянуть пальцем прямо на графике (линии с ⇕) или вписать цифрой</span>`+SIM.pos.map(p=>{const u=p.side*(P-p.e)*p.q-p.N*FEE*2;
-   return `<div class=nrow><div class=nt><b style=color:${p.side>0?'#20b26c':'#ef454a'}>${p.side>0?'LONG':'SHORT'} ${p.L}×</b> вход ${f(p.e)} · маржа ${f(p.m)} · ликв. ${f(p.liq)}<br>PnL <b style=color:${u>=0?'#20b26c':'#ef454a'}>${u>=0?'+':'−'}${f(Math.abs(u))}</b> (${pc(u/p.m)} к марже)
-   <div class=two style=margin-top:4px><label>Стоп $<input type=number inputmode=decimal value="${p.st||''}" onchange="simEdit(${p.id},'st',this.value)"></label><label>Тейк $<input type=number inputmode=decimal value="${p.tk||''}" onchange="simEdit(${p.id},'tk',this.value)"></label></div></div>
-   <div class=nn><button onclick="simCloseId(${p.id});renderQuick()">Закрыть</button></div></div>`}).join('')+`</div>`;}
+  return `<div style="margin-top:12px"><b class=ttl>МОИ СДЕЛКИ · демо</b> <span style="color:var(--m);font-size:10.5px">стоп и тейк — тяни линии ⇕ на графике или впиши цифру</span>`+SIM.pos.map(p=>posCard(p,P)).join('')+`</div>`;}
 let SF={side:1,margin:100,lev:3,stop:null,take:null,thesis:''};
 function simCalc(){const P=curPrice(),s=SF.side,L=+SF.lev,m=+SF.margin,N=m*L,q=N/P,liq=liqPrice(s,P,L);
   const fee=N*FEE*2,st=+SF.stop||null,tk=+SF.take||null;
@@ -929,7 +957,7 @@ function renderSim(){const el=document.getElementById('simBox');if(!el||!S.M)ret
   const c=simCalc(),H=hints(SF.side),CK=kairosChecks(c),P=c.P;
   const f=v=>v==null||!isFinite(v)?'—':'$'+Math.round(v).toLocaleString('ru');
   const pc=v=>(v>=0?'+':'')+(v*100).toFixed(1)+'%';
-  const open=SIM.pos.map(p=>{const u=p.side*(P-p.e)*p.q;return `<div class=nrow><div class=nt><b style=color:${p.side>0?'#20b26c':'#ef454a'}>${p.side>0?'LONG':'SHORT'} ${p.L}×</b> вход ${f(p.e)} · маржа ${f(p.m)} · ликв. ${f(p.liq)} · стоп ${f(p.st)} · тейк ${f(p.tk)}<br>PnL <b style=color:${u>=0?'#20b26c':'#ef454a'}>${u>=0?'+':''}${f(u).replace('$','$')}</b> (${pc(u/p.m)} к марже)${p.th?`<br><span style=color:#81858c>тезис: ${p.th.replace(/</g,'&lt;')}</span>`:''}</div><div class=two style=margin-top:4px><label>Стоп $<input type=number inputmode=decimal value="${p.st||''}" onchange="simEdit(${p.id},'st',this.value)"></label><label>Тейк $<input type=number inputmode=decimal value="${p.tk||''}" onchange="simEdit(${p.id},'tk',this.value)"></label></div></div><div class=nn><button onclick="simCloseId(${p.id})">Закрыть</button></div></div>`}).join('')||'<span style=color:#555>нет открытых позиций</span>';
+  const open=SIM.pos.map(p=>posCard(p,P)).join('')||'<span style=color:#555>нет открытых позиций</span>';
   const W=SIM.hist.filter(h=>h.pnl>0).length,T=SIM.hist.length,tot=SIM.hist.reduce((s,h)=>s+h.pnl,0);
   const chip=(x,k)=>`<button class=chip onclick="SF.${k}=${Math.round(x.p)};renderSim()">${f(x.p)} <i>${pc(x.p/P-1)}</i><br><span>${x.n}</span></button>`;
   el.innerHTML=`<div class=card><b class=ttl>ДЕМО-СЧЁТ</b> <span style=color:#81858c>виртуальные деньги, всё хранится только в этом браузере</span>
@@ -1246,23 +1274,36 @@ function zoomReset(){delete S.win[S.tf];if(S.ys)S.ys[S.tf]=0;S.win[S.tf]={a:-1,b
 function setHgt(v){S.hgt=+v;try{localStorage.setItem('btcH',S.hgt)}catch(e){}const b=document.getElementById('cbox');if(b)b.style.height=S.hgt+'px';const l=document.getElementById('hval');if(l)l.textContent=S.hgt;S.ch&&S.ch.resize&&S.ch.resize();}
 (function(){const cv=document.getElementById('c');if(!cv)return;cv.style.touchAction='pan-y';const P=new Map();let g=null,pend=0,job=null;S.ys=S.ys||{};
   const frame=f=>{job=f;if(pend)return;pend=1;requestAnimationFrame(()=>{pend=0;const j=job;job=null;j&&j();});};
+  // ЛИСТАНИЕ БЕЗ ПЕРЕРИСОВКИ: пока палец двигается, картинка сдвигается видеокартой (transform), настоящая перерисовка — редко и в конце
+  const box=document.getElementById('cbox');if(box)box.style.overflow='hidden';cv.style.willChange='transform';
+  let base=null,tmr=null;const hgt=()=>{const y=S.ch&&S.ch.scales&&S.ch.scales.y;return y?Math.max(1,y.bottom-y.top):300;};
+  const snap=()=>{const ch=S.ch,n=ch.data.labels.length,w=S.win[S.tf]||{a:0,b:n-1};base={a:w.a,ys:S.ys[S.tf]||0,k:bpp(),h:hgt()};};
+  const commit=()=>{clearTimeout(tmr);tmr=null;applyWin();cv.style.transform='';snap();};
+  const preview=()=>{if(!base)snap();const n=S.ch.data.labels.length,w=S.win[S.tf]||{a:0,b:n-1};const tx=(base.a-w.a)/base.k,ty=((S.ys[S.tf]||0)-base.ys)*base.h;
+    frame(()=>{cv.style.transform=`translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0)`;});if(!tmr)tmr=setTimeout(commit,400);};
+  // линия стопа/тейка тянется на отдельном прозрачном слое поверх графика
+  let ov=null;const ovDraw=(v,col,txt)=>{if(!box)return;if(!ov){ov=document.createElement('canvas');ov.style.cssText='position:absolute;left:0;top:0;pointer-events:none';box.appendChild(ov);}
+    const W=cv.clientWidth,H=cv.clientHeight,dp=window.devicePixelRatio||1;if(ov.width!==Math.round(W*dp)){ov.width=Math.round(W*dp);ov.height=Math.round(H*dp);ov.style.width=W+'px';ov.style.height=H+'px';}
+    const c=ov.getContext('2d');c.setTransform(dp,0,0,dp,0,0);c.clearRect(0,0,W,H);if(v==null)return;const ch=S.ch,y=ch.scales.y,x=ch.scales.x,py=y.getPixelForValue(v);
+    c.strokeStyle=col;c.lineWidth=2;c.beginPath();c.moveTo(x.left,py);c.lineTo(x.right,py);c.stroke();c.font='bold 11px Inter,system-ui,sans-serif';const tw=c.measureText(txt).width+10;
+    c.fillStyle=col;c.fillRect(x.right-tw,py-16,tw,16);c.fillStyle='#0b0d10';c.fillText(txt,x.right-tw+5,py-4);};
   const axHit=e=>{const ch=S.ch;if(!ch||!ch.scales||!ch.scales.y)return false;const y=ch.scales.y,r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;return px>=y.left-4&&px<=y.right+8&&py>=y.top&&py<=y.bottom;};
   const bpp=()=>{const ch=S.ch;if(!ch)return 1;const ca=ch.chartArea,n=ch.data.labels.length,w=S.win[S.tf]||{a:0,b:n-1};return (w.b-w.a)/Math.max(1,ca.right-ca.left);};
   const lineHit=e=>{const ch=S.ch;if(!ch||!SIM||!SIM.pos.length||!ch.scales||!ch.scales.y)return null;const y=ch.scales.y,r=cv.getBoundingClientRect(),py=e.clientY-r.top;let best=null;
     SIM.pos.forEach(p=>['st','tk'].forEach(k=>{if(!p[k])return;const d=Math.abs(y.getPixelForValue(p[k])-py);if(d<16&&(!best||d<best.d))best={p,k,d};}));return best;};
-  cv.addEventListener('pointerdown',e=>{if(DRW.mode!=='view')return;if(P.size===0){const hit=lineHit(e);if(!hit&&axHit(e)){const y=S.ch.scales.y;g={t:'yax',y0:e.clientY,ys0:S.ys[S.tf]||0,h:Math.max(1,y.bottom-y.top)};P.set(e.pointerId,{x:e.clientX,y:e.clientY});try{cv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();return;}
-        if(hit){g={t:'line',p:hit.p,k:hit.k};P.set(e.pointerId,{x:e.clientX,y:e.clientY});cv.style.touchAction='none';try{cv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();return;}}P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===2){const [p1,p2]=[...P.values()];const ch=S.ch,n=ch.data.labels.length;const w=S.win[S.tf]||{a:0,b:n-1};
+  cv.addEventListener('pointerdown',e=>{if(DRW.mode!=='view')return;if(P.size===0){const hit=lineHit(e);if(!hit&&axHit(e)){const y=S.ch.scales.y;g={t:'yax',y0:e.clientY,ys0:S.ys[S.tf]||0,h:Math.max(1,y.bottom-y.top)};snap();P.set(e.pointerId,{x:e.clientX,y:e.clientY});try{cv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();return;}
+        if(hit){g={t:'line',p:hit.p,k:hit.k};hit.p._hide=hit.k;frame(()=>S.ch.draw());P.set(e.pointerId,{x:e.clientX,y:e.clientY});cv.style.touchAction='none';try{cv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();return;}}P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===2){const [p1,p2]=[...P.values()];const ch=S.ch,n=ch.data.labels.length;const w=S.win[S.tf]||{a:0,b:n-1};
       const r=cv.getBoundingClientRect(),mx=(p1.x+p2.x)/2-r.left,ca=ch.chartArea;g={t:'pinch',d0:Math.abs(p1.x-p2.x)||1,w0:{...w},c:w.a+(mx-ca.left)/(ca.right-ca.left)*(w.b-w.a)};}
     else if(P.size===1)g={t:'maybe',x0:e.clientX,y0:e.clientY,ys0:S.ys[S.tf]||0,w0:S.win[S.tf]?{...S.win[S.tf]}:{a:0,b:S.ch.data.labels.length-1}};});
   cv.addEventListener('pointermove',e=>{if(DRW.mode!=='view'||!P.has(e.pointerId)||!g)return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});const ch=S.ch;if(!ch)return;const n=ch.data.labels.length;
     if(g.t==='pinch'&&P.size===2){const [p1,p2]=[...P.values()];const d=Math.abs(p1.x-p2.x)||1,span=(g.w0.b-g.w0.a)*g.d0/d,ns=Math.max(12,Math.min(n-1,span));let a=g.c-(g.c-g.w0.a)*ns/(g.w0.b-g.w0.a),b=a+ns;if(a<0){b-=a;a=0;}if(b>n-1){a-=b-(n-1);b=n-1;}S.win[S.tf]={a:Math.max(0,a),b};frame(applyWin);e.preventDefault();return;}
-    if(g.t==='line'){const y=ch.scales.y,r=cv.getBoundingClientRect();const v=simFix(g.p,g.k,y.getValueForPixel(e.clientY-r.top));if(v){g.p[g.k]=v;frame(()=>ch.draw());}e.preventDefault();return;}
-    if(g.t==='yax'){S.ys[S.tf]=g.ys0+(e.clientY-g.y0)/g.h;if(!S.win[S.tf])S.win[S.tf]={a:0,b:n-1};frame(applyWin);e.preventDefault();return;}
-    const dx=e.clientX-g.x0,dy=e.clientY-g.y0;if(g.t==='maybe'){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.3&&g.w0)g.t='pan';else if(Math.abs(dy)>10)g=null;return;}
-    if(g.t==='pan'){const k=bpp();let a=g.w0.a-dx*k,b=g.w0.b-dx*k;if(a<0){b-=a;a=0;}if(b>n-1){a-=b-(n-1);b=n-1;}S.win[S.tf]={a,b};const y=ch.scales.y;if(y)S.ys[S.tf]=g.ys0+dy/Math.max(1,y.bottom-y.top);frame(applyWin);e.preventDefault();}},{passive:false});
+    if(g.t==='line'){const y=ch.scales.y,r=cv.getBoundingClientRect();const v=simFix(g.p,g.k,y.getValueForPixel(e.clientY-r.top));if(v){g.p[g.k]=v;const P0=curPrice(),pc=((v/P0-1)*100).toFixed(1);frame(()=>ovDraw(v,g.k==='st'?'#ef454a':'#20b26c',(g.k==='st'?'СТОП ':'ТЕЙК ')+'$'+v.toLocaleString('ru')+' ('+(pc>0?'+':'')+pc+'%)'));}e.preventDefault();return;}
+    if(g.t==='yax'){S.ys[S.tf]=g.ys0+(e.clientY-g.y0)/g.h;if(!S.win[S.tf])S.win[S.tf]={a:0,b:n-1};preview();e.preventDefault();return;}
+    const dx=e.clientX-g.x0,dy=e.clientY-g.y0;if(g.t==='maybe'){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.3&&g.w0){g.t='pan';snap();}else if(Math.abs(dy)>10)g=null;return;}
+    if(g.t==='pan'){const k=bpp();let a=g.w0.a-dx*k,b=g.w0.b-dx*k;if(a<0){b-=a;a=0;}if(b>n-1){a-=b-(n-1);b=n-1;}S.win[S.tf]={a,b};const y=ch.scales.y;if(y)S.ys[S.tf]=g.ys0+dy/Math.max(1,y.bottom-y.top);preview();e.preventDefault();}},{passive:false});
   // во время жеста Chart.js не получает касания: без подсказок и перекрестья на каждом движении — плавнее
   ['touchstart','touchmove','mousemove'].forEach(ev=>cv.addEventListener(ev,e=>{if(g&&g.t!=='maybe'){if(ev!=='mousemove'&&e.cancelable)e.preventDefault();e.stopImmediatePropagation();}},{passive:false}));
-  const up=e=>{if(g&&g.t==='line'){cv.style.touchAction='pan-y';simSave();try{renderSim()}catch(_){}}if(g&&(g.t==='pan'||g.t==='yax'||g.t==='pinch'))applyWin();P.delete(e.pointerId);if(P.size<2&&g&&g.t==='pinch')g=null;if(!P.size)g=null;};window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);})();
+  const up=e=>{if(g&&g.t==='line'){cv.style.touchAction='pan-y';delete g.p._hide;ovDraw(null);simSave();try{renderSim()}catch(_){}S.ch&&S.ch.draw();}if(g&&(g.t==='pan'||g.t==='yax'))commit();if(g&&g.t==='pinch')applyWin();base=null;P.delete(e.pointerId);if(P.size<2&&g&&g.t==='pinch')g=null;if(!P.size)g=null;};window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);})();
 
 
 // ═══ КОМПАКТНАЯ ПОДСКАЗКА: одна строка над графиком вместо большой таблички ═══
@@ -1375,7 +1416,7 @@ function draw(){{const _pb=document.getElementById('ppb');if(_pb)_pb.className=S
     // позиции демо-счёта и рекомендации
     try{if(!SIM)simLoad();const P=curPrice();const hl=(v,col,dash,txt)=>{if(!v||!isFinite(v))return;const py=y.getPixelForValue(v);if(!(py>=y.top&&py<=y.bottom))return;ctx.strokeStyle=col;ctx.lineWidth=1.2;ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(x.left,py);ctx.lineTo(x.right,py);ctx.stroke();ctx.setLineDash([]);ctx.font='9px Inter,system-ui,sans-serif';ctx.textAlign='left';const w=ctx.measureText(txt).width+6;ctx.fillStyle='rgba(10,12,15,.85)';ctx.fillRect(x.left+2,py-11,w,11);ctx.fillStyle=col;ctx.fillText(txt,x.left+5,py-2);};
       const k=v=>'$'+(v/1000).toFixed(1)+'K';
-      SIM.pos.forEach(p=>{const nm=(p.side>0?'LONG ':'SHORT ')+p.L+'× ';hl(p.e,'#eaecef',[],nm+'вход '+k(p.e));hl(p.st,'#ef454a',[],'⇕ '+nm+'стоп '+k(p.st));hl(p.tk,'#20b26c',[],'⇕ '+nm+'тейк '+k(p.tk));hl(p.liq,'#8b1e24',[6,3],nm+'ликв. '+k(p.liq));});
+      SIM.pos.forEach(p=>{const nm=(p.side>0?'LONG ':'SHORT ')+p.L+'× ';hl(p.e,'#eaecef',[],nm+'вход '+k(p.e));if(p._hide!=='st')hl(p.st,'#ef454a',[],'⇕ '+nm+'стоп '+k(p.st));if(p._hide!=='tk')hl(p.tk,'#20b26c',[],'⇕ '+nm+'тейк '+k(p.tk));hl(p.liq,'#8b1e24',[6,3],nm+'ликв. '+k(p.liq));});
       if(!SIM.pos.length&&P&&(tf==='1d'||tf==='4h'||tf==='1w')){const r=recommend(1),q=recommend(-1);hl(r.st,'rgba(239,69,74,.7)',[2,3],'реком. стоп LONG '+k(r.st));hl(r.tk,'rgba(32,178,108,.7)',[2,3],'реком. тейк LONG '+k(r.tk));hl(q.st,'rgba(255,159,67,.6)',[2,3],'реком. стоп SHORT '+k(q.st));}
     }catch(e){}
     ctx.restore();}};
