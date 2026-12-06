@@ -113,6 +113,12 @@ try:
 except Exception as e:
     print('стресс: ошибка', e)
 
+try:
+    import stress_index; D['stress_idx'] = stress_index.build(R, D)
+    print('индекс стресса:', D['stress_idx']['d'][-1], 'быстрая', D['stress_idx']['f'][-1], 'медленная', D['stress_idx']['s'][-1])
+except Exception as e:
+    print('индекс стресса: ошибка', e)
+
 D['robot'] = {'synced': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'), 'status': json.load(open(f'{R}/data/status.json'))}
 json.dump(D, open('data.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('\n'.join(log))
