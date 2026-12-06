@@ -1,6 +1,33 @@
 {
- "updated": "06.12 04:14",
+ "updated": "06.12 22:16",
  "items": [
+  {
+   "t": "2026-12-06 18:00",
+   "src": "Bitcoin Magazine",
+   "link": "https://bitcoinmagazine.com/news/robert-kiyosaki-out-of-crypto-ai",
+   "title": "‘Rich Dad Poor Dad’ Author Robert Kiyosaki Dumps Bitcoin Over AI Fears",
+   "title_ru": "Автор «Богатого папы» Роберт Кийосаки продал биткоин из-за страхов перед ИИ",
+   "verdict": "не подтверждено",
+   "note": "Первоисточник (пост самого Кийосаки) о новой продаже не нашёл; ранее о его частичных продажах BTC писали Cointelegraph и Yahoo Finance (ноябрь 2025, февраль 2026)."
+  },
+  {
+   "t": "2026-12-06 16:09",
+   "src": "Bitcoin Magazine",
+   "link": "https://bitcoinmagazine.com/markets/bitcoin-price-rebounds-46000",
+   "title": "Bitcoin Price Rebounds Above $47,000 a Day After Flirting With $40,000",
+   "title_ru": "Биткоин отскочил выше $47 000 через день после касания района $40 000",
+   "verdict": "правда",
+   "note": "Отскок к ~$47 267 (около +15–16% от минимума) подтверждают Bitcoin Magazine, CoinTurk и TokenPost; при этом CoinTurk отмечает продолжающийся отток институциональных денег."
+  },
+  {
+   "t": "2026-12-06 16:01",
+   "src": "Decrypt",
+   "link": "https://decrypt.co/384650/a16z-espresso-shield-bitcoin-quantum-attacks",
+   "title": "This a16z-Backed Project Says It Can Shield Bitcoin From Quantum Attacks Today—With a Laptop",
+   "title_ru": "Проект при поддержке a16z заявляет, что уже сегодня может защитить биткоин от квантовых атак — с помощью ноутбука",
+   "verdict": "правда",
+   "note": "The Block и Cointelegraph подтверждают: Espresso Systems раскрыла «квантово-устойчивый» метод, проверенный реальной транзакцией в основной сети BTC; это заявление компании, а не изменение протокола."
+  },
   {
    "t": "2026-12-05 21:31",
    "src": "The Block",
