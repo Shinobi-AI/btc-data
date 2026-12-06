@@ -1253,6 +1253,15 @@ function capShort(rows){const E=(DATA.etf||[]).slice().sort((a,b)=>a[0]<b[0]?-1:
   for(let j=60;j<E.length;j++){const h=s.slice(20,j).slice().sort((a,b)=>a-b),z=s[j]<0&&s[j]<=h[Math.floor(h.length*0.1)];
     if(z&&!inz&&j-last>20){const d=new Date(Date.parse(E[j][0]+'T00:00:00Z')+864e5).toISOString().slice(0,10);if(ix[d]!=null)L.push(ix[d]);last=j;}inz=z;}
   let w=0,n=0;L.forEach(k=>{if(k+15<N){n++;if(rows[k+15].c<rows[k+1].c)w++;}});return {L,w,n,pct:n?Math.round(100*w/n):null};}
+// ЖИВЫЕ ДАННЫЕ ДЛЯ СИГНАЛОВ (06.12.2026): страница сама дочитывает свежие потоки ETF и фандинг из файлов робота
+// (только на сайте GitHub Pages, где лежат data/*.csv). Добавляются лишь дни новее встроенных; затем график пересчитывается.
+async function liveData(){let ch=0;const rd=async f=>{const r=await fetch('data/'+f+'?t='+Date.now());if(!r.ok)throw 0;return (await r.text()).trim().split('\n').map(l=>l.trim().split(','));};
+  try{const E=await rd('etf_flows_farside.csv'),hd=E[0],ti=hd.indexOf('Total'),last=(DATA.etf[DATA.etf.length-1]||[''])[0];
+    E.slice(1).forEach(r=>{const v=parseFloat(r[ti]);if(r[0]>last&&isFinite(v)){DATA.etf.push([r[0],v]);ch++;}});}catch(e){}
+  try{const F=await rd('binance_funding_daily.csv'),last=((DATA.funding||[]).slice(-1)[0]||[''])[0];if(!DATA.funding)DATA.funding=[];
+    F.slice(1).forEach(r=>{const v=parseFloat(r[1]);if(r[0]>last&&isFinite(v)){DATA.funding.push([r[0],v]);ch++;}});}catch(e){}
+  if(ch){try{draw()}catch(e){}}window.LIVE_ADDED=ch;}
+setTimeout(liveData,1200);
 function etfSeries(T,N,tf){
   const E=(DATA.etf||[]).map(x=>[Date.parse(x[0]+'T00:00:00Z'),x[1]]);if(E.length<8||N<2)return null;
   const [pf,ps]=etfPair(tf),o={b:new Array(N).fill(null),f:new Array(N).fill(null),s:new Array(N).fill(null),pf,ps};
