@@ -309,7 +309,11 @@ if _os.path.exists(_HF):
 for _k,_v in RP.items():
   if isinstance(_v,dict) and 'trades' in _v:
     _v.setdefault('from','2024-01-11');_v.setdefault('margin',0.15 if _k=='K' else P['rules']['margin'])
-RULES2=_R2;D['replay']=RP
+RULES2=_R2
+_old=D.get('replay') or {}
+for _k in ('S',):   # счёт S строит robot_sync/stress_index — не затираем
+  if _k in _old and _k not in RP:RP[_k]=_old[_k]
+D['replay']=RP
 print('реплей:',' '.join(f"{k} ${RP[k]['bal']:.0f}" for k in 'ABCDEFK'))
 json.dump(D,open('data.json','w'),ensure_ascii=False,separators=(',',':'))
 print('E: баланс',PE['bal'],'| сделок',len(te),'| открыта',oe)
