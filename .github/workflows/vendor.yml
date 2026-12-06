@@ -1,0 +1,24 @@
+name: vendor
+on:
+  push:
+    paths: ['.github/workflows/vendor.yml']
+  workflow_dispatch:
+concurrency: data-commit
+permissions:
+  contents: write
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Скачать Lightweight Charts (TradingView, Apache-2.0)
+        run: |
+          mkdir -p vendor
+          curl -fsSL https://unpkg.com/lightweight-charts@5/dist/lightweight-charts.standalone.production.js -o vendor/lightweight-charts.js
+          curl -fsSL https://unpkg.com/lightweight-charts@5/package.json -o vendor/lwc-package.json
+          ls -la vendor; head -c 300 vendor/lightweight-charts.js
+      - name: Коммит
+        run: |
+          git config user.name "btc-robot"; git config user.email "robot@users.noreply.github.com"
+          git add vendor && git commit -m "vendor: Lightweight Charts v5" || exit 0
+          git pull --rebase -q && git push
