@@ -153,6 +153,12 @@ FRED_SERIES = {
     'DTWEXBGS': 'широкий индекс доллара',
     'DFF': 'эффективная ставка ФРС, %',
     'T10Y2Y': 'спред 10л − 2л, п.п.',
+    # кредит и стресс — аналог «Игры на понижение» (2008): кто перестаёт платить
+    'BAMLH0A0HYM2': 'спред мусорных облигаций США (ICE BofA HY OAS), п.п.',
+    'NFCI': 'индекс финансовых условий (Чикаго ФРБ), выше 0 = туже',
+    'STLFSI4': 'индекс финансового стресса (Сент-Луис ФРБ)',
+    'ICSA': 'первичные заявки на пособие по безработице, недельные',
+    'DRCCLACBS': 'просрочка по кредитным картам, % (квартал)',
 }
 
 
@@ -163,8 +169,12 @@ def fred():
         raise RuntimeError('нет секрета FRED_KEY')
     got = {}
     for sid in FRED_SERIES:
-        q = urllib.parse.urlencode({'series_id': sid, 'api_key': key, 'file_type': 'json', 'observation_start': '2014-01-01'})
-        js = jget(f'https://api.stlouisfed.org/fred/series/observations?{q}')
+        q = urllib.parse.urlencode({'series_id': sid, 'api_key': key, 'file_type': 'json', 'observation_start': '2012-01-01'})
+        try:
+            js = jget(f'https://api.stlouisfed.org/fred/series/observations?{q}')
+        except Exception as e:
+            got[sid] = 'ошибка: ' + str(e)[:60]
+            continue
         rows = [[o['date'], o['value']] for o in js.get('observations', []) if o['value'] not in ('.', '')]
         n, last = save_csv(f'fred_{sid}.csv', ['date', sid], rows)
         got[sid] = last
@@ -266,8 +276,52 @@ def delta():
     return {'rows': n, 'last': last, 'src': 'Binance data.binance.vision (BTCUSDT спот и USDT-фьючерс)'}
 
 
+# ---------- 7. Сеть Bitcoin: реализованная цена, MVRV, хешрейт, доход майнеров (Coin Metrics Community, бесплатно) ----------
+CM_METRICS = ['PriceUSD', 'CapMrktCurUSD', 'CapRealUSD', 'CapMVRVCur', 'SplyCur', 'HashRate', 'RevUSD', 'IssTotUSD', 'FeeTotUSD', 'AdrActCnt', 'TxTfrValAdjUSD']
+
+
+@source('coinmetrics')
+def coinmetrics():
+    got, cols = {}, {}
+    for m in CM_METRICS:
+        url = ('https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=' + m +
+               '&frequency=1d&start_time=2012-01-01&page_size=10000')
+        n = 0
+        try:
+            while url:
+                js = jget(url)
+                for r in js.get('data', []):
+                    v = r.get(m)
+                    if v not in (None, ''):
+                        cols.setdefault(r['time'][:10], {})[m] = v
+                        n += 1
+                url = js.get('next_page_url')
+                time.sleep(0.4)
+            got[m] = n
+        except Exception as e:
+            got[m] = 'нет: ' + str(e)[:60]
+    ok = [m for m in CM_METRICS if isinstance(got.get(m), int) and got[m] > 0]
+    if not ok:
+        raise RuntimeError('Coin Metrics не ответил: ' + json.dumps(got, ensure_ascii=False)[:150])
+    rows = [[d] + [cols[d].get(m, '') for m in ok] for d in sorted(cols)]
+    n, last = save_csv('coinmetrics_btc.csv', ['date'] + ok, rows)
+    return {'rows': n, 'last': last, 'metrics': got, 'src': 'Coin Metrics Community API'}
+
+
+# ---------- 8. Майнеры: хешрейт и сложность (mempool.space) ----------
+@source('hashrate')
+def hashrate():
+    js = jget('https://mempool.space/api/v1/mining/hashrate/all')
+    rows = [[day(r['timestamp']), round(float(r['avgHashrate']) / 1e18, 3)] for r in js.get('hashrates', [])]
+    n, last = save_csv('hashrate_mempool.csv', ['date', 'hashrate_ehs'], rows)
+    diff = [[day(r['time'] if 'time' in r else r['timestamp']), r.get('difficulty')] for r in js.get('difficulty', [])]
+    if diff:
+        save_csv('difficulty_mempool.csv', ['date', 'difficulty'], diff)
+    return {'rows': n, 'last': last, 'src': 'mempool.space'}
+
+
 if __name__ == '__main__':
-    for fn in (btc_daily, btc_4h, funding, open_interest, long_short, fred, stablecoins, etf_flows, delta):
+    for fn in (btc_daily, btc_4h, funding, open_interest, long_short, fred, stablecoins, etf_flows, delta, coinmetrics, hashrate):
         fn()
     with open(os.path.join(DATA, 'status.json'), 'w') as f:
         json.dump(STATUS, f, ensure_ascii=False, indent=1)
