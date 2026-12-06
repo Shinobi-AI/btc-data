@@ -613,8 +613,12 @@ function buildWMA(extraDaily){
 let WMA=null;
 function h4Fresh(){const d=DATA.day[DATA.day.length-1][0],t=H4[H4.length-1].t;return Date.parse(d+'T00:00:00Z')-t<2*864e5;}
 // 1Д: добавлена история 2024-01…2025-11 (закрытия Yahoo, без объёма) — чтобы MACD/ETF/таблички на 1Д прогревались и были видны на всём бэктесте
+const HISTD=(DATA.hist||[]).map(([k,h,l,c])=>({t:Date.UTC(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8)),h,l,c,v:null,b:null}));
 const DAYX=(DATA.dayx||[]).map(([k,h,l,c])=>({t:Date.UTC(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8)),h,l,c,v:null,b:null})).concat(DAY);
-function offlineViews(){S.live=false;S.daily=null;S.M=model(EMB,false,trail30(EMBV,DAY));WMA=buildWMA();S.view={'1M':EMBV,'1w':WEEK,'1d':DAYX};if(H4.length>=6&&h4Fresh())S.view['4h']=H4.slice(-540);{const b=document.querySelector('#tf [data-tf="4h"]');if(b)b.style.display=S.view['4h']?'':'none';}}
+const wkKey=t=>{const d=new Date(t),wd=(d.getUTCDay()+6)%7;return t-wd*864e5;};
+function preHist(tf,t0){if(tf==='1w')return groupBy(HISTD.concat(DAYX).filter(r=>r.t<t0),wkKey).filter(r=>r.t<t0).map(r=>({t:r.t,h:r.h,l:r.l,c:r.c,v:null,b:null}));
+  if(tf==='1M')return EMB.filter(r=>r.t<t0).map(r=>({t:r.t,h:r.h||r.c,l:r.l||r.c,c:r.c,v:null,b:null}));return[];}
+function offlineViews(){S.live=false;S.daily=null;S.M=model(EMB,false,trail30(EMBV,DAY));WMA=buildWMA();S.view={'1M':EMBV,'1w':(WEEK.length?preHist('1w',WEEK[0].t):[]).concat(WEEK),'1d':HISTD.filter(r=>!DAYX.length||r.t<DAYX[0].t).concat(DAYX)};if(H4.length>=6&&h4Fresh())S.view['4h']=H4.slice(-540);{const b=document.querySelector('#tf [data-tf="4h"]');if(b)b.style.display=S.view['4h']?'':'none';}}
 const EV=DATA.ev;
 function anomalies(rows){
   const n=rows.length;if(n<20)return[];
@@ -650,7 +654,7 @@ async function loadDaily(){
   for(let i=0;i<6;i++){const part=await kl('1d',1000,end);if(!part||!part.length)break;all=part.concat(all);if(part.length<1000)break;end=part[0].t-1;}
   return all.length>400?all:null;
 }
-const LIM={'4h':540,'1d':730,'1w':1000,'1M':1000};
+const LIM={'4h':1000,'1d':730,'1w':1000,'1M':1000};
 let S={floorMode:(()=>{try{return localStorage.getItem('floorMode')||'l'}catch(e){return 'l'}})(),macd:true,ppo:(()=>{try{return localStorage.getItem('ppo')!=='0'}catch(e){return true}})(),etf:true,sig:false,div:true,anom:false,tf:'1w',y:'logarithmic',daily:null,M:null,view:{},live:false,ch:null};
 function lab(t,tf){const d=new Date(t);if(tf==='4h')return String(d.getUTCDate()).padStart(2,'0')+'.'+String(d.getUTCMonth()+1).padStart(2,'0')+'.'+d.getUTCFullYear()+' '+String(d.getUTCHours()).padStart(2,'0')+'ч';if(tf==='1d')return String(d.getUTCDate()).padStart(2,'0')+' '+MN[d.getUTCMonth()]+' '+d.getUTCFullYear();return MN[d.getUTCMonth()]+' '+d.getUTCFullYear();}
 function pct(v){return v==null?'—':(v>=0?'+':'')+(v*100).toFixed(0)+'%';}
@@ -1223,7 +1227,7 @@ function applyWin(upd){const ch=S.ch;if(!ch||!ch.data||!ch.options)return;const 
     ['yv','ym'].forEach(k=>{if(!o[k]||o[k].display===false)return;const r=axisRange(ch,k,a,b);if(r){const p=(r[1]-r[0])*0.12||1;o[k].min=r[0]-p;o[k].max=r[1]+p;}});
     if(o.yf&&o.yf.display!==false){let m=0;ch.data.datasets.forEach(d=>{if(d.yAxisID!=='yf')return;const src=d.rawV||d.data;for(let i=a;i<=b;i++){const v=src[i];if(v!=null&&isFinite(v))m=Math.max(m,Math.abs(v)*(d.rawV?0.9:1.3));}});if(m>0){o.yf.min=-m;o.yf.max=m;}}}
   if(upd!==false)ch.update('none');const el=document.getElementById('zinfo');if(el){const w2=S.win[S.tf];el.textContent=w2&&!(w2.a<=0&&w2.b>=n-1)?`показано ${Math.round(w2.b-w2.a+1)} из ${n} свечей`:'весь период';}}
-function defWin(){const ch=S.ch;if(!ch||!ch.data||!ch.options||S.win[S.tf])return;const n=ch.data.labels.length;if(S.tf==='1d'&&n>170)S.win['1d']={a:n-170,b:n-1};}
+function defWin(){const ch=S.ch;if(!ch||!ch.data||!ch.options||S.win[S.tf])return;const n=ch.data.labels.length;if((S.tf==='1d'||S.tf==='4h')&&n>190)S.win[S.tf]={a:n-190,b:n-1};}
 function zoomBy(f,cx){const ch=S.ch;if(!ch||!ch.data||!ch.options)return;const n=ch.data.labels.length;let w=S.win[S.tf]||{a:0,b:n-1};const span=w.b-w.a,c=cx!=null?cx:(w.b>=n-2?w.b:(w.a+w.b)/2);
   let ns=Math.max(12,Math.min(n-1,span*f));let a=c-(c-w.a)*ns/span,b=a+ns;if(a<0){b-=a;a=0;}if(b>n-1){a-=b-(n-1);b=n-1;}S.win[S.tf]={a:Math.max(0,a),b};applyWin();}
 function panBy(bars){const ch=S.ch;if(!ch||!ch.data||!ch.options)return;const n=ch.data.labels.length,w=S.win[S.tf];if(!w)return;let a=w.a+bars,b=w.b+bars;if(a<0){b-=a;a=0;}if(b>n-1){a-=b-(n-1);b=n-1;}S.win[S.tf]={a,b};applyWin();}
@@ -1233,7 +1237,7 @@ function setHgt(v){S.hgt=+v;try{localStorage.setItem('btcH',S.hgt)}catch(e){}con
   const bpp=()=>{const ch=S.ch;if(!ch)return 1;const ca=ch.chartArea,n=ch.data.labels.length,w=S.win[S.tf]||{a:0,b:n-1};return (w.b-w.a)/Math.max(1,ca.right-ca.left);};
   cv.addEventListener('pointerdown',e=>{if(DRW.mode!=='view')return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===2){const [p1,p2]=[...P.values()];const ch=S.ch,n=ch.data.labels.length;const w=S.win[S.tf]||{a:0,b:n-1};
       const r=cv.getBoundingClientRect(),mx=(p1.x+p2.x)/2-r.left,ca=ch.chartArea;g={t:'pinch',d0:Math.abs(p1.x-p2.x)||1,w0:{...w},c:w.a+(mx-ca.left)/(ca.right-ca.left)*(w.b-w.a)};}
-    else if(P.size===1)g={t:'maybe',x0:e.clientX,y0:e.clientY,w0:S.win[S.tf]?{...S.win[S.tf]}:null};});
+    else if(P.size===1)g={t:'maybe',x0:e.clientX,y0:e.clientY,w0:S.win[S.tf]?{...S.win[S.tf]}:{a:0,b:S.ch.data.labels.length-1}};});
   cv.addEventListener('pointermove',e=>{if(DRW.mode!=='view'||!P.has(e.pointerId)||!g)return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});const ch=S.ch;if(!ch)return;const n=ch.data.labels.length;
     if(g.t==='pinch'&&P.size===2){const [p1,p2]=[...P.values()];const d=Math.abs(p1.x-p2.x)||1,span=(g.w0.b-g.w0.a)*g.d0/d,ns=Math.max(12,Math.min(n-1,span));let a=g.c-(g.c-g.w0.a)*ns/(g.w0.b-g.w0.a),b=a+ns;if(a<0){b-=a;a=0;}if(b>n-1){a-=b-(n-1);b=n-1;}S.win[S.tf]={a:Math.max(0,a),b};applyWin();e.preventDefault();return;}
     const dx=e.clientX-g.x0,dy=e.clientY-g.y0;if(g.t==='maybe'){if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.3&&g.w0)g.t='pan';else if(Math.abs(dy)>10)g=null;return;}
@@ -1414,8 +1418,8 @@ function draw(){{const _pb=document.getElementById('ppb');if(_pb)_pb.className=S
 }
 async function ensureView(tf){
   if(S.view[tf]||!S.live)return;
-  if(tf==='1d'){S.view['1d']=S.daily.slice(-LIM['1d']);return;}
-  const r=await kl(tf,LIM[tf]);if(r)S.view[tf]=r;
+  if(tf==='1d'){S.view['1d']=HISTD.filter(r=>r.t<S.daily[0].t).concat(S.daily);return;}
+  let r=await kl(tf,LIM[tf]);if(r&&tf==='4h'){for(let k=0;k<2&&r[0];k++){const p=await kl('4h',1000,r[0].t-1);if(!p||!p.length)break;r=p.concat(r);}}if(r&&r.length)r=preHist(tf,r[0].t).concat(r);if(r)S.view[tf]=r;
 }
 async function setTf(tf){
   if(!S.live&&!S.view[tf]){const n=document.getElementById('tfnote');n.hidden=false;n.style.color='#ef454a';setTimeout(()=>n.style.color='#ff9f43',700);return;}
