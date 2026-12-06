@@ -21,8 +21,8 @@ def build(R, D):
     MV = {x[0]: float(x[I['CapMVRVCur']]) for x in cm if x[I['CapMVRVCur']]}
     rows = {}
     for r in (D.get('hist') or []) + (D.get('dayx') or []) + (D.get('day') or []):
-        rows.setdefault(r[0], r[3])
-    d = sorted(rows); c = [rows[s] for s in d]; n = len(d)
+        rows.setdefault(r[0], r)
+    d = sorted(rows); c = [rows[s][3] for s in d]; Hh = [rows[s][1] for s in d]; n = len(d)
     def ser(f, lag):
         _, x = rd(f); p = sorted((dt.date.fromisoformat(a[0]) + dt.timedelta(days=lag), float(a[1])) for a in x if a[1] not in ('', '.')); ks = [q[0] for q in p]
         o = []
@@ -59,34 +59,46 @@ def build(R, D):
         if dn and i - last >= 30 and (sl[i] >= 30 or sl[i] <= -30):
             ev.append([d[i], 'bear' if sl[i] >= 30 else 'bull', round(sl[i])]); last = i
     out['ev'] = ev
-    # теневой счёт S: держать BTC, на 90 дн. после медвежьего сигнала — в кэш (без шорта)
+    # СЧЁТ S (06.12.2026, проверено перебором 270 вариантов шорта; 22 лучше кэша в обеих половинах; выбран устойчивый по третям 2016–18/2019–22/2023–26):
+    #  вне сигнала — держим BTC (спот); после ▼ — окно 120 дн.: кэш, а если цена ниже 50-дн. средней — шорт ×1;
+    #  выход из шорта: закрытие выше максимума 20 дн. или стоп +15%; после выхода снова можно в шорт, если условие вернулось; по окончании окна — в BTC.
+    #  Шорт держим без ежедневной перебалансировки (как на бирже). 2016–19: $32,3K, просадка 46% (только кэш $11,5K/45%, держать $13,3K/83%);
+    #  2020–26: $20,0K, 67% (кэш $8,5K/71%, держать $6,0K/77%). Окно 90 дн. устойчиво НЕ было (1 из 3 третей) — честно помним, берём 120.
+    bears = set(e[0] for e in ev if e[1] == 'bear')
+    sm50 = [None] * n; acc = 0
+    for i in range(n):
+        acc += c[i]
+        if i >= 50: acc -= c[i-50]
+        if i >= 49: sm50[i] = acc / 50
+    def run_s(start):
+        bal = 1000.0; state = 1; until = -1; entry = None; seg0 = None; segp = None; tr = []
+        for i in range(n):
+            if d[i] < start: continue
+            if seg0 is None: seg0 = i; segp = c[i]
+            if d[i] in bears: until = i + 120
+            if i < until:
+                want = state if state == -1 else 0
+                if state != -1 and sm50[i] is not None and c[i] < sm50[i]: want = -1
+                if state == -1:
+                    if c[i] >= entry * 1.15: want = 0
+                    elif i >= 20 and c[i] > max(Hh[i-20:i]): want = 0
+            else: want = 1
+            if want != state:
+                if state != 0:   # закрываем отрезок
+                    e = segp; pnl = bal * state * (c[i] / e - 1) - bal * 0.001; bal += pnl
+                    tr.append({'d': d[seg0], 'dir': state, 'why': 'держим BTC' if state > 0 else 'шорт после ▼ (цена < 50 дн.)', 'e': round(e), 'x': round(c[i]), 'xd': d[i],
+                               'how': ('▼ риск разворачивается' if state > 0 else ('стоп +15%' if want == 0 and entry and c[i] >= entry * 1.15 else ('пробой 20-дн. максимума' if i < until else 'окно 120 дн. кончилось'))),
+                               'pnl': round(pnl, 2), 'bal': round(bal, 2), 'stp': round(e * (0.75 if state > 0 else 1.15)), 'mg': 1})
+                state = want; seg0 = i; segp = c[i]; entry = c[i] if want == -1 else None
+        if state != 0 and seg0 is not None and seg0 < n - 1:
+            e = segp; pnl = bal * state * (c[-1] / e - 1); bal += pnl
+            tr.append({'d': d[seg0], 'dir': state, 'why': ('держим BTC' if state > 0 else 'шорт после ▼'), 'e': round(e), 'x': round(c[-1]), 'xd': d[-1], 'how': 'ещё в позиции (оценка на последнюю свечу)', 'pnl': round(pnl, 2), 'bal': round(bal, 2), 'stp': round(e * (0.75 if state > 0 else 1.15)), 'mg': 1})
+        return bal, tr, state
+    bal, trs, st = run_s(d[k0])
+    D.setdefault('replay', {})['S'] = {'trades': trs, 'open': None, 'bal': round(bal, 2), 'from': d[k0], 'margin': 1, 'note': 'спот ×1: держим BTC; после ▼ — 120 дн.: кэш или шорт, если цена ниже 50-дн. средней'}
     S = D.get('paper_s') or {}
-    S = {'start': S.get('start', '2026-12-07'), 'rule': 'держать BTC; после сигнала «риск разворачивается» — 90 дн. в кэше; шорта нет',
-         'bt': '2016–19: $1000 → $11,5K, просадка 45% (просто держать $13,3K, 83%) · 2020–26: $8,5K, 71% (держать $6,0K, 77%)'}
-    bears = [e[0] for e in ev if e[1] == 'bear']
-    def cash(day):
-        q = dt.date.fromisoformat(day)
-        return any(0 <= (q - dt.date.fromisoformat(b)).days < 90 for b in bears)
-    bal = 1000.0; pos = None
-    for i in range(n - 1):
-        if d[i] < S['start']: continue
-        p = 0 if cash(d[i]) else 1
-        bal *= 1 + p * (c[i+1] / c[i] - 1); pos = p
-    S.update({'bal': round(bal, 2), 'pos': 'BTC' if pos != 0 else 'кэш', 'checked': d[-1]}); D['paper_s'] = S
-    # реплей S с начала индекса: отрезки «держим BTC» — сделки (спот, без плеча; комиссия 0,1% вход+выход)
-    tr = []; b = 1000.0; st = None; opn = None
-    for i in range(k0, n):
-        p = 0 if cash(d[i]) else 1
-        if p == 1 and st is None: st = i
-        if (p == 0 or i == n - 1) and st is not None:
-            if p == 0 or i < n - 1 or True:
-                if p == 0:
-                    e, x = c[st], c[i]; pnl = b * (x / e - 1) - b * 0.001; b += pnl
-                    tr.append({'d': d[st], 'dir': 1, 'why': 'держим BTC (стресс)', 'e': round(e), 'x': round(x), 'xd': d[i], 'how': '▼ риск разворачивается → кэш 90 дн.', 'pnl': round(pnl, 2), 'bal': round(b, 2), 'stp': round(e * 0.75), 'mg': 1})
-                    st = None
-                else:
-                    opn = {'d': d[st], 'dir': 1, 'why': 'держим BTC (стресс)', 'e': round(c[st]), 'stop': None}
-                    e, x = c[st], c[i]; pnl = b * (x / e - 1) - b * 0.001; b += pnl; st = None
-                    tr.append({'d': opn['d'], 'dir': 1, 'why': 'держим BTC (стресс)', 'e': round(e), 'x': round(x), 'xd': d[i], 'how': 'ещё держим (оценка на последнюю свечу)', 'pnl': round(pnl, 2), 'bal': round(b, 2), 'stp': round(e * 0.75), 'mg': 1})
-    D.setdefault('replay', {})['S'] = {'trades': tr, 'open': opn, 'bal': round(b, 2), 'from': d[k0], 'margin': 1, 'note': 'спот: держать BTC, после ▼ — 90 дн. кэш'}
+    S = {'start': S.get('start', '2026-12-07'), 'rule': 'держим BTC; после ▼ — 120 дн.: кэш, а если цена ниже 50-дн. средней — шорт ×1 (выход: выше 20-дн. максимума или стоп +15%)',
+         'bt': '2016–19: $32,3K, просадка 46% (держать $13,3K, 83%) · 2020–26: $20,0K, 67% (держать $6,0K, 77%)'}
+    lb, lt, ls = run_s(S['start']) if d[-1] >= S['start'] else (1000.0, [], 1)
+    S.update({'bal': round(lb, 2), 'pos': {1: 'BTC', 0: 'кэш', -1: 'шорт'}[ls], 'trades': lt, 'checked': d[-1]}); D['paper_s'] = S
     return out
