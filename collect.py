@@ -320,8 +320,31 @@ def hashrate():
     return {'rows': n, 'last': last, 'src': 'mempool.space'}
 
 
+# ---------- 9. Первые публикации NFCI и пособий (ALFRED, output_type=4) — проверка, не помогают ли нам поздние пересмотры ----------
+@source('fred_first')
+def fred_first():
+    key = os.environ.get('FRED_KEY', '').strip()
+    if not key:
+        raise RuntimeError('нет секрета FRED_KEY')
+    got = {}
+    for sid in ('NFCI', 'ICSA'):
+        q = urllib.parse.urlencode({'series_id': sid, 'api_key': key, 'file_type': 'json', 'observation_start': '2012-01-01',
+                                    'realtime_start': '2012-01-01', 'realtime_end': '9999-12-31', 'output_type': 4})
+        js = jget(f'https://api.stlouisfed.org/fred/series/observations?{q}')
+        rows = []
+        for o in js.get('observations', []):
+            v = o.get('value') or o.get(sid + '_' + o.get('realtime_start', '').replace('-', ''), '')
+            vals = [x for k, x in o.items() if k not in ('date', 'realtime_start', 'realtime_end') and x not in ('.', '')]
+            if vals:
+                rows.append([o['date'], vals[0], o.get('realtime_start', '')])
+        n, last = save_csv(f'fred_{sid}_first.csv', ['date', sid, 'published'], rows)
+        got[sid] = {'rows': n, 'last': last}
+        time.sleep(0.3)
+    return {'series': got, 'src': 'ALFRED (FRED, первые публикации)'}
+
+
 if __name__ == '__main__':
-    for fn in (btc_daily, btc_4h, funding, open_interest, long_short, fred, stablecoins, etf_flows, delta, coinmetrics, hashrate):
+    for fn in (btc_daily, btc_4h, funding, open_interest, long_short, fred, stablecoins, etf_flows, delta, coinmetrics, hashrate, fred_first):
         fn()
     with open(os.path.join(DATA, 'status.json'), 'w') as f:
         json.dump(STATUS, f, ensure_ascii=False, indent=1)
