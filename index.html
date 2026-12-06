@@ -317,6 +317,9 @@ body.fsmode{overflow:hidden;position:fixed;width:100%;overscroll-behavior:none}
 #cbox.act,#cbox.act canvas{touch-action:none!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #cact{display:inline-block;font-size:10.5px;padding:4px 8px;border-radius:6px;background:rgba(23,24,30,.9);color:#81858c;border:1px solid #25272e;pointer-events:none;white-space:nowrap}
 body:has(#cbox.act) #cact{color:#f7a600;border-color:#f7a600}
+#proLeg b{color:#eaecef;font-weight:600}#proLeg .u{color:#20b26c}#proLeg .d{color:#ef454a}#proLeg .pl{display:block;font-size:10px}
+#proB.on{background:#f7a600;color:#000}
+#pro.fs{position:fixed!important;inset:0;height:auto!important;z-index:9999;border-radius:0;margin:0}
 </style>
 <h1>BTC · КАРТА ЦИКЛА</h1>
 <div class="sub">линии через минимумы и пики циклов · 50W/200W MA · Mayer · Pi Cycle · дельта · сигналы разворота</div>
@@ -325,9 +328,9 @@ body:has(#cbox.act) #cact{color:#f7a600;border-color:#f7a600}
 <section class="pane" data-t="map">
 <div class="stats" id="stats"></div>
 <div class="card">
-<div class="tbar"><div class="seg" id="tf"><button data-tf="4h">4Ч</button><button data-tf="1d">1Д</button><button data-tf="1w" class="on">1Н</button><button data-tf="1M">1М</button></div><div class="seg"><button id="lin" class="on">Линейная</button><button id="log">Лог</button></div></div>
+<div class="tbar"><div class="seg" id="tf"><button data-tf="4h">4Ч</button><button data-tf="1d">1Д</button><button data-tf="1w" class="on">1Н</button><button data-tf="1M">1М</button></div><div class="seg"><button id="lin" class="on">Линейная</button><button id="log">Лог</button></div><div class="seg"><button id="proB" onclick="S.pro=!S.pro;try{localStorage.setItem('pro',S.pro?1:0)}catch(e){};proUI();draw()">PRO</button></div></div>
 <div class="chips"><span class="lbl">Слои</span><button id="mcb" class="on" onclick="S.macd=!S.macd;this.className=S.macd?'on':'';draw()">MACD</button><button id="ppb" class="on" onclick="S.ppo=!S.ppo;try{localStorage.setItem('ppo',S.ppo?1:0)}catch(e){};this.className=S.ppo?'on':'';draw()" title="MACD в % от цены">в %</button><button id="etb" class="on" onclick="S.etf=!S.etf;this.className=S.etf?'on':'';draw()">ETF</button><button id="dvb" class="on" onclick="S.div=!S.div;this.className=S.div?'on':'';draw()">LONG/SHORT</button><button id="anb" class="on" onclick="S.anom=!S.anom;this.className=S.anom?'on':'';draw()">Свечи 2σ</button><button id="stb" onclick="S.stress=!S.stress;this.className=S.stress?'on':'';draw()" title="Индекс принудительных продаж">Стресс</button></div>
-<div id="hbar" style="font-size:11px;color:#81858c;min-height:16px;padding:2px 4px;white-space:nowrap;overflow-x:auto">тапни по графику — здесь появятся цена, MACD и ETF этой свечи</div><div id="fsbar"><button onclick="fsToggle()">✕ выйти</button><span id="fstf"></span><button onclick="zoomReset()">⟲</button></div><div id="cbox" style="position:relative;height:960px;touch-action:pan-y"><canvas id="c"></canvas></div><div class="zrow" id="zbar" style="align-items:center;gap:6px;flex-wrap:wrap"><button onclick="zoomBy(1.5)">−</button><button onclick="zoomBy(0.66)">+</button><button onclick="zoomReset()">⟲</button><button id="fsb" onclick="fsToggle()" style="color:#f7a600">⛶ на весь экран</button><span id="cact">👆 тап — управлять</span><button id="tipb" onclick="tipToggle()">ⓘ строка</button><span id="zinfo" style="font-size:10px;color:#81858c">весь период</span><label style="font-size:10px;color:#81858c;display:flex;align-items:center;gap:4px">высота <input type=range min=400 max=1600 step=20 value=960 oninput="setHgt(this.value)" style="width:110px;accent-color:#f7a600"> <span id=hval>960</span></label></div>
+<div id="pro" style="display:none;position:relative;height:720px;margin:4px 0;border-radius:10px;overflow:hidden;background:#101014;border:1px solid #25272e"><button id="proFs" onclick="proFs()" style="position:absolute;right:6px;top:6px;z-index:4;background:rgba(16,16,20,.85);border:1px solid #2b2f36;color:#f7a600;border-radius:6px;padding:3px 8px;font-size:13px">⛶</button><div id="proLeg" style="position:absolute;left:8px;top:6px;z-index:3;font:11px Inter,system-ui,sans-serif;color:#81858c;pointer-events:none;line-height:1.5"></div></div><div id="hbar" style="font-size:11px;color:#81858c;min-height:16px;padding:2px 4px;white-space:nowrap;overflow-x:auto">тапни по графику — здесь появятся цена, MACD и ETF этой свечи</div><div id="fsbar"><button onclick="fsToggle()">✕ выйти</button><span id="fstf"></span><button onclick="zoomReset()">⟲</button></div><div id="cbox" style="position:relative;height:960px;touch-action:pan-y"><canvas id="c"></canvas></div><div class="zrow" id="zbar" style="align-items:center;gap:6px;flex-wrap:wrap"><button onclick="zoomBy(1.5)">−</button><button onclick="zoomBy(0.66)">+</button><button onclick="zoomReset()">⟲</button><button id="fsb" onclick="fsToggle()" style="color:#f7a600">⛶ на весь экран</button><span id="cact">👆 тап — управлять</span><button id="tipb" onclick="tipToggle()">ⓘ строка</button><span id="zinfo" style="font-size:10px;color:#81858c">весь период</span><label style="font-size:10px;color:#81858c;display:flex;align-items:center;gap:4px">высота <input type=range min=400 max=1600 step=20 value=960 oninput="setHgt(this.value)" style="width:110px;accent-color:#f7a600"> <span id=hval>960</span></label></div>
 <div class="hint">Тапни график — он станет активным (оранжевая рамка): тянешь в любую сторону, страница стоит; тап вне графика — снова листается страница · щипок — масштаб · ⟲ — сброс · линии ⇕ — тянуть стоп/тейк · <b style=color:#f7a600>⛶ на весь экран</b> — страница не мешает листать</div>
 <div id="sigst" style="font-size:11px;color:#81858c;margin:4px 2px"></div>
 <div id="quick"></div>
@@ -1560,6 +1563,7 @@ function draw(){{const _pb=document.getElementById('ppb');if(_pb)_pb.className=S
     if(Sl.some(v=>v!=null)){ds.push({label:'Оценка (MVRV)',data:Vv,yAxisID:'yx',borderColor:'rgba(200,200,210,.55)',borderWidth:1.2,borderDash:[4,3],pointRadius:0,tension:0},{label:'Стресс быстр.',data:F,yAxisID:'yx',borderColor:'#00e5ff',borderWidth:1.6,pointRadius:0,tension:0},
       {label:'Стресс медл.',data:Sl,yAxisID:'yx',borderColor:'#ffd54f',borderWidth:2.2,pointRadius:0,tension:0,segment:{borderColor:q=>{const v=q.p1.parsed.y;return v>=30?'#ef454a':v<=-30?'#7fdbff':'#ffd54f';}}});hasX=true;}}
   S.T=T;S.N=N;
+  if(S.pro){try{proDraw(ds,T,N,rows,tf,ETFX,DV);return;}catch(e){console.error('pro',e);S.pro=false;proUI();}}
   const pv=price.filter(v=>v), pmin=Math.min(...pv), pmax=Math.max(...pv);
   const lo=long?Math.min(pmin,...F.slice(0,N))*0.7:Math.min(pmin*0.9,Math.max(F[N-1]*0.95,pmin*0.6));
   const hi=long?Math.max(pmax,...TP)*1.05:pmax*1.12;
@@ -1653,4 +1657,84 @@ async function liveNews(){const el=document.getElementById('liveNews');if(!el)re
     ${R.filter(x=>!vl.has(x.link)).length?`<details style=margin-top:10px><summary style=color:#81858c>Свежие заголовки — НЕ проверено (${R.filter(x=>!vl.has(x.link)).length})</summary>${R.filter(x=>!vl.has(x.link)).map(x=>`<div style="margin-top:6px"><small style=color:#81858c>${esc(tl(x.t))} · ${esc(x.src)}</small><br>${esc(x.title)} <a href="${esc(x.link)}" target=_blank rel=noopener style=color:#5c9df5>↗</a></div>`).join('')}</details>`:''}</div>`;
   }catch(e){el.innerHTML='';}}
 liveNews();setInterval(liveNews,5*60*1000);
-</script></body></html>
+</script>
+<script>
+// ═══ PRO-ГРАФИК (06.12.2026, просьба Игоря: дизайн и управление как у Bybit) ═══
+// Движок — TradingView Lightweight Charts v5 (Apache-2.0; на нём графики многих бирж): свечи, панели, плавное листание и щипок «из коробки».
+// Все расчёты (дно/перегрев, MACD/PPO, ETF, сигналы) берутся из классической карты — новый только вид и управление.
+let PRO=null;
+function lwcReady(cb){if(window.LightweightCharts)return cb();if(lwcReady.q){lwcReady.q.push(cb);return;}lwcReady.q=[cb];
+  const src=['vendor/lightweight-charts.js','https://cdn.jsdelivr.net/npm/lightweight-charts@5.3.0/dist/lightweight-charts.standalone.production.js'];let k=0;
+  const go=()=>{if(k>=src.length){const q=lwcReady.q;lwcReady.q=null;S.pro=false;proUI();q&&draw();return;}const sc=document.createElement('script');sc.src=src[k++];
+    sc.onload=()=>{const q=lwcReady.q;lwcReady.q=null;(q||[]).forEach(f=>{try{f()}catch(e){console.error(e)}});};sc.onerror=go;document.head.appendChild(sc);};go();}
+function proFs(){const p=document.getElementById('pro');if(!p)return;const on=!p.classList.contains('fs');p.classList.toggle('fs',on);document.body.classList.toggle('fsmode',on);const b=document.getElementById('proFs');if(b)b.textContent=on?'✕':'⛶';}
+function proUI(){const on=!!S.pro,p=document.getElementById('pro'),b=document.getElementById('proB');if(b)b.className=on?'on':'';if(p)p.style.display=on?'block':'none';
+  ['hbar','cbox','zbar'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display=on?'none':'';});
+  document.querySelectorAll('#zbar,.hint').forEach(e=>e.style.display=on?'none':'');if(!on&&PRO){try{PRO.chart.remove()}catch(e){}PRO=null;}}
+function proDraw(ds,T,N,rows,tf,ETFX,DV){
+  lwcReady(()=>{if(!S.pro)return;const L=window.LightweightCharts,box=document.getElementById('pro');if(!box||!L)return;
+    let keep=null;if(PRO&&PRO.tf===tf){try{keep=PRO.chart.timeScale().getVisibleLogicalRange()}catch(e){}}
+    if(PRO){try{PRO.chart.remove()}catch(e){}PRO=null;}
+    if(!box.classList.contains('fs'))box.style.height=Math.max(420,Math.min(1600,(S.hgt||960)*0.8))+'px';
+    const ch=L.createChart(box,{autoSize:true,
+      layout:{background:{type:'solid',color:'#101014'},textColor:'#81858c',fontSize:11,fontFamily:'Inter,system-ui,sans-serif',panes:{separatorColor:'#2b2f36',separatorHoverColor:'#f7a600',enableResize:true},attributionLogo:false},
+      grid:{vertLines:{color:'rgba(43,47,54,.35)'},horzLines:{color:'rgba(43,47,54,.35)'}},
+      crosshair:{mode:0,vertLine:{color:'#5e6673',width:1,style:3,labelBackgroundColor:'#2b2f36'},horzLine:{color:'#5e6673',width:1,style:3,labelBackgroundColor:'#2b2f36'}},
+      rightPriceScale:{borderColor:'#2b2f36',mode:S.y==='logarithmic'?1:0,scaleMargins:{top:.08,bottom:.12}},
+      timeScale:{borderColor:'#2b2f36',rightOffset:tf==='1w'||tf==='1M'?4:10,barSpacing:tf==='1M'?10:7,timeVisible:tf==='4h',secondsVisible:false,fixLeftEdge:false},
+      handleScroll:{mouseWheel:true,pressedMouseMove:true,horzTouchDrag:true,vertTouchDrag:false},
+      handleScale:{axisPressedMouseMove:true,mouseWheel:true,pinch:true},localization:{locale:'ru-RU'}});
+    const fM=v=>(Math.abs(v)>=1000?(v/1000).toFixed(1)+'B':Math.round(v)+'M'),fP=v=>v.toFixed(Math.abs(v)<10?2:0),fV=v=>Math.abs(v)>=1e9?(v/1e9).toFixed(1)+'B':Math.abs(v)>=1e6?(v/1e6).toFixed(0)+'M':Math.round(v)+'';
+    const ts=i=>Math.floor(T[i]/1000),get=lb=>ds.find(d=>typeof d.label==='string'&&d.label.startsWith(lb));
+    const line=(pane,lb,o,map)=>{const d=get(lb);if(!d)return null;const pts=[];for(let i=0;i<T.length;i++){const v=d.data[i];if(v==null||!isFinite(v))continue;const p={time:ts(i),value:v};if(map){const c=map(v,i);if(c)p.color=c;}pts.push(p);}
+      if(!pts.length)return null;const sr=ch.addSeries(L.LineSeries,Object.assign({lineWidth:2,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false},pane===0?{autoscaleInfoProvider:()=>null,priceFormat:{type:'custom',formatter:v=>Math.round(v).toLocaleString('ru-RU'),minMove:1}}:{},o),pane);sr.setData(pts);return sr;};
+    // свечи: открытие = закрытие прошлой свечи (в данных нет open; для крипты 24/7 это почти одно и то же)
+    const cd=[];for(let i=0;i<N;i++){const r=rows[i],o=i?rows[i-1].c:r.c;cd.push({time:ts(i),open:o,high:Math.max(r.h,o,r.c),low:Math.min(r.l,o,r.c),close:r.c});}
+    const cs=ch.addSeries(L.CandlestickSeries,{priceFormat:{type:'custom',formatter:v=>Math.round(v).toLocaleString('ru-RU'),minMove:1},upColor:'#20b26c',downColor:'#ef454a',borderVisible:false,wickUpColor:'#20b26c',wickDownColor:'#ef454a',priceLineColor:'#f7a600',priceLineStyle:2});cs.setData(cd);
+    // объём внизу основной панели
+    if(rows[0]&&rows.some(r=>r.v)){const vs=ch.addSeries(L.HistogramSeries,{priceScaleId:'vol',priceFormat:{type:'volume'},lastValueVisible:false,priceLineVisible:false},0);
+      vs.priceScale().applyOptions({scaleMargins:{top:.86,bottom:0}});vs.setData(rows.slice(0,N).map((r,i)=>({time:ts(i),value:r.v||0,color:(i&&r.c<rows[i-1].c)?'rgba(239,69,74,.35)':'rgba(32,178,108,.35)'})));}
+    // линии модели цикла
+    line(0,'Перегрев',{color:'#ef454a',lineWidth:2});line(0,'Дно',{color:'#20b26c',lineWidth:2});line(0,'Медиана',{color:'#f7a600',lineWidth:1,lineStyle:2});
+    line(0,'200W MA',{color:'#ff9f43',lineWidth:1.5});line(0,'50W MA',{color:'#5aa9ff',lineWidth:1.5});
+    line(0,'Прогноз верх',{color:'rgba(77,184,164,.55)',lineWidth:1,lineStyle:2});line(0,'Прогноз низ',{color:'rgba(77,184,164,.55)',lineWidth:1,lineStyle:2});line(0,'Прогноз',{color:'#4db8a4',lineWidth:2,lineStyle:2});
+    // сигналы на свечах
+    const mk=[],m1=macdOf(rows.map(r=>r.c)).m;
+    if(S.div&&tf==='1d'){(ETFX||[]).filter(e=>e.dir>0&&!e.fake).forEach(e=>{const k=Math.min(N-1,e.i+1),hi=Math.max(...rows.slice(Math.max(0,k-30),k+1).map(r=>r.h)),kn=rows[k].c/hi-1<-0.10&&m1[k]!=null&&m1[k]<0;
+        mk.push({time:ts(k),position:'belowBar',shape:'arrowUp',color:kn?'#5e6673':'#20b26c',text:kn?'× нож':'LONG'});});
+      (DV||[]).forEach(d=>mk.push({time:ts(d.i),position:'aboveBar',shape:'arrowDown',color:'#ff9f43',text:'выдох'}));}
+    mk.sort((a,b)=>a.time-b.time);if(mk.length&&L.createSeriesMarkers)L.createSeriesMarkers(cs,mk);
+    // демо-сделки и рекомендации — линии цены
+    try{const pl=(p,c,t,st)=>p&&isFinite(p)&&cs.createPriceLine({price:p,color:c,lineWidth:1,lineStyle:st||0,axisLabelVisible:true,title:t});
+      (SIM.pos||[]).forEach(p=>{const n=(p.side>0?'L':'S')+p.L+'× ';pl(p.e,'#eaecef',n+'вход');pl(p.st,'#ef454a',n+'стоп');pl(p.tk,'#20b26c',n+'тейк');pl(p.liq,'#8b1e24',n+'ликв.',2);});
+      if(!(SIM.pos||[]).length&&(tf==='1d'||tf==='4h')){const r=recommend(1),q=recommend(-1);pl(r.st,'rgba(239,69,74,.7)','стоп L',2);pl(r.tk,'rgba(32,178,108,.7)','тейк L',2);pl(q.st,'rgba(255,159,67,.7)','стоп S',2);}}catch(e){}
+    // панели индикаторов
+    let pane=1;const panes=[];
+    if(get('Дельта')){const d=get('Дельта'),h=ch.addSeries(L.HistogramSeries,{priceLineVisible:false,lastValueVisible:false,priceFormat:{type:'custom',formatter:fV,minMove:1}},pane);
+      h.setData(d.data.slice(0,N).map((v,i)=>v==null?{time:ts(i)}:{time:ts(i),value:v,color:v>=0?'rgba(32,178,108,.75)':'rgba(239,69,74,.75)'}));panes.push(['ДЕЛЬТА',pane++]);}
+    if(get('MACD гист.')){const d=get('MACD гист.'),h=ch.addSeries(L.HistogramSeries,{priceLineVisible:false,lastValueVisible:false,priceFormat:{type:'custom',formatter:fP,minMove:0.01}},pane);
+      h.setData(d.data.slice(0,N).map((v,i)=>v==null?{time:ts(i)}:{time:ts(i),value:v,color:v>=0?(i&&d.data[i-1]!=null&&v<d.data[i-1]?'rgba(32,178,108,.45)':'#20b26c'):(i&&d.data[i-1]!=null&&v>d.data[i-1]?'rgba(239,69,74,.45)':'#ef454a')}));
+      line(pane,'MACD',{color:'#2962ff',lineWidth:1.5,priceFormat:{type:'custom',formatter:fP,minMove:0.01}});line(pane,'Сигнал',{color:'#ff6d00',lineWidth:1.5,priceFormat:{type:'custom',formatter:fP,minMove:0.01}});panes.push([S.ppo?'MACD %':'MACD',pane++]);}
+    if(get('Поток ETF')){const d=get('Поток ETF'),h=ch.addSeries(L.HistogramSeries,{priceLineVisible:false,lastValueVisible:false,priceFormat:{type:'custom',formatter:fM,minMove:1}},pane);const raw=d.rawV||d.data;
+      h.setData(raw.slice(0,N).map((v,i)=>v==null?{time:ts(i)}:{time:ts(i),value:v,color:v>=0?'rgba(32,178,108,.5)':'rgba(239,69,74,.5)'}));
+      line(pane,'ETF быстр.',{color:'#00e5ff',lineWidth:2,priceFormat:{type:'custom',formatter:fM,minMove:1}});line(pane,'ETF медл.',{color:'#ffd54f',lineWidth:2.5,priceFormat:{type:'custom',formatter:fM,minMove:1}},v=>typeof ezCol==='function'&&S.etfTH?ezCol(S.etfTH,v):null);
+      if(S.etfTH){const sl=ch.panes()[pane];}panes.push(['ETF · поток, млн $',pane++]);}
+    if(get('Стресс медл.')){line(pane,'Оценка (MVRV)',{color:'rgba(200,200,210,.5)',lineWidth:1,lineStyle:2});line(pane,'Стресс быстр.',{color:'#00e5ff',lineWidth:1.5});line(pane,'Стресс медл.',{color:'#ffd54f',lineWidth:2});panes.push(['СТРЕСС',pane++]);}
+    // высоты панелей: цена ~50%, остальные поровну
+    const np=ch.panes().length;ch.panes().forEach((p,i)=>{try{p.setStretchFactor(i?1:Math.max(1.6,np-1))}catch(e){}});
+    // видимый участок
+    const tsc=ch.timeScale();if(keep)tsc.setVisibleLogicalRange(keep);else if(tf==='1d'||tf==='4h')tsc.setVisibleLogicalRange({from:N-150,to:N+10});else tsc.fitContent();
+    // легенда как у Bybit: O H L C и изменение по свече под пальцем
+    const leg=document.getElementById('proLeg'),f=v=>v==null?'—':Math.round(v).toLocaleString('ru-RU');
+    const show=i=>{if(i==null||i<0||i>=N)i=N-1;const c=cd[i],ch_=(c.close/c.open-1)*100,cl=c.close>=c.open?'u':'d';const dt=new Date(T[i]).toISOString();
+      leg.innerHTML=`<b>BTC/USDT</b> · ${tf==='4h'?dt.slice(0,16).replace('T',' '):dt.slice(0,10)} <span class=${cl}>${ch_>=0?'+':''}${ch_.toFixed(2)}%</span><br>О <b>${f(c.open)}</b> М <b>${f(c.high)}</b> Н <b>${f(c.low)}</b> З <b class=${cl}>${f(c.close)}</b>`+panes.map(([t])=>'').join('');};
+    show(N-1);ch.subscribeCrosshairMove(p=>{if(!p||!p.time){show(N-1);return;}const i=cd.findIndex(c=>c.time===p.time);show(i);});
+    // подписи панелей
+    box.querySelectorAll('.pl2').forEach(e=>e.remove());setTimeout(()=>{let y=0;ch.panes().forEach((p,i)=>{const h=p.getHeight();if(i){const t=panes.find(x=>x[1]===i);if(t){const e=document.createElement('div');e.className='pl2';e.textContent=t[0];
+        e.style.cssText=`position:absolute;left:8px;top:${y+4}px;z-index:3;font:600 10px Inter,system-ui,sans-serif;color:#d0d4da;background:rgba(16,16,20,.85);padding:1px 5px;border-radius:4px;pointer-events:none`;box.appendChild(e);}}y+=h+1;});},0);
+    PRO={chart:ch,tf,cs};});
+}
+try{S.pro=localStorage.getItem('pro')!=='0';}catch(e){S.pro=true;}
+setTimeout(()=>{proUI();if(S.pro)draw();},0);
+</script>
+</body></html>
