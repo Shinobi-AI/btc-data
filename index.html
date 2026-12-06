@@ -330,7 +330,7 @@ body:has(#cbox.act) #cact{color:#f7a600;border-color:#f7a600}
 <div class="card">
 <div class="tbar"><div class="seg" id="tf"><button data-tf="4h">4Ч</button><button data-tf="1d">1Д</button><button data-tf="1w" class="on">1Н</button><button data-tf="1M">1М</button></div><div class="seg"><button id="lin" class="on">Линейная</button><button id="log">Лог</button></div><div class="seg"><button id="proB" onclick="S.pro=!S.pro;try{localStorage.setItem('pro',S.pro?1:0)}catch(e){};proUI();draw()">PRO</button></div></div>
 <div class="chips"><span class="lbl">Слои</span><button id="mcb" class="on" onclick="S.macd=!S.macd;this.className=S.macd?'on':'';draw()">MACD</button><button id="ppb" class="on" onclick="S.ppo=!S.ppo;try{localStorage.setItem('ppo',S.ppo?1:0)}catch(e){};this.className=S.ppo?'on':'';draw()" title="MACD в % от цены">в %</button><button id="etb" class="on" onclick="S.etf=!S.etf;this.className=S.etf?'on':'';draw()">ETF</button><button id="dvb" class="on" onclick="S.div=!S.div;this.className=S.div?'on':'';draw()">LONG/SHORT</button><button id="anb" class="on" onclick="S.anom=!S.anom;this.className=S.anom?'on':'';draw()">Свечи 2σ</button><button id="stb" onclick="S.stress=!S.stress;this.className=S.stress?'on':'';draw()" title="Индекс принудительных продаж">Стресс</button></div>
-<div id="pro" style="display:none;position:relative;height:720px;margin:4px 0;border-radius:10px;overflow:hidden;background:#101014;border:1px solid #25272e"><button id="proFs" onclick="proFs()" style="position:absolute;right:6px;top:6px;z-index:4;background:rgba(16,16,20,.85);border:1px solid #2b2f36;color:#f7a600;border-radius:6px;padding:3px 8px;font-size:13px">⛶</button><div id="proLeg" style="position:absolute;left:8px;top:6px;z-index:3;font:11px Inter,system-ui,sans-serif;color:#81858c;pointer-events:none;line-height:1.5"></div></div><div id="hbar" style="font-size:11px;color:#81858c;min-height:16px;padding:2px 4px;white-space:nowrap;overflow-x:auto">тапни по графику — здесь появятся цена, MACD и ETF этой свечи</div><div id="fsbar"><button onclick="fsToggle()">✕ выйти</button><span id="fstf"></span><button onclick="zoomReset()">⟲</button></div><div id="cbox" style="position:relative;height:960px;touch-action:pan-y"><canvas id="c"></canvas></div><div class="zrow" id="zbar" style="align-items:center;gap:6px;flex-wrap:wrap"><button onclick="zoomBy(1.5)">−</button><button onclick="zoomBy(0.66)">+</button><button onclick="zoomReset()">⟲</button><button id="fsb" onclick="fsToggle()" style="color:#f7a600">⛶ на весь экран</button><span id="cact">👆 тап — управлять</span><button id="tipb" onclick="tipToggle()">ⓘ строка</button><span id="zinfo" style="font-size:10px;color:#81858c">весь период</span><label style="font-size:10px;color:#81858c;display:flex;align-items:center;gap:4px">высота <input type=range min=400 max=1600 step=20 value=960 oninput="setHgt(this.value)" style="width:110px;accent-color:#f7a600"> <span id=hval>960</span></label></div>
+<div id="pro" style="display:none;position:relative;height:720px;margin:4px 0;border-radius:10px;overflow:hidden;background:#101014;border:1px solid #25272e"><button id="proFs" onclick="proFs()" style="position:absolute;right:6px;top:6px;z-index:7;background:rgba(16,16,20,.85);border:1px solid #2b2f36;color:#f7a600;border-radius:6px;padding:3px 8px;font-size:13px">⛶</button><div id="proLeg" style="position:absolute;left:8px;top:6px;z-index:6;font:11px Inter,system-ui,sans-serif;color:#81858c;pointer-events:none;line-height:1.5"></div></div><div id="hbar" style="font-size:11px;color:#81858c;min-height:16px;padding:2px 4px;white-space:nowrap;overflow-x:auto">тапни по графику — здесь появятся цена, MACD и ETF этой свечи</div><div id="fsbar"><button onclick="fsToggle()">✕ выйти</button><span id="fstf"></span><button onclick="zoomReset()">⟲</button></div><div id="cbox" style="position:relative;height:960px;touch-action:pan-y"><canvas id="c"></canvas></div><div class="zrow" id="zbar" style="align-items:center;gap:6px;flex-wrap:wrap"><button onclick="zoomBy(1.5)">−</button><button onclick="zoomBy(0.66)">+</button><button onclick="zoomReset()">⟲</button><button id="fsb" onclick="fsToggle()" style="color:#f7a600">⛶ на весь экран</button><span id="cact">👆 тап — управлять</span><button id="tipb" onclick="tipToggle()">ⓘ строка</button><span id="zinfo" style="font-size:10px;color:#81858c">весь период</span><label style="font-size:10px;color:#81858c;display:flex;align-items:center;gap:4px">высота <input type=range min=400 max=1600 step=20 value=960 oninput="setHgt(this.value)" style="width:110px;accent-color:#f7a600"> <span id=hval>960</span></label></div>
 <div class="hint">Тапни график — он станет активным (оранжевая рамка): тянешь в любую сторону, страница стоит; тап вне графика — снова листается страница · щипок — масштаб · ⟲ — сброс · линии ⇕ — тянуть стоп/тейк · <b style=color:#f7a600>⛶ на весь экран</b> — страница не мешает листать</div>
 <div id="sigst" style="font-size:11px;color:#81858c;margin:4px 2px"></div>
 <div id="quick"></div>
@@ -1232,13 +1232,15 @@ let DRW={items:[],mode:'view',color:'#ffd54f',sel:null};
 try{const z=JSON.parse(localStorage.getItem(DRK)||'null');if(z&&z.items)DRW.items=z.items;}catch(e){}
 function drwSave(){try{localStorage.setItem(DRK,JSON.stringify({items:DRW.items}))}catch(e){}}
 const DCOL=['#ffd54f','#ef454a','#20b26c','#5aa9ff','#c792ea','#ff9f43','#eaecef','#4db8a4'];
-function geo(){const c=S.ch;if(!c||!c.scales||!c.scales.x||!S.T)return null;const x=c.scales.x,y=c.scales.y,ca=c.chartArea;
+function geo(){if(S.pro&&PRO)return proGeo();const c=S.ch;if(!c||!c.scales||!c.scales.x||!S.T)return null;const x=c.scales.x,y=c.scales.y,ca=c.chartArea;
   const x0=x.getPixelForValue(0),dx=(S.T.length>1?x.getPixelForValue(1)-x0:10)||10;const T=S.T,n=T.length,step=n>1?(T[n-1]-T[0])/(n-1):864e5;
   const tToX=t=>{let fi;if(t<=T[0])fi=(t-T[0])/step;else if(t>=T[n-1])fi=n-1+(t-T[n-1])/step;else{let lo=0,hi=n-1;while(hi-lo>1){const m=(lo+hi)>>1;if(T[m]<=t)lo=m;else hi=m;}fi=lo+(t-T[lo])/(T[hi]-T[lo]||1);}return x0+fi*dx;};
   const xToT=px=>{const fi=(px-x0)/dx;if(fi<=0)return T[0]+fi*step;if(fi>=n-1)return T[n-1]+(fi-n+1)*step;const i=Math.floor(fi);return T[i]+(fi-i)*(T[i+1]-T[i]);};
   return{ca,y,tToX,xToT,pToY:p=>y.getPixelForValue(p),yToP:py=>y.getValueForPixel(py),yb:{top:y.top,bottom:y.bottom}};}
 function hexA(h,a){const n=parseInt(h.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;}
-const drawPlugin={id:'drw',afterDraw(c){const G=geo();if(!G)return;const ctx=c.ctx,{ca}=G;ctx.save();
+function drwRedraw(){if(S.pro&&PRO)proPaint();else S.ch&&S.ch.draw();}
+const drawPlugin={id:'drw',afterDraw(c){if(S.pro)return;drwPaint(c.ctx,geo());}};
+function drwPaint(ctx,G){if(!G)return;const {ca}=G;ctx.save();
   ctx.beginPath();ctx.rect(ca.left,ca.top,ca.right-ca.left,ca.bottom-ca.top);ctx.clip();
   const fmtK=v=>v>=1000?'$'+(v/1000).toFixed(1)+'K':'$'+Math.round(v);
   DRW.items.forEach(it=>{const sel=DRW.sel===it.id;ctx.strokeStyle=it.color;ctx.fillStyle=it.color;ctx.lineWidth=sel?2.4:1.5;ctx.setLineDash([]);
@@ -1248,7 +1250,7 @@ const drawPlugin={id:'drw',afterDraw(c){const G=geo();if(!G)return;const ctx=c.c
     else if(it.type==='trend'){let ex=bx,ey=by;if(it.ext&&bx!==ax){const k=(by-ay)/(bx-ax),dir=bx>ax?ca.right:ca.left;ex=dir;ey=ay+k*(dir-ax);}ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(ex,ey);ctx.stroke();}
     else if(it.type==='rect'){const x1=Math.min(ax,bx),x2=it.ext?ca.right:Math.max(ax,bx),y1=Math.min(ay,by),y2=Math.max(ay,by);ctx.fillStyle=hexA(it.color,.14);ctx.fillRect(x1,y1,x2-x1,y2-y1);ctx.strokeRect(x1,y1,x2-x1,y2-y1);}
     if(sel){ctx.fillStyle='#101014';ctx.strokeStyle=it.color;ctx.lineWidth=2;handles(it,G).forEach(h=>{ctx.beginPath();ctx.arc(h.x,h.y,6,0,7);ctx.fill();ctx.stroke();});}});
-  ctx.restore();}};
+  ctx.restore();}
 function handles(it,G){const ax=it.a.t!=null?G.tToX(it.a.t):null,ay=it.a.p!=null?G.pToY(it.a.p):null;
   if(it.type==='hline')return[{k:'a',x:(G.ca.left+G.ca.right)/2,y:ay}];
   if(it.type==='vline')return[{k:'a',x:ax,y:(G.ca.top+G.ca.bottom)/2}];
@@ -1270,19 +1272,20 @@ function drwDown(e){if(DRW.mode==='view')return;const G=geo();if(!G)return;e.pre
   else if(DRW.mode==='vline'){const it={id:Date.now(),type:'vline',a:{t,p:null},color:DRW.color};DRW.items.push(it);DRW.sel=it.id;DRAG={it,k:'a'};}
   else{ // правка
     const cur=DRW.items.find(i=>i.id===DRW.sel);if(cur){const h=handles(cur,G).find(h=>Math.hypot(h.x-x,h.y-y)<16);if(h){DRAG={it:cur,k:h.k};return;}}
-    const hit=hitItem(x,y,G);DRW.sel=hit?hit.id:null;if(hit)DRAG={it:hit,k:'move',t0:t,p0:p,a:{...hit.a},b:hit.b?{...hit.b}:null};S.ch.draw();drwBar();}}
+    const hit=hitItem(x,y,G);DRW.sel=hit?hit.id:null;if(hit)DRAG={it:hit,k:'move',t0:t,p0:p,a:{...hit.a},b:hit.b?{...hit.b}:null};drwRedraw();drwBar();}}
 function drwMove(e){if(!DRAG)return;const G=geo();if(!G)return;e.preventDefault();const {x,y}=ptr(e);const t=G.xToT(x),p=G.yToP(y),it=DRAG.it;
   if(DRAG.k==='a'){if(it.a.t!=null)it.a.t=t;if(it.a.p!=null)it.a.p=p;}
   else if(DRAG.k==='b'){it.b.t=t;it.b.p=p;}
   else if(DRAG.k==='ab'){it.a.t=t;it.b.p=p;}else if(DRAG.k==='ba'){it.b.t=t;it.a.p=p;}
   else if(DRAG.k==='move'){const dt=t-DRAG.t0,r=p/DRAG.p0;if(it.a.t!=null)it.a.t=DRAG.a.t+dt;if(it.a.p!=null)it.a.p=DRAG.a.p*r;if(it.b){it.b.t=DRAG.b.t+dt;it.b.p=DRAG.b.p*r;}}
-  S.ch.draw();}
+  drwRedraw();}
 function drwUp(){if(!DRAG)return;const it=DRAG.it;DRAG=null;
   if(it.b&&it.type!=='hline'&&it.type!=='vline'){const G=geo();if(G&&Math.hypot(G.tToX(it.a.t)-G.tToX(it.b.t),G.pToY(it.a.p)-G.pToY(it.b.p))<6){DRW.items=DRW.items.filter(i=>i!==it);DRW.sel=null;}}
-  if(DRW.mode!=='edit')setDrawMode('edit');drwSave();S.ch&&S.ch.draw();drwBar();}
+  if(DRW.mode!=='edit')setDrawMode('edit');drwSave();drwRedraw();drwBar();}
 function setDrawMode(m){DRW.mode=m;const cv=document.getElementById('c');if(cv)cv.style.touchAction=m==='view'&&!S.fs&&!S.act?'pan-y':'none';
+  {const ov=document.getElementById('proDrw');if(ov)ov.style.pointerEvents=m==='view'?'none':'auto';}
   if(S.ch){S.ch.options.events=m==='view'?['mousemove','mouseout','click','touchstart','touchmove']:[];S.ch.options.plugins.tooltip.enabled=m==='view'&&!!S.tipFull;try{S.ch.update('none')}catch(e){}}
-  if(m==='view'){DRW.sel=null;S.ch&&S.ch.draw();}drwBar();}
+  if(m==='view'){DRW.sel=null;drwRedraw();}drwBar();}
 function drwBar(){const el=document.getElementById('drawbar');if(!el)return;const m=DRW.mode,sel=DRW.items.find(i=>i.id===DRW.sel);
   const B=(k,t,tip)=>`<button class="${m===k?'on':''}" title="${tip}" onclick="setDrawMode('${k}')">${t}</button>`;
   const hint={view:'Обзор: графиком можно листать, подсказки цен включены.',edit:'Правка: тапни фигуру — выделится; тяни кружки — меняется размер; тяни фигуру — двигается.',trend:'Наклонная: проведи пальцем от точки до точки.',hline:'Горизонталь: тапни на нужной цене.',vline:'Вертикаль: тапни на нужной дате — линия пройдёт через цену, дельту и MACD.',rect:'Прямоугольник: проведи по диагонали; потом тяни углы.'}[m];
@@ -1290,10 +1293,10 @@ function drwBar(){const el=document.getElementById('drawbar');if(!el)return;cons
   <div class=drow>${DCOL.map(c=>`<button class="sw${(sel?sel.color:DRW.color)===c?' on':''}" style="background:${c}" onclick="drwColor('${c}')"></button>`).join('')}
   ${sel&&(sel.type==='trend'||sel.type==='rect')?`<button class="${sel.ext?'on':''}" onclick="drwExt()">⟶ продлить</button>`:''}${sel?'<button onclick="drwDel()">🗑</button>':''}${DRW.items.length?'<button onclick="drwClear()">'+(DRW.clr?'точно? тапни ещё':'очистить')+'</button>':''}</div>
   <div class=dhint>${hint}${DRW.items.length?' · фигур: '+DRW.items.length:''}</div>`;}
-function drwColor(c){DRW.color=c;const sel=DRW.items.find(i=>i.id===DRW.sel);if(sel){sel.color=c;drwSave();}S.ch&&S.ch.draw();drwBar();}
-function drwExt(){const sel=DRW.items.find(i=>i.id===DRW.sel);if(sel){sel.ext=!sel.ext;drwSave();S.ch.draw();drwBar();}}
-function drwDel(){DRW.items=DRW.items.filter(i=>i.id!==DRW.sel);DRW.sel=null;drwSave();S.ch&&S.ch.draw();drwBar();}
-function drwClear(){if(!DRW.clr){DRW.clr=1;setTimeout(()=>{DRW.clr=0;drwBar();},3000);drwBar();return;}DRW.clr=0;DRW.items=[];DRW.sel=null;drwSave();S.ch&&S.ch.draw();drwBar();}
+function drwColor(c){DRW.color=c;const sel=DRW.items.find(i=>i.id===DRW.sel);if(sel){sel.color=c;drwSave();}drwRedraw();drwBar();}
+function drwExt(){const sel=DRW.items.find(i=>i.id===DRW.sel);if(sel){sel.ext=!sel.ext;drwSave();drwRedraw();drwBar();}}
+function drwDel(){DRW.items=DRW.items.filter(i=>i.id!==DRW.sel);DRW.sel=null;drwSave();drwRedraw();drwBar();}
+function drwClear(){if(!DRW.clr){DRW.clr=1;setTimeout(()=>{DRW.clr=0;drwBar();},3000);drwBar();return;}DRW.clr=0;DRW.items=[];DRW.sel=null;drwSave();drwRedraw();drwBar();}
 (function(){const cv=document.getElementById('c');if(!cv)return;cv.addEventListener('pointerdown',drwDown);cv.addEventListener('pointermove',drwMove);window.addEventListener('pointerup',drwUp);window.addEventListener('pointercancel',drwUp);})();
 
 
@@ -1668,6 +1671,14 @@ function lwcReady(cb){if(window.LightweightCharts)return cb();if(lwcReady.q){lwc
   const go=()=>{if(k>=src.length){const q=lwcReady.q;lwcReady.q=null;S.pro=false;proUI();q&&draw();return;}const sc=document.createElement('script');sc.src=src[k++];
     sc.onload=()=>{const q=lwcReady.q;lwcReady.q=null;(q||[]).forEach(f=>{try{f()}catch(e){console.error(e)}});};sc.onerror=go;document.head.appendChild(sc);};go();}
 function proFs(){const p=document.getElementById('pro');if(!p)return;const on=!p.classList.contains('fs');p.classList.toggle('fs',on);document.body.classList.toggle('fsmode',on);const b=document.getElementById('proFs');if(b)b.textContent=on?'✕':'⛶';}
+function proGeo(){if(!PRO)return null;const ts=PRO.chart.timeScale(),cs=PRO.cs,T=PRO.T,n=T.length;if(n<2)return null;const step=(T[n-1]-T[0])/(n-1);
+  const box=document.getElementById('pro'),pw=PRO.chart.priceScale('right').width(),H=PRO.chart.panes()[0].getHeight(),W=box.clientWidth-pw;
+  const fiOf=t=>{if(t<=T[0])return(t-T[0])/step;if(t>=T[n-1])return n-1+(t-T[n-1])/step;let lo=0,hi=n-1;while(hi-lo>1){const m=(lo+hi)>>1;if(T[m]<=t)lo=m;else hi=m;}return lo+(t-T[lo])/(T[hi]-T[lo]||1);};
+  const tOf=fi=>{if(fi<=0)return T[0]+fi*step;if(fi>=n-1)return T[n-1]+(fi-n+1)*step;const i=Math.floor(fi);return T[i]+(fi-i)*(T[i+1]-T[i]);};
+  return{ca:{left:0,right:W,top:0,bottom:H},tToX:t=>ts.logicalToCoordinate(fiOf(t)),xToT:x=>tOf(ts.coordinateToLogical(x)),pToY:p=>cs.priceToCoordinate(p),yToP:y=>cs.coordinateToPrice(y),yb:{top:0,bottom:H}};}
+function proPaint(){const ov=document.getElementById('proDrw');if(!ov||!PRO)return;const G=proGeo();if(!G)return;const dp=window.devicePixelRatio||1,W=G.ca.right,H=G.ca.bottom;
+  if(ov.width!==Math.round(W*dp)||ov.height!==Math.round(H*dp)){ov.width=Math.round(W*dp);ov.height=Math.round(H*dp);ov.style.width=W+'px';ov.style.height=H+'px';}
+  const c=ov.getContext('2d');c.setTransform(dp,0,0,dp,0,0);c.clearRect(0,0,W,H);drwPaint(c,G);}
 function proUI(){const on=!!S.pro,p=document.getElementById('pro'),b=document.getElementById('proB');if(b)b.className=on?'on':'';if(p)p.style.display=on?'block':'none';
   ['hbar','cbox','zbar'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display=on?'none':'';});
   document.querySelectorAll('#zbar,.hint').forEach(e=>e.style.display=on?'none':'');if(!on&&PRO){try{PRO.chart.remove()}catch(e){}PRO=null;}}
@@ -1702,7 +1713,7 @@ function proDraw(ds,T,N,rows,tf,ETFX,DV){
     const mk=[],m1=macdOf(rows.map(r=>r.c)).m;
     if(S.div&&tf==='1d'){(ETFX||[]).filter(e=>e.dir>0&&!e.fake).forEach(e=>{const k=Math.min(N-1,e.i+1),hi=Math.max(...rows.slice(Math.max(0,k-30),k+1).map(r=>r.h)),kn=rows[k].c/hi-1<-0.10&&m1[k]!=null&&m1[k]<0;
         mk.push({time:ts(k),position:'belowBar',shape:'arrowUp',color:kn?'#5e6673':'#20b26c',text:kn?'× нож':'LONG'});});
-      (DV||[]).forEach(d=>mk.push({time:ts(d.i),position:'aboveBar',shape:'arrowDown',color:'#ff9f43',text:'выдох'}));}
+      (DV||[]).forEach(d=>mk.push({time:ts(d.i),position:'aboveBar',shape:'arrowDown',color:'#ef454a',text:'SHORT'}));}
     mk.sort((a,b)=>a.time-b.time);if(mk.length&&L.createSeriesMarkers)L.createSeriesMarkers(cs,mk);
     // демо-сделки и рекомендации — линии цены
     try{const pl=(p,c,t,st)=>p&&isFinite(p)&&cs.createPriceLine({price:p,color:c,lineWidth:1,lineStyle:st||0,axisLabelVisible:true,title:t});
@@ -1714,7 +1725,7 @@ function proDraw(ds,T,N,rows,tf,ETFX,DV){
       h.setData(d.data.slice(0,N).map((v,i)=>v==null?{time:ts(i)}:{time:ts(i),value:v,color:v>=0?'rgba(32,178,108,.75)':'rgba(239,69,74,.75)'}));panes.push(['ДЕЛЬТА',pane++]);}
     if(get('MACD гист.')){const d=get('MACD гист.'),h=ch.addSeries(L.HistogramSeries,{priceLineVisible:false,lastValueVisible:false,priceFormat:{type:'custom',formatter:fP,minMove:0.01}},pane);
       h.setData(d.data.slice(0,N).map((v,i)=>v==null?{time:ts(i)}:{time:ts(i),value:v,color:v>=0?(i&&d.data[i-1]!=null&&v<d.data[i-1]?'rgba(32,178,108,.45)':'#20b26c'):(i&&d.data[i-1]!=null&&v>d.data[i-1]?'rgba(239,69,74,.45)':'#ef454a')}));
-      line(pane,'MACD',{color:'#2962ff',lineWidth:1.5,priceFormat:{type:'custom',formatter:fP,minMove:0.01}});line(pane,'Сигнал',{color:'#ff6d00',lineWidth:1.5,priceFormat:{type:'custom',formatter:fP,minMove:0.01}});panes.push([S.ppo?'MACD %':'MACD',pane++]);}
+      {const ml=line(pane,'MACD',{color:'#2962ff',lineWidth:1.5,priceFormat:{type:'custom',formatter:fP,minMove:0.01}});if(ml&&S.div&&tf==='1d'&&(DV||[]).length&&L.createSeriesMarkers)L.createSeriesMarkers(ml,(DV||[]).map(d=>({time:ts(d.i),position:'aboveBar',shape:'arrowDown',color:'#ff9f43',text:'выдох'})).sort((a,b)=>a.time-b.time));}line(pane,'Сигнал',{color:'#ff6d00',lineWidth:1.5,priceFormat:{type:'custom',formatter:fP,minMove:0.01}});panes.push([S.ppo?'MACD %':'MACD',pane++]);}
     if(get('Поток ETF')){const d=get('Поток ETF'),h=ch.addSeries(L.HistogramSeries,{priceLineVisible:false,lastValueVisible:false,priceFormat:{type:'custom',formatter:fM,minMove:1}},pane);const raw=d.rawV||d.data;
       h.setData(raw.slice(0,N).map((v,i)=>v==null?{time:ts(i)}:{time:ts(i),value:v,color:v>=0?'rgba(32,178,108,.5)':'rgba(239,69,74,.5)'}));
       line(pane,'ETF быстр.',{color:'#00e5ff',lineWidth:2,priceFormat:{type:'custom',formatter:fM,minMove:1}});line(pane,'ETF медл.',{color:'#ffd54f',lineWidth:2.5,priceFormat:{type:'custom',formatter:fM,minMove:1}},v=>typeof ezCol==='function'&&S.etfTH?ezCol(S.etfTH,v):null);
@@ -1731,8 +1742,13 @@ function proDraw(ds,T,N,rows,tf,ETFX,DV){
     show(N-1);ch.subscribeCrosshairMove(p=>{if(!p||!p.time){show(N-1);return;}const i=cd.findIndex(c=>c.time===p.time);show(i);});
     // подписи панелей
     box.querySelectorAll('.pl2').forEach(e=>e.remove());setTimeout(()=>{let y=0;ch.panes().forEach((p,i)=>{const h=p.getHeight();if(i){const t=panes.find(x=>x[1]===i);if(t){const e=document.createElement('div');e.className='pl2';e.textContent=t[0];
-        e.style.cssText=`position:absolute;left:8px;top:${y+4}px;z-index:3;font:600 10px Inter,system-ui,sans-serif;color:#d0d4da;background:rgba(16,16,20,.85);padding:1px 5px;border-radius:4px;pointer-events:none`;box.appendChild(e);}}y+=h+1;});},0);
-    PRO={chart:ch,tf,cs};});
+        e.style.cssText=`position:absolute;left:8px;top:${y+4}px;z-index:6;font:600 10px Inter,system-ui,sans-serif;color:#d0d4da;background:rgba(16,16,20,.85);padding:1px 5px;border-radius:4px;pointer-events:none`;box.appendChild(e);}}y+=h+1;});},0);
+    PRO={chart:ch,tf,cs,T:T.slice(0,N)};
+    // слой рисования поверх ценовой панели (те же фигуры, что в классике)
+    let ov=document.getElementById('proDrw');if(!ov){ov=document.createElement('canvas');ov.id='proDrw';ov.style.cssText='position:absolute;left:0;top:0;z-index:5;touch-action:none';box.appendChild(ov);
+      ov.addEventListener('pointerdown',drwDown);ov.addEventListener('pointermove',drwMove);}
+    ov.style.pointerEvents=DRW.mode==='view'?'none':'auto';
+    ch.timeScale().subscribeVisibleLogicalRangeChange(()=>requestAnimationFrame(proPaint));ch.subscribeCrosshairMove(()=>requestAnimationFrame(proPaint));setTimeout(proPaint,30);});
 }
 try{S.pro=localStorage.getItem('pro')!=='0';}catch(e){S.pro=true;}
 setTimeout(()=>{proUI();if(S.pro)draw();},0);
