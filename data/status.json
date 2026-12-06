@@ -1,5 +1,5 @@
 {
- "run_utc": "2026-12-06 10:03",
+ "run_utc": "2026-12-06 11:36",
  "sources": {
   "btc_daily": {
    "ok": true,
@@ -13,28 +13,28 @@
    "rows": 724,
    "last": "2026-12-06T08",
    "src": "Bitstamp BTC/USD",
-   "sec": 1.0
+   "sec": 1.2
   },
   "funding": {
    "ok": true,
    "rows": 285,
    "last": "2026-12-06T08",
    "src": "OKX BTC-USDT-SWAP",
-   "sec": 1.7
+   "sec": 1.4
   },
   "open_interest": {
    "ok": true,
    "rows": 180,
    "last": "2026-12-05",
    "src": "OKX rubik (все контракты BTC)",
-   "sec": 0.2
+   "sec": 0.1
   },
   "long_short": {
    "ok": true,
    "rows": 180,
    "last": "2026-12-05",
    "src": "OKX rubik",
-   "sec": 0.2
+   "sec": 0.1
   },
   "fred": {
    "ok": true,
@@ -51,28 +51,28 @@
     "DRCCLACBS": "2026-07-01"
    },
    "src": "FRED (St. Louis Fed)",
-   "sec": 6.9
+   "sec": 7.1
   },
   "stablecoins": {
    "ok": true,
    "rows": 3295,
    "last": "2026-12-06",
    "src": "DefiLlama",
-   "sec": 0.2
+   "sec": 0.9
   },
   "etf_flows": {
    "ok": true,
    "rows": 744,
    "last": "2026-12-04",
    "src": "Farside Investors",
-   "sec": 0.8
+   "sec": 1.0
   },
   "delta": {
    "ok": true,
    "rows": 3398,
    "last": "2026-12-05",
    "src": "Binance data.binance.vision (BTCUSDT спот и USDT-фьючерс)",
-   "sec": 4.1
+   "sec": 2.3
   },
   "coinmetrics": {
    "ok": true,
@@ -92,14 +92,29 @@
     "TxTfrValAdjUSD": "нет: HTTP Error 403: Forbidden"
    },
    "src": "Coin Metrics Community API",
-   "sec": 53.2
+   "sec": 55.0
   },
   "hashrate": {
    "ok": true,
    "rows": 6547,
    "last": "2026-12-06",
    "src": "mempool.space",
-   "sec": 1.2
+   "sec": 2.6
+  },
+  "fred_first": {
+   "ok": true,
+   "series": {
+    "NFCI": {
+     "rows": 778,
+     "last": "2026-11-27"
+    },
+    "ICSA": {
+     "rows": 778,
+     "last": "2026-11-28"
+    }
+   },
+   "src": "ALFRED (FRED, первые публикации)",
+   "sec": 24.0
   }
  }
 }
