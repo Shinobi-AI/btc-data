@@ -1498,11 +1498,11 @@ function draw(){{const _pb=document.getElementById('ppb');if(_pb)_pb.className=S
         ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(PX,up?py+2:py-2);ctx.lineTo(PX-4,up?py+8:py-8);ctx.lineTo(PX+4,up?py+8:py-8);ctx.fill();
         if(ok){used.push([bx,by,w,h]);ctx.fillStyle=up?'rgba(10,40,24,.9)':'rgba(48,12,14,.9)';ctx.fillRect(bx,by,w,h);ctx.strokeStyle=col;ctx.lineWidth=1;ctx.strokeRect(bx+.5,by+.5,w-1,h-1);ctx.fillStyle=col;ctx.textAlign='left';ctx.fillText(txt,bx+4,by+10);}
         ctx.restore();};
-      DV.forEach(d=>box(d.i,false,'SHORT 57%'));
+      DV.forEach(d=>box(d.i,false,'SHORT · выдох 57%'));
       // 🧊 зона капитуляции ETF (счёт E): пересечение 10/20 в любую сторону, медленная ниже нуля и в нижних 20% своей истории
       {const mm=macdOf(rows.map(r=>r.c)).m;capDays().forEach(dk=>{const i=rows.findIndex(r=>new Date(r.t).toISOString().slice(0,10)===dk);if(i<3)return;
         const ok=mm[i]<0&&mm[i]-mm[i-3]>0;box(i,true,ok?'🧊 E':'🧊 ×',ok?null:'#6b7685');});}
-      let last=-99;const _km=macdOf(rows.map(r=>r.c)).m;const _kn=i=>{let mx=0;for(let j=Math.max(0,i-30);j<=i;j++)mx=Math.max(mx,rows[j].h);return rows[i].c/mx-1<-0.10&&_km[i]!=null&&_km[i]<0};ETFX.filter(e=>e.dir>0&&e.i<N).map(e=>tf==='1d'?{...e,i:e.i+1}:e).filter(e=>e.i<N).forEach(e=>{if(tf==='1d'&&_kn(e.i)){box(e.i,true,'× нож','#81858c');last=e.i;return;}box(e.i,true,e.i-last<=10?'L':(etfIsD('1d')?'LONG D':etfPair('1d').join('/')==='5/20'?'LONG 69%':'LONG '+etfPair('1d').join('/')));last=e.i;});}
+      let last=-99;const _km=macdOf(rows.map(r=>r.c)).m;const _kn=i=>{let mx=0;for(let j=Math.max(0,i-30);j<=i;j++)mx=Math.max(mx,rows[j].h);return rows[i].c/mx-1<-0.10&&_km[i]!=null&&_km[i]<0};ETFX.filter(e=>e.dir>0&&e.i<N).map(e=>tf==='1d'?{...e,i:e.i+1}:e).filter(e=>e.i<N).forEach(e=>{if(tf==='1d'&&_kn(e.i)){box(e.i,true,'× нож 44%','#81858c');last=e.i;return;}box(e.i,true,e.i-last<=10?'L':(etfIsD('1d')?'LONG · ETF D 72%':etfPair('1d').join('/')==='5/20'?'LONG · ETF 69%':'LONG · ETF '+etfPair('1d').join('/')));last=e.i;});}
     SG.list.forEach(x=>{const r=rows[x.i];const PX=c.scales.x.getPixelForValue(x.i),up=x.dir>0,base=up?(r.l||r.c):(r.h||r.c),py=y.getPixelForValue(base),o=up?1:-1,k=sigStrength(x);if(py<y.top||py>y.bottom)return;
       const col=k==='strong'?(up?'#20b26c':'#ef454a'):k==='weak'?'rgba(138,154,176,.75)':(up?'rgba(32,178,108,.55)':'rgba(239,69,74,.55)');
       ctx.fillStyle=col;ctx.strokeStyle='#101014';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(PX,py+6*o);ctx.lineTo(PX-6,py+16*o);ctx.lineTo(PX+6,py+16*o);ctx.closePath();ctx.fill();ctx.stroke();
@@ -1714,11 +1714,19 @@ function proDraw(ds,T,N,rows,tf,ETFX,DV){
     // «выдох» в обе стороны: ↓ покупатели выдохлись (цена выше максимум, MACD ниже) · ↑ продавцы выдохлись (цена ниже минимум, MACD выше)
     const PDV=(S.div&&tf==='1d'&&N>45)?divFind(rows,m1,3):[];
     if(S.div&&tf==='1d'){(ETFX||[]).filter(e=>e.dir>0&&!e.fake).forEach(e=>{const k=Math.min(N-1,e.i+1),hi=Math.max(...rows.slice(Math.max(0,k-30),k+1).map(r=>r.h)),kn=rows[k].c/hi-1<-0.10&&m1[k]!=null&&m1[k]<0;
-        mk.push({time:ts(k),position:'belowBar',shape:'arrowUp',color:kn?'#5e6673':'#20b26c',text:kn?'× нож':'LONG ETF'});});
-      PDV.forEach(d=>mk.push(d.dir<0?{time:ts(d.i),position:'aboveBar',shape:'arrowDown',color:'#ef454a',text:'SHORT'}:{time:ts(d.i),position:'belowBar',shape:'arrowUp',color:'#26a69a',text:'LONG'}));}
+        mk.push({time:ts(k),position:'belowBar',shape:'arrowUp',color:kn?'#5e6673':'#20b26c',text:kn?'× нож 44%':(etfIsD('1d')?'LONG · ETF D 72%':etfPair('1d').join('/')==='5/20'?'LONG · ETF 69%':'LONG · ETF '+etfPair('1d').join('/'))});});
+      PDV.forEach(d=>mk.push(d.dir<0?{time:ts(d.i),position:'aboveBar',shape:'arrowDown',color:'#ef454a',text:'SHORT · выдох 57%'}:{time:ts(d.i),position:'belowBar',shape:'arrowUp',color:'#26a69a',text:'LONG · выдох↑ 15/19'}));}
     mk.sort((a,b)=>a.time-b.time);let MKP=null;if(mk.length&&L.createSeriesMarkers)MKP=L.createSeriesMarkers(cs,mk);
     // при сильном отдалении подписи прячем — остаются только стрелки (иначе каша)
-    if(MKP){let lastDense=null;const upd=()=>{const r=ch.timeScale().getVisibleLogicalRange();if(!r)return;const dense=(r.to-r.from)>200;if(dense===lastDense)return;lastDense=dense;MKP.setMarkers(dense?mk.map(m=>Object.assign({},m,{text:''})):mk);};
+    if(MKP){let lastKey=null;const tIx=new Map(rows.map((r,i)=>[ts(i),i]));
+      // подписи не наезжают: если рядом (по ширине текста в пикселях) уже есть подпись с той же стороны — у этой остаётся только стрелка; приоритет у свежих
+      const upd=()=>{const r=ch.timeScale().getVisibleLogicalRange();if(!r)return;const bars=r.to-r.from;const W=(document.getElementById('pro')||{}).clientWidth||360;const ppb=W/Math.max(1,bars);
+        const key=bars>200?'d':Math.round(ppb*4)/4;if(key===lastKey)return;lastKey=key;
+        if(bars>200){MKP.setMarkers(mk.map(m=>Object.assign({},m,{text:''})));return;}
+        const last={aboveBar:1e9,belowBar:1e9},out=mk.map(m=>Object.assign({},m));
+        for(let q=out.length-1;q>=0;q--){const m=out[q],i=tIx.get(m.time);if(i==null||!m.text)continue;const half=m.text.length*3.4+6;const px=i*ppb;
+          if(last[m.position]-px<2*half+4)m.text='';else last[m.position]=px;}
+        MKP.setMarkers(out);};
       ch.timeScale().subscribeVisibleLogicalRangeChange(upd);setTimeout(upd,0);}
     // демо-сделки и рекомендации — линии цены
     try{const pl=(p,c,t,st)=>p&&isFinite(p)&&cs.createPriceLine({price:p,color:c,lineWidth:1,lineStyle:st||0,axisLabelVisible:true,title:t});
