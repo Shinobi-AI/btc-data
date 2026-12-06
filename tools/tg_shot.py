@@ -37,17 +37,58 @@ async def shots():
     async with async_playwright() as p:
         b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': 420, 'height': 900}, device_scale_factor=2)
         await pg.goto('https://shinobi-ai.github.io/btc-data/', wait_until='load', timeout=90000); await pg.wait_for_timeout(8000)
-        info = await pg.evaluate("""(()=>{const L=DATA.day[DATA.day.length-1],d=L[0];
-          const st=(P,n)=>P&&P.open?`${n}: ${P.open.dir>0?'LONG':'SHORT'}${P.open.e==null?' (вход на закрытии)':' с '+P.open.d+' по $'+P.open.e}`:`${n}: вне рынка`;
-          return {d,c:Math.round(L[3]),pos:st(DATA.paper_c,'C')+' · '+st(DATA.paper_e,'E')};})()""")
-        await snap(pg, ['#pro', '#cbox'], 'shot_chart.png')
-        await pg.evaluate("setTab('sig')"); await pg.wait_for_timeout(1500)
-        await snap(pg, ['.sig'], 'shot_fav.png')
+        info = await pg.evaluate(JS_INFO)
+        # дневной график PRO на весь экран — свечи, сигналы ★, MACD, ETF
+        try:
+            await pg.evaluate("(()=>{if(typeof setTf==='function')setTf('1d');S.pro=true;if(typeof proUI==='function')proUI();draw();})()")
+        except Exception as e: print('tf:', e)
+        await pg.wait_for_timeout(2500)
+        try:
+            await pg.evaluate("(()=>{const p=document.getElementById('pro');if(p&&!p.classList.contains('fs'))proFs();})()"); await pg.wait_for_timeout(2500)
+            await pg.screenshot(path='shot_chart.png', timeout=60000, animations='disabled')
+        except Exception as e:
+            print('весь экран не вышел:', e); await snap(pg, ['#pro', '#cbox'], 'shot_chart.png')
         await b.close(); return info
+JS_INFO = r"""(()=>{const L=DATA.day[DATA.day.length-1],P=DATA.day[DATA.day.length-2],d=L[0];
+  const R=S.view&&S.view['1d'];let sig=[];
+  try{if(R&&R.length>60){const N=R.length,T=R.map(r=>r.t),old=ETFSEL['1d'];ETFSEL['1d']=[10,30];const ef=etfSeries(T,N,'1d');let X=etfCross(ef,N,3);ETFSEL['1d']=old;
+    const EL=etfLongSet(R,X,'1d');if(EL.L.some(x=>x.k===N-1&&!x.bl))sig.push(['C★ LONG',1]);
+    if(divFind(R,macdOf(R.map(r=>r.c)).m,3).some(x=>x.dir<0&&x.i===N-1))sig.push(['C★ SHORT',-1]);
+    if(capShort(R).L.includes(N-1))sig.push(['E★ SHORT',-1]);if(capLong(R).L.includes(N-1))sig.push(['E★ LONG',1]);}}catch(e){}
+  sig=sig.map(([n,side])=>{let r=null;try{r=recommend(side)}catch(e){}return {n,side,st:r&&r.st,tk:r&&r.tk,rr:r&&r.rr};});
+  const pos=(P,n)=>P&&P.open?{n,dir:P.open.dir,e:P.open.e,stop:P.open.stop,d:P.open.d}:{n};
+  const nx=new Date(Date.parse(d+'T00:00:00Z')+864e5).toISOString().slice(0,10),nx2=new Date(Date.parse(d+'T00:00:00Z')+2*864e5).toISOString().slice(0,10);
+  const ev=(DATA.cal||[]).filter(x=>(x.imp||0)>=3&&(x.d===nx||x.d===nx2)).map(x=>x.d.slice(8,10)+'.'+x.d.slice(5,7)+' '+x.e);
+  return {d,c:Math.round(L[3]),ch:(L[3]/P[3]-1)*100,pos:[pos(DATA.paper_c,'C'),pos(DATA.paper_e,'E')],sig,ev,nx};})()"""
 info = asyncio.run(shots())
-cap = f"BTC 1Д · {info['d']} · ${info['c']:,}\n★ Фаворит C + E: {info['pos']}\nВход только по ★, на закрытии следующего дня. shinobi-ai.github.io/btc-data"
-for f, c in (('shot_chart.png', cap), ('shot_fav.png', None)):
-    import subprocess
-    args = ['curl', '-s', '-F', f'chat_id={chat}', '-F', f'photo=@{f}'] + (['--form-string', f'caption={c}'] if c else []) + [API + 'sendPhoto']
-    out = subprocess.run(args, capture_output=True, text=True).stdout
-    print(f, 'ok' if '"ok":true' in out else out[:300])
+import html as H
+f=lambda v:'$'+format(int(round(v)),',').replace(',',' ')
+dd=lambda x:x[8:10]+'.'+x[5:7]
+def ptxt(q):
+    if not q.get('dir'):return f"{q['n']}: вне рынка"
+    return f"{q['n']}: {'🟢 LONG' if q['dir']>0 else '🔴 SHORT'} с {dd(q['d'])}"+(f" по {f(q['e'])}, стоп {f(q['stop'])}" if q.get('e') else ' — вход на закрытии')
+L=[f"🟠 <b>KAIROS · BTC</b>  {dd(info['d'])}.{info['d'][:4]}",f"<b>{f(info['c'])}</b>  ({info['ch']:+.1f}% за день)","",
+   "<b>★ Фаворит C + E</b> (деньги пополам)",ptxt(info['pos'][0]),ptxt(info['pos'][1])]
+if info['sig']:
+    L+=["","🚨 <b>НОВЫЙ СИГНАЛ</b> — вход на закрытии "+dd(info['nx'])]
+    for x in info['sig']:
+        L.append(f"<b>{x['n']}</b>"+(f" · стоп {f(x['st'])} ({(x['st']/info['c']-1)*100:+.1f}%) · тейк {f(x['tk'])} ({(x['tk']/info['c']-1)*100:+.1f}%) · П/Р {x['rr']:.1f}" if x.get('st') else ''))
+else:
+    L+=["","Новых ★ сигналов нет — ждём."]
+if info['ev']:L+=["","⛔ <b>Без новых входов:</b> "+'; '.join(H.escape(e) for e in info['ev'])]
+try:
+    N=json.load(open('data/news_verified.json')).get('items',[])
+    N=[n for n in N if str(n.get('verdict','')).startswith('подтвержд')][:5]
+    if N:
+        L+=["","📰 <b>Проверено Kairos</b>"]
+        for n in N:L.append(f"• {H.escape(n.get('title_ru') or n.get('title',''))} — <a href=\"{H.escape(n.get('link',''))}\">{H.escape(n.get('src',''))}</a>")
+except Exception as e:print('новости:',e)
+L+=["","<i>Вход только по ★. Карта:</i> shinobi-ai.github.io/btc-data"]
+text='\n'.join(L)
+import subprocess
+out=subprocess.run(['curl','-s','-F',f'chat_id={chat}','-F','photo=@shot_chart.png','--form-string',f"caption=BTC 1Д · {dd(info['d'])} · {f(info['c'])}",API+'sendPhoto'],capture_output=True,text=True).stdout
+print('график', 'ok' if '"ok":true' in out else out[:300])
+try:r=call('sendMessage',{'chat_id':chat,'text':text,'parse_mode':'HTML','disable_web_page_preview':'true'})
+except Exception as e:
+    import re;print('HTML не прошёл:',e);r=call('sendMessage',{'chat_id':chat,'text':re.sub('<[^>]+>','',text),'disable_web_page_preview':'true'})
+print('текст', 'ok' if r.get('ok') else r)
