@@ -1,0 +1,21 @@
+name: tg-news
+on:
+  schedule:
+    - cron: '17 * * * *'   # каждый час
+  workflow_dispatch: {}
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: {path: .tg, key: tg-chat-v1}
+      - uses: actions/cache/restore@v4
+        with: {path: .tgn, key: tg-news-none, restore-keys: tg-news-}
+      - run: python3 tools/tg_news.py
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
+      - uses: actions/cache/save@v4
+        with: {path: .tgn, key: 'tg-news-${{ github.run_id }}'}
