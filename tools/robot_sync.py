@@ -119,6 +119,22 @@ try:
 except Exception as e:
     print('индекс стресса: ошибка', e)
 
+# ФАНДИНГ ПО ДНЯМ (06.12.2026, счёт E — лонг-сторона капитуляции): Binance (data.binance.vision, сумма трёх ставок за UTC-день)
+# с 2020 года; последние дни, которых ещё нет в архиве Binance, — из OKX (только полные дни с тремя ставками). Знак совпадает в 81 из 89 общих дней.
+try:
+    import csv as _c
+    fb = {r[0]: float(r[1]) for r in _c.reader(open(f'{R}/data/binance_funding_daily.csv')) if r[0][:1] == '2'}
+    fo = {}
+    for r in _c.reader(open(f'{R}/data/funding_okx.csv')):
+        if r[0][:1] == '2': fo.setdefault(r[0][:10], []).append(float(r[1]))
+    today = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d')
+    for k, v in fo.items():
+        if k not in fb and len(v) == 3 and k < today: fb[k] = sum(v)
+    D['funding'] = [[k, round(fb[k], 7)] for k in sorted(fb) if k < today]
+    print('фандинг:', len(D['funding']), 'дней, последний', D['funding'][-1])
+except Exception as e:
+    print('фандинг: ошибка', e)
+
 D['robot'] = {'synced': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'), 'status': json.load(open(f'{R}/data/status.json'))}
 json.dump(D, open('data.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('\n'.join(log))
