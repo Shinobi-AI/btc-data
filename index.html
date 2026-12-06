@@ -760,7 +760,7 @@ function setTab(t){TAB=t;try{localStorage.setItem('btcTab',t)}catch(e){}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 
 // ═══ РЕПЛЕЙ (04.12.2026, просьба Игоря): счёт торгует историю день за днём ═══
-const RPACC=[['K','#ff6b9d','Совет'],['T2','#ffb74d','Тренд, маржа по силе'],['S','#ff8a65','Тренд 200 дн. (честный)'],['S2','#e57373','S + шорт в медв. тренде'],['T','#ff9f43','Тренд 12 лет'],['A','#f7a600','ETF 5/20'],['B','#5aa9ff','Повтор'],['C','#20b26c','ETF 10/30'],['D','#b388ff','Намерение+реакция'],['E','#7fdbff','Капитуляция'],['F','#ffd54f','Голосование']];
+const RPACC=[['K','#ff6b9d','Совет'],['T2','#ffb74d','Тренд, маржа по силе'],['S','#ff8a65','Тренд 200 дн. (честный)'],['S2','#e57373','S + шорт в медв. тренде'],['T','#ff9f43','Тренд 12 лет'],['A','#f7a600','ETF 5/20'],['B','#5aa9ff','Повтор'],['C','#20b26c','ETF 10/30'],['D','#b388ff','ETF комбинир. (5/20 при 10/30↑)'],['E','#7fdbff','Капитуляция'],['F','#ffd54f','Голосование']];
 const RP={acc:'K',i:0,play:false,sp:4,acc0:0,last:0,days:null,idx:null,eq:null,hold:null,ev:null};
 function rpBuild(){
   if(!DATA.replay)return false;
@@ -1094,7 +1094,7 @@ function capDays(){const E=(DATA.etf||[]).slice().sort((a,b)=>a[0]<b[0]?-1:1),v=
 function councilBlock(){const C=DATA.council,K=DATA.paper_k;if(!C)return'';
   const fd=x=>x.slice(8,10)+'.'+x.slice(5,7),v=x=>x>0?'<b style=color:#20b26c>+1</b>':x<0?'<b style=color:#ef454a>−1</b>':'<b style=color:#81858c>0</b>';
   const dec=C.dec>0?['LONG','#20b26c']:C.dec<0?['SHORT','#ef454a']:['ВНЕ РЫНКА','#81858c'];
-  const M=C.macro||{},nm={A:'A · ETF 5/20',C:'C · ETF 10/30',D:'D · намерение+реакция',E:'E · капитуляция',T:'Тренд (пробой 20 дн.)','Выдох':'Покупатели выдохлись'};
+  const M=C.macro||{},nm={A:'A · ETF 5/20',C:'C · ETF 10/30',D:'D · ETF комбинированный',E:'E · капитуляция',T:'Тренд (пробой 20 дн.)','Выдох':'Покупатели выдохлись'};
   const F=(DATA.flows||[]).slice().sort((a,b)=>a.d<b.d?-1:1),fl=F[F.length-1];
   const why=C.block?C.block:C.raw===0?`голоса поровну (${C.lv}:${C.sv}) — ждём перевеса`:'';
   const pos=K&&K.open?`<b style=color:${K.open.dir>0?'#20b26c':'#ef454a'}>${K.open.dir>0?'LONG':'SHORT'}</b> с ${fd(K.open.d)} по $${K.open.e.toLocaleString('en-US')}, стоп $${K.open.stop.toLocaleString('en-US')}`:'нет';
@@ -1137,7 +1137,7 @@ function accountsBlock(){const A=DATA.paper;if(!A)return'';const R=A.rules,fd=x=
   const L=[['A','#f7a600','Избиратель A: ETF 5/20','LONG: пересечение ETF 5/20 вверх · SHORT: покупатели выдохлись',DATA.paper],
     ['B','#5aa9ff','Тень: повторный вход','как A + 1 повторный LONG после стопа в день притока ETF',DATA.paper_b],
     ['C','#20b26c','Тень: медленный ETF','как A, но ETF 10/30 вместо 5/20',DATA.paper_c],
-    ['D','#b388ff','Тень: намерение + реакция','LONG по 5/20, только если 10/30 уже выше',DATA.paper_d],
+    ['D','#b388ff','Тень: ETF комбинированный (5/20 при 10/30↑)','LONG по 5/20, только если 10/30 уже выше',DATA.paper_d],
     ['E','#7fdbff','Тень: капитуляция ETF 🧊','только LONG: любое пересечение 10/20 при глубоком оттоке (нижние 20%), если MACD ниже нуля и растёт',DATA.paper_e],
     ['F','#ffd54f','Тень: голосование систем','LONG, только если ≥2 из A/C/D/E дали LONG за 3 дня',DATA.paper_f],
     ['T2','#ffb74d','Тень: тренд, маржа по силе','пробой 20 дн. + MACD; маржа 12% × сила (по большому тренду ×1,25 / против ×0,5; перегретый ×0,6); добор ½ при +10%; без входа накануне/в день NFP; проверен на 12 годах',DATA.paper_t2]].filter(x=>x[4]);
