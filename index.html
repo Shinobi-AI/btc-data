@@ -1385,7 +1385,7 @@ function renderInfo(){
 }
 function markTf(){document.getElementById('tfnote').hidden=S.live;document.querySelectorAll('#tf button').forEach(b=>{b.classList.toggle('off',!S.live&&!S.view[b.dataset.tf]);b.classList.toggle('on',b.dataset.tf===S.tf);});}
 function draw(){{const _pb=document.getElementById('ppb');if(_pb)_pb.className=S.ppo?'on':'';}markTf();etfRow();
-  const M=S.M, tf=S.tf, rows=S.view[tf]; if(!rows)return;
+  const M=S.M, tf=S.tf, rows=S.view[tf]; if(!rows)return;S.etfTH=null;
   const N=rows.length, long=(tf==='1w'||tf==='1M');
   // запас «пустоты будущего» справа на 4ч/1Д (просьба Игоря 06.12.2026): ~8% ширины, от 10 до 40 свечей
   const fut=long?M.fan:(()=>{if(N<2)return[];const st=rows[N-1].t-rows[N-2].t,k=Math.max(10,Math.min(40,Math.round(N*0.08)));return Array.from({length:k},(_,j)=>({t:rows[N-1].t+st*(j+1),_pad:1}));})();
@@ -1412,11 +1412,18 @@ function draw(){{const _pb=document.getElementById('ppb');if(_pb)_pb.className=S
     if(DV.length){const xa=c.scales.x,ym=c.scales.ym,ca=c.chartArea;const seg=(ax,v1,v2,q,p,col)=>{ctx.save();ctx.beginPath();ctx.rect(ca.left,ax.top,ca.right-ca.left,ax.bottom-ax.top);ctx.clip();ctx.strokeStyle=col;ctx.lineWidth=2;ctx.setLineDash([5,3]);ctx.beginPath();ctx.moveTo(xa.getPixelForValue(q),ax.getPixelForValue(v1));ctx.lineTo(xa.getPixelForValue(p),ax.getPixelForValue(v2));ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=col;[[q,v1],[p,v2]].forEach(([i,v])=>{ctx.beginPath();ctx.arc(xa.getPixelForValue(i),ax.getPixelForValue(v),3,0,7);ctx.fill();});ctx.restore();};
       DV.forEach(d=>{if(d.i<xa.min-1||d.q>xa.max+1)return;const col=d.dir>0?'#b388ff':'#ffb74d';seg(y,rows[d.q].c,rows[d.p].c,d.q,d.p,col);if(ym&&ym.display!==false&&DVm)seg(ym,DVm[d.q],DVm[d.p],d.q,d.p,col);
         const PX=xa.getPixelForValue(d.i),py=y.getPixelForValue(rows[d.p].c);if(py<y.top||py>y.bottom)return;ctx.save();ctx.font='bold 9px Inter,system-ui,sans-serif';ctx.textAlign='center';ctx.fillStyle=col;ctx.fillText(d.dir>0?'выдох↑':'выдох↓',PX,d.dir>0?Math.min(y.bottom-3,py+30):Math.max(y.top+10,py-24));ctx.restore();});}
-    // зоны потока ETF на панели ETF (1Д): 🧊 капитуляция — голубой, 🔥 эйфория — оранжевый (медленная 10/20 в нижних/верхних 20% своей истории)
-    if(S.etf&&tf==='1d'&&c.scales.yf&&c.chartArea){const xa=c.scales.x,yf=c.scales.yf,Z=etfZones();if(Z){const w=Math.max(1,(xa.getPixelForValue(1)-xa.getPixelForValue(0)));ctx.save();
-      for(let i=Math.max(0,Math.floor(xa.min));i<=Math.min(rows.length-1,Math.ceil(xa.max));i++){const z=Z[new Date(rows[i].t).toISOString().slice(0,10)];if(!z)continue;
-        ctx.fillStyle=z==='cap'?'rgba(127,219,255,.16)':'rgba(255,159,67,.16)';const x=xa.getPixelForValue(i)-w/2;ctx.fillRect(x,yf.top,w+0.5,yf.bottom-yf.top);}
-      ctx.font='bold 9px Inter,system-ui,sans-serif';ctx.fillStyle='#7fdbff';ctx.textAlign='right';ctx.fillText('🧊 капитуляция',c.chartArea.right-4,yf.top+10);ctx.fillStyle='#ff9f43';ctx.fillText('🔥 эйфория',c.chartArea.right-4,yf.top+22);ctx.restore();}}
+    // ЗОНЫ ПОТОКА ETF (горизонтальные, как перекупленность/перепроданность): по той же жёлтой медленной линии, что на панели.
+    // Сверху (выше 80% её истории) — 🔥 эйфория, деньги заходят сильнее обычного; снизу (ниже 20%) — 🧊 капитуляция, выходят сильнее обычного; между — норма.
+    if(S.etf&&c.scales.yf&&c.chartArea&&S.etfTH){const yf=c.scales.yf,ca=c.chartArea,T=S.etfTH,fm=v=>(v>=0?'+':'−')+'$'+Math.abs(Math.round(v))+'M';ctx.save();
+      const yh=Math.max(yf.top,Math.min(yf.bottom,yf.getPixelForValue(T.hi))),yl=Math.max(yf.top,Math.min(yf.bottom,yf.getPixelForValue(T.lo)));
+      ctx.fillStyle='rgba(255,159,67,.10)';ctx.fillRect(ca.left,yf.top,ca.right-ca.left,yh-yf.top);
+      ctx.fillStyle='rgba(127,219,255,.10)';ctx.fillRect(ca.left,yl,ca.right-ca.left,yf.bottom-yl);
+      ctx.setLineDash([4,3]);ctx.lineWidth=1;ctx.strokeStyle='rgba(255,159,67,.7)';ctx.beginPath();ctx.moveTo(ca.left,yh);ctx.lineTo(ca.right,yh);ctx.stroke();
+      ctx.strokeStyle='rgba(127,219,255,.7)';ctx.beginPath();ctx.moveTo(ca.left,yl);ctx.lineTo(ca.right,yl);ctx.stroke();ctx.setLineDash([]);
+      ctx.font='bold 9px Inter,system-ui,sans-serif';ctx.textAlign='right';
+      if(yh-yf.top>9){ctx.fillStyle='#ff9f43';ctx.fillText('🔥 эйфория · выше '+fm(T.hi),ca.right-4,Math.max(yf.top+10,yh-3));}
+      if(yf.bottom-yl>9){ctx.fillStyle='#7fdbff';ctx.fillText('🧊 капитуляция · ниже '+fm(T.lo),ca.right-4,Math.min(yf.bottom-3,yl+11));}
+      ctx.restore();}
     if(S.div&&tf==='1d'&&c.chartArea){const xa=c.scales.x,ca=c.chartArea,used=[];
       // компактные таблички; при наложении сдвигаем, если места нет — только маленький треугольник
       const box=(i,up,txt,cc)=>{if(i<xa.min-1||i>xa.max+1)return;const r=rows[i];const PX=xa.getPixelForValue(i);const py=y.getPixelForValue(up?(r.l||r.c):(r.h||r.c));if(!isFinite(py))return;
@@ -1479,7 +1486,9 @@ function draw(){{const _pb=document.getElementById('ppb');if(_pb)_pb.className=S
       const B0=Math.max((lnA.length?Math.max(...lnA):0)*1.5,(bbA.length?bbA[Math.floor(bbA.length*.8)]:0)*.9,50);
       ds.push({type:'bar',label:'Поток ETF, млн $',rawV:padF(ef.b),data:padF(ef.b.map(v=>v==null?null:Math.max(-B0,Math.min(B0,v)))),yAxisID:'yf',backgroundColor:padF(ef.b.map(v=>v==null?'rgba(0,0,0,0)':v>=0?'rgba(38,166,154,.55)':'rgba(239,83,80,.55)')),barPercentage:1,categoryPercentage:.8},
         {label:'ETF быстр. ('+ef.pf+')',data:padF(ef.f),yAxisID:'yf',borderColor:'#00e5ff',borderWidth:2.2,pointRadius:0,tension:0},
-        {label:'ETF медл. ('+ef.ps+')',data:padF(ef.s),yAxisID:'yf',borderColor:'#ffd54f',borderWidth:2.2,pointRadius:0,tension:0});hasF=true;
+        {label:'ETF медл. ('+ef.ps+')',data:padF(ef.s),yAxisID:'yf',borderColor:'#ffd54f',borderWidth:2.2,pointRadius:0,tension:0,
+          segment:{borderColor:q=>{const T=S.etfTH,v=q.p1.parsed.y;return !T||v==null?'#ffd54f':v>=T.hi?'#ff9f43':v<=T.lo?'#7fdbff':'#ffd54f';}}});hasF=true;
+      {const sv=ef.s.filter(v=>v!=null&&isFinite(v)).sort((a,b)=>a-b);S.etfTH=sv.length>30?{lo:Math.min(0,sv[Math.floor(sv.length*0.2)]),hi:Math.max(0,sv[Math.floor(sv.length*0.8)])}:null;}
       const ln=ef.f.concat(ef.s).filter(v=>v!=null).map(Math.abs),bb=ef.b.filter(v=>v!=null).map(Math.abs).sort((a,b)=>a-b);
       const mxl=ln.length?Math.max(...ln):0,p80=bb.length?bb[Math.floor(bb.length*.8)]:0;etfB=Math.max(mxl*1.5,p80*.9,50);}}
   S.T=T;S.N=N;
