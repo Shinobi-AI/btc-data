@@ -22,7 +22,7 @@ def build(R, D):
     rows = {}
     for r in (D.get('hist') or []) + (D.get('dayx') or []) + (D.get('day') or []):
         rows.setdefault(r[0], r)
-    d = sorted(rows); c = [rows[s][3] for s in d]; Hh = [rows[s][1] for s in d]; n = len(d)
+    d = sorted(rows); c = [rows[s][3] for s in d]; Hh = [rows[s][1] for s in d]; Lw = [rows[s][2] for s in d]; n = len(d)
     def ser(f, lag):
         _, x = rd(f); p = sorted((dt.date.fromisoformat(a[0]) + dt.timedelta(days=lag), float(a[1])) for a in x if a[1] not in ('', '.')); ks = [q[0] for q in p]
         o = []
@@ -90,7 +90,7 @@ def build(R, D):
         acc += c[i]
         if i >= 50: acc -= c[i-50]
         if i >= 49: sm50[i] = acc / 50
-    def run_s(start):
+    def run_s(start, short=False):
         bal = 1000.0; state = 1; until = -1; entry = None; seg0 = None; segp = None; tr = []
         pend = None; why = ''
         for i in range(n):
@@ -101,7 +101,7 @@ def build(R, D):
                 if state != 0:
                     e = segp; days = i - seg0; fund = (0.0003 * days if state < 0 else 0)   # шорт: фандинг/займ ~11% годовых
                     pnl = bal * state * (c[i] / e - 1) - bal * 0.001 - bal * fund; bal += pnl
-                    tr.append({'d': d[seg0], 'dir': state, 'why': 'держим BTC' if state > 0 else 'шорт после ▼ (цена < 50 дн.)', 'e': round(e), 'x': round(c[i]), 'xd': d[i], 'how': why,
+                    tr.append({'d': d[seg0], 'dir': state, 'why': 'держим BTC' if state > 0 else ('шорт: медвежий тренд, пробой 20-дн. минимума' if short else 'шорт после ▼ (цена < 50 дн.)'), 'e': round(e), 'x': round(c[i]), 'xd': d[i], 'how': why,
                                'pnl': round(pnl, 2), 'bal': round(bal, 2), 'stp': round(e * (0.75 if state > 0 else 1.15)), 'mg': 1})
                 state = pend; seg0 = i; segp = c[i]; entry = c[i] if pend == -1 else None
             if d[i] in bears and globals().get('USE_STRESS_IN_S', False): until = i + 120   # 06.12: на данных реального времени стресс вредит — в S выключен
@@ -111,9 +111,16 @@ def build(R, D):
                 if state == -1:
                     if c[i] >= entry * 1.15: want = 0
                     elif i >= 20 and c[i] > max(Hh[i-20:i]): want = 0
-            else: want = 1 if (sm200[i] is None or (c[i] > sm200[i] * 1.02 if state != 1 else c[i] > sm200[i] * 0.98)) else 0   # вне окна: BTC только выше 200-дн. средней; полоса ±2% против дёрганья (41 → 32 сделки, результат тот же)
+            else: want = 1 if (sm200[i] is None or (c[i] > sm200[i] * 1.02 if state != 1 else c[i] > sm200[i] * 0.98)) else 0
+            if short and i >= 20 and want == 0 and not (i < until):
+                # S2 (06.12, без заглядывания, 6 заранее заданных вариантов, принят №2): шорт ×1 в медвежьем тренде —
+                # цена и 50-дн. ниже 200-дн., 200-дн. падает (ниже, чем 20 дн. назад), вход на пробое 20-дн. минимума;
+                # выход: закрытие выше 20-дн. максимума или стоп +10%
+                bear_tr = sm200[i] and sm50[i] and sm200[i-20] and c[i] < sm200[i] and sm50[i] < sm200[i] and sm200[i] < sm200[i-20]
+                if state == -1: want = 0 if (c[i] > entry * 1.10 or c[i] > max(Hh[i-20:i])) else -1
+                elif bear_tr and c[i] < min(Lw[i-20:i]): want = -1   # вне окна: BTC только выше 200-дн. средней; полоса ±2% против дёрганья (41 → 32 сделки, результат тот же)
             if want != state:
-                why = (('▼ риск разворачивается' if i < until else 'цена ниже 200-дн. средней') if state > 0 else ('стоп +15%' if want == 0 and entry and c[i] >= entry * 1.15 else ('пробой 20-дн. максимума' if i < until else 'окно 120 дн. кончилось'))) + ' (сигнал ' + d[i] + ', исполнение на следующем закрытии)'
+                why = (('▼ риск разворачивается' if i < until else ('цена ниже 200-дн. средней' if want == 0 else 'цена ниже 200-дн. → шорт' if want == -1 else '')) if state > 0 else ('стоп' if want == 0 and entry and c[i] >= entry * (1.10 if short else 1.15) else ('пробой 20-дн. максимума' if (i < until or short) else 'окно 120 дн. кончилось')) if want != 1 else 'цена снова выше 200-дн. → BTC') + ' (сигнал ' + d[i] + ', исполнение на следующем закрытии)'
             pend = want
         if state != 0 and seg0 is not None and seg0 < n - 1:
             e = segp; pnl = bal * state * (c[-1] / e - 1) - (bal * 0.0003 * (n - 1 - seg0) if state < 0 else 0); bal += pnl
@@ -121,6 +128,13 @@ def build(R, D):
         return bal, tr, state
     bal, trs, st = run_s(d[k0])
     D.setdefault('replay', {})['S'] = {'trades': trs, 'open': None, 'bal': round(bal, 2), 'from': d[k0], 'margin': 1, 'note': '×1: BTC выше 200-дн. средней (±2%), иначе кэш; исполнение назавтра'}
+    b2, t2, st2 = run_s(d[k0], short=True)
+    D['replay']['S2'] = {'trades': t2, 'open': None, 'bal': round(b2, 2), 'from': d[k0], 'margin': 1, 'note': 'как S + шорт ×1 в медвежьем тренде на пробое 20-дн. минимума'}
+    S2 = D.get('paper_s2') or {}
+    S2 = {'start': S2.get('start', '2026-12-07'), 'rule': 'как S, плюс шорт ×1: цена и 50-дн. ниже падающей 200-дн., вход на пробое 20-дн. минимума; выход выше 20-дн. максимума или стоп +10%',
+          'bt': 'без заглядывания: 2015–19 $41,3K, просадка 73% (S $44,1K, 64%) · 2020–26 $10,9K, 50% (S $6,2K, 49%) · 2015–26 $389K (S $273K) · лучше S в 2 из 3 третей'}
+    l2b, l2t, l2s = run_s(S2['start'], short=True) if d[-1] >= S2['start'] else (1000.0, [], st2)
+    S2.update({'bal': round(l2b, 2), 'pos': {1: 'BTC', 0: 'кэш', -1: 'шорт'}[l2s], 'trades': l2t, 'checked': d[-1]}); D['paper_s2'] = S2
     S = D.get('paper_s') or {}
     S = {'start': S.get('start', '2026-12-07'), 'rule': 'BTC, пока цена выше 200-дн. средней (вход при +2% над ней, выход при −2% под ней), иначе кэш; решение по закрытию, исполнение на следующем закрытии. Сигналы стресса в счёт НЕ входят: на данных реального времени (ALFRED) они вредили',
          'bt': 'честный бэктест (исполнение назавтра, комиссии): 2016–19 $20,6K, просадка 64% (держать $13,4K, 83%) · 2020–26 $6,1K, 49% (держать $6,0K, 77%) · 2016–26 $130K, 64% (держать $80K, 83%)'}
