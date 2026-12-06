@@ -73,4 +73,20 @@ def build(R, D):
         p = 0 if cash(d[i]) else 1
         bal *= 1 + p * (c[i+1] / c[i] - 1); pos = p
     S.update({'bal': round(bal, 2), 'pos': 'BTC' if pos != 0 else 'кэш', 'checked': d[-1]}); D['paper_s'] = S
+    # реплей S с начала индекса: отрезки «держим BTC» — сделки (спот, без плеча; комиссия 0,1% вход+выход)
+    tr = []; b = 1000.0; st = None; opn = None
+    for i in range(k0, n):
+        p = 0 if cash(d[i]) else 1
+        if p == 1 and st is None: st = i
+        if (p == 0 or i == n - 1) and st is not None:
+            if p == 0 or i < n - 1 or True:
+                if p == 0:
+                    e, x = c[st], c[i]; pnl = b * (x / e - 1) - b * 0.001; b += pnl
+                    tr.append({'d': d[st], 'dir': 1, 'why': 'держим BTC (стресс)', 'e': round(e), 'x': round(x), 'xd': d[i], 'how': '▼ риск разворачивается → кэш 90 дн.', 'pnl': round(pnl, 2), 'bal': round(b, 2), 'stp': round(e * 0.75), 'mg': 1})
+                    st = None
+                else:
+                    opn = {'d': d[st], 'dir': 1, 'why': 'держим BTC (стресс)', 'e': round(c[st]), 'stop': None}
+                    e, x = c[st], c[i]; pnl = b * (x / e - 1) - b * 0.001; b += pnl; st = None
+                    tr.append({'d': opn['d'], 'dir': 1, 'why': 'держим BTC (стресс)', 'e': round(e), 'x': round(x), 'xd': d[i], 'how': 'ещё держим (оценка на последнюю свечу)', 'pnl': round(pnl, 2), 'bal': round(b, 2), 'stp': round(e * 0.75), 'mg': 1})
+    D.setdefault('replay', {})['S'] = {'trades': tr, 'open': opn, 'bal': round(b, 2), 'from': d[k0], 'margin': 1, 'note': 'спот: держать BTC, после ▼ — 90 дн. кэш'}
     return out
