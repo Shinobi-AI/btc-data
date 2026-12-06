@@ -46,7 +46,7 @@ async def shots():
         try: await pg.click('[data-tf="1d"]'); await pg.wait_for_timeout(3000)
         except Exception as e: print('1Д:', e)
         # дневной график PRO целиком (свечи, сигналы ★, дельта, MACD, ETF), последние ~110 дней
-        await pg.evaluate("(()=>{const R=S.view['1d'],t=i=>Math.floor(R[Math.max(0,Math.min(R.length-1,i))].t/1000);if(typeof PRO!=='undefined'&&PRO&&PRO.chart)PRO.chart.timeScale().setVisibleRange({from:t(R.length-110),to:t(R.length-1)+3*86400});})()"); await pg.wait_for_timeout(1500)
+        await pg.evaluate("(()=>{const R=S.view['1d'],t=i=>Math.floor(R[Math.max(0,Math.min(R.length-1,i))].t/1000);if(typeof PRO!=='undefined'&&PRO&&PRO.chart)PRO.chart.timeScale().setVisibleRange({from:t(R.length-110),to:t(R.length-1)+30*86400});})()"); await pg.wait_for_timeout(1500)
         await pg.mouse.move(2, 2); await pg.wait_for_timeout(500)
         await snap(pg, ['#pro', '#cbox'], 'shot_chart.png')
         await b.close(); return info
