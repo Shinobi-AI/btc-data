@@ -1306,7 +1306,9 @@ function setHgt(v){S.hgt=+v;try{localStorage.setItem('btcH',S.hgt)}catch(e){}con
   const snap=()=>{const ch=S.ch,n=ch.data.labels.length,w=S.win[S.tf]||{a:0,b:n-1};base={a:w.a,ys:S.ys[S.tf]||0,k:bpp(),h:hgt()};};
   const commit=()=>{clearTimeout(tmr);tmr=null;applyWin();cv.style.transform='';snap();};
   const preview=()=>{if(!base)snap();const n=S.ch.data.labels.length,w=S.win[S.tf]||{a:0,b:n-1};const tx=(base.a-w.a)/base.k,ty=((S.ys[S.tf]||0)-base.ys)*base.h;
-    frame(()=>{cv.style.transform=`translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0)`;});if(!tmr)tmr=setTimeout(commit,400);};
+    // перерисовка только когда картинка уехала далеко (иначе — лишь сдвиг, без нагрузки)
+    if(Math.abs(tx)>cv.clientWidth*0.35||Math.abs(ty)>cv.clientHeight*0.3){frame(commit);return;}
+    frame(()=>{cv.style.transform=`translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0)`;});};
   // линия стопа/тейка тянется на отдельном прозрачном слое поверх графика
   let ov=null;const ovDraw=(v,col,txt)=>{if(!box)return;if(!ov){ov=document.createElement('canvas');ov.style.cssText='position:absolute;left:0;top:0;pointer-events:none';box.appendChild(ov);}
     const W=cv.clientWidth,H=cv.clientHeight,dp=window.devicePixelRatio||1;if(ov.width!==Math.round(W*dp)){ov.width=Math.round(W*dp);ov.height=Math.round(H*dp);ov.style.width=W+'px';ov.style.height=H+'px';}
@@ -1317,7 +1319,7 @@ function setHgt(v){S.hgt=+v;try{localStorage.setItem('btcH',S.hgt)}catch(e){}con
   const bpp=()=>{const ch=S.ch;if(!ch)return 1;const ca=ch.chartArea,n=ch.data.labels.length,w=S.win[S.tf]||{a:0,b:n-1};return (w.b-w.a)/Math.max(1,ca.right-ca.left);};
   const lineHit=e=>{const ch=S.ch;if(!ch||!SIM||!SIM.pos.length||!ch.scales||!ch.scales.y)return null;const y=ch.scales.y,r=cv.getBoundingClientRect(),py=e.clientY-r.top;let best=null;
     SIM.pos.forEach(p=>['st','tk'].forEach(k=>{if(!p[k])return;const d=Math.abs(y.getPixelForValue(p[k])-py);if(d<16&&(!best||d<best.d))best={p,k,d};}));return best;};
-  cv.addEventListener('pointerdown',e=>{if(DRW.mode!=='view')return;if(P.size===0){const hit=lineHit(e);if(!hit&&axHit(e)){const y=S.ch.scales.y;g={t:'yax',y0:e.clientY,ys0:S.ys[S.tf]||0,h:Math.max(1,y.bottom-y.top)};snap();P.set(e.pointerId,{x:e.clientX,y:e.clientY});try{cv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();return;}
+  cv.addEventListener('pointerdown',e=>{if(DRW.mode!=='view')return;if(e.isPrimary){P.clear();g=null;}if(P.size===0){const hit=lineHit(e);if(!hit&&axHit(e)){const y=S.ch.scales.y;g={t:'yax',y0:e.clientY,ys0:S.ys[S.tf]||0,h:Math.max(1,y.bottom-y.top)};snap();P.set(e.pointerId,{x:e.clientX,y:e.clientY});try{cv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();return;}
         if(hit){g={t:'line',p:hit.p,k:hit.k};hit.p._hide=hit.k;frame(()=>S.ch.draw());P.set(e.pointerId,{x:e.clientX,y:e.clientY});cv.style.touchAction='none';try{cv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault();return;}}P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===2){const [p1,p2]=[...P.values()];const ch=S.ch,n=ch.data.labels.length;const w=S.win[S.tf]||{a:0,b:n-1};
       const r=cv.getBoundingClientRect(),mx=(p1.x+p2.x)/2-r.left,ca=ch.chartArea;g={t:'pinch',d0:Math.abs(p1.x-p2.x)||1,w0:{...w},c:w.a+(mx-ca.left)/(ca.right-ca.left)*(w.b-w.a)};}
     else if(P.size===1)g={t:'maybe',x0:e.clientX,y0:e.clientY,ys0:S.ys[S.tf]||0,w0:S.win[S.tf]?{...S.win[S.tf]}:{a:0,b:S.ch.data.labels.length-1}};});
@@ -1329,7 +1331,10 @@ function setHgt(v){S.hgt=+v;try{localStorage.setItem('btcH',S.hgt)}catch(e){}con
     if(g.t==='pan'){const k=bpp();let a=g.w0.a-dx*k,b=g.w0.b-dx*k;if(a<0){b-=a;a=0;}if(b>n-1){a-=b-(n-1);b=n-1;}S.win[S.tf]={a,b};const y=ch.scales.y;if(y)S.ys[S.tf]=g.ys0+dy/Math.max(1,y.bottom-y.top);preview();e.preventDefault();}},{passive:false});
   // во время жеста Chart.js не получает касания: без подсказок и перекрестья на каждом движении — плавнее
   ['touchstart','touchmove','mousemove'].forEach(ev=>cv.addEventListener(ev,e=>{if(g&&g.t!=='maybe'){if(ev!=='mousemove'&&e.cancelable)e.preventDefault();e.stopImmediatePropagation();}},{passive:false}));
-  const up=e=>{if(g&&g.t==='maybe'&&!S.act&&!S.fs&&e.type==='pointerup')chAct(true);if(g&&g.t==='line'){cv.style.touchAction=S.fs||S.act?'none':'pan-y';delete g.p._hide;ovDraw(null);simSave();try{renderSim()}catch(_){}S.ch&&S.ch.draw();}if(g&&(g.t==='pan'||g.t==='yax'))commit();if(g&&g.t==='pinch')applyWin();base=null;P.delete(e.pointerId);if(P.size<2&&g&&g.t==='pinch')g=null;if(!P.size)g=null;};window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);})();
+  const up=e=>{if(g&&g.t==='maybe'&&!S.act&&!S.fs&&e.type==='pointerup')chAct(true);if(g&&g.t==='line'){cv.style.touchAction=S.fs||S.act?'none':'pan-y';delete g.p._hide;ovDraw(null);simSave();try{renderSim()}catch(_){}S.ch&&S.ch.draw();}if(g&&(g.t==='pan'||g.t==='yax'))commit();if(g&&g.t==='pinch')applyWin();base=null;P.delete(e.pointerId);if(P.size<2&&g&&g.t==='pinch')g=null;if(!P.size)g=null;};window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+  // страховка: телефон иногда «теряет» отпускание пальца — тогда жест завис бы; по touchend без пальцев всё сбрасываем
+  const done=e=>{if(e.touches&&e.touches.length)return;if(g&&(g.t==='pan'||g.t==='yax'))commit();if(g&&g.t==='line'){delete g.p._hide;ovDraw(null);simSave();S.ch&&S.ch.draw();}if(cv.style.transform)commit();P.clear();g=null;base=null;};
+  window.addEventListener('touchend',done,{capture:true});window.addEventListener('touchcancel',done,{capture:true});})();
 
 
 // ═══ КОМПАКТНАЯ ПОДСКАЗКА: одна строка над графиком вместо большой таблички ═══
