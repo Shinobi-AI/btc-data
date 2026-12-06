@@ -89,7 +89,7 @@ def build(R, D):
                 if state == -1:
                     if c[i] >= entry * 1.15: want = 0
                     elif i >= 20 and c[i] > max(Hh[i-20:i]): want = 0
-            else: want = 1 if (sm200[i] is None or c[i] > sm200[i]) else 0   # вне окна: в BTC только выше 200-дн. средней (выход у вершин, возврат после дна)
+            else: want = 1 if (sm200[i] is None or (c[i] > sm200[i] * 1.02 if state != 1 else c[i] > sm200[i] * 0.98)) else 0   # вне окна: BTC только выше 200-дн. средней; полоса ±2% против дёрганья (41 → 32 сделки, результат тот же)
             if want != state:
                 if state != 0:   # закрываем отрезок
                     e = segp; pnl = bal * state * (c[i] / e - 1) - bal * 0.001; bal += pnl
