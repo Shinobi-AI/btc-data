@@ -312,6 +312,10 @@ details summary{color:var(--m)}
 #fsbar button{padding:7px 10px;border-radius:8px;font-size:13px}
 #fsbar .on{background:#f7a600;color:#000}
 body.fsmode{overflow:hidden;position:fixed;width:100%;overscroll-behavior:none}
+#cbox{border-radius:10px;outline:1px solid transparent;transition:outline-color .15s}
+#cbox.act{outline:2px solid #f7a600;outline-offset:-1px}
+#cact{position:absolute;right:6px;bottom:6px;z-index:5;font-size:10.5px;padding:4px 8px;border-radius:6px;background:rgba(23,24,30,.9);color:#81858c;border:1px solid #25272e;pointer-events:none}
+#cbox.act #cact{color:#f7a600;border-color:#f7a600}
 </style>
 <h1>BTC · КАРТА ЦИКЛА</h1>
 <div class="sub">линии через минимумы и пики циклов · 50W/200W MA · Mayer · Pi Cycle · дельта · сигналы разворота</div>
@@ -322,8 +326,8 @@ body.fsmode{overflow:hidden;position:fixed;width:100%;overscroll-behavior:none}
 <div class="card">
 <div class="tbar"><div class="seg" id="tf"><button data-tf="4h">4Ч</button><button data-tf="1d">1Д</button><button data-tf="1w" class="on">1Н</button><button data-tf="1M">1М</button></div><div class="seg"><button id="lin">Линейная</button><button id="log" class="on">Лог</button></div></div>
 <div class="chips"><span class="lbl">Слои</span><button id="mcb" class="on" onclick="S.macd=!S.macd;this.className=S.macd?'on':'';draw()">MACD</button><button id="ppb" class="on" onclick="S.ppo=!S.ppo;try{localStorage.setItem('ppo',S.ppo?1:0)}catch(e){};this.className=S.ppo?'on':'';draw()" title="MACD в % от цены">в %</button><button id="etb" class="on" onclick="S.etf=!S.etf;this.className=S.etf?'on':'';draw()">ETF</button><button id="dvb" class="on" onclick="S.div=!S.div;this.className=S.div?'on':'';draw()">LONG/SHORT</button><button id="anb" onclick="S.anom=!S.anom;this.className=S.anom?'on':'';draw()">Свечи 2σ</button></div>
-<div id="hbar" style="font-size:11px;color:#81858c;min-height:16px;padding:2px 4px;white-space:nowrap;overflow-x:auto">тапни по графику — здесь появятся цена, MACD и ETF этой свечи</div><div id="fsbar"><button onclick="fsToggle()">✕ выйти</button><span id="fstf"></span><button onclick="zoomReset()">⟲</button></div><div id="cbox" style="position:relative;height:560px;touch-action:pan-y"><canvas id="c"></canvas></div><div class="zrow" id="zbar" style="align-items:center;gap:6px;flex-wrap:wrap"><button onclick="zoomBy(1.5)">−</button><button onclick="zoomBy(0.66)">+</button><button onclick="zoomReset()">⟲</button><button id="fsb" onclick="fsToggle()" style="color:#f7a600">⛶ на весь экран</button><button id="tipb" onclick="tipToggle()">ⓘ строка</button><span id="zinfo" style="font-size:10px;color:#81858c">весь период</span><label style="font-size:10px;color:#81858c;display:flex;align-items:center;gap:4px">высота <input type=range min=380 max=1100 step=20 value=560 oninput="setHgt(this.value)" style="width:110px;accent-color:#f7a600"> <span id=hval>560</span></label></div>
-<div class="hint">Щипок — масштаб · палец вбок — листать (дальше можно и вверх-вниз) · полоса цен слева — двигать вверх-вниз · ⟲ — сброс · линии ⇕ — тянуть стоп/тейк · <b style=color:#f7a600>⛶ на весь экран</b> — страница не мешает листать</div>
+<div id="hbar" style="font-size:11px;color:#81858c;min-height:16px;padding:2px 4px;white-space:nowrap;overflow-x:auto">тапни по графику — здесь появятся цена, MACD и ETF этой свечи</div><div id="fsbar"><button onclick="fsToggle()">✕ выйти</button><span id="fstf"></span><button onclick="zoomReset()">⟲</button></div><div id="cbox" style="position:relative;height:560px;touch-action:pan-y"><canvas id="c"></canvas><div id="cact">👆 тап — управлять</div></div><div class="zrow" id="zbar" style="align-items:center;gap:6px;flex-wrap:wrap"><button onclick="zoomBy(1.5)">−</button><button onclick="zoomBy(0.66)">+</button><button onclick="zoomReset()">⟲</button><button id="fsb" onclick="fsToggle()" style="color:#f7a600">⛶ на весь экран</button><button id="tipb" onclick="tipToggle()">ⓘ строка</button><span id="zinfo" style="font-size:10px;color:#81858c">весь период</span><label style="font-size:10px;color:#81858c;display:flex;align-items:center;gap:4px">высота <input type=range min=380 max=1100 step=20 value=560 oninput="setHgt(this.value)" style="width:110px;accent-color:#f7a600"> <span id=hval>560</span></label></div>
+<div class="hint">Тапни график — он станет активным (оранжевая рамка): тянешь в любую сторону, страница стоит; тап вне графика — снова листается страница · щипок — масштаб · ⟲ — сброс · линии ⇕ — тянуть стоп/тейк · <b style=color:#f7a600>⛶ на весь экран</b> — страница не мешает листать</div>
 <div id="sigst" style="font-size:11px;color:#81858c;margin:4px 2px"></div>
 <div id="quick"></div>
 
@@ -1240,7 +1244,7 @@ function drwMove(e){if(!DRAG)return;const G=geo();if(!G)return;e.preventDefault(
 function drwUp(){if(!DRAG)return;const it=DRAG.it;DRAG=null;
   if(it.b&&it.type!=='hline'&&it.type!=='vline'){const G=geo();if(G&&Math.hypot(G.tToX(it.a.t)-G.tToX(it.b.t),G.pToY(it.a.p)-G.pToY(it.b.p))<6){DRW.items=DRW.items.filter(i=>i!==it);DRW.sel=null;}}
   if(DRW.mode!=='edit')setDrawMode('edit');drwSave();S.ch&&S.ch.draw();drwBar();}
-function setDrawMode(m){DRW.mode=m;const cv=document.getElementById('c');if(cv)cv.style.touchAction=m==='view'&&!S.fs?'pan-y':'none';
+function setDrawMode(m){DRW.mode=m;const cv=document.getElementById('c');if(cv)cv.style.touchAction=m==='view'&&!S.fs&&!S.act?'pan-y':'none';
   if(S.ch){S.ch.options.events=m==='view'?['mousemove','mouseout','click','touchstart','touchmove']:[];S.ch.options.plugins.tooltip.enabled=m==='view'&&!!S.tipFull;try{S.ch.update('none')}catch(e){}}
   if(m==='view'){DRW.sel=null;S.ch&&S.ch.draw();}drwBar();}
 function drwBar(){const el=document.getElementById('drawbar');if(!el)return;const m=DRW.mode,sel=DRW.items.find(i=>i.id===DRW.sel);
@@ -1277,11 +1281,16 @@ function zoomBy(f,cx){const ch=S.ch;if(!ch||!ch.data||!ch.options)return;const n
 function panBy(bars){const ch=S.ch;if(!ch||!ch.data||!ch.options)return;const n=ch.data.labels.length,w=S.win[S.tf];if(!w)return;let a=w.a+bars,b=w.b+bars;if(a<0){b-=a;a=0;}if(b>n-1){a-=b-(n-1);b=n-1;}S.win[S.tf]={a,b};applyWin();}
 function zoomReset(){delete S.win[S.tf];if(S.ys)S.ys[S.tf]=0;S.win[S.tf]={a:-1,b:1e9};applyWin();}
 // ВО ВЕСЬ ЭКРАН: страница замирает, все жесты — графику (иначе палец тянет страницу и Telegram сворачивает окно)
-S.fs=false;let _fsY=0;
+S.fs=false;let _fsY=0;S.act=false;
+// АКТИВНЫЙ ГРАФИК (как в Bybit): тап по графику — все жесты ему, страница стоит; тап вне графика — снова листается страница
+function chAct(on){S.act=!!on;const b=document.getElementById('cbox'),cv=document.getElementById('c'),l=document.getElementById('cact');if(!b||!cv)return;
+  b.classList.toggle('act',S.act);cv.style.touchAction=S.act||S.fs?'none':'pan-y';if(l)l.textContent=S.act?'● активен':'👆 тап — управлять';}
+document.addEventListener('pointerdown',e=>{if(S.act&&!S.fs){const b=document.getElementById('cbox');if(b&&!b.contains(e.target))chAct(false);}},true);
+document.addEventListener('touchmove',e=>{if(S.act&&e.cancelable){const b=document.getElementById('cbox');if(b&&b.contains(e.target))e.preventDefault();}},{passive:false});
 function fsBar(){const t=document.getElementById('fstf');if(t)t.innerHTML=['4h','1d','1w','1M'].filter(k=>S.live||S.view[k]).map(k=>`<button class="${S.tf===k?'on':''}" onclick="document.querySelector('#tf [data-tf=&quot;${k}&quot;]').click();fsBar()">${{'4h':'4Ч','1d':'1Д','1w':'1Н','1M':'1М'}[k]}</button>`).join('');}
 function fsToggle(){S.fs=!S.fs;const b=document.getElementById('cbox'),bar=document.getElementById('fsbar'),cv=document.getElementById('c');
   if(S.fs){_fsY=window.scrollY;document.body.style.top=(-_fsY)+'px';document.body.classList.add('fsmode');b.classList.add('fs');bar.style.display='flex';cv.style.touchAction='none';fsBar();}
-  else{document.body.classList.remove('fsmode');document.body.style.top='';b.classList.remove('fs');bar.style.display='none';cv.style.touchAction='pan-y';window.scrollTo(0,_fsY);}
+  else{document.body.classList.remove('fsmode');document.body.style.top='';b.classList.remove('fs');bar.style.display='none';cv.style.touchAction=S.act?'none':'pan-y';window.scrollTo(0,_fsY);}
   setTimeout(()=>{S.ch&&S.ch.resize&&S.ch.resize();},50);}
 document.addEventListener('touchmove',e=>{if(S.fs&&e.cancelable)e.preventDefault();},{passive:false});
 function setHgt(v){S.hgt=+v;try{localStorage.setItem('btcH',S.hgt)}catch(e){}const b=document.getElementById('cbox');if(b)b.style.height=S.hgt+'px';const l=document.getElementById('hval');if(l)l.textContent=S.hgt;S.ch&&S.ch.resize&&S.ch.resize();}
@@ -1312,11 +1321,11 @@ function setHgt(v){S.hgt=+v;try{localStorage.setItem('btcH',S.hgt)}catch(e){}con
     if(g.t==='pinch'&&P.size===2){const [p1,p2]=[...P.values()];const d=Math.abs(p1.x-p2.x)||1,span=(g.w0.b-g.w0.a)*g.d0/d,ns=Math.max(12,Math.min(n-1,span));let a=g.c-(g.c-g.w0.a)*ns/(g.w0.b-g.w0.a),b=a+ns;if(a<0){b-=a;a=0;}if(b>n-1){a-=b-(n-1);b=n-1;}S.win[S.tf]={a:Math.max(0,a),b};frame(applyWin);e.preventDefault();return;}
     if(g.t==='line'){const y=ch.scales.y,r=cv.getBoundingClientRect();const v=simFix(g.p,g.k,y.getValueForPixel(e.clientY-r.top));if(v){g.p[g.k]=v;const P0=curPrice(),pc=((v/P0-1)*100).toFixed(1);frame(()=>ovDraw(v,g.k==='st'?'#ef454a':'#20b26c',(g.k==='st'?'СТОП ':'ТЕЙК ')+'$'+v.toLocaleString('ru')+' ('+(pc>0?'+':'')+pc+'%)'));}e.preventDefault();return;}
     if(g.t==='yax'){S.ys[S.tf]=g.ys0+(e.clientY-g.y0)/g.h;if(!S.win[S.tf])S.win[S.tf]={a:0,b:n-1};preview();e.preventDefault();return;}
-    const dx=e.clientX-g.x0,dy=e.clientY-g.y0;if(g.t==='maybe'){if((S.fs?Math.hypot(dx,dy)>6:(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.3))&&g.w0){g.t='pan';snap();g.x0=e.clientX;g.y0=e.clientY;}else if(Math.abs(dy)>10)g=null;return;}
+    const dx=e.clientX-g.x0,dy=e.clientY-g.y0;if(g.t==='maybe'){if((S.fs||S.act?Math.hypot(dx,dy)>6:(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.3))&&g.w0){g.t='pan';snap();g.x0=e.clientX;g.y0=e.clientY;}else if(Math.abs(dy)>10)g=null;return;}
     if(g.t==='pan'){const k=bpp();let a=g.w0.a-dx*k,b=g.w0.b-dx*k;if(a<0){b-=a;a=0;}if(b>n-1){a-=b-(n-1);b=n-1;}S.win[S.tf]={a,b};const y=ch.scales.y;if(y)S.ys[S.tf]=g.ys0+dy/Math.max(1,y.bottom-y.top);preview();e.preventDefault();}},{passive:false});
   // во время жеста Chart.js не получает касания: без подсказок и перекрестья на каждом движении — плавнее
   ['touchstart','touchmove','mousemove'].forEach(ev=>cv.addEventListener(ev,e=>{if(g&&g.t!=='maybe'){if(ev!=='mousemove'&&e.cancelable)e.preventDefault();e.stopImmediatePropagation();}},{passive:false}));
-  const up=e=>{if(g&&g.t==='line'){cv.style.touchAction=S.fs?'none':'pan-y';delete g.p._hide;ovDraw(null);simSave();try{renderSim()}catch(_){}S.ch&&S.ch.draw();}if(g&&(g.t==='pan'||g.t==='yax'))commit();if(g&&g.t==='pinch')applyWin();base=null;P.delete(e.pointerId);if(P.size<2&&g&&g.t==='pinch')g=null;if(!P.size)g=null;};window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);})();
+  const up=e=>{if(g&&g.t==='maybe'&&!S.act&&!S.fs&&e.type==='pointerup')chAct(true);if(g&&g.t==='line'){cv.style.touchAction=S.fs||S.act?'none':'pan-y';delete g.p._hide;ovDraw(null);simSave();try{renderSim()}catch(_){}S.ch&&S.ch.draw();}if(g&&(g.t==='pan'||g.t==='yax'))commit();if(g&&g.t==='pinch')applyWin();base=null;P.delete(e.pointerId);if(P.size<2&&g&&g.t==='pinch')g=null;if(!P.size)g=null;};window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);})();
 
 
 // ═══ КОМПАКТНАЯ ПОДСКАЗКА: одна строка над графиком вместо большой таблички ═══
