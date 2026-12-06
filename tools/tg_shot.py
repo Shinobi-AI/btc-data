@@ -17,6 +17,22 @@ if not chat:
         print('нет chat_id: открой бота в Telegram и нажми Start, потом перезапусти'); sys.exit(0)
     chat = str(ids[-1]); os.makedirs('.tg', exist_ok=True); open(CF, 'w').write(chat)
 from playwright.async_api import async_playwright
+async def snap(pg, sels, path):
+    # снимок области элемента через страницу (screenshot элемента ждёт «стабильности» и на живом графике может висеть)
+    for sel in sels:
+        el = await pg.query_selector(sel)
+        if not el: continue
+        try:
+            await el.evaluate("e=>e.scrollIntoView({block:'start'})"); await pg.wait_for_timeout(1500)
+            b = await el.bounding_box()
+            if b and b['width'] > 50 and b['height'] > 50:
+                h = min(b['height'], 1800)
+                await pg.set_viewport_size({'width': 420, 'height': int(max(900, h + 20))}); await pg.wait_for_timeout(800)
+                b = await el.bounding_box()
+                await pg.screenshot(path=path, clip={'x': b['x'], 'y': b['y'], 'width': b['width'], 'height': min(b['height'], h)}, timeout=60000, animations='disabled'); return
+        except Exception as e:
+            print('снимок', sel, 'не вышел:', e)
+    await pg.screenshot(path=path, timeout=60000)
 async def shots():
     async with async_playwright() as p:
         b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': 420, 'height': 900}, device_scale_factor=2)
@@ -24,9 +40,9 @@ async def shots():
         info = await pg.evaluate("""(()=>{const L=DATA.day[DATA.day.length-1],d=L[0];
           const st=(P,n)=>P&&P.open?`${n}: ${P.open.dir>0?'LONG':'SHORT'}${P.open.e==null?' (вход на закрытии)':' с '+P.open.d+' по $'+P.open.e}`:`${n}: вне рынка`;
           return {d,c:Math.round(L[3]),pos:st(DATA.paper_c,'C')+' · '+st(DATA.paper_e,'E')};})()""")
-        el = await pg.query_selector('#pro') or await pg.query_selector('#cbox'); await el.scroll_into_view_if_needed(); await pg.wait_for_timeout(1500); await el.screenshot(path='shot_chart.png')
+        await snap(pg, ['#pro', '#cbox'], 'shot_chart.png')
         await pg.evaluate("setTab('sig')"); await pg.wait_for_timeout(1500)
-        el = await pg.query_selector('.sig'); await el.screenshot(path='shot_fav.png')
+        await snap(pg, ['.sig'], 'shot_fav.png')
         await b.close(); return info
 info = asyncio.run(shots())
 cap = f"BTC 1Д · {info['d']} · ${info['c']:,}\n★ Фаворит C + E: {info['pos']}\nВход только по ★, на закрытии следующего дня. shinobi-ai.github.io/btc-data"
