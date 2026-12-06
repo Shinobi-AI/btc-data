@@ -18,7 +18,7 @@ for cut in ['2024-08-15','2025-03-01','2025-10-10','2026-06-20','2026-11-01']:
   T=run(cut)
   if T is None:break
   out=[]
-  for k in ['K','A','C','D','F','T2','T3']:
+  for k in ['K','A','C','D','E','F','T2','T3']:
     if k not in T:out.append(k+':нет');continue
     a=[x for x in T[k]['trades']];b=[x for x in full[k]['trades'] if x['xd']<=cut]
     ok=all(x==y for x,y in zip(a,b)) and len(a)==len(b)
