@@ -343,8 +343,83 @@ def fred_first():
     return {'series': got, 'src': 'ALFRED (FRED, первые публикации)'}
 
 
+# ---------- 10. Плечо Binance по дням: открытый интерес, лонг/шорт топ-трейдеров, агрессия (data.binance.vision/metrics, с 12.2021) ----------
+# и фандинг с 2019 (monthly/fundingRate). Данные биржевые, задним числом не пересчитываются.
+@source('binance_lev')
+def binance_lev():
+    base = 'https://data.binance.vision/data/futures/um'
+    path = os.path.join(DATA, 'binance_metrics_daily.csv')
+    have = {}
+    if os.path.exists(path):
+        with open(path) as f:
+            r = csv.reader(f); next(r, None)
+            for x in r:
+                if x: have[x[0]] = x
+    d = dt.date(2021, 12, 1); today = dt.date.today(); got = 0
+    while d < today:
+        k = d.isoformat()
+        if k not in have or d >= today - dt.timedelta(days=3):
+            try:
+                req = urllib.request.Request(f'{base}/daily/metrics/BTCUSDT/BTCUSDT-metrics-{k}.zip', headers=UA)
+                with urllib.request.urlopen(req, timeout=30) as rr:
+                    z = zipfile.ZipFile(io.BytesIO(rr.read()))
+                L = [l.split(',') for l in z.read(z.namelist()[0]).decode().splitlines()[1:] if l]
+                if L:
+                    last = L[-1]   # срез на конец дня (последние 5 минут)
+                    # create_time,symbol,sum_open_interest,sum_open_interest_value,count_toptrader_long_short_ratio,sum_toptrader_long_short_ratio,count_long_short_ratio,sum_taker_long_short_vol_ratio
+                    tk = [float(x[7]) for x in L if len(x) > 7 and x[7]]
+                    have[k] = [k, last[2], last[3], last[4], last[5], last[6], round(sum(tk) / len(tk), 4) if tk else '']
+                    got += 1
+            except Exception:
+                pass
+        d += dt.timedelta(days=1)
+    rows = [have[k] for k in sorted(have)]
+    n, lastd = save_csv('binance_metrics_daily.csv', ['date', 'oi_btc', 'oi_usd', 'top_ls_accounts', 'top_ls_positions', 'all_ls_accounts', 'taker_buy_sell_ratio_avg'], rows)
+    # фандинг: месячные архивы, сумма за день
+    fr = {}
+    y, m = 2019, 9
+    while (y, m) <= (today.year, today.month):
+        for url in (f'{base}/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-{y}-{m:02d}.zip',):
+            try:
+                req = urllib.request.Request(url, headers=UA)
+                with urllib.request.urlopen(req, timeout=30) as rr:
+                    z = zipfile.ZipFile(io.BytesIO(rr.read()))
+                for l in z.read(z.namelist()[0]).decode().splitlines():
+                    c = l.split(',')
+                    if not c[0].isdigit(): continue
+                    dd = day(int(c[0]) / 1000); fr[dd] = fr.get(dd, 0) + float(c[2])
+            except Exception:
+                pass
+        m += 1
+        if m > 12: y, m = y + 1, 1
+    nf, lf = save_csv('binance_funding_daily.csv', ['date', 'funding_day'], [[k, round(v, 6)] for k, v in sorted(fr.items())])
+    return {'rows': n, 'last': lastd, 'new': got, 'funding_rows': nf, 'funding_last': lf, 'src': 'Binance data.binance.vision (metrics, fundingRate)'}
+
+
+# ---------- 11. Премия Coinbase: цена BTC-USD на Coinbase против BTCUSDT на Binance (спрос из США) ----------
+@source('coinbase')
+def coinbase():
+    out = {}
+    end = dt.datetime.now(dt.timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
+    start = dt.datetime(2015, 7, 20, tzinfo=dt.timezone.utc)
+    t = start
+    while t < end:
+        t2 = min(end, t + dt.timedelta(days=299))
+        url = f'https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400&start={t.isoformat()}&end={t2.isoformat()}'
+        try:
+            for c in jget(url):
+                out[day(c[0])] = c[4]
+        except Exception:
+            pass
+        t = t2; time.sleep(0.35)
+    if not out:
+        raise RuntimeError('Coinbase не ответил')
+    n, last = save_csv('coinbase_daily.csv', ['date', 'close_usd'], [[k, out[k]] for k in sorted(out)])
+    return {'rows': n, 'last': last, 'src': 'Coinbase Exchange API'}
+
+
 if __name__ == '__main__':
-    for fn in (btc_daily, btc_4h, funding, open_interest, long_short, fred, stablecoins, etf_flows, delta, coinmetrics, hashrate, fred_first):
+    for fn in (btc_daily, btc_4h, funding, open_interest, long_short, fred, stablecoins, etf_flows, delta, coinmetrics, hashrate, fred_first, binance_lev, coinbase):
         fn()
     with open(os.path.join(DATA, 'status.json'), 'w') as f:
         json.dump(STATUS, f, ensure_ascii=False, indent=1)
