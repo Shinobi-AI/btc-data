@@ -1,7 +1,14 @@
 """Индекс принудительных продаж (Kairos, 06.12.2026) — «Игра на понижение» для BTC.
 Три части, каждая — доля прошлых значений (без заглядывания вперёд, история ≥ 365 дней):
   MVRV (цена к средней цене входа сети; высоко = риск), NFCI (дешёвый кредит = риск), пособия по безработице от минимума за 26 нед. (низко = риск).
-Индекс = (среднее − 0,5) × 200 → от −100 до +100. Быстрая EMA7, медленная EMA30.
+Индекс = (среднее − 0,5) × 200 → от −100 до +100.
+ПЕРЕБОР 06.12.2026 (7 составов × 25 пар быстрая/медленная × 3 порога, устойчиво в 2016–19 и 2020–26):
+  лучший состав — КРЕДИТ + ПОСОБИЯ (N+L) без MVRV; быстрая EMA7, медленная EMA45.
+  Медленная > +40: обвал ≥30% за 90 дн. ×2,6 / ×3,0 от базы; < −40: ×0,4 / ×0,06.
+  Сигнал «риск разворачивается» (быстрая вниз через медленную при медленной > +30): 12 случаев, 8 из 12 — минус за 90 дн.,
+  2017-12, 2018-02, 2018-09, 2020-02, 2021-04, 2021-11, 2025-12, 2026-01. MVRV рисуем отдельной линией «оценка».
+Счёт S: держать BTC, но на 90 дн. после медвежьего сигнала — в кэш: 2016–19 $11,5K (просадка 45%) против просто держать $13,3K (83%);
+  2020–26 $8,5K (71%) против $6,0K (77%). Шорт вместо кэша хуже — не берём.
 Проверка 2016–19 / 2020–26: медленная > +30 → обвал ≥30% за 90 дн. 52% / 33% (база 28% / 20%); < −30 → 0% / 5%, через 180 дн. +178% / +44%.
 Как фильтр сделок тренда T2 — ХУЖЕ в обоих периодах (не используем). Как самостоятельный тайминг — хуже, чем просто держать (не используем).
 Используем: термометр риска + теневой счёт накопления S (покупка $100 по понедельникам, только если медленная < −30)."""
@@ -24,11 +31,12 @@ def build(R, D):
         return o
     nf = ser('fred_NFCI.csv', 7); ic = ser('fred_ICSA.csv', 5); mv = [MV.get(s) for s in d]
     ic26 = [None if i < 182 or ic[i] is None else ic[i] / min(v for v in ic[i-182:i+1] if v) - 1 for i in range(n)]
-    hm, hn, hl = [], [], []; idx = [None] * n
+    hm, hn, hl = [], [], []; idx = [None] * n; val = [None] * n
     def pr(v, h): return None if v is None or len(h) < 365 else bisect.bisect_right(h, v) / len(h)
     for i in range(n):
         a, b, e = pr(mv[i], hm), pr(nf[i], hn), pr(ic26[i], hl)
-        if None not in (a, b, e): idx[i] = ((a + (1 - b) + (1 - e)) / 3 - 0.5) * 200
+        if None not in (b, e): idx[i] = (((1 - b) + (1 - e)) / 2 - 0.5) * 200
+        if a is not None: val[i] = (a - 0.5) * 200
         if mv[i] is not None: bisect.insort(hm, mv[i])
         if nf[i] is not None: bisect.insort(hn, nf[i])
         if ic26[i] is not None: bisect.insort(hl, ic26[i])
@@ -38,16 +46,31 @@ def build(R, D):
             if v is None: continue
             e = v if e is None else e + al * (v - e); o[i] = e
         return o
-    fa, sl = ema(idx, 7), ema(idx, 30)
+    fa, sl = ema(idx, 7), ema(idx, 45)
     k0 = next(i for i in range(n) if sl[i] is not None)
     out = {'d0': d[k0], 'd': d[k0:], 'f': [round(v, 1) if v is not None else None for v in fa[k0:]], 's': [round(v, 1) if v is not None else None for v in sl[k0:]],
+           'v': [round(v) if v is not None else None for v in val[k0:]], 'set': 'кредит+пособия, EMA7/EMA45',
            'parts': {'mvrv': mv[-1], 'nfci': nf[-1], 'icsa26': ic26[-1]}}
-    # теневой счёт накопления S: с 07.12.2026 каждый понедельник $100, если медленная < −30
-    S = D.get('paper_s') or {'start': '2026-12-07', 'rule': 'каждый понедельник $100 в BTC, только если медленная линия индекса < −30; без продаж'}
-    inv = btc = 0; buys = []
-    for i in range(n):
-        if d[i] < S['start'] or sl[i] is None: continue
-        if dt.date.fromisoformat(d[i]).weekday() == 0 and sl[i] < -30:
-            inv += 100; btc += 100 / c[i]; buys.append([d[i], c[i]])
-    S.update({'inv': inv, 'btc': round(btc, 6), 'value': round(btc * c[-1], 2), 'buys': buys, 'checked': d[-1]}); D['paper_s'] = S
+    # события: пересечение подтверждено, если держится и на следующий день; не чаще раза в 30 дней
+    ev = []; last = -99
+    for i in range(max(1, k0), n - 1):
+        if None in (fa[i], sl[i], fa[i-1], sl[i-1], fa[i+1], sl[i+1]): continue
+        dn = fa[i-1] >= sl[i-1] and fa[i] < sl[i] and fa[i+1] < sl[i+1]
+        if dn and i - last >= 30 and (sl[i] >= 30 or sl[i] <= -30):
+            ev.append([d[i], 'bear' if sl[i] >= 30 else 'bull', round(sl[i])]); last = i
+    out['ev'] = ev
+    # теневой счёт S: держать BTC, на 90 дн. после медвежьего сигнала — в кэш (без шорта)
+    S = D.get('paper_s') or {}
+    S = {'start': S.get('start', '2026-12-07'), 'rule': 'держать BTC; после сигнала «риск разворачивается» — 90 дн. в кэше; шорта нет',
+         'bt': '2016–19: $1000 → $11,5K, просадка 45% (просто держать $13,3K, 83%) · 2020–26: $8,5K, 71% (держать $6,0K, 77%)'}
+    bears = [e[0] for e in ev if e[1] == 'bear']
+    def cash(day):
+        q = dt.date.fromisoformat(day)
+        return any(0 <= (q - dt.date.fromisoformat(b)).days < 90 for b in bears)
+    bal = 1000.0; pos = None
+    for i in range(n - 1):
+        if d[i] < S['start']: continue
+        p = 0 if cash(d[i]) else 1
+        bal *= 1 + p * (c[i+1] / c[i] - 1); pos = p
+    S.update({'bal': round(bal, 2), 'pos': 'BTC' if pos != 0 else 'кэш', 'checked': d[-1]}); D['paper_s'] = S
     return out
