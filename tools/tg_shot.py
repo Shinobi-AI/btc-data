@@ -23,7 +23,7 @@ async def snap(pg, sels, path):
         el = await pg.query_selector(sel)
         if not el: continue
         try:
-            await el.evaluate("e=>e.scrollIntoView({block:'start'})"); await pg.wait_for_timeout(1500)
+            await el.evaluate("e=>{e.scrollIntoView({block:'start'});window.scrollBy(0,-80)}"); await pg.wait_for_timeout(1500)
             b = await el.bounding_box()
             if b and b['width'] > 50 and b['height'] > 50:
                 h = min(b['height'], 1800)
@@ -40,14 +40,15 @@ async def shots():
         info = await pg.evaluate(JS_INFO)
         # дневной график PRO на весь экран — свечи, сигналы ★, MACD, ETF
         try:
-            await pg.evaluate("(()=>{if(typeof setTf==='function')setTf('1d');S.pro=true;if(typeof proUI==='function')proUI();draw();})()")
+            await pg.evaluate("(()=>{if(S.tf!=='1d'&&typeof setTf==='function')setTf('1d');})()")
         except Exception as e: print('tf:', e)
         await pg.wait_for_timeout(2500)
-        try:
-            await pg.evaluate("(()=>{const p=document.getElementById('pro');if(p&&!p.classList.contains('fs'))proFs();})()"); await pg.wait_for_timeout(2500)
-            await pg.screenshot(path='shot_chart.png', timeout=60000, animations='disabled')
-        except Exception as e:
-            print('весь экран не вышел:', e); await snap(pg, ['#pro', '#cbox'], 'shot_chart.png')
+        try: await pg.click('[data-tf="1d"]'); await pg.wait_for_timeout(3000)
+        except Exception as e: print('1Д:', e)
+        # дневной график PRO целиком (свечи, сигналы ★, дельта, MACD, ETF), последние ~110 дней
+        await pg.evaluate("(()=>{const R=S.view['1d'],t=i=>Math.floor(R[Math.max(0,Math.min(R.length-1,i))].t/1000);if(typeof PRO!=='undefined'&&PRO&&PRO.chart)PRO.chart.timeScale().setVisibleRange({from:t(R.length-110),to:t(R.length-1)+3*86400});})()"); await pg.wait_for_timeout(1500)
+        await pg.mouse.move(2, 2); await pg.wait_for_timeout(500)
+        await snap(pg, ['#pro', '#cbox'], 'shot_chart.png')
         await b.close(); return info
 JS_INFO = r"""(()=>{const L=DATA.day[DATA.day.length-1],P=DATA.day[DATA.day.length-2],d=L[0];
   const R=S.view&&S.view['1d'];let sig=[];
