@@ -279,13 +279,27 @@ if _os.path.exists(_HF):
     q=_dtm.date.fromisoformat(_d[i])
     if q.day<=7 and q.weekday()==4:return True
     q2=q+_dtm.timedelta(days=1);return q2.day<=7 and q2.weekday()==4
-  def _t2(start):
+  # T3 «Взаимодействие» (06.12.2026): тайминг T2 + режим цены. LONG только выше 200-дн. средней, SHORT только в медвежьем тренде
+  #  (цена и 50-дн. ниже 200-дн., а 200-дн. падает). Без заглядывания, вход назавтра. 2015–19 $5,4K → $6,2K, 2020–26 $5,8K → $6,6K
+  #  (просадка 22% → 13%), 2015–26 $31K → $41K; лучше T2 в 2 из 3 третей. MVRV как множитель размера — хуже (не берём).
+  #  ETF-счета режимом НЕ фильтруем: их сила — покупка откатов против режима (с фильтром A/C/D/F теряют 50–70%).
+  _s50=[None]*_n;_a5=0
+  for i in range(_n):
+    _a5+=_c[i]
+    if i>=50:_a5-=_c[i-50]
+    if i>=49:_s50[i]=_a5/50
+  def _reg(i,dr):
+    if _sma[i] is None:return True
+    if dr>0:return _c[i]>_sma[i]
+    return _s50[i] is not None and i>=20 and _sma[i-20] is not None and _c[i]<_sma[i] and _s50[i]<_sma[i] and _sma[i]<_sma[i-20]
+  def _t2(start,reg=False):
     bal=1000.;tr=[];i=0;op=None
     while i<_n-1:
       if _d[i]<start:i+=1;continue
       dr=_tr(i)
       if dr==0 or (dr>0 and _kn(i)):i+=1;continue
       if _nfp(i):i+=1;continue
+      if reg and not _reg(i,dr):i+=1;continue
       w=_w(i,dr)
       if i+DELAY>=_n:op={'d':_d[i],'dir':dr,'why':'сигнал, вход на следующем закрытии','e':None,'stop':None,'exit_by':'—','mg':round(bal*0.12*w,2),'pnl_now':0};break
       i+=DELAY   # вход на следующем закрытии
@@ -302,6 +316,11 @@ if _os.path.exists(_HF):
     return bal,tr,op
   b2,t2,o2=_t2('2015-01-01')
   RP['T2']={'trades':t2,'open':o2,'bal':round(b2,2),'from':'2015-01-01','margin':0.12,'note':'тренд, маржа по силе (база 12%)'}
+  b3,t3,o3=_t2('2015-01-01',reg=True)
+  RP['T3']={'trades':t3,'open':o3,'bal':round(b3,2),'from':'2015-01-01','margin':0.12,'note':'T2 + режим цены (200/50-дн.)'}
+  PT3=D.get('paper_t3') or {'start':'2026-12-07','bal0':1000,'rules':dict(P['rules'],margin=0.12),'note':'Тень «Взаимодействие»: сигналы T2, но LONG только выше 200-дн. средней, SHORT только в медвежьем тренде. Проверено на 12 годах без заглядывания.'}
+  bl3,tl3,ol3=_t2(PT3['start'],reg=True);PT3.update({'bal':round(bl3,2),'open':ol3,'trades':tl3,'checked':_d[-1]});D['paper_t3']=PT3
+  print('реплей T3 (взаимодействие):',round(b3),'сделок',len(t3))
   PT=D.get('paper_t2') or {'start':P['start'],'bal0':1000,'rules':dict(P['rules'],margin=0.12),'note':'Тень: тренд (пробой 20 дн. + MACD) с маржой по силе сигнала, база 12%: по большому тренду ×1,25, против ×0,5; перегретый вход ×0,6. Проверено на 12 годах Bitstamp (подбор 2015–20, проверка 2021–26).'}
   bl,tl,ol=_t2(PT['start']);PT.update({'bal':round(bl,2),'open':ol,'trades':tl,'checked':_d[-1]});D['paper_t2']=PT
   print('реплей T2 (12 лет, маржа по силе):',round(b2),'сделок',len(t2),'| живой T2:',PT['bal'],len(tl),ol)
