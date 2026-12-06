@@ -765,39 +765,47 @@ function setTab(t){TAB=t;try{localStorage.setItem('btcTab',t)}catch(e){}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 
 // ═══ РЕПЛЕЙ (04.12.2026, просьба Игоря): счёт торгует историю день за днём ═══
-const RPACC=[['C','#20b26c','★ Главный: ETF 10/30'],['E','#ff6d00','Капитуляция ↓↑'],['D','#b388ff','ETF комбинир. + перегрев'],['F','#ffd54f','Голосование'],['T3','#4dd0e1','Тренд + режим (12 лет)'],['S2','#e57373','200 дн. + шорт (архив)'],['K','#ff6b9d','Совет (архив)'],['A','#f7a600','ETF 5/20 (архив)'],['B','#5aa9ff','Повтор (архив)'],['T2','#ffb74d','Тренд (архив)'],['S','#ff8a65','200 дн. (архив)'],['T','#ff9f43','Тренд 12 лет (архив)']];
-const RP={acc:'C',i:0,play:false,sp:4,acc0:0,last:0,days:null,idx:null,eq:null,hold:null,ev:null};
-function rpBuild(){
-  if(!DATA.replay)return false;
-  const A=DATA.replay[RP.acc]||{},FROM=A.from||DATA.replay.from;
-  const R=(DATA.hist||[]).concat(DATA.dayx,DATA.day).filter(r=>r[0]>=FROM);
-  RP.days=R.map(r=>({d:r[0],h:r[1],l:r[2],c:r[3]}));RP.idx={};RP.days.forEach((x,k)=>RP.idx[x.d]=k);
-  const T=(DATA.replay[RP.acc]||{}).trades||[],N=RP.days.length;
-  // баланс по дням: закрытые сделки + плавающий результат открытой позиции
-  // РЕГУЛИРУЕМОЕ ПЛЕЧО (06.12.2026): результат каждой сделки × (плечо / базовое). База: ×5 у сделочных счетов, ×1 у S/S2.
-  // Ликвидация — если убыток (по минимуму/максимуму дня) съедает весь баланс (кросс-маржа). Проскальзывание на стопах не учтено.
-  const base=(RP.acc==='S'||RP.acc==='S2')?1:5;if(!RP.L)RP.L={};const lev=RP.L[RP.acc]||base,fx=lev/base;RP.fx=fx;RP.base=base;RP.liq=null;RP.pS=new Map();
-  const eq=new Array(N).fill(null),pos=new Array(N).fill(null),ev={};let bal=1000,ti=0,bp=1000,dead=false;
+const RPACC=[['CE','#f7a600','★ C + E пополам'],['C','#20b26c','C · ETF 10/30'],['E','#ff6d00','E · капитуляция ↓↑'],['D','#b388ff','ETF комбинир. + перегрев'],['F','#ffd54f','Голосование'],['T3','#4dd0e1','Тренд + режим (12 лет)'],['S2','#e57373','200 дн. + шорт (архив)'],['K','#ff6b9d','Совет (архив)'],['A','#f7a600','ETF 5/20 (архив)'],['B','#5aa9ff','Повтор (архив)'],['T2','#ffb74d','Тренд (архив)'],['S','#ff8a65','200 дн. (архив)'],['T','#ff9f43','Тренд 12 лет (архив)']];
+const RP={acc:'CE',i:0,play:false,sp:4,acc0:0,last:0,days:null,idx:null,eq:null,hold:null,ev:null};
+function rpEq(acc,fx,start){const A=DATA.replay[acc]||{},T=A.trades||[],N=RP.days.length,base=(acc==='S'||acc==='S2')?1:5;
+  const eq=new Array(N).fill(null),pos=new Array(N).fill(null),pS=new Map();let bal=start,ti=0,bp=1000,dead=false,liq=null;
   for(let k=0;k<N;k++){
     const t=T[ti];
     if(dead){eq[k]=0;continue;}
+    if(t&&RP.idx[t.d]==null){ti++;k--;continue;}
     if(t&&RP.idx[t.d]<=k&&k<RP.idx[t.xd]){const st=Math.abs(t.stp/t.e-1)||0.05,nom=(base===1?bal:bal*(t.mg||A.margin||0.3)*5*0.05/st)*fx,D=RP.days[k];
       const worst=bal+nom*t.dir*((t.dir>0?D.l:D.h)/t.e-1);
-      if(k>RP.idx[t.d]&&worst<=0){dead=true;RP.liq={d:D.d,t};eq[k]=0;bal=0;continue;}
+      if(k>RP.idx[t.d]&&worst<=0){dead=true;liq={d:D.d,t};eq[k]=0;bal=0;continue;}
       eq[k]=bal+nom*t.dir*(D.c/t.e-1);pos[k]=t;}
-    else if(t&&k===RP.idx[t.xd]){const r=(t.bal-bp)/bp,nb=bal*(1+fx*r);RP.pS.set(t,nb-bal);bp=t.bal;bal=Math.max(0,nb);if(bal<=0){dead=true;RP.liq={d:t.xd,t};}eq[k]=bal;ti++;}
+    else if(t&&k===RP.idx[t.xd]){const r=(t.bal-bp)/bp,nb=bal*(1+fx*r);pS.set(t,nb-bal);bp=t.bal;bal=Math.max(0,nb);if(bal<=0){dead=true;liq={d:t.xd,t};}eq[k]=bal;ti++;}
     else eq[k]=bal;
   }
+  return {eq,pos,pS,liq,T};}
+function rpBuild(){
+  if(!DATA.replay)return false;
+  const A=DATA.replay[RP.acc==='CE'?'C':RP.acc]||{},FROM=A.from||DATA.replay.from;
+  const R=(DATA.hist||[]).concat(DATA.dayx,DATA.day).filter(r=>r[0]>=FROM);
+  RP.days=R.map(r=>({d:r[0],h:r[1],l:r[2],c:r[3]}));RP.idx={};RP.days.forEach((x,k)=>RP.idx[x.d]=k);
+  const N=RP.days.length;
+  // РЕГУЛИРУЕМОЕ ПЛЕЧО (06.12.2026): результат каждой сделки × (плечо / базовое). База: ×5 у сделочных счетов, ×1 у S/S2.
+  // Ликвидация — если убыток (по минимуму/максимуму дня) съедает весь баланс (кросс-маржа). Проскальзывание на стопах не учтено.
+  // C+E (06.12.2026, фаворит): деньги пополам — $500 ведёт C, $500 ведёт E, каждый по своим правилам; общий баланс = сумма.
+  const base=(RP.acc==='S'||RP.acc==='S2')?1:5;if(!RP.L)RP.L={};const lev=RP.L[RP.acc]||base,fx=lev/base;RP.fx=fx;RP.base=base;RP.liq=null;RP.pS=new Map();
+  let T,eq,pos,pos2=null;
+  if(RP.acc==='CE'){const a=rpEq('C',fx,500),b=rpEq('E',fx,500);eq=a.eq.map((v,k)=>v+b.eq[k]);pos=a.pos;pos2=b.pos;a.pS.forEach((v,t)=>RP.pS.set(t,v));b.pS.forEach((v,t)=>RP.pS.set(t,v));RP.liq=a.liq||b.liq;
+    T=a.T.map(t=>Object.assign(t,{src:'C'})).concat(b.T.map(t=>Object.assign(t,{src:'E'}))).sort((x,y)=>x.d<y.d?-1:1);}
+  else{const a=rpEq(RP.acc,fx,1000);eq=a.eq;pos=a.pos;RP.liq=a.liq;a.pS.forEach((v,t)=>RP.pS.set(t,v));T=a.T;}
+  const ev={};RP.pos2=pos2;
   {const lv=document.getElementById('rpLev'),lt=document.getElementById('rpLevV'),ln=document.getElementById('rpLevN');
    if(lv){lv.max=base===1?5:20;lv.value=lev;lt.textContent='×'+lev;
      const stopLoss=((A.margin||0.3)*lev*0.05*100);
      ln.innerHTML=(lev===base?'базовое плечо счёта':'база ×'+base+' → результат сделок ×'+fx.toFixed(1))+(base===5?` · один стоп ≈ −${stopLoss.toFixed(0)}% баланса`:'')+(RP.liq?` · <b style=color:#ef454a>ЛИКВИДАЦИЯ ${fdate(RP.liq.d)}</b>`:'')+' · проскальзывание не учтено — в жизни хуже';}}
   T.forEach(t=>{(ev[t.d]=ev[t.d]||[]).push({k:'in',t});(ev[t.xd]=ev[t.xd]||[]).push({k:'out',t});});
-  RP.eq=eq;RP.pos=pos;RP.ev=ev;RP.T=T;{const el=document.getElementById('rpSub');if(el)el.textContent='бэктест с '+fdate(RP.days[0].d)+(RP.acc==='E'?' · капитуляция в обе стороны: SHORT — медленная ETF (EMA20) в нижних 10% (сдались покупатели); LONG — фандинг 7 дн. < 0 (сдались продавцы) · вход назавтра, стоп 5%, 14 дн.':RP.acc==='T3'?' · T2 + режим цены: LONG только выше 200-дн., SHORT только в медвежьем тренде · вход назавтра':RP.acc==='S2'?' · ×1: как S, плюс шорт в медвежьем тренде (цена и 50-дн. ниже падающей 200-дн., пробой 20-дн. минимума; выход выше 20-дн. максимума или стоп 10%) · исполнение назавтра, фандинг шорта':RP.acc==='S'?' · ×1: BTC только выше 200-дн. средней (±2%), иначе кэш · сигнал по закрытию, сделка на следующем закрытии · без стресса (на данных реального времени он вредил)':' · правила от 05.12 · маржа '+Math.round((A.margin||0.3)*100)+'%');}
+  RP.eq=eq;RP.pos=pos;RP.ev=ev;RP.T=T;{const el=document.getElementById('rpSub');if(el)el.textContent='бэктест с '+fdate(RP.days[0].d)+(RP.acc==='CE'?' · ★ ФАВОРИТ: деньги пополам — $500 торгует C (ETF 10/30 + выдох), $500 торгует E (капитуляция в обе стороны); счета не мешают друг другу, связь дневных изменений 0,0':RP.acc==='E'?' · капитуляция в обе стороны: SHORT — медленная ETF (EMA20) в нижних 10% (сдались покупатели); LONG — фандинг 7 дн. < 0 (сдались продавцы) · вход назавтра, стоп 5%, 14 дн.':RP.acc==='T3'?' · T2 + режим цены: LONG только выше 200-дн., SHORT только в медвежьем тренде · вход назавтра':RP.acc==='S2'?' · ×1: как S, плюс шорт в медвежьем тренде (цена и 50-дн. ниже падающей 200-дн., пробой 20-дн. минимума; выход выше 20-дн. максимума или стоп 10%) · исполнение назавтра, фандинг шорта':RP.acc==='S'?' · ×1: BTC только выше 200-дн. средней (±2%), иначе кэш · сигнал по закрытию, сделка на следующем закрытии · без стресса (на данных реального времени он вредил)':' · правила от 05.12 · маржа '+Math.round((A.margin||0.3)*100)+'%');}
   const c0=RP.days[0].c;RP.hold=RP.days.map(x=>1000*x.c/c0);
   const sc=document.getElementById('rpScrub');sc.max=N-1;document.getElementById('rpD0').textContent=fdate(RP.days[0].d).slice(3);document.getElementById('rpD1').textContent=fdate(RP.days[N-1].d).slice(3);return true;}
 function rpAccRow(){const el=document.getElementById('rpAcc');const ARC=['K','A','B','T','T2','S','S2'],LIST=RPACC.filter(x=>RP.arch||!ARC.includes(x[0]));
-  el.innerHTML=LIST.map(([k,c,nm])=>{const b=((DATA.replay||{})[k]||{}).bal;return `<button data-a="${k}" class="${RP.acc===k?'on':''}" style="border-color:${c};color:${c}"><b>${k}</b><small>${nm}</small><br><small style="color:#81858c">итог $${b?Math.round(b).toLocaleString('en-US'):'—'}</small></button>`;}).join('')+`<button data-x=1 style="border-color:#3a3e48;color:#81858c"><b>${RP.arch?'▲':'▼'}</b><small>${RP.arch?'скрыть архив':'архив: '+ARC.join(', ')}</small></button>`;
+  el.innerHTML=LIST.map(([k,c,nm])=>{const b=k==='CE'?(((DATA.replay.C||{}).bal||0)+((DATA.replay.E||{}).bal||0))/2:((DATA.replay||{})[k]||{}).bal;return `<button data-a="${k}" class="${RP.acc===k?'on':''}" style="border-color:${c};color:${c}"><b>${k}</b><small>${nm}</small><br><small style="color:#81858c">итог $${b?Math.round(b).toLocaleString('en-US'):'—'}</small></button>`;}).join('')+`<button data-x=1 style="border-color:#3a3e48;color:#81858c"><b>${RP.arch?'▲':'▼'}</b><small>${RP.arch?'скрыть архив':'архив: '+ARC.join(', ')}</small></button>`;
   el.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.x){RP.arch=!RP.arch;rpAccRow();return;}RP.acc=b.dataset.a;rpAccRow();rpBuild();RP.i=0;rpDraw();});}
 function rpHud(){const k=RP.i,x=RP.days[k],e=RP.eq[k],p=RP.pos[k];
   const done=RP.T.filter(t=>RP.idx[t.xd]<=k),w=done.filter(t=>t.pnl>0).length;
@@ -806,13 +814,13 @@ function rpHud(){const k=RP.i,x=RP.days[k],e=RP.eq[k],p=RP.pos[k];
   const cell=(a,b,cc)=>`<div><small>${a}</small><b style="color:${cc||'#eaecef'}">${b}</b></div>`,hc=RP.hold[k];
   document.getElementById('rpHud').innerHTML=cell(fdate(x.d),f(x.c))+cell('Баланс '+RP.acc,`${f(e)} <small style="display:inline;color:${col}">${e>=11000?'×'+(e/1000).toFixed(0):(e>=1000?'+':'')+((e/1000-1)*100).toFixed(0)+'%'}</small>`,col)
     +cell('Держать BTC',f(hc),hc>=1000?'#20b26c':'#ef454a')
-    +cell('Позиция',p?`<span style=color:${p.dir>0?'#20b26c':'#ef454a'}>${p.dir>0?'LONG':'SHORT'}</span> $${Math.round(p.e/100)/10}K`:'нет')
+    +cell('Позиция',(()=>{const q=RP.pos2?RP.pos2[k]:null,one=(x,tag)=>`${tag}<span style=color:${x.dir>0?'#20b26c':'#ef454a'}>${x.dir>0?'LONG':'SHORT'}</span> $${Math.round(x.e/100)/10}K`;if(RP.pos2)return [p?one(p,'C '):'',q?one(q,'E '):''].filter(Boolean).join('<br>')||'нет';return p?one(p,''):'нет';})())
     +cell('Сделок / побед',`${done.length} / ${w}`)+cell('Просадка макс.',(dd*100).toFixed(0)+'%',dd>0.2?'#ff9f43':null);
   document.getElementById('rpScrub').value=k;}
 function rpLog(){const k=RP.i,items=[];for(let j=Math.max(0,k-40);j<=k;j++){(RP.ev[RP.days[j].d]||[]).forEach(v=>items.push([j,v]));}
   const L=items.slice(-3).reverse().map(([j,v])=>{const t=v.t;return v.k==='in'
-    ?`${fdate(RP.days[j].d)} · вход <b style=color:${t.dir>0?'#20b26c':'#ef454a'}>${t.dir>0?'LONG':'SHORT'}</b> по $${t.e.toLocaleString('en-US')} (${t.why}), стоп $${t.stp.toLocaleString('en-US')}`
-    :`${fdate(RP.days[j].d)} · выход ${t.how} по $${t.x.toLocaleString('en-US')} → <b style=color:${t.pnl>=0?'#20b26c':'#ef454a'}>${(()=>{const v=RP.pS&&RP.pS.has(t)?RP.pS.get(t):t.pnl;return (v>=0?'+':'−')+'$'+Math.abs(Math.round(v)).toLocaleString('en-US')})()}</b>`;});
+    ?`${fdate(RP.days[j].d)} · ${t.src&&RP.acc==='CE'?'<b>'+t.src+'</b> ':''}вход <b style=color:${t.dir>0?'#20b26c':'#ef454a'}>${t.dir>0?'LONG':'SHORT'}</b> по $${t.e.toLocaleString('en-US')} (${t.why}), стоп $${t.stp.toLocaleString('en-US')}`
+    :`${fdate(RP.days[j].d)} · ${t.src&&RP.acc==='CE'?'<b>'+t.src+'</b> ':''}выход ${t.how} по $${t.x.toLocaleString('en-US')} → <b style=color:${t.pnl>=0?'#20b26c':'#ef454a'}>${(()=>{const v=RP.pS&&RP.pS.has(t)?RP.pS.get(t):t.pnl;return (v>=0?'+':'−')+'$'+Math.abs(Math.round(v)).toLocaleString('en-US')})()}</b>`;});
   document.getElementById('rpLog').innerHTML=L.join('<br>')||`Выбери счёт и нажми ▶ Пуск — он начнёт торговать с ${fdate(RP.days[0].d)}.`;}
 function rpDraw(){const cv=document.getElementById('rpCv');if(!cv||!RP.days)return;
   const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
@@ -1109,15 +1117,16 @@ function capDays(){const E=(DATA.etf||[]).slice().sort((a,b)=>a[0]<b[0]?-1:1),v=
   return out;}
 function councilBlock(){const C=DATA.council,K=DATA.paper_c;if(!C||!K)return'';
   const fd=x=>x.slice(8,10)+'.'+x.slice(5,7),v=x=>x>0?'<b style=color:#20b26c>+1</b>':x<0?'<b style=color:#ef454a>−1</b>':'<b style=color:#81858c>0</b>';
-  const dec=K.open?(K.open.e==null?[(K.open.dir>0?'LONG':'SHORT')+' — вход на закрытии',K.open.dir>0?'#20b26c':'#ef454a']:[K.open.dir>0?'В LONG':'В SHORT',K.open.dir>0?'#20b26c':'#ef454a']):['ВНЕ РЫНКА · ждём сигнала C','#81858c'];
+  const EE=DATA.paper_e||{},st1=(P,nm)=>P&&P.open?`${nm}: <span style=color:${P.open.dir>0?'#20b26c':'#ef454a'}>${P.open.dir>0?'LONG':'SHORT'}${P.open.e==null?' — вход на закрытии':''}</span>`:`${nm}: вне рынка`;
+  const dec=[st1(K,'C')+' · '+st1(EE,'E'),(K.open||EE.open)?'#eaecef':'#81858c'];
   const M=C.macro||{},nm={A:'A · ETF 5/20',C:'C · ETF 10/30',D:'D · ETF комбинированный',E:'E · капитуляция',T:'Тренд (пробой 20 дн.)','Выдох':'Покупатели выдохлись'};
   const F=(DATA.flows||[]).slice().sort((a,b)=>a.d<b.d?-1:1),fl=F[F.length-1];
-  const DD=DATA.paper_d,why=`Решение = главный счёт C (ETF 10/30, стоп ATR, проверен честно 2024–26: лучший доход к просадке). D сейчас: ${DD&&DD.open?(DD.open.dir>0?'LONG':'SHORT')+' с '+fd(DD.open.d):'вне рынка'}. Ниже — слои информации, они не голосуют.`;
+  const why=`Истинные сигналы — только со звездой ★ на графике 1Д. Половина денег — C: LONG по пересечению ETF 10/30 вверх, SHORT по выдоху (цена выше максимума, MACD ниже). Половина — E: SHORT, когда фонды сливают (медленная ETF в нижних 10%), LONG, когда толпа ушла в шорты (фандинг 7 дн. < 0). Вход на закрытии следующего дня, стоп по правилам счёта, выход через 14 дн. (шорт C — 10 дн.). Ниже — слои информации, они не голосуют.`;
   const pos=K&&K.open?(K.open.e==null?`<b style=color:${K.open.dir>0?'#20b26c':'#ef454a'}>${K.open.dir>0?'LONG':'SHORT'}</b>: сигнал ${fd(K.open.d)}, вход на следующем закрытии`:`<b style=color:${K.open.dir>0?'#20b26c':'#ef454a'}>${K.open.dir>0?'LONG':'SHORT'}</b> с ${fd(K.open.d)} по $${K.open.e.toLocaleString('en-US')}, стоп $${(K.open.stop||0).toLocaleString('en-US')}`):'нет';
   const rp=(DATA.replay||{}).K;
   return `<div class=sig style="border:1px solid #f7a600;padding:12px;border-radius:10px">
-  <b style="color:#f7a600;letter-spacing:2px">★ ГЛАВНЫЙ СЧЁТ C · решение на ${fd(K.checked||C.d)}</b>
-  <div style="font-size:26px;font-weight:700;color:${dec[1]};margin:6px 0 2px">${dec[0]}</div>
+  <b style="color:#f7a600;letter-spacing:2px">★ ФАВОРИТ: C + E ПОПОЛАМ · решение на ${fd(K.checked||C.d)}</b>
+  <div style="font-size:20px;font-weight:700;color:${dec[1]};margin:6px 0 2px">${dec[0]}</div>
   <small style=color:#81858c>${why}</small>
   <div style="margin-top:10px"><b>1 · Деньги в крипту</b><br>
   ETF 10/30: ${C.long.includes('C')||C.long.includes('D')?'<b style=color:#20b26c>приток набирает силу</b>':'нет сигнала притока'}${fl&&fl.etf_m!=null?` · последний день ${fl.etf_m>=0?'+':''}${fl.etf_m} млн $ (${fd(fl.d)})`:''}<br>
@@ -1147,8 +1156,8 @@ function councilBlock(){const C=DATA.council,K=DATA.paper_c;if(!C||!K)return'';
   <div style="margin-top:8px"><b>4 · Риски и новости</b> <small style=color:#81858c>(проверяет Kairos по источникам, может наложить вето)</small><br>${DATA.risk_note||'—'}</div>
   ${DATA.scen?`<div style="margin-top:8px"><b>Сценарии у уровня</b><br>${DATA.scen}</div>`:''}
   ${DATA.robot?`<div style="margin-top:8px"><small style=color:#81858c>Данные: робот-сборщик (Bitstamp, Farside, FRED, OKX, DefiLlama) · синхронизация ${DATA.robot.synced}</small></div>`:''}
-  <div style="margin-top:10px;padding-top:8px;border-top:1px solid #2a2d35"><b>Главный счёт C</b> · старт ${fd(K.start)} · $${K.bal.toLocaleString('en-US')} · сделок ${K.trades.length} · позиция ${pos}<br>
-  <small style=color:#81858c>Честный бэктест с 11.01.2024 (вход на следующем закрытии, ETF с лагом): $1000 → <b style=color:#f7a600>$${(((DATA.replay||{}).C||{}).bal?Math.round(DATA.replay.C.bal).toLocaleString('en-US'):'—')}</b> при BTC −7% за тот же период; просадка с учётом открытых позиций 20%, в обеих половинах периода в плюсе (2024–25.06 +133%, 2025.07–26 +43%). Сделок мало (35) и это один цикл — живая проверка с 01.12.2026. Совет (K), A, B, T, T2, S, S2 — в архиве: считаются, но решения не дают.</small></div></div>`;}
+  <div style="margin-top:10px;padding-top:8px;border-top:1px solid #2a2d35"><b>Фаворит C + E</b> · живые счета с ${fd(K.start)}: C $${K.bal.toLocaleString('en-US')} (сделок ${K.trades.length}) · E $${(EE.bal||1000).toLocaleString('en-US')} (сделок ${(EE.trades||[]).length})<br>
+  <small style=color:#81858c>Честный бэктест с 11.01.2024 (вход на следующем закрытии, ETF с лагом), $500 + $500: → <b style=color:#f7a600>$${Math.round((((DATA.replay||{}).C||{}).bal+(((DATA.replay||{}).E||{}).bal))/2).toLocaleString('en-US')}</b> при BTC −7%; просадка с учётом открытых позиций 14% (C один — 17%, E один — 19%). C и E не связаны (связь дневных изменений 0,0): C зарабатывает на лонгах за фондами, E — на капитуляциях. Совпадений по времени 8 из 52 сделок: 4 в одну сторону (риск удваивается — один стоп обоих ≈ −8% общего баланса), 4 в разные (частично гасят друг друга). ⚠ Обе стороны E подобраны 06.12 на этой же истории — его живые сделки решают, оставить ли ему половину.</small></div></div>`;}
 function accountsBlock(){const A=DATA.paper;if(!A)return'';const R=A.rules,fd=x=>x.slice(8,10)+'.'+x.slice(5,7);
   const L=[['A','#f7a600','Избиратель A: ETF 5/20','LONG: пересечение ETF 5/20 вверх · SHORT: покупатели выдохлись',DATA.paper],
     ['B','#5aa9ff','Тень: повторный вход','как A + 1 повторный LONG после стопа в день притока ETF',DATA.paper_b],
@@ -1207,7 +1216,7 @@ const ETFOPT={'4h':[[3,20],[5,20],[7,20],[10,20],[10,30]],'1d':[[3,20],[5,20],[7
 const ETFTAG={'5/20':'A','10/30':'C'};
 // D (04.12.2026): быстрая реакция 5/20, но вход только с разрешения глобального намерения — когда 10/30 уже выше
 const etfIsD=tf=>ETFSEL[tf]==='D';
-let ETFSEL={};try{ETFSEL=JSON.parse(localStorage.getItem('etfsel')||'{}')||{};if(!localStorage.getItem('etfD1')){ETFSEL['1d']='D';ETFSEL['4h']='D';localStorage.setItem('etfD1','1');localStorage.setItem('etfsel',JSON.stringify(ETFSEL));}}catch(e){ETFSEL={};}['1d','4h'].forEach(k=>{if(ETFSEL[k]==null)ETFSEL[k]='D';});
+let ETFSEL={};try{ETFSEL=JSON.parse(localStorage.getItem('etfsel')||'{}')||{};if(!localStorage.getItem('etfD1')){ETFSEL['1d']='D';ETFSEL['4h']='D';localStorage.setItem('etfD1','1');localStorage.setItem('etfsel',JSON.stringify(ETFSEL));}if(!localStorage.getItem('etfC1')){ETFSEL['1d']=[10,30];localStorage.setItem('etfC1','1');localStorage.setItem('etfsel',JSON.stringify(ETFSEL));}}catch(e){ETFSEL={};}if(ETFSEL['1d']==null)ETFSEL['1d']=[10,30];if(ETFSEL['4h']==null)ETFSEL['4h']='D';
 function etfPair(tf){const v=ETFSEL[tf];if(v==='D')return[5,20];return v||ETFP[tf]||[5,20];}
 function setFloor(m){S.floorMode=m;try{localStorage.setItem('floorMode',m)}catch(e){}
   if(S.live&&S.daily)S.M=model(S.daily,true,groupBy(S.daily,t=>{const d=new Date(t);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1);}));else offlineViews();
@@ -1220,12 +1229,12 @@ function etfRow(){const a=document.getElementById('flL'),b=document.getElementBy
 // • все пересечения вверх, без отбрасывания «ложных» — ложность видна только через 1–3 дня, в моменте её не знать (раньше история показывала только выживших);
 // • стрелка в день, когда поток опубликован; вход — на следующем закрытии; % = доля роста через 7 дней от входа, считается здесь же по этим же стрелкам;
 // • нож v2 (цена −10% от 30-дн. максимума и MACD < 0) — для всех; перегрев (цена > 50-дн. средней на 8%+) — для комбинированного D, как у счёта D.
-function etfLongSet(rows,ETFX,tf,hz){hz=hz||7;const N=rows.length,m=macdOf(rows.map(r=>r.c)).m,isD=etfIsD(tf);
+function etfLongSet(rows,ETFX,tf,hz){hz=hz||7;const N=rows.length,m=macdOf(rows.map(r=>r.c)).m,isD=etfIsD(tf),isC=!isD&&etfPair(tf).join('/')==='10/30';
   const kn=i=>{let mx=0;for(let j=Math.max(0,i-30);j<=i;j++)mx=Math.max(mx,rows[j].h);return rows[i].c/mx-1<-0.10&&m[i]!=null&&m[i]<0};
   const hot=i=>{if(i<49)return false;let s=0;for(let j=i-49;j<=i;j++)s+=rows[j].c;return rows[i].c/(s/50)-1>0.08};
   const L=[];let w=0,n=0,bw=0,bn=0;(ETFX||[]).filter(e=>e.dir>0).forEach(e=>{const k=Math.min(N-1,e.i+1);if(L.length&&L[L.length-1].k===k)return;
-    const bl=kn(k)?'нож':(isD&&hot(k))?'перегрев':null;L.push({k,bl});if(k+1+hz<N){const up=rows[k+1+hz].c>rows[k+1].c;if(bl){bn++;if(up)bw++;}else{n++;if(up)w++;}}});
-  return {L,w,n,bw,bn,pct:n?Math.round(100*w/n):null,name:isD?'ETF D':'ETF '+etfPair(tf).join('/')};}
+    const bl=(!isC&&kn(k))?'нож':(isD&&hot(k))?'перегрев':null;L.push({k,bl});if(k+1+hz<N){const up=rows[k+1+hz].c>rows[k+1].c;if(bl){bn++;if(up)bw++;}else{n++;if(up)w++;}}});
+  return {L,w,n,bw,bn,pct:n?Math.round(100*w/n):null,name:isD?'ETF D':isC?'C★':'ETF '+etfPair(tf).join('/')};}
 // живые цифры для текстов: D, 5/20, 10/30 по 1Д-истории страницы
 function etfLive(hz){const R=S.view&&S.view['1d'];if(!R||R.length<60)return null;const T=R.map(r=>r.t),N=R.length,old=ETFSEL['1d'],o=[];
   try{for(const sel of ['D',[5,20],[10,30]]){ETFSEL['1d']=sel;const ef=etfSeries(T,N,'1d');let X=etfCross(ef,N,3);if(ef&&ef.g)X=X.filter(e=>e.dir<0||ef.g[e.i]);o.push(etfLongSet(R,X,'1d',hz));}}finally{ETFSEL['1d']=old;}return o;}
@@ -1482,7 +1491,7 @@ function draw(){{const _pb=document.getElementById('ppb');if(_pb)_pb.className=S
   const idxOf=ms=>{if(ms<T[0]||ms>T[N-1]+ (tf==='1M'?31:tf==='1w'?7:1)*864e5)return -1;let k=0;while(k+1<N&&T[k+1]<=ms)k++;return k;};
   const evs=EV.map((e,i)=>({n:i+1,k:idxOf(Date.UTC(+e[0].slice(0,4),+e[0].slice(5)-1,15))})).filter(e=>e.k>=0);
   const pis=M.piCross.map(r=>idxOf(r.t)).filter(k=>k>=0);
-  const AN=S.anom?anomalies(rows):[];let ETFX=[];const SG=S.sig?macdSig(rows,tf):{list:[],st:null};const DV=(S.div&&N>45&&tf==='1d')?divFind(rows,macdOf(rows.map(r=>r.c)).m,3).filter(d=>d.dir<0):[];const DVm=DV.length?macdOf(rows.map(r=>r.c)).m:null;{const el=document.getElementById('sigst');if(el){el.innerHTML=S.div?(tf==='1d'?`<b style=color:#20b26c>LONG</b> — пересечение ETF вверх (метка — в день, когда поток опубликован). % на стрелке считается прямо по стрелкам графика: вход на закрытии следующего дня, рост через 7 дн. Сейчас: ${etfLiveTxt(7)}; база 51%. Серые «× нож» / «× перегрев» (D: цена выше 50-дн. средней на 8%+) — лонги, которые фильтр не берёт: ${etfLiveTxt(7,true)}. <b style=color:#ef454a>SHORT</b> — «покупатели выдохлись» (цена выше, MACD ниже): за 12 лет при входе на следующем закрытии цена ниже через 7 дн. лишь в 57% (21/37), в среднем +0,2% — сам по себе не работает, используется только как голос Совета (Совет проверен честно). Выдох бывает в обе стороны: на MACD «выдох↓» (покупатели выдохлись → SHORT на свечах) и «выдох↑» (продавцы выдохлись → LONG на свечах; через 14 дн. верно 4/6 и 11/13 — мало случаев, наблюдаем). Только 1д, только закрытые свечи. Выкинуто как неработающее: MACD-пересечения (46–60%), шорт по ETF (39% — наоборот), выдох на рост (4 случая).`:'Таблички LONG/SHORT проверены только на 1д — переключи на 1Д.'):'';}if(0&&el){const t=SG.st;el.innerHTML=t?`▲▼ Сигналы MACD ${tf}: покупка — пересечение вверх НИЖЕ нуля, продажа — вниз ВЫШЕ нуля; только закрытые свечи.${t.all.n<20?' <b style=color:#ff9f43>Мало данных (n&lt;20) — статистика ненадёжна.</b>':''} Отработали за ${SG.H} свеч.: все ${t.all.p??'—'}% (n=${t.all.n}) · <b style=color:#20b26c>$ подтверждены ETF+неделя ${t.conf.p??'—'}% (n=${t.conf.n})</b> · <span style=color:#81858c>серые: ETF против ${t.etfAg.p??'—'}% (n=${t.etfAg.n}), неделя против ${t.wkAg.p??'—'}% (n=${t.wkAg.n})</span>. Бледные — нет данных ETF (до 05.2026).`:'';}}
+  const AN=S.anom?anomalies(rows):[];let ETFX=[];const SG=S.sig?macdSig(rows,tf):{list:[],st:null};const DV=(S.div&&N>45&&tf==='1d')?divFind(rows,macdOf(rows.map(r=>r.c)).m,3).filter(d=>d.dir<0):[];const DVm=DV.length?macdOf(rows.map(r=>r.c)).m:null;{const el=document.getElementById('sigst');if(el){el.innerHTML=S.div?(tf==='1d'?`<b style=color:#f7a600>★ Истинные сигналы фаворита (C + E пополам):</b> <b>C★ LONG</b> — пересечение ETF 10/30 вверх · <b>C★ SHORT</b> — выдох покупателей · <b style=color:#ff6d00>E★ SHORT</b> — фонды сливают (медленная ETF в нижних 10%) · <b style=color:#00bfa5>E★ LONG</b> — толпа ушла в шорты (фандинг 7 дн. &lt; 0). Вход на закрытии следующего дня. Всё без звезды — наблюдение, не вход.<br><b style=color:#20b26c>LONG</b> — пересечение ETF вверх (метка — в день, когда поток опубликован). % на стрелке считается прямо по стрелкам графика: вход на закрытии следующего дня, рост через 7 дн. Сейчас: ${etfLiveTxt(7)}; база 51%. Серые «× нож» / «× перегрев» (D: цена выше 50-дн. средней на 8%+) — лонги, которые фильтр не берёт: ${etfLiveTxt(7,true)}. <b style=color:#ef454a>SHORT</b> — «покупатели выдохлись» (цена выше, MACD ниже): за 12 лет при входе на следующем закрытии цена ниже через 7 дн. лишь в 57% (21/37), в среднем +0,2% — сам по себе не работает, используется только как голос Совета (Совет проверен честно). Выдох бывает в обе стороны: на MACD «выдох↓» (покупатели выдохлись → SHORT на свечах) и «выдох↑» (продавцы выдохлись → LONG на свечах; через 14 дн. верно 4/6 и 11/13 — мало случаев, наблюдаем). Только 1д, только закрытые свечи. Выкинуто как неработающее: MACD-пересечения (46–60%), шорт по ETF (39% — наоборот), выдох на рост (4 случая).`:'Таблички LONG/SHORT проверены только на 1д — переключи на 1Д.'):'';}if(0&&el){const t=SG.st;el.innerHTML=t?`▲▼ Сигналы MACD ${tf}: покупка — пересечение вверх НИЖЕ нуля, продажа — вниз ВЫШЕ нуля; только закрытые свечи.${t.all.n<20?' <b style=color:#ff9f43>Мало данных (n&lt;20) — статистика ненадёжна.</b>':''} Отработали за ${SG.H} свеч.: все ${t.all.p??'—'}% (n=${t.all.n}) · <b style=color:#20b26c>$ подтверждены ETF+неделя ${t.conf.p??'—'}% (n=${t.conf.n})</b> · <span style=color:#81858c>серые: ETF против ${t.etfAg.p??'—'}% (n=${t.etfAg.n}), неделя против ${t.wkAg.p??'—'}% (n=${t.wkAg.n})</span>. Бледные — нет данных ETF (до 05.2026).`:'';}}
   const marks={id:'mk',beforeDatasetsDraw(c){if(!rows[0].h)return;const {ctx,scales:{x,y}}=c;ctx.save();if(c.chartArea){ctx.beginPath();ctx.rect(c.chartArea.left,y.top,c.chartArea.right-c.chartArea.left,y.bottom-y.top);ctx.clip();}ctx.strokeStyle='rgba(138,154,176,.35)';ctx.lineWidth=1;for(let i=0;i<N;i++){const px=x.getPixelForValue(i);ctx.beginPath();ctx.moveTo(px,y.getPixelForValue(rows[i].h));ctx.lineTo(px,y.getPixelForValue(rows[i].l));ctx.stroke();}ctx.restore();},afterDatasetsDraw(c){const {ctx,scales:{x,y}}=c;ctx.save();ctx.font='bold 10.5px Inter,system-ui,sans-serif';ctx.textAlign='center';
     evs.forEach(e=>{const px=x.getPixelForValue(e.k);ctx.strokeStyle='rgba(77,184,164,.3)';ctx.setLineDash([2,3]);ctx.beginPath();ctx.moveTo(px,y.top+12);ctx.lineTo(px,y.bottom);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#4db8a4';ctx.beginPath();ctx.arc(px,y.top+6,6,0,7);ctx.fill();ctx.fillStyle='#101014';ctx.fillText(e.n,px,y.top+9);});
     M.EX.tops.concat(M.EX.bots).forEach((p,j)=>{const k=idxOf(p.t);if(k<0)return;const px=x.getPixelForValue(k),py=y.getPixelForValue(p.p);if(!(py>=y.top&&py<=y.bottom))return;const isT=j<M.EX.tops.length,col=isT?'#ef454a':'#20b26c';ctx.lineWidth=2;ctx.strokeStyle=col;ctx.fillStyle='#101014';ctx.beginPath();ctx.arc(px,py,4.5,0,7);ctx.fill();ctx.stroke();ctx.fillStyle=col;ctx.fillText(fmt(p.p),px,py+(isT?-9:16));});
@@ -1540,10 +1549,10 @@ function draw(){{const _pb=document.getElementById('ppb');if(_pb)_pb.className=S
         ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(PX,up?py+2:py-2);ctx.lineTo(PX-4,up?py+8:py-8);ctx.lineTo(PX+4,up?py+8:py-8);ctx.fill();
         if(ok){used.push([bx,by,w,h]);ctx.fillStyle=up?'rgba(10,40,24,.9)':'rgba(48,12,14,.9)';ctx.fillRect(bx,by,w,h);ctx.strokeStyle=col;ctx.lineWidth=1;ctx.strokeRect(bx+.5,by+.5,w-1,h-1);ctx.fillStyle=col;ctx.textAlign='left';ctx.fillText(txt,bx+4,by+10);}
         ctx.restore();};
-      DV.forEach(d=>box(d.i,false,'SHORT · выдох 57%'));
+      DV.forEach(d=>box(d.i,false,'C★ SHORT 57%'));
       // капитуляция ETF ↓ (счёт E): SHORT при входе медленной ETF в нижние 10%
-      {const CS=capShort(rows);CS.L.forEach(k=>box(k,false,'SHORT · капитуляция'+(CS.pct!=null?' '+CS.pct+'%':''),'#ff6d00'));const CL=capLong(rows);CL.L.forEach(k=>box(k,true,'LONG · шорты сдались'+(CL.pct!=null?' '+CL.pct+'% · ср. '+(CL.avg>=0?'+':'')+CL.avg+'%':''),'#00bfa5'));}
-      let last=-99;const _km=macdOf(rows.map(r=>r.c)).m;const _kn=i=>{let mx=0;for(let j=Math.max(0,i-30);j<=i;j++)mx=Math.max(mx,rows[j].h);return rows[i].c/mx-1<-0.10&&_km[i]!=null&&_km[i]<0};if(tf==='1d'){const EL=etfLongSet(rows,ETFX,'1d');const lab='LONG · '+EL.name+(EL.pct!=null?' '+EL.pct+'%':'');EL.L.forEach(x=>{if(x.bl){box(x.k,true,'× '+x.bl,'#81858c');last=x.k;return;}box(x.k,true,x.k-last<=10?'L':lab);last=x.k;});}else ETFX.filter(e=>e.dir>0&&e.i<N).forEach(e=>{box(e.i,true,e.i-last<=10?'L':'LONG · ETF '+etfPair(tf).join('/'));last=e.i;});}
+      {const CS=capShort(rows);CS.L.forEach(k=>box(k,false,'E★ SHORT'+(CS.pct!=null?' '+CS.pct+'%':''),'#ff6d00'));const CL=capLong(rows);CL.L.forEach(k=>box(k,true,'E★ LONG'+(CL.pct!=null?' '+CL.pct+'% ср.'+(CL.avg>=0?'+':'')+CL.avg+'%':''),'#00bfa5'));}
+      let last=-99;const _km=macdOf(rows.map(r=>r.c)).m;const _kn=i=>{let mx=0;for(let j=Math.max(0,i-30);j<=i;j++)mx=Math.max(mx,rows[j].h);return rows[i].c/mx-1<-0.10&&_km[i]!=null&&_km[i]<0};if(tf==='1d'){const EL=etfLongSet(rows,ETFX,'1d');const lab=(EL.name==='C★'?'C★ LONG':'LONG · '+EL.name)+(EL.pct!=null?' '+EL.pct+'%':'');EL.L.forEach(x=>{if(x.bl){box(x.k,true,'× '+x.bl,'#81858c');last=x.k;return;}box(x.k,true,x.k-last<=10?'L':lab);last=x.k;});}else ETFX.filter(e=>e.dir>0&&e.i<N).forEach(e=>{box(e.i,true,e.i-last<=10?'L':'LONG · ETF '+etfPair(tf).join('/'));last=e.i;});}
     SG.list.forEach(x=>{const r=rows[x.i];const PX=c.scales.x.getPixelForValue(x.i),up=x.dir>0,base=up?(r.l||r.c):(r.h||r.c),py=y.getPixelForValue(base),o=up?1:-1,k=sigStrength(x);if(py<y.top||py>y.bottom)return;
       const col=k==='strong'?(up?'#20b26c':'#ef454a'):k==='weak'?'rgba(138,154,176,.75)':(up?'rgba(32,178,108,.55)':'rgba(239,69,74,.55)');
       ctx.fillStyle=col;ctx.strokeStyle='#101014';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(PX,py+6*o);ctx.lineTo(PX-6,py+16*o);ctx.lineTo(PX+6,py+16*o);ctx.closePath();ctx.fill();ctx.stroke();
@@ -1754,10 +1763,10 @@ function proDraw(ds,T,N,rows,tf,ETFX,DV){
     const mk=[],m1=macdOf(rows.map(r=>r.c)).m;
     // «выдох» в обе стороны: ↓ покупатели выдохлись (цена выше максимум, MACD ниже) · ↑ продавцы выдохлись (цена ниже минимум, MACD выше)
     const PDV=(S.div&&tf==='1d'&&N>45)?divFind(rows,m1,3):[];
-    if(S.div&&tf==='1d'){{const EL=etfLongSet(rows,ETFX,'1d');const lab='LONG · '+EL.name+(EL.pct!=null?' '+EL.pct+'%':'');
+    if(S.div&&tf==='1d'){{const EL=etfLongSet(rows,ETFX,'1d');const lab=(EL.name==='C★'?'C★ LONG':'LONG · '+EL.name)+(EL.pct!=null?' '+EL.pct+'%':'');
         EL.L.forEach(x=>mk.push({time:ts(x.k),position:'belowBar',shape:'arrowUp',color:x.bl?'#5e6673':'#20b26c',text:x.bl?'× '+x.bl:lab}));}
-      {const CS=capShort(rows);CS.L.forEach(k=>mk.push({time:ts(k),position:'aboveBar',shape:'arrowDown',color:'#ff6d00',text:'SHORT · капитуляция'+(CS.pct!=null?' '+CS.pct+'%':'')}));const CL=capLong(rows);CL.L.forEach(k=>mk.push({time:ts(k),position:'belowBar',shape:'arrowUp',color:'#00bfa5',text:'LONG · шорты сдались'+(CL.pct!=null?' '+CL.pct+'% · ср. '+(CL.avg>=0?'+':'')+CL.avg+'%':'')}));}
-      PDV.forEach(d=>mk.push(d.dir<0?{time:ts(d.i),position:'aboveBar',shape:'arrowDown',color:'#ef454a',text:'SHORT · выдох 57%'}:{time:ts(d.i),position:'belowBar',shape:'arrowUp',color:'#26a69a',text:'LONG · выдох↑ 15/19'}));}
+      {const CS=capShort(rows);CS.L.forEach(k=>mk.push({time:ts(k),position:'aboveBar',shape:'arrowDown',color:'#ff6d00',text:'E★ SHORT'+(CS.pct!=null?' '+CS.pct+'%':'')}));const CL=capLong(rows);CL.L.forEach(k=>mk.push({time:ts(k),position:'belowBar',shape:'arrowUp',color:'#00bfa5',text:'E★ LONG'+(CL.pct!=null?' '+CL.pct+'% ср.'+(CL.avg>=0?'+':'')+CL.avg+'%':'')}));}
+      PDV.forEach(d=>mk.push(d.dir<0?{time:ts(d.i),position:'aboveBar',shape:'arrowDown',color:'#ef454a',text:'C★ SHORT 57%'}:{time:ts(d.i),position:'belowBar',shape:'arrowUp',color:'#5e6673',text:'выдох↑ · наблюдение'}));}
     mk.sort((a,b)=>a.time-b.time);let MKP=null;if(mk.length&&L.createSeriesMarkers)MKP=L.createSeriesMarkers(cs,mk);
     // при сильном отдалении подписи прячем — остаются только стрелки (иначе каша)
     if(MKP){let lastKey=null;const tIx=new Map(rows.map((r,i)=>[ts(i),i]));
@@ -1765,9 +1774,9 @@ function proDraw(ds,T,N,rows,tf,ETFX,DV){
       const upd=()=>{const r=ch.timeScale().getVisibleLogicalRange();if(!r)return;const bars=r.to-r.from;const W=(document.getElementById('pro')||{}).clientWidth||360;const ppb=W/Math.max(1,bars);
         const key=bars>200?'d':Math.round(ppb*4)/4;if(key===lastKey)return;lastKey=key;
         if(bars>200){MKP.setMarkers(mk.map(m=>Object.assign({},m,{text:''})));return;}
-        const last={aboveBar:1e9,belowBar:1e9},out=mk.map(m=>Object.assign({},m));
+        const last={a:1e9},out=mk.map(m=>Object.assign({},m));
         for(let q=out.length-1;q>=0;q--){const m=out[q],i=tIx.get(m.time);if(i==null||!m.text)continue;const half=m.text.length*3.4+6;const px=i*ppb;
-          if(last[m.position]-px<2*half+4)m.text='';else last[m.position]=px;}
+          if(last.a-px<2*half+4)m.text='';else last.a=px;}
         MKP.setMarkers(out);};
       ch.timeScale().subscribeVisibleLogicalRangeChange(upd);setTimeout(upd,0);}
     // демо-сделки и рекомендации — линии цены
