@@ -1431,10 +1431,13 @@ function draw(){{const _pb=document.getElementById('ppb');if(_pb)_pb.className=S
       lab(1e12,T.hi,'КУЛЬМИНАЦИЯ ПОКУПОК > '+fm(T.hi),'#ff9f43');lab(T.hi,T.eq,'СПРОС','#20b26c');lab(T.eq,-T.eq,'РАВНОВЕСИЕ','#9aa0a6');lab(-T.eq,T.lo,'ПРЕДЛОЖЕНИЕ','#ef454a');lab(T.lo,-1e12,'КУЛЬМИНАЦИЯ ПРОДАЖ < '+fm(T.lo),'#7fdbff');
       const dF=c.data.datasets.find(d=>(d.label||'').startsWith('ETF быстр.')),dS=c.data.datasets.find(d=>(d.label||'').startsWith('ETF медл.'));
       if(dF&&dS){const F=dF.data,Sl=dS.data,a0=Math.max(1,Math.floor(xa.min)),a1=Math.min(F.length-1,Math.ceil(xa.max));
-        const arrow=(i,up)=>{const x=xa.getPixelForValue(i),y=yf.getPixelForValue(Sl[i]);if(y<yf.top||y>yf.bottom)return;ctx.fillStyle=up?'#20b26c':'#ef454a';ctx.strokeStyle='#0b0d10';ctx.lineWidth=1.5;ctx.beginPath();
-          if(up){ctx.moveTo(x,y+4);ctx.lineTo(x-6,y+15);ctx.lineTo(x+6,y+15);}else{ctx.moveTo(x,y-4);ctx.lineTo(x-6,y-15);ctx.lineTo(x+6,y-15);}ctx.closePath();ctx.stroke();ctx.fill();};
+        // стрелка ставится только если пересечение удержалось и на следующий день; на самом последнем дне — пустая (ещё не подтверждена)
+        const arrow=(i,up,hollow)=>{const x=xa.getPixelForValue(i),y=yf.getPixelForValue(Sl[i]);if(y<yf.top||y>yf.bottom)return;ctx.fillStyle=up?'#20b26c':'#ef454a';ctx.strokeStyle=hollow?(up?'#20b26c':'#ef454a'):'#0b0d10';ctx.lineWidth=1.5;ctx.beginPath();
+          if(up){ctx.moveTo(x,y+4);ctx.lineTo(x-6,y+15);ctx.lineTo(x+6,y+15);}else{ctx.moveTo(x,y-4);ctx.lineTo(x-6,y-15);ctx.lineTo(x+6,y-15);}ctx.closePath();if(!hollow)ctx.fill();ctx.stroke();};
         for(let i=a0;i<=a1;i++){const f0=F[i-1],f1=F[i],s0=Sl[i-1],s1=Sl[i];if([f0,f1,s0,s1].some(v=>v==null))continue;
-          if(f0<=s0&&f1>s1&&s1<=-T.eq)arrow(i,true);else if(f0>=s0&&f1<s1&&s1>=T.eq)arrow(i,false);}
+          const fn=F[i+1],sn=Sl[i+1],last=fn==null||sn==null;
+          if(f0<=s0&&f1>s1&&s1<=-T.eq){if(last)arrow(i,true,true);else if(fn>sn)arrow(i,true);}
+          else if(f0>=s0&&f1<s1&&s1>=T.eq){if(last)arrow(i,false,true);else if(fn<sn)arrow(i,false);}}
         // плашка состояния сейчас
         let k=F.length-1;while(k>0&&(F[k]==null||Sl[k]==null))k--;if(F[k]!=null&&Sl[k]!=null){const v=Sl[k],up=F[k]>Sl[k],z=ezName(T,v);
           const msg=v<=-T.eq?(up?'↗ продавцы слабеют':'↓ продавцы давят'):v>=T.eq?(up?'↑ покупатели давят':'↘ покупатели слабеют'):(up?'↗ к спросу':'↘ к предложению');
