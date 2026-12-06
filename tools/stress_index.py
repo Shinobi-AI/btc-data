@@ -102,7 +102,7 @@ def build(R, D):
                     e = segp; days = i - seg0; fund = (0.0003 * days if state < 0 else 0)   # шорт: фандинг/займ ~11% годовых
                     pnl = bal * state * (c[i] / e - 1) - bal * 0.001 - bal * fund; bal += pnl
                     tr.append({'d': d[seg0], 'dir': state, 'why': 'держим BTC' if state > 0 else ('шорт: медвежий тренд, пробой 20-дн. минимума' if short else 'шорт после ▼ (цена < 50 дн.)'), 'e': round(e), 'x': round(c[i]), 'xd': d[i], 'how': why,
-                               'pnl': round(pnl, 2), 'bal': round(bal, 2), 'stp': round(e * (0.75 if state > 0 else 1.15)), 'mg': 1})
+                               'pnl': round(pnl, 2), 'bal': round(bal, 2), 'stp': round(e * (0.75 if state > 0 else (1.10 if short else 1.15))), 'mg': 1})
                 state = pend; seg0 = i; segp = c[i]; entry = c[i] if pend == -1 else None
             if d[i] in bears and globals().get('USE_STRESS_IN_S', False): until = i + 120   # 06.12: на данных реального времени стресс вредит — в S выключен
             if i < until:
@@ -124,7 +124,7 @@ def build(R, D):
             pend = want
         if state != 0 and seg0 is not None and seg0 < n - 1:
             e = segp; pnl = bal * state * (c[-1] / e - 1) - (bal * 0.0003 * (n - 1 - seg0) if state < 0 else 0); bal += pnl
-            tr.append({'d': d[seg0], 'dir': state, 'why': ('держим BTC' if state > 0 else 'шорт после ▼'), 'e': round(e), 'x': round(c[-1]), 'xd': d[-1], 'how': 'ещё в позиции (оценка на последнюю свечу)', 'pnl': round(pnl, 2), 'bal': round(bal, 2), 'stp': round(e * (0.75 if state > 0 else 1.15)), 'mg': 1})
+            tr.append({'d': d[seg0], 'dir': state, 'why': ('держим BTC' if state > 0 else 'шорт после ▼'), 'e': round(e), 'x': round(c[-1]), 'xd': d[-1], 'how': 'ещё в позиции (оценка на последнюю свечу)', 'pnl': round(pnl, 2), 'bal': round(bal, 2), 'stp': round(e * (0.75 if state > 0 else (1.10 if short else 1.15))), 'mg': 1})
         return bal, tr, state
     bal, trs, st = run_s(d[k0])
     D.setdefault('replay', {})['S'] = {'trades': trs, 'open': None, 'bal': round(bal, 2), 'from': d[k0], 'margin': 1, 'note': '×1: BTC выше 200-дн. средней (±2%), иначе кэш; исполнение назавтра'}
