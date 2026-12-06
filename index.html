@@ -313,7 +313,8 @@ details summary{color:var(--m)}
 #fsbar .on{background:#f7a600;color:#000}
 body.fsmode{overflow:hidden;position:fixed;width:100%;overscroll-behavior:none}
 #cbox{border-radius:10px;outline:1px solid transparent;transition:outline-color .15s}
-#cbox.act{outline:2px solid #f7a600;outline-offset:-1px}
+#cbox.act{outline:2px solid #f7a600;outline-offset:-1px;overscroll-behavior:contain}
+#cbox.act,#cbox.act canvas{touch-action:none!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #cact{position:absolute;right:6px;bottom:6px;z-index:5;font-size:10.5px;padding:4px 8px;border-radius:6px;background:rgba(23,24,30,.9);color:#81858c;border:1px solid #25272e;pointer-events:none}
 #cbox.act #cact{color:#f7a600;border-color:#f7a600}
 </style>
@@ -1286,6 +1287,9 @@ S.fs=false;let _fsY=0;S.act=false;
 function chAct(on){S.act=!!on;const b=document.getElementById('cbox'),cv=document.getElementById('c'),l=document.getElementById('cact');if(!b||!cv)return;
   b.classList.toggle('act',S.act);cv.style.touchAction=S.act||S.fs?'none':'pan-y';if(l)l.textContent=S.act?'● активен':'👆 тап — управлять';}
 document.addEventListener('pointerdown',e=>{if(S.act&&!S.fs){const b=document.getElementById('cbox');if(b&&!b.contains(e.target))chAct(false);}},true);
+// iOS/Telegram решают «листать страницу или нет» в самый первый момент касания — поэтому гасим прокрутку уже на touchstart, прямо на графике
+(function(){const b=document.getElementById('cbox');if(!b)return;const stop=e=>{if((S.act||S.fs)&&e.cancelable)e.preventDefault();};
+  b.addEventListener('touchstart',stop,{passive:false,capture:true});b.addEventListener('touchmove',stop,{passive:false,capture:true});})();
 document.addEventListener('touchmove',e=>{if(S.act&&e.cancelable){const b=document.getElementById('cbox');if(b&&b.contains(e.target))e.preventDefault();}},{passive:false});
 function fsBar(){const t=document.getElementById('fstf');if(t)t.innerHTML=['4h','1d','1w','1M'].filter(k=>S.live||S.view[k]).map(k=>`<button class="${S.tf===k?'on':''}" onclick="document.querySelector('#tf [data-tf=&quot;${k}&quot;]').click();fsBar()">${{'4h':'4Ч','1d':'1Д','1w':'1Н','1M':'1М'}[k]}</button>`).join('');}
 function fsToggle(){S.fs=!S.fs;const b=document.getElementById('cbox'),bar=document.getElementById('fsbar'),cv=document.getElementById('c');
