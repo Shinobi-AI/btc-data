@@ -10,7 +10,7 @@ chat = os.environ.get('TG_CHAT', '').strip() or (open('.tg/chat').read().strip()
 if not chat: print('нет chat_id — сначала tg-shots'); sys.exit(0)
 SF = '.tgn/sent.json'; sent = set(json.load(open(SF))) if os.path.exists(SF) else None
 items = json.load(open('data/news_verified.json')).get('items', [])
-ok = [n for n in items if str(n.get('verdict', '')).startswith('подтвержд')]
+ok = [n for n in items if str(n.get('verdict', '')).lower() in ('правда', 'подтверждено')]
 key = lambda n: n.get('link') or n.get('title')
 if sent is None:  # первый запуск: запоминаем, что уже было, ничего не шлём
     sent = {key(n) for n in ok}; print('первый запуск, запомнил', len(sent))

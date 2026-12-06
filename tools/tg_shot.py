@@ -79,7 +79,7 @@ else:
 if info['ev']:L+=["","⛔ <b>Без новых входов:</b> "+'; '.join(H.escape(e) for e in info['ev'])]
 try:
     N=json.load(open('data/news_verified.json')).get('items',[])
-    N=[n for n in N if str(n.get('verdict','')).startswith('подтвержд')][:5]
+    N=[n for n in N if str(n.get('verdict','')).lower() in ('правда','подтверждено')][:5]
     if N:
         L+=["","📰 <b>Проверено Kairos</b>"]
         for n in N:L.append(f"• {H.escape(n.get('title_ru') or n.get('title',''))} — <a href=\"{H.escape(n.get('link',''))}\">{H.escape(n.get('src',''))}</a>")
