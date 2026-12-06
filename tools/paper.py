@@ -64,9 +64,17 @@ def atrp(i):return sum(H[k]-L[k] for k in range(i-13,i+1))/14/c[i]
 # Проверка 2024–26: A $1 818 → $2 614, B $1 220 → $2 058, D $2 002 → $2 168, Совет K $2 182 → $2 443; просадки ниже или те же.
 # Оговорка: в бычьем 2024 Совет с новым ножом слабее ($1 963 → $1 684) — нож режет покупки откатов в росте.
 def knife(i):return c[i]/max(H[max(0,i-30):i+1])-1<-0.10 and m[i]<0
+# ПЕРЕГРЕВ (06.12.2026, разбор лонга ETF D 04.09.2026 на вершине → стоп): LONG по ETF не берём, если цена выше 50-дн. средней
+# больше чем на 8% — фонды покупают уже после роста (догоняют). Проверка всех сигналов D 2024–26 (вход назавтра, стоп 5%, 14 дн.):
+# было 18/29 в плюсе, 9 стопов, сумма +83% → стало 15/19, 3 стопа, +86%; держится в обеих половинах (2024–25 и 2025.07–26)
+# и на порогах 5/8/10%. Цена: пропущен лучший лонг 08.11.2024 (+27%). Мало сделок (один цикл) — правило под наблюдением.
+# Только для счёта D (комбинированный ETF, по умолчанию на графике): D $2 125 → $2 427, стопов 6 → 3, просадка 14% → 10%.
+# На A, B, F, K вредит (A $2 061 → $1 969, F $2 978 → $2 309, K $2 037 → $1 574) — там НЕ включаем. При пороге 10% D хуже ($1 835).
+RULES3='2026-12-06';HOTX=0.08
+def hot(i):return i>=49 and c[i]/(sum(c[i-49:i+1])/50)-1>HOTX
 # 06.12.2026 ПРОВЕРКА НА ЗАГЛЯДЫВАНИЕ: сигнал известен только на ЗАКРЫТИИ дня i — входим по закрытию следующего дня (i+1).
 DELAY=1
-def simulate(P,reentry=False,noknife=False,atr=False,hs=None):
+def simulate(P,reentry=False,noknife=False,atr=False,hs=None,hotf=False):
   R=P['rules'];S=sorted(x for x in sig if dd[x[0]]>=P['start'] and x[0]<n-1)
   bal=P['bal0'];trades=[];free=0;openp=None;re_left=0;stopped=False;sset={x[0]:x for x in S}
   i=0
@@ -81,6 +89,7 @@ def simulate(P,reentry=False,noknife=False,atr=False,hs=None):
     if why=='ETF↑':re_left=1
     new=dd[i]>=RULES2
     if new and noknife and d>0 and knife(i):i+=1;continue
+    if hotf and dd[i]>=RULES3 and d>0 and hot(i):i+=1;continue
     st=max(R['stop'],2*atrp(i)) if (new and atr) else R['stop']
     k=i+DELAY
     if k>=n:openp={'d':dd[i],'dir':d,'why':why+' (вход на следующем закрытии)','e':None,'stop':None,'exit_by':'—','mg':round(bal*R['margin'],2),'pnl_now':0};break
@@ -107,7 +116,7 @@ bc,tc,oc=simulate(PC,atr=True,hs=10)
 PC.update({'bal':round(bc,2),'open':oc,'trades':tc,'checked':dd[-1]});D['paper_c']=PC
 setup(5,20,gate=True)
 PD=D.get('paper_d') or {'start':P['start'],'bal0':P['bal0'],'rules':P['rules'],'note':'LONG по пересечению ETF 5/20 вверх, только если 10/30 уже выше (глобальное намерение разрешает быструю реакцию; идея Игоря 04.12.2026; бэктест 2025–26: +0.42R на сделку, просадка 15% — лучшая из вариантов)'}
-bd,td,od=simulate(PD,noknife=True,hs=10)
+bd,td,od=simulate(PD,noknife=True,hs=10,hotf=True)
 PD.update({'bal':round(bd,2),'open':od,'trades':td,'checked':dd[-1]});D['paper_d']=PD
 setup_cap(10,20)
 PE=D.get('paper_e') or {'start':P['start'],'bal0':P['bal0'],'rules':P['rules'],'note':'только LONG: любое пересечение ETF 10/20 в зоне капитуляции (медленная ниже нуля и в нижних 20% своей истории); гипотеза Игоря о зонах 04.12.2026; бэктест 2024–26: 10 сделок, 60% побед, $1000 → $1439, просадка 21%; на 7/30 с тем же стопом 5% — убыток (паника выбивает узкий стоп)'}
@@ -202,13 +211,13 @@ _d,_s=council(n-1);_s['dec']=_d;_s['d']=dd[-1];D['council']=_s
 print('K (Совет): баланс',PK['bal'],'| сделок',len(tk),'| открыта',ok_,'| сейчас',_s)
 # Реплей (04.12.2026, просьба Игоря «видеть, как алгоритм торгует»): все счета по ТЕКУЩИМ правилам на всей истории с 11.01.2024.
 # Это бэктест (правила подобраны на этой же истории), а не живые сделки — живые в paper*.
-_R2=RULES2;RULES2='2024-01-01';RP={'from':'2024-01-11','built':dd[-1]}
+_R2=RULES2;RULES2='2024-01-01';_R3=RULES3;RULES3='2024-01-01';RP={'from':'2024-01-11','built':dd[-1]}
 def _rp(fn,**kw):
   fn();P0={'start':'2024-01-11','bal0':1000,'rules':P['rules']};b,t,o=simulate(P0,**kw);return {'trades':t,'open':o,'bal':round(b,2)}
 RP['A']=_rp(lambda:setup(5,20),noknife=True)
 RP['B']=_rp(lambda:setup(5,20),reentry=True,noknife=True)
 RP['C']=_rp(lambda:setup(10,30),atr=True,hs=10)
-RP['D']=_rp(lambda:setup(5,20,gate=True),noknife=True,hs=10)
+RP['D']=_rp(lambda:setup(5,20,gate=True),noknife=True,hs=10,hotf=True)
 RP['E']=_rp(lambda:setup_cap(10,20))
 def _setF():
   global sig
@@ -328,7 +337,7 @@ if _os.path.exists(_HF):
 for _k,_v in RP.items():
   if isinstance(_v,dict) and 'trades' in _v:
     _v.setdefault('from','2024-01-11');_v.setdefault('margin',0.15 if _k=='K' else P['rules']['margin'])
-RULES2=_R2
+RULES2=_R2;RULES3=_R3
 _old=D.get('replay') or {}
 for _k in ('S','S2'):   # счета S и S2 строит robot_sync/stress_index — не затираем
   if _k in _old and _k not in RP:RP[_k]=_old[_k]
