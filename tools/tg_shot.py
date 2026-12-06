@@ -21,10 +21,10 @@ async def shots():
     async with async_playwright() as p:
         b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': 420, 'height': 900}, device_scale_factor=2)
         await pg.goto('https://shinobi-ai.github.io/btc-data/', wait_until='load', timeout=90000); await pg.wait_for_timeout(8000)
-        info = await pg.evaluate("""(()=>{const R=S.view['1d'],L=R[R.length-1],d=new Date(L.t).toISOString().slice(0,10);
+        info = await pg.evaluate("""(()=>{const L=DATA.day[DATA.day.length-1],d=L[0];
           const st=(P,n)=>P&&P.open?`${n}: ${P.open.dir>0?'LONG':'SHORT'}${P.open.e==null?' (вход на закрытии)':' с '+P.open.d+' по $'+P.open.e}`:`${n}: вне рынка`;
-          return {d,c:Math.round(L.c),pos:st(DATA.paper_c,'C')+' · '+st(DATA.paper_e,'E')};})()""")
-        el = await pg.query_selector('#pro'); await el.scroll_into_view_if_needed(); await el.screenshot(path='shot_chart.png')
+          return {d,c:Math.round(L[3]),pos:st(DATA.paper_c,'C')+' · '+st(DATA.paper_e,'E')};})()""")
+        el = await pg.query_selector('#pro') or await pg.query_selector('#cbox'); await el.scroll_into_view_if_needed(); await pg.wait_for_timeout(1500); await el.screenshot(path='shot_chart.png')
         await pg.evaluate("setTab('sig')"); await pg.wait_for_timeout(1500)
         el = await pg.query_selector('.sig'); await el.screenshot(path='shot_fav.png')
         await b.close(); return info
