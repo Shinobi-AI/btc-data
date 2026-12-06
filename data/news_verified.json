@@ -1,1 +1,50 @@
-{"updated":"","items":[]}
+{
+ "updated": "06.12 04:14",
+ "items": [
+  {
+   "t": "2026-12-05 21:31",
+   "src": "The Block",
+   "link": "https://www.theblock.co/news/ecosystems/2026-12-05-openai-anthropic-say-their-ai-models-found-weaknesses-in-internet-cryptography-as-binance-river-move-coins-450786",
+   "title": "OpenAI, Anthropic say their AI models found weaknesses in internet cryptography as Binance, River move coins",
+   "title_ru": "OpenAI и Anthropic заявили, что их ИИ-модели нашли слабости в интернет-криптографии; Binance и River переводят монеты",
+   "verdict": "правда",
+   "note": "Заявление компаний подтверждают The Hacker News и The Block; Binance и River переводят BTC на новые адреса, чтобы скрыть публичные ключи от будущих квантовых атак."
+  },
+  {
+   "t": "2026-12-05 19:26",
+   "src": "The Block",
+   "link": "https://www.theblock.co/news/ecosystems/2026-12-05-414-million-of-the-earliest-bitcoin-ever-mined-started-moving-for-the-first-time-this-week-450781",
+   "title": "$414 million of the earliest bitcoin ever mined started moving for the first time this week",
+   "title_ru": "Самые ранние добытые биткоины на $414 млн впервые сдвинулись с места на этой неделе",
+   "verdict": "правда",
+   "note": "The Block, Crypto Briefing и PANews по ончейн-данным: 189 наград по 50 BTC 2009–2010 годов переведены, по данным GazeWire — на мультиподпись."
+  },
+  {
+   "t": "2026-12-05 14:23",
+   "src": "Cointelegraph",
+   "link": "https://cointelegraph.com/news/binance-announces-post-quantum-upgrade-for-blockchain-security?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "title": "Binance announces post-quantum upgrade for blockchain security",
+   "title_ru": "Binance объявила пост-квантовое обновление для защиты блокчейна",
+   "verdict": "правда",
+   "note": "Cointelegraph и ряд изданий: Binance выделяет не менее $10 млн на пост-квантовую безопасность и переводит холодные кошельки на новые адреса."
+  },
+  {
+   "t": "2026-12-05 07:46",
+   "src": "Cointelegraph",
+   "link": "https://cointelegraph.com/news/trump-media-transfers-25m-to-cover-margin-call-on-bitcoin-backed-loan-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "title": "Trump Media transfers $25M to cover margin call on Bitcoin-backed loan: Report",
+   "title_ru": "Trump Media перевела $25 млн для покрытия маржин-колла по кредиту под залог биткоина",
+   "verdict": "правда",
+   "note": "Сообщение Reuters (по данным The Block) подтверждают Cointelegraph и AOL: $25 млн отправлены Blockchain.com по кредиту на $200 млн после падения BTC."
+  },
+  {
+   "t": "2026-12-05 04:31",
+   "src": "The Block",
+   "link": "https://www.theblock.co/newsletters/the-daily/2026-12-04-stanchart-bitcoin-price-targets-metaplanet-btc-more-crypto-news-450718",
+   "title": "StanChart slashes bitcoin price targets, Metaplanet could sell $320 million of its BTC, and more",
+   "title_ru": "StanChart урезал прогнозы по биткоину, Metaplanet может продать BTC на $320 млн",
+   "verdict": "частично",
+   "note": "Снижение прогнозов Standard Chartered вдвое (до $60 000 на конец 2026) подтверждают The Block и Seeking Alpha; возможную продажу BTC Metaplanet на $320 млн первоисточником не подтвердил."
+  }
+ ]
+}
