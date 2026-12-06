@@ -333,7 +333,7 @@ body.fsmode{overflow:hidden;position:fixed;width:100%;overscroll-behavior:none}
 <div id="quick"></div>
 
 
-<details class="grp"><summary>⚙ Настройки индикаторов</summary><div class="row" id="etfrow" style="align-items:center"></div><div class="row" style="align-items:center"><span style="color:#81858c;font-size:11px;margin-right:4px">Дно по закрытым месяцам:</span><button id="flL" onclick="setFloor('l')">тени</button><button id="flC" onclick="setFloor('c')">закрытия</button></div></details>
+<details class="grp"><summary>⚙ Настройки индикаторов</summary><div id="ezrow" style="font-size:11px;color:#81858c;margin:4px 0 8px"></div><div class="row" id="etfrow" style="align-items:center"></div><div class="row" style="align-items:center"><span style="color:#81858c;font-size:11px;margin-right:4px">Дно по закрытым месяцам:</span><button id="flL" onclick="setFloor('l')">тени</button><button id="flC" onclick="setFloor('c')">закрытия</button></div></details>
 <details class="grp"><summary>✏ Рисование на графике</summary><div id="drawbar"></div></details>
 <details class="grp"><summary>📖 Легенда</summary><div class="leg"><span><i style="background:#eaecef"></i>Цена</span><span><i style="background:#20b26c;height:7px;opacity:.6"></i>Дно · 2%-квантиль закрытых месяцев</span><span><i style="background:#ef454a;height:7px;opacity:.6"></i>Вершины · 3 пика</span><span><i style="border:2px solid #eaecef;border-radius:50%;width:7px;height:7px"></i>Касания</span><span><i style="background:#f7a600"></i>Медиана</span><span><i style="background:#ff9f43"></i>200W MA</span><span><i style="background:#5aa9ff"></i>50W MA</span><span><i style="background:#4db8a4;height:7px;opacity:.5"></i>Прогноз</span><span><i style="background:#2962ff"></i>MACD</span><span><i style="background:#26a69a;height:7px;opacity:.6"></i>Поток ETF</span><span><i style="background:#00e5ff"></i>ETF быстр.</span><span><i style="background:#ffd54f"></i>ETF медл.</span><span><i style="background:#ff6d00"></i>Сигнал</span><span style="color:#20b26c">▲$ сигнал + деньги</span><span style="color:#ff9f43">◆ пересечение ETF — раннее предупреждение</span><span style="color:#ef454a">▒ без входу (день до и день NFP/CPI/ФРС)</span><span style="color:#ff9f43">┄ уровни STH/ETF</span><span style="color:#81858c">▲ без подтверждения</span><span><i style="background:linear-gradient(90deg,#20b26c 50%,#ef454a 50%);height:7px"></i>Дельта</span></div></details>
 <div id="tfnote" hidden style="font-size:10.5px;color:#ff9f43;text-align:center;margin:-2px 0 8px;line-height:1.5">Без интернета: 1Д и 1Н — с 2014 года (Bitstamp), 1М — с 2010, дельта приблизительная. Полный 4Ч и настоящая дельта — только с живыми свечами Binance (сайт shinobi-ai.github.io).</div>
@@ -1063,6 +1063,14 @@ function klogLine(){const L=(DATA.kairos_log||[]).slice(-6).reverse();if(!L.leng
 function paperBLine(){const B=DATA.paper_b,A=DATA.paper;if(!B)return'';const fd=x=>x.slice(8,10)+'.'+x.slice(5,7);const d=B.bal-A.bal;
   const op=B.open?`${B.open.dir>0?'LONG':'SHORT'} з ${fd(B.open.d)} по $${B.open.e.toLocaleString('en-US')} (${B.open.why}), стоп $${B.open.stop.toLocaleString('en-US')}, сейчас ${B.open.pnl_now>=0?'+':''}$${B.open.pnl_now}`:'нет';
   return `<div class=sig><b>👥 Теневой счёт B</b> — ${B.note}. <b>Баланс $${B.bal.toLocaleString('en-US')}</b> · сделок ${B.trades.length} · позиция: ${op} · <b style=color:${d>=0?'#20b26c':'#ef454a'}>B − A = ${d>=0?'+':''}$${d.toFixed(2)}</b></div>`;}
+// ЗОНЫ ПОТОКА ETF (Вайкофф): кульминация покупок / спрос / равновесие / предложение / кульминация продаж — пороги ползунками
+function EZ(){let o={lo:10,top:10,eq:25};try{o=Object.assign(o,JSON.parse(localStorage.getItem('ez')||'{}'))}catch(e){}return o;}
+function ezSet(k,v){const o=EZ();o[k]=+v;try{localStorage.setItem('ez',JSON.stringify(o))}catch(e){}ezRow();draw();}
+function ezRow(){const el=document.getElementById('ezrow');if(!el)return;const o=EZ();const sl=(k,t,mn,mx)=>`<label style="display:flex;align-items:center;gap:6px;margin:2px 0">${t} <b style="color:#eaecef;min-width:30px">${o[k]}%</b><input type=range min=${mn} max=${mx} step=1 value=${o[k]} oninput="ezSet('${k}',this.value)" style="flex:1;accent-color:#f7a600"></label>`;
+  el.innerHTML='<b style="color:#eaecef">Зоны потока ETF</b> (по жёлтой линии):'+sl('top','кульминация покупок — верхние',1,30)+sl('lo','кульминация продаж — нижние',1,30)+sl('eq','равновесие — самые малые',5,50)+'<button onclick="localStorage.removeItem(\'ez\');ezRow();draw()">по умолчанию</button>';}
+function ezCol(T,v){if(!T||v==null)return'#ffd54f';return v>=T.hi?'#ff9f43':v>=T.eq?'#20b26c':v>-T.eq?'#9aa0a6':v>T.lo?'#ef454a':'#7fdbff';}
+function ezName(T,v){return v>=T.hi?'кульминация покупок':v>=T.eq?'спрос':v>-T.eq?'равновесие':v>T.lo?'предложение':'кульминация продаж';}
+setTimeout(ezRow,0);
 let _ez=null;function etfZones(){if(_ez)return _ez;const E=(DATA.etf||[]).slice().sort((a,b)=>a[0]<b[0]?-1:1),v=E.map(x=>x[1]),s=emaArr(v,20),o={};
   for(let j=60;j<E.length;j++){const h=s.slice(20,j).sort((a,b)=>a-b),lo=h[Math.floor(h.length*0.2)],hi=h[Math.floor(h.length*0.8)];
     if(s[j]<0&&s[j]<=lo)o[E[j][0]]='cap';else if(s[j]>0&&s[j]>=hi)o[E[j][0]]='eup';}
@@ -1412,17 +1420,26 @@ function draw(){{const _pb=document.getElementById('ppb');if(_pb)_pb.className=S
     if(DV.length){const xa=c.scales.x,ym=c.scales.ym,ca=c.chartArea;const seg=(ax,v1,v2,q,p,col)=>{ctx.save();ctx.beginPath();ctx.rect(ca.left,ax.top,ca.right-ca.left,ax.bottom-ax.top);ctx.clip();ctx.strokeStyle=col;ctx.lineWidth=2;ctx.setLineDash([5,3]);ctx.beginPath();ctx.moveTo(xa.getPixelForValue(q),ax.getPixelForValue(v1));ctx.lineTo(xa.getPixelForValue(p),ax.getPixelForValue(v2));ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=col;[[q,v1],[p,v2]].forEach(([i,v])=>{ctx.beginPath();ctx.arc(xa.getPixelForValue(i),ax.getPixelForValue(v),3,0,7);ctx.fill();});ctx.restore();};
       DV.forEach(d=>{if(d.i<xa.min-1||d.q>xa.max+1)return;const col=d.dir>0?'#b388ff':'#ffb74d';seg(y,rows[d.q].c,rows[d.p].c,d.q,d.p,col);if(ym&&ym.display!==false&&DVm)seg(ym,DVm[d.q],DVm[d.p],d.q,d.p,col);
         const PX=xa.getPixelForValue(d.i),py=y.getPixelForValue(rows[d.p].c);if(py<y.top||py>y.bottom)return;ctx.save();ctx.font='bold 9px Inter,system-ui,sans-serif';ctx.textAlign='center';ctx.fillStyle=col;ctx.fillText(d.dir>0?'выдох↑':'выдох↓',PX,d.dir>0?Math.min(y.bottom-3,py+30):Math.max(y.top+10,py-24));ctx.restore();});}
-    // ЗОНЫ ПОТОКА ETF (горизонтальные, как перекупленность/перепроданность): по той же жёлтой медленной линии, что на панели.
-    // Сверху (выше 80% её истории) — 🔥 эйфория, деньги заходят сильнее обычного; снизу (ниже 20%) — 🧊 капитуляция, выходят сильнее обычного; между — норма.
-    if(S.etf&&c.scales.yf&&c.chartArea&&S.etfTH){const yf=c.scales.yf,ca=c.chartArea,T=S.etfTH,fm=v=>(v>=0?'+':'−')+'$'+Math.abs(Math.round(v))+'M';ctx.save();
-      const yh=Math.max(yf.top,Math.min(yf.bottom,yf.getPixelForValue(T.hi))),yl=Math.max(yf.top,Math.min(yf.bottom,yf.getPixelForValue(T.lo)));
-      ctx.fillStyle='rgba(255,159,67,.10)';ctx.fillRect(ca.left,yf.top,ca.right-ca.left,yh-yf.top);
-      ctx.fillStyle='rgba(127,219,255,.10)';ctx.fillRect(ca.left,yl,ca.right-ca.left,yf.bottom-yl);
-      ctx.setLineDash([4,3]);ctx.lineWidth=1;ctx.strokeStyle='rgba(255,159,67,.7)';ctx.beginPath();ctx.moveTo(ca.left,yh);ctx.lineTo(ca.right,yh);ctx.stroke();
-      ctx.strokeStyle='rgba(127,219,255,.7)';ctx.beginPath();ctx.moveTo(ca.left,yl);ctx.lineTo(ca.right,yl);ctx.stroke();ctx.setLineDash([]);
-      ctx.font='bold 9px Inter,system-ui,sans-serif';ctx.textAlign='right';
-      if(yh-yf.top>9){ctx.fillStyle='#ff9f43';ctx.fillText('🔥 эйфория · выше '+fm(T.hi),ca.right-4,Math.max(yf.top+10,yh-3));}
-      if(yf.bottom-yl>9){ctx.fillStyle='#7fdbff';ctx.fillText('🧊 капитуляция · ниже '+fm(T.lo),ca.right-4,Math.min(yf.bottom-3,yl+11));}
+    // ЗОНЫ ПОТОКА ETF: градиент по высоте панели + стрелки ослабления (быстрая пересекла медленную в красной/зелёной зоне)
+    if(S.etf&&c.scales.yf&&c.chartArea&&S.etfTH){const yf=c.scales.yf,xa=c.scales.x,ca=c.chartArea,T=S.etfTH,H=yf.bottom-yf.top;ctx.save();
+      const fr=v=>Math.max(0,Math.min(1,(yf.getPixelForValue(v)-yf.top)/H)),fm=v=>(v>=0?'+':'−')+'$'+Math.abs(Math.round(v))+'M';
+      const G=ctx.createLinearGradient(0,yf.top,0,yf.bottom),st=[[0,'rgba(255,159,67,.30)'],[fr(T.hi),'rgba(255,159,67,.12)'],[fr(T.hi),'rgba(32,178,108,.12)'],[fr(T.eq),'rgba(32,178,108,.03)'],[fr(T.eq),'rgba(154,160,166,.06)'],
+        [fr(-T.eq),'rgba(154,160,166,.06)'],[fr(-T.eq),'rgba(239,69,74,.03)'],[fr(T.lo),'rgba(239,69,74,.12)'],[fr(T.lo),'rgba(127,219,255,.12)'],[1,'rgba(127,219,255,.30)']];
+      let last=0;st.forEach(([f,col])=>{last=Math.max(last,f);G.addColorStop(last,col);});ctx.fillStyle=G;ctx.fillRect(ca.left,yf.top,ca.right-ca.left,H);
+      ctx.setLineDash([3,3]);ctx.lineWidth=1;[[T.hi,'rgba(255,159,67,.6)'],[T.eq,'rgba(32,178,108,.35)'],[-T.eq,'rgba(239,69,74,.35)'],[T.lo,'rgba(127,219,255,.6)']].forEach(([v,col])=>{const y=yf.getPixelForValue(v);if(y<yf.top||y>yf.bottom)return;ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(ca.left,y);ctx.lineTo(ca.right,y);ctx.stroke();});ctx.setLineDash([]);
+      ctx.font='bold 8.5px Inter,system-ui,sans-serif';ctx.textAlign='left';const lab=(a,b,t,col)=>{const y1=Math.max(yf.top+16,yf.getPixelForValue(a)),y2=Math.min(yf.bottom-20,yf.getPixelForValue(b));if(y2-y1<10)return;ctx.fillStyle=col;ctx.globalAlpha=.85;ctx.fillText(t,ca.left+4,(y1+y2)/2+3);ctx.globalAlpha=1;};
+      lab(1e12,T.hi,'КУЛЬМИНАЦИЯ ПОКУПОК > '+fm(T.hi),'#ff9f43');lab(T.hi,T.eq,'СПРОС','#20b26c');lab(T.eq,-T.eq,'РАВНОВЕСИЕ','#9aa0a6');lab(-T.eq,T.lo,'ПРЕДЛОЖЕНИЕ','#ef454a');lab(T.lo,-1e12,'КУЛЬМИНАЦИЯ ПРОДАЖ < '+fm(T.lo),'#7fdbff');
+      const dF=c.data.datasets.find(d=>(d.label||'').startsWith('ETF быстр.')),dS=c.data.datasets.find(d=>(d.label||'').startsWith('ETF медл.'));
+      if(dF&&dS){const F=dF.data,Sl=dS.data,a0=Math.max(1,Math.floor(xa.min)),a1=Math.min(F.length-1,Math.ceil(xa.max));
+        const arrow=(i,up)=>{const x=xa.getPixelForValue(i),y=yf.getPixelForValue(Sl[i]);if(y<yf.top||y>yf.bottom)return;ctx.fillStyle=up?'#20b26c':'#ef454a';ctx.strokeStyle='#0b0d10';ctx.lineWidth=1.5;ctx.beginPath();
+          if(up){ctx.moveTo(x,y+4);ctx.lineTo(x-6,y+15);ctx.lineTo(x+6,y+15);}else{ctx.moveTo(x,y-4);ctx.lineTo(x-6,y-15);ctx.lineTo(x+6,y-15);}ctx.closePath();ctx.stroke();ctx.fill();};
+        for(let i=a0;i<=a1;i++){const f0=F[i-1],f1=F[i],s0=Sl[i-1],s1=Sl[i];if([f0,f1,s0,s1].some(v=>v==null))continue;
+          if(f0<=s0&&f1>s1&&s1<=-T.eq)arrow(i,true);else if(f0>=s0&&f1<s1&&s1>=T.eq)arrow(i,false);}
+        // плашка состояния сейчас
+        let k=F.length-1;while(k>0&&(F[k]==null||Sl[k]==null))k--;if(F[k]!=null&&Sl[k]!=null){const v=Sl[k],up=F[k]>Sl[k],z=ezName(T,v);
+          const msg=v<=-T.eq?(up?'↗ продавцы слабеют':'↓ продавцы давят'):v>=T.eq?(up?'↑ покупатели давят':'↘ покупатели слабеют'):(up?'↗ к спросу':'↘ к предложению');
+          const t=z.replace('кульминация','кульм.')+' · '+msg;ctx.font='bold 10px Inter,system-ui,sans-serif';const w=ctx.measureText(t).width+12;const x=ca.right-w-4,y=yf.bottom-20;
+          ctx.fillStyle='rgba(11,13,16,.88)';ctx.fillRect(x,y,w,16);ctx.strokeStyle=ezCol(T,v);ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,w-1,15);ctx.fillStyle=ezCol(T,v);ctx.textAlign='left';ctx.fillText(t,x+6,y+12);}}
       ctx.restore();}
     if(S.div&&tf==='1d'&&c.chartArea){const xa=c.scales.x,ca=c.chartArea,used=[];
       // компактные таблички; при наложении сдвигаем, если места нет — только маленький треугольник
@@ -1487,8 +1504,10 @@ function draw(){{const _pb=document.getElementById('ppb');if(_pb)_pb.className=S
       ds.push({type:'bar',label:'Поток ETF, млн $',rawV:padF(ef.b),data:padF(ef.b.map(v=>v==null?null:Math.max(-B0,Math.min(B0,v)))),yAxisID:'yf',backgroundColor:padF(ef.b.map(v=>v==null?'rgba(0,0,0,0)':v>=0?'rgba(38,166,154,.55)':'rgba(239,83,80,.55)')),barPercentage:1,categoryPercentage:.8},
         {label:'ETF быстр. ('+ef.pf+')',data:padF(ef.f),yAxisID:'yf',borderColor:'#00e5ff',borderWidth:2.2,pointRadius:0,tension:0},
         {label:'ETF медл. ('+ef.ps+')',data:padF(ef.s),yAxisID:'yf',borderColor:'#ffd54f',borderWidth:2.2,pointRadius:0,tension:0,
-          segment:{borderColor:q=>{const T=S.etfTH,v=q.p1.parsed.y;return !T||v==null?'#ffd54f':v>=T.hi?'#ff9f43':v<=T.lo?'#7fdbff':'#ffd54f';}}});hasF=true;
-      {const sv=ef.s.filter(v=>v!=null&&isFinite(v)).sort((a,b)=>a-b);S.etfTH=sv.length>30?{lo:Math.min(0,sv[Math.floor(sv.length*0.2)]),hi:Math.max(0,sv[Math.floor(sv.length*0.8)])}:null;}
+          segment:{borderColor:q=>{const T=S.etfTH,v=q.p1.parsed.y;return ezCol(T,v);}}});hasF=true;
+      {const sv=ef.s.filter(v=>v!=null&&isFinite(v)).sort((a,b)=>a-b),av=sv.map(Math.abs).sort((a,b)=>a-b),Z=EZ();
+        S.etfTH=sv.length>30?{lo:Math.min(0,sv[Math.floor(sv.length*Z.lo/100)]),hi:Math.max(0,sv[Math.min(sv.length-1,Math.floor(sv.length*(100-Z.top)/100))]),eq:av[Math.floor(av.length*Z.eq/100)]}:null;
+        if(S.etfTH){S.etfTH.eq=Math.min(S.etfTH.eq,S.etfTH.hi*0.8,-S.etfTH.lo*0.8);}}
       const ln=ef.f.concat(ef.s).filter(v=>v!=null).map(Math.abs),bb=ef.b.filter(v=>v!=null).map(Math.abs).sort((a,b)=>a-b);
       const mxl=ln.length?Math.max(...ln):0,p80=bb.length?bb[Math.floor(bb.length*.8)]:0;etfB=Math.max(mxl*1.5,p80*.9,50);}}
   S.T=T;S.N=N;
