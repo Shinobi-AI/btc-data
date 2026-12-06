@@ -69,7 +69,7 @@ def ptxt(q):
     if not q.get('dir'):return f"{q['n']}: вне рынка"
     return f"{q['n']}: {'🟢 LONG' if q['dir']>0 else '🔴 SHORT'} с {dd(q['d'])}"+(f" по {f(q['e'])}, стоп {f(q['stop'])}" if q.get('e') else ' — вход на закрытии')
 L=[f"🟠 <b>KAIROS · BTC</b>  {dd(info['d'])}.{info['d'][:4]}",f"<b>{f(info['c'])}</b>  ({info['ch']:+.1f}% за день)","",
-   "<b>★ Фаворит C + E</b> (деньги пополам)",ptxt(info['pos'][0]),ptxt(info['pos'][1])]
+   "<b>★ Фаворит C + E</b>",ptxt(info['pos'][0]),ptxt(info['pos'][1])]
 if info['sig']:
     L+=["","🚨 <b>НОВЫЙ СИГНАЛ</b> — вход на закрытии "+dd(info['nx'])]
     for x in info['sig']:
