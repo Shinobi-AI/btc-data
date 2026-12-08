@@ -1,105 +1,105 @@
 {
- "run_utc": "2026-12-07 09:52",
+ "run_utc": "2026-12-08 11:53",
  "sources": {
   "btc_daily": {
    "ok": true,
-   "rows": 4393,
-   "last": "2026-12-07",
+   "rows": 4394,
+   "last": "2026-12-08",
    "src": "Bitstamp BTC/USD",
-   "sec": 0.8
+   "sec": 0.9
   },
   "btc_4h": {
    "ok": true,
-   "rows": 730,
-   "last": "2026-12-07T08",
+   "rows": 736,
+   "last": "2026-12-08T08",
    "src": "Bitstamp BTC/USD",
-   "sec": 1.5
+   "sec": 0.9
   },
   "funding": {
    "ok": true,
-   "rows": 288,
-   "last": "2026-12-07T08",
+   "rows": 291,
+   "last": "2026-12-08T08",
    "src": "OKX BTC-USDT-SWAP",
-   "sec": 1.5
+   "sec": 1.7
   },
   "open_interest": {
    "ok": true,
-   "rows": 181,
-   "last": "2026-12-06",
+   "rows": 182,
+   "last": "2026-12-07",
    "src": "OKX rubik (все контракты BTC)",
-   "sec": 0.1
+   "sec": 0.2
   },
   "long_short": {
    "ok": true,
-   "rows": 181,
-   "last": "2026-12-06",
+   "rows": 182,
+   "last": "2026-12-07",
    "src": "OKX rubik",
-   "sec": 0.1
+   "sec": 0.2
   },
   "fred": {
    "ok": true,
    "series": {
-    "DGS10": "2026-12-03",
-    "DFII10": "2026-12-03",
-    "DTWEXBGS": "2026-11-27",
-    "DFF": "2026-12-03",
-    "T10Y2Y": "2026-12-04",
-    "BAMLH0A0HYM2": "2026-12-03",
+    "DGS10": "2026-12-04",
+    "DFII10": "2026-12-04",
+    "DTWEXBGS": "2026-12-04",
+    "DFF": "2026-12-04",
+    "T10Y2Y": "2026-12-07",
+    "BAMLH0A0HYM2": "2026-12-04",
     "NFCI": "2026-11-27",
     "STLFSI4": "2026-11-27",
     "ICSA": "2026-11-28",
     "DRCCLACBS": "2026-07-01"
    },
    "src": "FRED (St. Louis Fed)",
-   "sec": 5.5
+   "sec": 9.1
   },
   "stablecoins": {
    "ok": true,
-   "rows": 3296,
-   "last": "2026-12-07",
+   "rows": 3297,
+   "last": "2026-12-08",
    "src": "DefiLlama",
    "sec": 0.1
   },
   "etf_flows": {
    "ok": true,
-   "rows": 744,
-   "last": "2026-12-04",
+   "rows": 745,
+   "last": "2026-12-07",
    "src": "Farside Investors",
    "sec": 1.4
   },
   "delta": {
    "ok": true,
-   "rows": 3399,
-   "last": "2026-12-06",
+   "rows": 3400,
+   "last": "2026-12-07",
    "src": "Binance data.binance.vision (BTCUSDT спот и USDT-фьючерс)",
-   "sec": 5.1
+   "sec": 5.4
   },
   "coinmetrics": {
    "ok": true,
-   "rows": 5454,
-   "last": "2026-12-06",
+   "rows": 5455,
+   "last": "2026-12-07",
    "metrics": {
-    "PriceUSD": 5454,
-    "CapMrktCurUSD": 5454,
+    "PriceUSD": 5455,
+    "CapMrktCurUSD": 5455,
     "CapRealUSD": "нет: HTTP Error 403: Forbidden",
-    "CapMVRVCur": 5454,
-    "SplyCur": 5454,
-    "HashRate": 5454,
+    "CapMVRVCur": 5455,
+    "SplyCur": 5455,
+    "HashRate": 5455,
     "RevUSD": "нет: HTTP Error 403: Forbidden",
-    "IssTotUSD": 5454,
+    "IssTotUSD": 5455,
     "FeeTotUSD": "нет: HTTP Error 403: Forbidden",
-    "AdrActCnt": 5454,
+    "AdrActCnt": 5455,
     "TxTfrValAdjUSD": "нет: HTTP Error 403: Forbidden"
    },
    "src": "Coin Metrics Community API",
-   "sec": 56.2
+   "sec": 52.2
   },
   "hashrate": {
    "ok": true,
-   "rows": 6548,
-   "last": "2026-12-07",
+   "rows": 6549,
+   "last": "2026-12-08",
    "src": "mempool.space",
-   "sec": 0.8
+   "sec": 1.4
   },
   "fred_first": {
    "ok": true,
@@ -114,24 +114,24 @@
     }
    },
    "src": "ALFRED (FRED, первые публикации)",
-   "sec": 1.3
+   "sec": 21.8
   },
   "binance_lev": {
    "ok": true,
-   "rows": 1698,
-   "last": "2026-12-06",
+   "rows": 1699,
+   "last": "2026-12-07",
    "new": 3,
    "funding_rows": 2526,
    "funding_last": "2026-11-30",
    "src": "Binance data.binance.vision (metrics, fundingRate)",
-   "sec": 47.2
+   "sec": 52.1
   },
   "coinbase": {
    "ok": true,
-   "rows": 4159,
-   "last": "2026-12-07",
+   "rows": 4160,
+   "last": "2026-12-08",
    "src": "Coinbase Exchange API",
-   "sec": 7.6
+   "sec": 5.9
   }
  }
 }
