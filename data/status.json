@@ -1,137 +1,137 @@
 {
- "run_utc": "2026-12-09 12:50",
+ "run_utc": "2026-12-10 15:25",
  "sources": {
   "btc_daily": {
    "ok": true,
-   "rows": 4395,
-   "last": "2026-12-09",
+   "rows": 4396,
+   "last": "2026-12-10",
    "src": "Bitstamp BTC/USD",
-   "sec": 0.9
+   "sec": 1.1
   },
   "btc_4h": {
    "ok": true,
-   "rows": 743,
-   "last": "2026-12-09T12",
+   "rows": 749,
+   "last": "2026-12-10T12",
    "src": "Bitstamp BTC/USD",
-   "sec": 1.3
+   "sec": 1.2
   },
   "funding": {
    "ok": true,
-   "rows": 294,
-   "last": "2026-12-09T08",
+   "rows": 297,
+   "last": "2026-12-10T08",
    "src": "OKX BTC-USDT-SWAP",
-   "sec": 1.8
+   "sec": 2.1
   },
   "open_interest": {
    "ok": true,
-   "rows": 183,
-   "last": "2026-12-08",
+   "rows": 184,
+   "last": "2026-12-09",
    "src": "OKX rubik (все контракты BTC)",
    "sec": 0.2
   },
   "long_short": {
    "ok": true,
-   "rows": 183,
-   "last": "2026-12-08",
+   "rows": 184,
+   "last": "2026-12-09",
    "src": "OKX rubik",
    "sec": 0.2
   },
   "fred": {
    "ok": true,
    "series": {
-    "DGS10": "2026-12-07",
-    "DFII10": "2026-12-07",
+    "DGS10": "2026-12-08",
+    "DFII10": "2026-12-08",
     "DTWEXBGS": "2026-12-04",
-    "DFF": "2026-12-07",
-    "T10Y2Y": "2026-12-08",
-    "BAMLH0A0HYM2": "2026-12-07",
-    "NFCI": "2026-11-27",
-    "STLFSI4": "2026-11-27",
-    "ICSA": "2026-11-28",
+    "DFF": "2026-12-08",
+    "T10Y2Y": "2026-12-09",
+    "BAMLH0A0HYM2": "2026-12-08",
+    "NFCI": "2026-12-04",
+    "STLFSI4": "2026-12-04",
+    "ICSA": "2026-12-05",
     "DRCCLACBS": "2026-07-01"
    },
    "src": "FRED (St. Louis Fed)",
-   "sec": 11.7
+   "sec": 7.2
   },
   "stablecoins": {
    "ok": true,
-   "rows": 3298,
-   "last": "2026-12-09",
+   "rows": 3299,
+   "last": "2026-12-10",
    "src": "DefiLlama",
-   "sec": 0.1
+   "sec": 0.2
   },
   "etf_flows": {
    "ok": true,
-   "rows": 747,
-   "last": "2026-12-09",
+   "rows": 748,
+   "last": "2026-12-10",
    "src": "Farside Investors",
-   "sec": 0.9
+   "sec": 0.8
   },
   "delta": {
    "ok": true,
-   "rows": 3401,
-   "last": "2026-12-08",
+   "rows": 3402,
+   "last": "2026-12-09",
    "src": "Binance data.binance.vision (BTCUSDT спот и USDT-фьючерс)",
-   "sec": 7.7
+   "sec": 5.3
   },
   "coinmetrics": {
    "ok": true,
-   "rows": 5456,
-   "last": "2026-12-08",
+   "rows": 5457,
+   "last": "2026-12-09",
    "metrics": {
-    "PriceUSD": 5456,
-    "CapMrktCurUSD": 5456,
+    "PriceUSD": 5457,
+    "CapMrktCurUSD": 5457,
     "CapRealUSD": "нет: HTTP Error 403: Forbidden",
-    "CapMVRVCur": 5456,
-    "SplyCur": 5456,
-    "HashRate": 5456,
+    "CapMVRVCur": 5457,
+    "SplyCur": 5457,
+    "HashRate": 5457,
     "RevUSD": "нет: HTTP Error 403: Forbidden",
-    "IssTotUSD": 5456,
+    "IssTotUSD": 5457,
     "FeeTotUSD": "нет: HTTP Error 403: Forbidden",
-    "AdrActCnt": 5456,
+    "AdrActCnt": 5457,
     "TxTfrValAdjUSD": "нет: HTTP Error 403: Forbidden"
    },
    "src": "Coin Metrics Community API",
-   "sec": 52.7
+   "sec": 52.9
   },
   "hashrate": {
    "ok": true,
-   "rows": 6550,
-   "last": "2026-12-09",
+   "rows": 6551,
+   "last": "2026-12-10",
    "src": "mempool.space",
-   "sec": 1.5
+   "sec": 1.4
   },
   "fred_first": {
    "ok": true,
    "series": {
     "NFCI": {
-     "rows": 778,
-     "last": "2026-11-27"
+     "rows": 779,
+     "last": "2026-12-04"
     },
     "ICSA": {
-     "rows": 778,
-     "last": "2026-11-28"
+     "rows": 779,
+     "last": "2026-12-05"
     }
    },
    "src": "ALFRED (FRED, первые публикации)",
-   "sec": 2.3
+   "sec": 22.9
   },
   "binance_lev": {
    "ok": true,
-   "rows": 1700,
-   "last": "2026-12-08",
+   "rows": 1701,
+   "last": "2026-12-09",
    "new": 3,
    "funding_rows": 2526,
    "funding_last": "2026-11-30",
    "src": "Binance data.binance.vision (metrics, fundingRate)",
-   "sec": 59.9
+   "sec": 47.1
   },
   "coinbase": {
    "ok": true,
-   "rows": 4161,
-   "last": "2026-12-09",
+   "rows": 4162,
+   "last": "2026-12-10",
    "src": "Coinbase Exchange API",
-   "sec": 6.1
+   "sec": 6.3
   }
  }
 }
