@@ -65,15 +65,15 @@ else:
         for n in new:
             L.append(f"• <b>{H.escape(n.get('title_ru') or n.get('title', ''))}</b>")
             if n.get('note'): L.append(f"  <i>{H.escape(n['note'][:300])}</i>")
-            L.append(f"  {H.escape(n.get('t', ''))} · <a href=\"{H.escape(n.get('link', ''))}\">{H.escape(n.get('src', ''))}</a>")
+            L.append(f"  #проверено_Kairos · {H.escape(n.get('t', ''))} · <a href=\"{H.escape(n.get('link', ''))}\">{H.escape(n.get('src', ''))}</a>")
         if newauto:
             tr = ru([c['items'][0]['title'] for c in newauto])
             L += ['', '✅ <b>Совпадает в 2+ изданиях</b> <i>(автопроверка робота)</i>', '']
             for c, t in zip(newauto, tr):
                 srcs = sorted({i['src'] for i in c['items']})
                 L.append(f"• {H.escape(t)}")
-                L.append('  ' + ' · '.join(f"<a href=\"{H.escape(next(i['link'] for i in c['items'] if i['src']==s_))}\">{H.escape(s_)}</a>" for s_ in srcs))
-        L += ['', '<i>Проверено Kairos — сверка с первоисточником; автопроверка — совпадение в разных изданиях. Вход — только по ★ на карте.</i>']
+                L.append('  #подтверждено_СМИ · ' + ' · '.join(f"<a href=\"{H.escape(next(i['link'] for i in c['items'] if i['src']==s_))}\">{H.escape(s_)}</a>" for s_ in srcs))
+        L += ['', '<i>#проверено_Kairos — я сверил с первоисточником; #подтверждено_СМИ — робот нашёл одно событие в 2+ изданиях, без меня. Вход — только по ★ на карте.</i>']
         r = call('sendMessage', {'chat_id': chat, 'text': '\n'.join(L), 'parse_mode': 'HTML', 'disable_web_page_preview': 'true'})
         print('отправлено', len(new), r.get('ok'))
         sent |= {key(n) for n in new} | {i['link'] for c in newauto for i in c['items']}
