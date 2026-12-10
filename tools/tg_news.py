@@ -29,19 +29,20 @@ def ru(lines):
     # перевод заголовков на русский через GitHub Models (бесплатно с GITHUB_TOKEN); не вышло — оставляем оригинал
     tok=os.environ.get('GH_MODELS','')
     if not tok or not lines: return lines
-    try:
-        req=urllib.request.Request('https://models.github.ai/inference/chat/completions',data=json.dumps({'model':'openai/gpt-4o-mini','temperature':0,
-          'messages':[{'role':'system','content':'Переведи каждую строку на русский, сохрани числа и названия. Верни ровно столько же строк, без нумерации.'},{'role':'user','content':'\n'.join(lines)}]}).encode(),
-          headers={'Authorization':'Bearer '+tok,'Content-Type':'application/json'})
-        raw_=urllib.request.urlopen(req,timeout=60).read().decode('utf-8','replace')
-        try: out=json.loads(raw_)['choices'][0]['message']['content'].strip().split('\n')
-        except Exception: print('ответ модели:',raw_[:300]); raise
-        out=[o.strip() for o in out if o.strip()]
-        return out if len(out)==len(lines) else lines
-    except urllib.error.HTTPError as e:
-        print('перевод не вышел:',e.code,e.read()[:300]); return lines
-    except Exception as e:
-        print('перевод не вышел:',e); return lines
+    body={'temperature':0,'messages':[{'role':'system','content':'Переведи каждую строку на русский, сохрани числа и названия. Верни ровно столько же строк, без нумерации.'},{'role':'user','content':'\n'.join(lines)}]}
+    for url,model in (('https://models.github.ai/inference/chat/completions','openai/gpt-4o-mini'),('https://models.inference.ai.azure.com/chat/completions','gpt-4o-mini')):
+        try:
+            req=urllib.request.Request(url,data=json.dumps(dict(body,model=model)).encode(),method='POST',
+              headers={'Authorization':'Bearer '+tok,'Content-Type':'application/json','Accept':'application/json','X-GitHub-Api-Version':'2022-11-28'})
+            raw_=urllib.request.urlopen(req,timeout=60).read().decode('utf-8','replace')
+            out=[o.strip() for o in json.loads(raw_)['choices'][0]['message']['content'].strip().split('\n') if o.strip()]
+            if len(out)==len(lines): return out
+            print('перевод: другое число строк', url)
+        except urllib.error.HTTPError as e:
+            print('перевод не вышел:',url,e.code,e.read()[:200])
+        except Exception as e:
+            print('перевод не вышел:',url,e,(raw_[:120] if 'raw_' in dir() else ''))
+    return lines
 if os.environ.get('GH_MODELS'): print('проверка перевода:', ru(['Fed raises rates by 25 basis points','Bitcoin falls below $48,000']))
 ok = [n for n in items if str(n.get('verdict', '')).lower() in ('правда', 'подтверждено')]
 key = lambda n: n.get('link') or n.get('title')
