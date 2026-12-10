@@ -2,6 +2,15 @@
  "updated": "06.12 22:16",
  "items": [
   {
+   "t": "2026-12-08",
+   "title": "US Labor Department finalizes 401(k) rule easing crypto and alternatives",
+   "title_ru": "Минтруд США утвердил правило: пенсионным планам 401(k) проще добавлять крипту",
+   "verdict": "правда",
+   "note": "Правда, но не «открыли пенсии для крипты»: 08.12 Минтруд дал работодателям юридическую защиту от исков, если они после проверки добавят фонды с криптой в 401(k). Обязанности нет, денег сразу не будет — эффект медленный, на годы.",
+   "src": "Cointelegraph, The Block, Bloomberg Law",
+   "link": "https://www.theblock.co/news/regulation/2026-12-08-department-of-labor-clears-regulatory-path-for-crypto-in-401ks-despite-volatility-concerns-451607"
+  },
+  {
    "t": "2026-12-06 18:00",
    "src": "Bitcoin Magazine",
    "link": "https://bitcoinmagazine.com/news/robert-kiyosaki-out-of-crypto-ai",
