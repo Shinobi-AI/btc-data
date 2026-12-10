@@ -36,7 +36,13 @@ async def snap(pg, sels, path):
 async def shots():
     async with async_playwright() as p:
         b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': 420, 'height': 900}, device_scale_factor=2)
-        await pg.goto('https://shinobi-ai.github.io/btc-data/', wait_until='load', timeout=90000); await pg.wait_for_timeout(8000)
+        # ждём, пока GitHub Pages выложит свежую сборку (день страницы = день в build/data.json), до 12 минут
+        want = json.load(open('build/data.json'))['day'][-1][0] if os.path.exists('build/data.json') else None
+        for _ in range(12):
+            await pg.goto('https://shinobi-ai.github.io/btc-data/?t=' + str(int(__import__('time').time())), wait_until='load', timeout=90000); await pg.wait_for_timeout(8000)
+            got = await pg.evaluate("DATA.day[DATA.day.length-1][0]")
+            if not want or got >= want: break
+            print('страница ещё старая', got, '→ жду', want); await pg.wait_for_timeout(52000)
         info = await pg.evaluate(JS_INFO)
         # дневной график PRO на весь экран — свечи, сигналы ★, MACD, ETF
         try:
@@ -62,6 +68,9 @@ JS_INFO = r"""(()=>{const L=DATA.day[DATA.day.length-1],P=DATA.day[DATA.day.leng
   const ev=(DATA.cal||[]).filter(x=>(x.imp||0)>=3&&(x.d===nx||x.d===nx2)).map(x=>x.d.slice(8,10)+'.'+x.d.slice(5,7)+' '+x.e);
   return {d,c:Math.round(L[3]),ch:(L[3]/P[3]-1)*100,pos:[pos(DATA.paper_c,'C'),pos(DATA.paper_e,'E')],sig,ev,nx};})()"""
 info = asyncio.run(shots())
+DF='.tgd/day'
+if os.environ.get('FORCE','')!='1' and os.path.exists(DF) and open(DF).read().strip()==info['d']:
+    print('за', info['d'], 'уже отправлено — пропускаю'); sys.exit(0)
 import html as H
 f=lambda v:'$'+format(int(round(v)),',').replace(',',' ')
 dd=lambda x:x[8:10]+'.'+x[5:7]
@@ -93,3 +102,4 @@ try:r=call('sendMessage',{'chat_id':chat,'text':text,'parse_mode':'HTML','disabl
 except Exception as e:
     import re;print('HTML не прошёл:',e);r=call('sendMessage',{'chat_id':chat,'text':re.sub('<[^>]+>','',text),'disable_web_page_preview':'true'})
 print('текст', 'ok' if r.get('ok') else r)
+os.makedirs('.tgd',exist_ok=True);open(DF,'w').write(info['d'])

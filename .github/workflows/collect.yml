@@ -4,6 +4,8 @@ name: Сбор данных BTC
 on:
   schedule:
     - cron: '20 1 * * *'
+    - cron: '47 4 * * *'   # запасные запуски: расписание GitHub часто опаздывает
+    - cron: '13 8 * * *'
   workflow_dispatch:
   push:
     branches: [main]

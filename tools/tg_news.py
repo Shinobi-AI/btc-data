@@ -10,21 +10,57 @@ chat = os.environ.get('TG_CHAT', '').strip() or (open('.tg/chat').read().strip()
 if not chat: print('нет chat_id — сначала tg-shots'); sys.exit(0)
 SF = '.tgn/sent.json'; sent = set(json.load(open(SF))) if os.path.exists(SF) else None
 items = json.load(open('data/news_verified.json')).get('items', [])
+# АВТОПРОВЕРКА без Kairos (10.12.2026): событие считается подтверждённым, если о нём независимо пишут 2+ разных издания
+# (совпадают ключевые слова и числа в заголовках за последние 8 часов). Это не сверка с первоисточником — так и подписано.
+import re, datetime as dt
+STOP=set('with from that this will after amid into over says said than have been more what when your their about could would which while where just also only bitcoin btc crypto price prices market markets'.split())
+REL=re.compile(r'bitcoin|btc|etf|blackrock|ibit|fed|fomc|powell|cpi|inflation|jobs|nfp|payroll|strategy|saylor|microstrategy|sec |treasury|liquidat|hack|exploit|tariff|rate', re.I)
+def toks(t): return {w for w in re.findall(r"[a-z]{4,}|\d+(?:\.\d+)?[kmb%]?", t.lower()) if w not in STOP}
+raw=json.load(open('data/news_raw.json'))
+now=dt.datetime.utcnow(); fresh=[r for r in raw if r.get('t') and (now-dt.datetime.strptime(r['t'],'%Y-%m-%d %H:%M')).total_seconds()<24*3600 and REL.search(r['title'])]
+clusters=[]
+for r in fresh:
+    T=toks(r['title'])
+    for c in clusters:
+        if len(T & c['T'])>=3 or (T and len(T & c['T'])/len(T | c['T'])>=0.34): c['items'].append(r); c['T']|=T; break
+    else: clusters.append({'T':set(T),'items':[r]})
+auto=[c for c in clusters if len({i['src'] for i in c['items']})>=2]
+def ru(lines):
+    # перевод заголовков на русский через GitHub Models (бесплатно с GITHUB_TOKEN); не вышло — оставляем оригинал
+    tok=os.environ.get('GH_MODELS','')
+    if not tok or not lines: return lines
+    try:
+        req=urllib.request.Request('https://models.github.ai/inference/chat/completions',data=json.dumps({'model':'openai/gpt-4o-mini','temperature':0,
+          'messages':[{'role':'system','content':'Переведи каждую строку на русский, сохрани числа и названия. Верни ровно столько же строк, без нумерации.'},{'role':'user','content':'\n'.join(lines)}]}).encode(),
+          headers={'Authorization':'Bearer '+tok,'Content-Type':'application/json'})
+        out=json.load(urllib.request.urlopen(req,timeout=60))['choices'][0]['message']['content'].strip().split('\n')
+        out=[o.strip() for o in out if o.strip()]
+        return out if len(out)==len(lines) else lines
+    except Exception as e:
+        print('перевод не вышел:',e); return lines
 ok = [n for n in items if str(n.get('verdict', '')).lower() in ('правда', 'подтверждено')]
 key = lambda n: n.get('link') or n.get('title')
 if sent is None:  # первый запуск: запоминаем, что уже было, ничего не шлём
-    sent = {key(n) for n in ok}; print('первый запуск, запомнил', len(sent))
+    sent = {key(n) for n in ok} | {i['link'] for c in auto for i in c['items']}; print('первый запуск, запомнил', len(sent))
 else:
     new = [n for n in ok if key(n) not in sent][:8]
-    if new:
-        L = ['📰 <b>KAIROS · проверенные новости</b>', '']
+    newauto = [c for c in auto if not any(i['link'] in sent for i in c['items'])][:6]
+    if new or newauto:
+        L = ['📰 <b>KAIROS · новости</b>', '']
         for n in new:
             L.append(f"• <b>{H.escape(n.get('title_ru') or n.get('title', ''))}</b>")
             if n.get('note'): L.append(f"  <i>{H.escape(n['note'][:300])}</i>")
             L.append(f"  {H.escape(n.get('t', ''))} · <a href=\"{H.escape(n.get('link', ''))}\">{H.escape(n.get('src', ''))}</a>")
-        L += ['', '<i>Только подтверждённое первоисточниками. Вход — только по ★ на карте.</i>']
+        if newauto:
+            tr = ru([c['items'][0]['title'] for c in newauto])
+            L += ['', '✅ <b>Совпадает в 2+ изданиях</b> <i>(автопроверка робота)</i>', '']
+            for c, t in zip(newauto, tr):
+                srcs = sorted({i['src'] for i in c['items']})
+                L.append(f"• {H.escape(t)}")
+                L.append('  ' + ' · '.join(f"<a href=\"{H.escape(next(i['link'] for i in c['items'] if i['src']==s_))}\">{H.escape(s_)}</a>" for s_ in srcs))
+        L += ['', '<i>Проверено Kairos — сверка с первоисточником; автопроверка — совпадение в разных изданиях. Вход — только по ★ на карте.</i>']
         r = call('sendMessage', {'chat_id': chat, 'text': '\n'.join(L), 'parse_mode': 'HTML', 'disable_web_page_preview': 'true'})
         print('отправлено', len(new), r.get('ok'))
-        sent |= {key(n) for n in new}
+        sent |= {key(n) for n in new} | {i['link'] for c in newauto for i in c['items']}
     else: print('новых подтверждённых нет')
 os.makedirs('.tgn', exist_ok=True); json.dump(sorted(sent), open(SF, 'w'))

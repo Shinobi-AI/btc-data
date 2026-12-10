@@ -1,8 +1,17 @@
 name: tg-news
 on:
+  workflow_run:
+    workflows: ['Новости BTC']
+    types: [completed]
   schedule:
-    - cron: '17 * * * *'   # каждый час
+    - cron: '17 * * * *'   # запасной запуск каждый час
   workflow_dispatch: {}
+permissions:
+  contents: read
+  models: read
+concurrency:
+  group: tg-news
+  cancel-in-progress: false
 jobs:
   news:
     runs-on: ubuntu-latest
@@ -17,5 +26,6 @@ jobs:
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT: ${{ secrets.TG_CHAT }}
+          GH_MODELS: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/cache/save@v4
         with: {path: .tgn, key: 'tg-news-${{ github.run_id }}'}

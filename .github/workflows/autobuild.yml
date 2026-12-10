@@ -1,0 +1,28 @@
+# Автосборка страницы после сбора данных (без Kairos): счета, сигналы, вставка данных, index.html.
+name: autobuild
+on:
+  workflow_run:
+    workflows: ['Сбор данных BTC']
+    types: [completed]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: bash build/autobuild.sh
+      - name: Сохранить
+        run: |
+          git config user.name "btc-data robot"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html build/data.json build/btc_cycle_map.html
+          git diff --cached --quiet || git commit -m "автосборка $(date -u +%Y-%m-%d)"
+          git pull --rebase -q && git push

@@ -1,0 +1,12 @@
+#!/bin/bash
+# Автосборка страницы без Kairos (10.12.2026): данные робота → счета → вставка в страницу → index.html.
+set -e
+cd "$(dirname "$0")"
+python3 robot_sync.py ..          # свежие данные робота (свечи, ETF, фандинг, деривативы, стресс, S/S2)
+python3 paper.py                  # все счета и реплей (вход на следующем закрытии)
+python3 updater.py validate data.json
+python3 updater.py inject btc_cycle_map.html data.json
+{ cat head.html; cat btc_cycle_map.html; printf '</body></html>'; } > ../index.html
+python3 - <<'P'
+import json;D=json.load(open('data.json'));print('сборка: день',D['day'][-1][0],'| C',D['replay']['C']['bal'],'| E',D['replay']['E']['bal'])
+P
