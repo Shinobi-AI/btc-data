@@ -98,10 +98,10 @@ def hot(i):return i>=49 and c[i]/(sum(c[i-49:i+1])/50)-1>HOTX
 # 06.12.2026 ПРОВЕРКА НА ЗАГЛЯДЫВАНИЕ: сигнал известен только на ЗАКРЫТИИ дня i — входим по закрытию следующего дня (i+1).
 DELAY=1
 def simulate(P,reentry=False,noknife=False,atr=False,hs=None,hotf=False):
-  R=P['rules'];S=sorted(x for x in sig if dd[x[0]]>=P['start'] and x[0]<n-1)
+  R=P['rules'];S=sorted(x for x in sig if dd[x[0]]>=P['start'] and x[0]<n)   # 10.12: сигнал последнего закрытого дня тоже виден — как «вход на следующем закрытии»
   bal=P['bal0'];trades=[];free=0;openp=None;re_left=0;stopped=False;sset={x[0]:x for x in S}
   i=0
-  while i<n-1:
+  while i<n:
     if dd[i]<P['start'] or i<free:i+=1;continue
     x=sset.get(i);rr=reg.get(i)
     if x is None and reentry and stopped and re_left>0 and rr and rr[0] and rr[1]>=0:x=(i,1,'ETF↑ повтор');re_left-=1
