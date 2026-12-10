@@ -42,6 +42,15 @@ def ru(lines):
             print('перевод не вышел:',url,e.code,e.read()[:200])
         except Exception as e:
             print('перевод не вышел:',url,e,(raw_[:120] if 'raw_' in dir() else ''))
+    # запасной путь: публичный переводчик Google (без ключа)
+    try:
+        out=[]
+        for l in lines:
+            u='https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ru&dt=t&q='+urllib.parse.quote(l)
+            r=json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=20))
+            out.append(''.join(x[0] for x in r[0] if x and x[0]))
+        if len(out)==len(lines) and all(out): return out
+    except Exception as e: print('перевод (запасной) не вышел:',e)
     return lines
 if os.environ.get('GH_MODELS'): print('проверка перевода:', ru(['Fed raises rates by 25 basis points','Bitcoin falls below $48,000']))
 ok = [n for n in items if str(n.get('verdict', '')).lower() in ('правда', 'подтверждено')]
