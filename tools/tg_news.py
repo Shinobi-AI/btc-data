@@ -1,6 +1,6 @@
 # Каждый час: новые ПОДТВЕРЖДЁННЫЕ Kairos новости → одним сообщением в Telegram (06.12.2026).
 # Проверку на подлинность делает Kairos (сверка с первоисточниками) и пишет в data/news_verified.json; этот скрипт только отправляет.
-import os, sys, json, urllib.request, urllib.parse, html as H
+import os, sys, json, urllib.request, urllib.parse, urllib.error, html as H
 T = os.environ.get('TG_TOKEN', '').strip()
 if not T: print('нет TG_TOKEN'); sys.exit(0)
 API = f'https://api.telegram.org/bot{T}/'
@@ -33,11 +33,16 @@ def ru(lines):
         req=urllib.request.Request('https://models.github.ai/inference/chat/completions',data=json.dumps({'model':'openai/gpt-4o-mini','temperature':0,
           'messages':[{'role':'system','content':'Переведи каждую строку на русский, сохрани числа и названия. Верни ровно столько же строк, без нумерации.'},{'role':'user','content':'\n'.join(lines)}]}).encode(),
           headers={'Authorization':'Bearer '+tok,'Content-Type':'application/json'})
-        out=json.load(urllib.request.urlopen(req,timeout=60))['choices'][0]['message']['content'].strip().split('\n')
+        raw_=urllib.request.urlopen(req,timeout=60).read().decode('utf-8','replace')
+        try: out=json.loads(raw_)['choices'][0]['message']['content'].strip().split('\n')
+        except Exception: print('ответ модели:',raw_[:300]); raise
         out=[o.strip() for o in out if o.strip()]
         return out if len(out)==len(lines) else lines
+    except urllib.error.HTTPError as e:
+        print('перевод не вышел:',e.code,e.read()[:300]); return lines
     except Exception as e:
         print('перевод не вышел:',e); return lines
+if os.environ.get('GH_MODELS'): print('проверка перевода:', ru(['Fed raises rates by 25 basis points','Bitcoin falls below $48,000']))
 ok = [n for n in items if str(n.get('verdict', '')).lower() in ('правда', 'подтверждено')]
 key = lambda n: n.get('link') or n.get('title')
 if sent is None:  # первый запуск: запоминаем, что уже было, ничего не шлём
