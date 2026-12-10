@@ -1807,7 +1807,7 @@ function proDraw(ds,T,N,rows,tf,ETFX,DV){
     // высоты панелей: цена ~50%, остальные поровну
     const np=ch.panes().length;ch.panes().forEach((p,i)=>{try{p.setStretchFactor(i?1:Math.max(1.6,np-1))}catch(e){}});
     // видимый участок
-    const tsc=ch.timeScale();if(keep)tsc.setVisibleLogicalRange(keep);else if(tf==='1d'||tf==='4h'){const sp=tf==='1d'?86400:14400,dv=()=>{try{tsc.setVisibleRange({from:ts(Math.max(0,N-110)),to:ts(N-1)+28*sp});}catch(e){}};dv();setTimeout(dv,80);setTimeout(dv,600);}else tsc.fitContent();setTimeout(()=>{try{tsc.subscribeVisibleLogicalRangeChange(()=>{if(PRO&&PRO.chart===ch)PRO.moved=true;});}catch(e){}},1500);
+    const tsc=ch.timeScale();if(keep)tsc.setVisibleLogicalRange(keep);else if(tf==='1d'||tf==='4h'){const sp=tf==='1d'?86400:14400,dv=()=>{if(PRO&&PRO.chart!==ch)return;try{tsc.setVisibleRange({from:ts(Math.max(0,N-110)),to:ts(N-1)+28*sp});}catch(e){}};dv();setTimeout(dv,80);setTimeout(dv,600);}else tsc.fitContent();setTimeout(()=>{if(PRO&&PRO.chart!==ch)return;try{tsc.subscribeVisibleLogicalRangeChange(()=>{if(PRO&&PRO.chart===ch)PRO.moved=true;});}catch(e){}},1500);
     // легенда как у Bybit: O H L C и изменение по свече под пальцем
     const leg=document.getElementById('proLeg'),f=v=>v==null?'—':Math.round(v).toLocaleString('ru-RU');
     const show=i=>{if(i==null||i<0||i>=N)i=N-1;const c=cd[i],ch_=(c.close/c.open-1)*100,cl=c.close>=c.open?'u':'d';const dt=new Date(T[i]).toISOString();
