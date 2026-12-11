@@ -1,5 +1,11 @@
 [
 {
+"t": "2026-12-11 10:02",
+"src": "Cointelegraph",
+"title": "Blockchain.com among first crypto exchanges registered by Nigerian SEC",
+"link": "https://cointelegraph.com/news/blockchaincom-secures-nigerian-sec-registration?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
 "t": "2026-12-11 09:14",
 "src": "Cointelegraph",
 "title": "Washington state judge rules Coinbase staking is not a security",
@@ -892,11 +898,5 @@
 "src": "Cointelegraph",
 "title": "Bitcoin regains ground as investors weigh quantum risks, Fed decision",
 "link": "https://cointelegraph.com/news/bitcoin-regains-ground-investors-weigh-quantum-risks-fed-decision?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-07 21:10",
-"src": "Bitcoin Magazine",
-"title": "Coinbase Gives $1 Million to Localhost Research for Quantum-Resistant Bitcoin Signatures",
-"link": "https://bitcoinmagazine.com/news/coinbase-gives-million-quantum-resistant"
 }
 ]
