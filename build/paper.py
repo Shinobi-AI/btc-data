@@ -105,6 +105,10 @@ EVD=set()
 for _e in D.get('cal',[]):
   if (_e.get('imp') or 0)>=3:
     _d=_dt.date.fromisoformat(_e['d']);EVD|={_d.isoformat(),(_d-_dt.timedelta(days=1)).isoformat()}
+# ФАНДИНГ (11.12.2026, Игорь: «правила, фандинг и комиссии — как на бирже»): каждый день удержания позиции
+# платим/получаем сумму 3 выплат за день (Binance BTCUSDT, у Bybit ставки почти те же). LONG платит при плюсе, SHORT получает.
+FD={k:v for k,v in D.get('funding',[])}
+def fsum(a,b):return sum(FD.get(dd[t],0.0) for t in range(a+1,b+1))   # дни строго после входа и до дня выхода включительно
 def _next(dstr):return (_dt.date.fromisoformat(dstr)+_dt.timedelta(days=DELAY)).isoformat()
 def simulate(P,reentry=False,noknife=False,atr=False,hs=None,hotf=False):
   R=P['rules'];S=sorted(x for x in sig if dd[x[0]]>=P['start'] and x[0]<n)   # 10.12: сигнал последнего закрытого дня тоже виден — как «вход на следующем закрытии»
@@ -132,9 +136,9 @@ def simulate(P,reentry=False,noknife=False,atr=False,hs=None,hotf=False):
     for j in range(i+1,min(n,i+HD+1)):
       if (d>0 and L[j]<=stp) or (d<0 and H[j]>=stp):ex=(j,stp,'стоп');break
     if ex is None and i+HD<n:j=i+HD;ex=(j,c[j],f'{HD} дн.')
-    if ex is None:openp={'d':dd[i],'dir':d,'why':why,'e':round(e),'stop':round(stp),'exit_by':'+14 дн.','mg':round(mg,2),'pnl_now':round(nom*d*(c[-1]/e-1),2)};break
-    j,px,how=ex;pnl=nom*d*(px/e-1)-nom*R['fee'];bal+=pnl
-    trades.append({'d':dd[i],'dir':d,'why':why,'e':round(e),'x':round(px),'xd':dd[j],'how':how,'pnl':round(pnl,2),'bal':round(bal,2),'stp':round(stp)});free=j+1
+    if ex is None:openp={'d':dd[i],'dir':d,'why':why,'e':round(e),'stop':round(stp),'exit_by':'+14 дн.','mg':round(mg,2),'fund':round(-nom*d*fsum(i,n-1),2),'pnl_now':round(nom*d*(c[-1]/e-1)-nom*d*fsum(i,n-1),2)};break
+    j,px,how=ex;fu=-nom*d*fsum(i,j);pnl=nom*d*(px/e-1)-nom*R['fee']+fu;bal+=pnl
+    trades.append({'d':dd[i],'dir':d,'why':why,'e':round(e),'x':round(px),'xd':dd[j],'how':how,'pnl':round(pnl,2),'fund':round(fu,2),'bal':round(bal,2),'stp':round(stp)});free=j+1
     stopped=(how=='стоп' and d>0);i=j+1
   return bal,trades,openp
 setup(5,20)
