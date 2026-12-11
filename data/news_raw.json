@@ -1,9 +1,27 @@
 [
 {
+"t": "2026-12-11 11:52",
+"src": "Cointelegraph",
+"title": "Ledger says Bitcoin Taproot flaw was patched in November",
+"link": "https://cointelegraph.com/news/ledger-bitcoin-taproot-flaw-patched-november?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-11 11:35",
+"src": "Decrypt",
+"title": "Baltimore Sues Two Bitcoin ATM Firms as Crypto Kiosk Crackdown Spreads",
+"link": "https://decrypt.co/384997/baltimore-sues-two-bitcoin-atm-firms-as-crypto-kiosk-crackdown-spreads"
+},
+{
 "t": "2026-12-11 10:02",
 "src": "Cointelegraph",
 "title": "Blockchain.com among first crypto exchanges registered by Nigerian SEC",
 "link": "https://cointelegraph.com/news/blockchaincom-secures-nigerian-sec-registration?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-11 10:01",
+"src": "Decrypt",
+"title": "Ledger Confirms Taproot Flaw in Older Bitcoin App, Urges Users to Move Funds Today",
+"link": "https://decrypt.co/384994/ledger-users-urged-to-move-taproot-bitcoin-after-researcher-flags-key-exposure-flaw"
 },
 {
 "t": "2026-12-11 09:14",
@@ -880,23 +898,5 @@
 "src": "Bitcoin Magazine",
 "title": "Satoshi’s Fortune & Bitcoin’s Post-Quantum Debate",
 "link": "https://bitcoinmagazine.com/videos/satoshis-fortune-bitcoins-post-quantum-debate"
-},
-{
-"t": "2026-12-07 22:18",
-"src": "Cointelegraph",
-"title": "Bitcoin treasury firms split on strategy amid market downturn",
-"link": "https://cointelegraph.com/news/bitcoin-treasury-firms-split-strategy-market-downturn?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-07 21:30",
-"src": "Bitcoin Magazine",
-"title": "Peter Tchir: Strategy’s STRC Showing Stress After Quantum Selloff",
-"link": "https://bitcoinmagazine.com/videos/peter-tchir-strategys-strc-showing-stress-after-quantum-selloff"
-},
-{
-"t": "2026-12-07 21:21",
-"src": "Cointelegraph",
-"title": "Bitcoin regains ground as investors weigh quantum risks, Fed decision",
-"link": "https://cointelegraph.com/news/bitcoin-regains-ground-investors-weigh-quantum-risks-fed-decision?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
 }
 ]

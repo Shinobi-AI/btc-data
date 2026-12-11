@@ -1,1 +1,1 @@
-{"run_utc": "2026-12-11 10:42", "feeds": {"CoinDesk": "ошибка: HTTPError", "The Block": "ok +0", "Cointelegraph": "ok +1", "Decrypt": "ошибка: TimeoutError", "Bitcoin Magazine": "ok +0"}, "new": 1}
+{"run_utc": "2026-12-11 12:16", "feeds": {"CoinDesk": "ошибка: HTTPError", "The Block": "ok +0", "Cointelegraph": "ok +1", "Decrypt": "ok +2", "Bitcoin Magazine": "ok +0"}, "new": 3}
