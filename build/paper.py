@@ -75,6 +75,26 @@ def setup_capS(SK=20,lo=0.1,minh=60,cool=20):
     if prev is not None and prev>=0>v and fd[k] in idx and idx[fd[k]]-lastf>20:sig.append((idx[fd[k]],1,'фандинг < 0: шорты сдались'));lastf=idx[fd[k]]
     prev=v
   sig.sort()
+def setup_oi(PT=0.05,OT=0.05,cool=7):
+  # Счёт O — «рост на плечах» → SHORT (11.12.2026, исследование Kairos, Игорь: «добавляй, хочу на истории посмотреть»).
+  # Цена за 7 дн. выросла >5% И открытый интерес Binance (в BTC) за те же 7 дн. вырос >5% — рост толкают новые лонги с плечом.
+  # Проверка 2022–26 (вход назавтра, 7 дн.): 41 событие, верно 70.7%, половины 64%/74%; тот же рост БЕЗ условия ОИ — 50%.
+  # НАБЛЮДЕНИЕ: в торговые правила — только после 10–15 живых случаев.
+  global sig,reg
+  import csv,os
+  sig=[];reg={};oi={}
+  p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','data','binance_metrics_daily.csv')
+  try:
+    for r in csv.DictReader(open(p)):
+      try:oi[r['date']]=float(r['oi_btc'])
+      except Exception:pass
+  except Exception as e:print('ОИ:',e);return
+  last=-99
+  for i in range(7,n):
+    a,b=oi.get(dd[i-7]),oi.get(dd[i])
+    if not a or not b:continue
+    rp=c[i]/c[i-7]-1;ro=b/a-1
+    if rp>PT and ro>OT and i-last>cool:sig.append((i,-1,f'рост на плечах: цена +{rp*100:.0f}%, ОИ +{ro*100:.0f}% за 7 дн.'));last=i
 # Правила с 04.12.2026 (утверждено Игорем после разбора убытков; проверено по каждому счёту отдельно):
 #  A, B, D — «без ножа»: не входить в LONG, если цена ниже максимума 30 дн. больше чем на 10% и MACD 1Д падает (за 3 дня);
 #  C — стоп = max(5%, 2×ATR14 в %), объём уменьшается, чтобы риск в $ остался как при стопе 5%.
@@ -257,6 +277,7 @@ RP['B']=_rp(lambda:setup(5,20),reentry=True,noknife=True)
 RP['C']=_rp(lambda:setup(10,30),atr=True,hs=10)
 RP['D']=_rp(lambda:setup(5,20,gate=True),noknife=True,hs=10,hotf=True)
 RP['E']=_rp(lambda:setup_capS())
+RP['O']=_rp(lambda:setup_oi(),atr=True,hs=7);RP['O']['note']='наблюдение: рост на плечах → SHORT'
 def _setF():
   global sig
   setup(5,20);sh=[x for x in sig if x[1]<0];sig=[]
