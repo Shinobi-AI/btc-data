@@ -73,6 +73,7 @@ DF='.tgd/day'
 if os.environ.get('FORCE','')!='1' and os.path.exists(DF) and open(DF).read().strip()==info['d']:
     print('за', info['d'], 'уже отправлено — пропускаю'); sys.exit(0)
 import html as H
+WHY={'C★ LONG': 'потоки ETF 10/30 пересеклись вверх — фонды снова покупают', 'C★ SHORT': 'выдох↓: цена обновила максимум, а MACD нет — покупатели выдыхаются', 'E★ SHORT': 'капитуляция: приток в ETF (EMA20) упал в нижние 10% истории — фонды сливают', 'E★ LONG': 'фандинг за 7 дней ниже нуля — шорты перегружены, их начинают выносить'}
 f=lambda v:'$'+format(int(round(v)),',').replace(',',' ')
 dd=lambda x:x[8:10]+'.'+x[5:7]
 def ptxt(q):
@@ -82,8 +83,10 @@ L=[f"🟠 <b>KAIROS · BTC</b>  {dd(info['d'])}.{info['d'][:4]}",f"<b>{f(info['c
    "<b>★ Фаворит C + E</b>",ptxt(info['pos'][0]),ptxt(info['pos'][1])]
 if info['sig']:
     L+=["","🚨 <b>НОВЫЙ СИГНАЛ</b> — вход на закрытии "+dd(info['nx'])]
+    if any(e.startswith(dd(info['nx'])) for e in info['ev']):L.append("⛔ <b>День входа = день события (ФРС/CPI/NFP) — по правилу ПРОПУСК</b>")
     for x in info['sig']:
-        L.append(f"<b>{x['n']}</b>"+(f" · стоп {f(x['st'])} ({(x['st']/info['c']-1)*100:+.1f}%) · тейк {f(x['tk'])} ({(x['tk']/info['c']-1)*100:+.1f}%) · П/Р {x['rr']:.1f}" if x.get('st') else ''))
+        L.append(f"<b>{'🟢' if x['side']>0 else '🔴'} {x['n']}</b> — {H.escape(WHY.get(x['n'],''))}")
+        L.append("   "+(f"стоп {f(x['st'])} ({(x['st']/info['c']-1)*100:+.1f}%) · тейк {f(x['tk'])} ({(x['tk']/info['c']-1)*100:+.1f}%) · П/Р {x['rr']:.1f}" if x.get('st') else ''))
 else:
     L+=["","Новых ★ сигналов нет — ждём."]
 if info['ev']:L+=["","⛔ <b>Без новых входов:</b> "+'; '.join(H.escape(e) for e in info['ev'])]

@@ -26,6 +26,8 @@ for r in fresh:
         if len(T & c['T'])>=3 or (T and len(T & c['T'])/len(T | c['T'])>=0.34): c['items'].append(r); c['T']|=T; break
     else: clusters.append({'T':set(T),'items':[r]})
 auto=[c for c in clusters if len({i['src'] for i in c['items']})>=2]
+# одна публикация — тоже шлём, но с пометкой #не_проверено и названием источника (автономно, без Kairos)
+single=[c for c in clusters if len({i['src'] for i in c['items']})==1]
 def ru(lines):
     # перевод заголовков на русский через GitHub Models (бесплатно с GITHUB_TOKEN); не вышло — оставляем оригинал
     tok=os.environ.get('GH_MODELS','')
@@ -57,11 +59,12 @@ if os.environ.get('GH_MODELS'): print('проверка перевода:', ru([
 ok = [n for n in items if str(n.get('verdict', '')).lower() in ('правда', 'подтверждено')]
 key = lambda n: n.get('link') or n.get('title')
 if sent is None:  # первый запуск: запоминаем, что уже было, ничего не шлём
-    sent = {key(n) for n in ok} | {i['link'] for c in auto for i in c['items']}; print('первый запуск, запомнил', len(sent))
+    sent = {key(n) for n in ok} | {i['link'] for c in auto+single for i in c['items']}; print('первый запуск, запомнил', len(sent))
 else:
     new = [n for n in ok if key(n) not in sent][:8]
     newauto = [c for c in auto if not any(i['link'] in sent for i in c['items'])][:6]
-    if new or newauto:
+    newsingle = [c for c in single if not any(i['link'] in sent for i in c['items'])][:5]
+    if new or newauto or newsingle:
         L = ['📰 <b>KAIROS · новости</b>', '']
         for n in new:
             L.append(f"• <b>{H.escape(n.get('title_ru') or n.get('title', ''))}</b>")
@@ -74,9 +77,25 @@ else:
                 srcs = sorted({i['src'] for i in c['items']})
                 L.append(f"• {H.escape(t)}")
                 L.append('  #подтверждено_СМИ · ' + ' · '.join(f"<a href=\"{H.escape(next(i['link'] for i in c['items'] if i['src']==s_))}\">{H.escape(s_)}</a>" for s_ in srcs))
-        L += ['', '<i>#проверено_Kairos — я сверил с первоисточником; #подтверждено_СМИ — робот нашёл одно событие в 2+ изданиях, без меня. Вход — только по ★ на карте.</i>']
-        r = call('sendMessage', {'chat_id': chat, 'text': '\n'.join(L), 'parse_mode': 'HTML', 'disable_web_page_preview': 'true', 'reply_markup': KB})
+        if newsingle:
+            tr = ru([c['items'][0]['title'] for c in newsingle])
+            L += ['', '⚪ <b>Пока один источник</b> <i>(не проверено — читать осторожно)</i>', '']
+            for c, t in zip(newsingle, tr):
+                i0 = c['items'][0]
+                L.append(f"• {H.escape(t)}")
+                L.append(f"  #не_проверено · источник: <a href=\"{H.escape(i0['link'])}\">{H.escape(i0['src'])}</a>")
+        L += ['', '<i>#проверено_Kairos — я сверил с первоисточником; #подтверждено_СМИ — робот нашёл одно событие в 2+ изданиях, без меня; #не_проверено — пока пишет только один источник. Вход — только по ★ на карте.</i>']
+        # Телеграм режет сообщения длиннее 4096 знаков — делим по строкам; кнопка — под последней частью
+        parts, cur = [], ''
+        for ln in L:
+            if len(cur) + len(ln) + 1 > 3800 and cur: parts.append(cur); cur = ''
+            cur += ln + '\n'
+        parts.append(cur)
+        for k, p in enumerate(parts):
+            d_ = {'chat_id': chat, 'text': p, 'parse_mode': 'HTML', 'disable_web_page_preview': 'true'}
+            if k == len(parts) - 1: d_['reply_markup'] = KB
+            r = call('sendMessage', d_)
         print('отправлено', len(new), r.get('ok'))
-        sent |= {key(n) for n in new} | {i['link'] for c in newauto for i in c['items']}
+        sent |= {key(n) for n in new} | {i['link'] for c in newauto+newsingle for i in c['items']}
     else: print('новых подтверждённых нет')
 os.makedirs('.tgn', exist_ok=True); json.dump(sorted(sent), open(SF, 'w'))
