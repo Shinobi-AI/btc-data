@@ -1,5 +1,17 @@
 [
 {
+"t": "2026-12-11 09:14",
+"src": "Cointelegraph",
+"title": "Washington state judge rules Coinbase staking is not a security",
+"link": "https://cointelegraph.com/news/washington-judge-rules-coinbase-staking-service-not-securities?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-11 09:10",
+"src": "The Block",
+"title": "FDIC board approves final rule implementing GENIUS Act for payment stablecoins",
+"link": "https://www.theblock.co/news/regulation/2026-12-11-fdic-board-approves-final-rule-genius-act-454693"
+},
+{
 "t": "2026-12-11 09:01",
 "src": "The Block",
 "title": "Japanese conglomerate SBI’s stake in XRP treasury firm Evernorth plunges 57% in value",
@@ -54,6 +66,12 @@
 "link": "https://cointelegraph.com/magazine/hong-kongs-quantum-warning-wh-asia-express?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
 },
 {
+"t": "2026-12-10 22:16",
+"src": "Decrypt",
+"title": "A Free AI Tool Let Chinese Hackers Attack 290 Targets Worldwide, Says CrowdStrike",
+"link": "https://decrypt.co/384992/free-ai-tool-china-hackers-artex-crowdstrike"
+},
+{
 "t": "2026-12-10 21:29",
 "src": "Cointelegraph",
 "title": "Coinbase sets January deadline for Bitcoin quantum security upgrades",
@@ -90,6 +108,12 @@
 "link": "https://www.theblock.co/news/business/2026-12-10-nestle-confirms-data-breach-hackers-demand-80-million-bitcoin-monero-454288"
 },
 {
+"t": "2026-12-10 19:46",
+"src": "Decrypt",
+"title": "Coinbase Aims to Make All Its Stored Bitcoin Quantum-Resistant by January",
+"link": "https://decrypt.co/384980/coinbase-stored-bitcoin-quantum-resistant-january"
+},
+{
 "t": "2026-12-10 19:45",
 "src": "Bitcoin Magazine",
 "title": "BitGo CEO Mike Belshe Dares Anthropic to Steal 100 Bitcoin Bounty",
@@ -120,10 +144,22 @@
 "link": "https://www.theblock.co/news/ecosystems/2026-12-10-ethereum-shelves-non-critical-upgrades-race-quantum-safe-consensus-buterin-says-454252"
 },
 {
+"t": "2026-12-10 18:36",
+"src": "Decrypt",
+"title": "The Bitcoin Senator's Final Crypto Bill Takes On the Quantum Fork Threat",
+"link": "https://decrypt.co/384971/bitcoin-senator-final-crypto-bill-quantum-fork-threat"
+},
+{
 "t": "2026-12-10 18:13",
 "src": "Bitcoin Magazine",
 "title": "Bitwise CIO Matt Hougan Says Crypto Can Return to All-Time Highs if Blockchains Finish Quantum Upgrades",
 "link": "https://bitcoinmagazine.com/news/bitwise-cio-matt-hougan-says-crypto"
+},
+{
+"t": "2026-12-10 17:46",
+"src": "Decrypt",
+"title": "Bitcoin Falls Below $48,000 as Sticky US Inflation Rattles Global Markets",
+"link": "https://decrypt.co/384952/bitcoin-price-below-48000-sticky-us-inflation"
 },
 {
 "t": "2026-12-10 17:40",
@@ -862,41 +898,5 @@
 "src": "Bitcoin Magazine",
 "title": "Coinbase Gives $1 Million to Localhost Research for Quantum-Resistant Bitcoin Signatures",
 "link": "https://bitcoinmagazine.com/news/coinbase-gives-million-quantum-resistant"
-},
-{
-"t": "2026-12-07 20:33",
-"src": "Decrypt",
-"title": "Binance Moves $15 Billion in Bitcoin to New Wallets Amid AI, Quantum Security Fears",
-"link": "https://decrypt.co/384764/binance-moves-15-billion-bitcoin-wallets-ai-quantum-security-fears"
-},
-{
-"t": "2026-12-07 19:56",
-"src": "Cointelegraph",
-"title": "BlackRock, Fidelity back plan to shield Bitcoin from quantum attacks",
-"link": "https://cointelegraph.com/news/blackrock-fidelity-back-plan-bitcoin-quantum-attack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-07 19:33",
-"src": "The Block",
-"title": "Bitcoin treasury firm Empery Digital sells remaining BTC to prioritize AI investments",
-"link": "https://www.theblock.co/news/business/2026-12-07-bitcoin-treasury-firm-empery-digital-sells-remaining-btc-451139"
-},
-{
-"t": "2026-12-07 19:33",
-"src": "Decrypt",
-"title": "Nestlé Probes Breach as Hackers Demand $80 Million in Bitcoin or Monero",
-"link": "https://decrypt.co/384761/nestle-probes-breach-hackers-demand-80-million-bitcoin-monero"
-},
-{
-"t": "2026-12-07 19:02",
-"src": "Decrypt",
-"title": "Nvidia Shares Plunge as Secret China Deal Surfaces, Board Sued Over Jensen Huang’s Return",
-"link": "https://decrypt.co/384753/nvidia-shares-plunge-secret-china-deal-board-sued-jensen-huang"
-},
-{
-"t": "2026-12-07 18:37",
-"src": "Bitcoin Magazine",
-"title": "Binance Moves $15 Billion in Bitcoin to Quantum-Safe Addresses as CZ Says He Kept Buying",
-"link": "https://bitcoinmagazine.com/news/binance-moves-15b-in-bitcoin-to-quantum"
 }
 ]
