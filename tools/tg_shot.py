@@ -70,8 +70,16 @@ JS_INFO = r"""(()=>{const L=DATA.day[DATA.day.length-1],P=DATA.day[DATA.day.leng
   return {d,c:Math.round(L[3]),ch:(L[3]/P[3]-1)*100,pos:[pos(DATA.paper_c,'C'),pos(DATA.paper_e,'E')],sig,ev,nx};})()"""
 info = asyncio.run(shots())
 DF='.tgd/day'
-if os.environ.get('FORCE','')!='1' and os.path.exists(DF) and open(DF).read().strip()==info['d']:
-    print('за', info['d'], 'уже отправлено — пропускаю'); sys.exit(0)
+# сигнал шлём В МОМЕНТ ПОЯВЛЕНИЯ: если дневной пост уже ушёл, а позже (данные ETF пришли позже) появился новый ★ —
+# отдельное срочное сообщение со скрином. Каждый сигнал — один раз (.tgd/sigs).
+SG='.tgd/sigs'; SENT=set(open(SG).read().split('\n')) if os.path.exists(SG) else set()
+NEW=[x for x in info['sig'] if info['d']+':'+x['n'] not in SENT]
+DONE=os.path.exists(DF) and open(DF).read().strip()==info['d']
+FORCE=os.environ.get('FORCE','')=='1'
+if DONE and not NEW and not FORCE:
+    print('за', info['d'], 'уже отправлено, новых сигналов нет — пропускаю'); sys.exit(0)
+ALERT=DONE and NEW and not FORCE
+if ALERT: info['sig']=NEW
 import html as H
 WHY={'C★ LONG': 'потоки ETF 10/30 пересеклись вверх — фонды снова покупают', 'C★ SHORT': 'выдох↓: цена обновила максимум, а MACD нет — покупатели выдыхаются', 'E★ SHORT': 'капитуляция: приток в ETF (EMA20) упал в нижние 10% истории — фонды сливают', 'E★ LONG': 'фандинг за 7 дней ниже нуля — шорты перегружены, их начинают выносить'}
 f=lambda v:'$'+format(int(round(v)),',').replace(',',' ')
@@ -90,12 +98,17 @@ if info['sig']:
 else:
     L+=["","Новых ★ сигналов нет — ждём."]
 if info['ev']:L+=["","⛔ <b>Без новых входов:</b> "+'; '.join(H.escape(e) for e in info['ev'])]
+if ALERT:  # срочное: только сигнал (причина, стоп, тейк, события), без сводки и новостей
+    k=next(i for i,l in enumerate(L) if 'НОВЫЙ СИГНАЛ' in l)
+    L=[f"🚨 <b>KAIROS · СИГНАЛ</b>  {dd(info['d'])}.{info['d'][:4]} · {f(info['c'])}",""]+L[k:]
 try:
+    if ALERT: raise StopIteration
     N=json.load(open('data/news_verified.json')).get('items',[])
     N=[n for n in N if str(n.get('verdict','')).lower() in ('правда','подтверждено')][:5]
     if N:
         L+=["","📰 <b>Проверено Kairos</b>"]
         for n in N:L.append(f"• {H.escape(n.get('title_ru') or n.get('title',''))} — <a href=\"{H.escape(n.get('link',''))}\">{H.escape(n.get('src',''))}</a>")
+except StopIteration: pass
 except Exception as e:print('новости:',e)
 L+=["","<i>Вход только по ★. Карта:</i> shinobi-ai.github.io/btc-data"]
 text='\n'.join(L)
@@ -107,3 +120,4 @@ except Exception as e:
     import re;print('HTML не прошёл:',e);r=call('sendMessage',{'chat_id':chat,'text':re.sub('<[^>]+>','',text),'disable_web_page_preview':'true'})
 print('текст', 'ok' if r.get('ok') else r)
 os.makedirs('.tgd',exist_ok=True);open(DF,'w').write(info['d'])
+open(SG,'w').write('\n'.join(SENT|{info['d']+':'+x['n'] for x in info['sig']}))
