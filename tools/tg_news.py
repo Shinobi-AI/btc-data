@@ -96,6 +96,19 @@ else:
             if k == len(parts) - 1: d_['reply_markup'] = KB
             r = call('sendMessage', d_)
         print('отправлено', len(new), r.get('ok'))
+        # ЛЕНТА ДЛЯ СТРАНИЦЫ — то же, что ушло в Телеграм (11.12.2026: «новости на сайте не синхронны с ТГ»)
+        now_ = __import__('datetime').datetime.utcnow().strftime('%Y-%m-%d %H:%M')
+        FE = []
+        for n in new: FE.append({'t': n.get('t') or now_, 'tag': 'проверено_Kairos', 'title': n.get('title_ru') or n.get('title', ''), 'note': n.get('note', ''), 'src': [[n.get('src', ''), n.get('link', '')]]})
+        if newauto:
+            for c, t in zip(newauto, ru([c['items'][0]['title'] for c in newauto])):
+                FE.append({'t': now_, 'tag': 'подтверждено_СМИ', 'title': t, 'src': [[s_, next(i['link'] for i in c['items'] if i['src'] == s_)] for s_ in sorted({i['src'] for i in c['items']})]})
+        if newsingle:
+            for c, t in zip(newsingle, ru([c['items'][0]['title'] for c in newsingle])):
+                FE.append({'t': now_, 'tag': 'не_проверено', 'title': t, 'src': [[c['items'][0]['src'], c['items'][0]['link']]]})
+        try: old_ = json.load(open('data/news_tg.json'))
+        except Exception: old_ = []
+        json.dump((FE + old_)[:80], open('data/news_tg.json', 'w'), ensure_ascii=False, indent=0)
         sent |= {key(n) for n in new} | {i['link'] for c in newauto+newsingle for i in c['items']}
     else: print('новых подтверждённых нет')
 # ИТОГ ДНЯ от Kairos (вечерняя проверка по расписанию пишет digest в news_verified.json) — шлём один раз
