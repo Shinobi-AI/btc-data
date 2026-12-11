@@ -45,17 +45,29 @@ def ru(lines):
             print('перевод не вышел:',url,e.code,e.read()[:200])
         except Exception as e:
             print('перевод не вышел:',url,e,(raw_[:120] if 'raw_' in dir() else ''))
-    # запасной путь: публичный переводчик Google (без ключа)
+    # запасной путь (11.12.2026: Google отвечал 429 — слишком много запросов с адресов GitHub):
+    # 1) Google одним запросом на все строки, до 3 попыток с паузой; 2) MyMemory (бесплатно, без ключа)
+    import time
+    q='\n'.join(lines)
+    for att in range(3):
+        try:
+            u='https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ru&dt=t&q='+urllib.parse.quote(q)
+            r=json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=20))
+            out=[o.strip() for o in ''.join(x[0] for x in r[0] if x and x[0]).split('\n') if o.strip()]
+            if len(out)==len(lines): return out
+            break
+        except Exception as e: print('перевод Google, попытка',att+1,':',e);time.sleep(8*(att+1))
     try:
         out=[]
         for l in lines:
-            u='https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ru&dt=t&q='+urllib.parse.quote(l)
+            u='https://api.mymemory.translated.net/get?langpair=en|ru&q='+urllib.parse.quote(l[:480])
             r=json.load(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=20))
-            out.append(''.join(x[0] for x in r[0] if x and x[0]))
-        if len(out)==len(lines) and all(out): return out
-    except Exception as e: print('перевод (запасной) не вышел:',e)
+            t=(r.get('responseData') or {}).get('translatedText') or ''
+            if not t or 'MYMEMORY WARNING' in t.upper():raise RuntimeError(t[:80] or 'пусто')
+            out.append(t)
+        if len(out)==len(lines): return out
+    except Exception as e: print('перевод MyMemory не вышел:',e)
     return lines
-if os.environ.get('GH_MODELS'): print('проверка перевода:', ru(['Fed raises rates by 25 basis points','Bitcoin falls below $48,000']))
 ok = [n for n in items if str(n.get('verdict', '')).lower() in ('правда', 'подтверждено')]
 key = lambda n: n.get('link') or n.get('title')
 if sent is None:  # первый запуск: запоминаем, что уже было, ничего не шлём
@@ -64,6 +76,12 @@ else:
     new = [n for n in ok if key(n) not in sent][:8]
     newauto = [c for c in auto if not any(i['link'] in sent for i in c['items'])][:6]
     newsingle = [c for c in single if not any(i['link'] in sent for i in c['items'])][:5]
+    # переводим один раз; если перевод не вышел — такие новости откладываем до следующего запуска (не шлём по-английски)
+    _o = lambda L: [c['items'][0]['title'] for c in L]
+    TA = ru(_o(newauto)) if newauto else []
+    if newauto and TA == _o(newauto): print('перевод не вышел — авто-новости отложены'); newauto, TA = [], []
+    TS = ru(_o(newsingle)) if newsingle else []
+    if newsingle and TS == _o(newsingle): print('перевод не вышел — новости из одного источника отложены'); newsingle, TS = [], []
     if new or newauto or newsingle:
         L = ['📰 <b>KAIROS · новости</b>', '']
         for n in new:
@@ -71,14 +89,14 @@ else:
             if n.get('note'): L.append(f"  <i>{H.escape(n['note'][:300])}</i>")
             L.append(f"  #проверено_Kairos · {H.escape(n.get('t', ''))} · <a href=\"{H.escape(n.get('link', ''))}\">{H.escape(n.get('src', ''))}</a>")
         if newauto:
-            tr = ru([c['items'][0]['title'] for c in newauto])
+            tr = TA
             L += ['', '✅ <b>Совпадает в 2+ изданиях</b> <i>(автопроверка робота)</i>', '']
             for c, t in zip(newauto, tr):
                 srcs = sorted({i['src'] for i in c['items']})
                 L.append(f"• {H.escape(t)}")
                 L.append('  #подтверждено_СМИ · ' + ' · '.join(f"<a href=\"{H.escape(next(i['link'] for i in c['items'] if i['src']==s_))}\">{H.escape(s_)}</a>" for s_ in srcs))
         if newsingle:
-            tr = ru([c['items'][0]['title'] for c in newsingle])
+            tr = TS
             L += ['', '⚪ <b>Пока один источник</b> <i>(не проверено — читать осторожно)</i>', '']
             for c, t in zip(newsingle, tr):
                 i0 = c['items'][0]
@@ -101,10 +119,10 @@ else:
         FE = []
         for n in new: FE.append({'t': n.get('t') or now_, 'tag': 'проверено_Kairos', 'title': n.get('title_ru') or n.get('title', ''), 'note': n.get('note', ''), 'src': [[n.get('src', ''), n.get('link', '')]]})
         if newauto:
-            for c, t in zip(newauto, ru([c['items'][0]['title'] for c in newauto])):
+            for c, t in zip(newauto, TA):
                 FE.append({'t': now_, 'tag': 'подтверждено_СМИ', 'title': t, 'src': [[s_, next(i['link'] for i in c['items'] if i['src'] == s_)] for s_ in sorted({i['src'] for i in c['items']})]})
         if newsingle:
-            for c, t in zip(newsingle, ru([c['items'][0]['title'] for c in newsingle])):
+            for c, t in zip(newsingle, TS):
                 FE.append({'t': now_, 'tag': 'не_проверено', 'title': t, 'src': [[c['items'][0]['src'], c['items'][0]['link']]]})
         try: old_ = json.load(open('data/news_tg.json'))
         except Exception: old_ = []
