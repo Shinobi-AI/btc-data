@@ -6,7 +6,9 @@ on:
   schedule:
     - cron: '7 9 * * *'    # запасной запуск, если сборка не прошла
     - cron: '37 15 * * *'
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      mark_only: {description: 'только отметить как отправленное', default: '0'}
 permissions:
   contents: write   # без записи кэш «уже отправлено» не сохранялся → дневной пост дублировался (11.12.2026)
 concurrency:
@@ -30,7 +32,8 @@ jobs:
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT: ${{ secrets.TG_CHAT }}
-          FORCE: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.mark_only != '1' && '1' || '0' }}
+          MARK_ONLY: ${{ inputs.mark_only || '0' }}
       - uses: actions/cache/save@v4
         if: always()
         with: {path: .tgd, key: 'tg-day-${{ github.run_id }}'}

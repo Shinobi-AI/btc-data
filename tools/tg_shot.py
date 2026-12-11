@@ -79,6 +79,9 @@ FORCE=os.environ.get('FORCE','')=='1'
 if DONE and not NEW and not FORCE:
     print('за', info['d'], 'уже отправлено, новых сигналов нет — пропускаю'); sys.exit(0)
 ALERT=DONE and NEW and not FORCE
+if os.environ.get('MARK_ONLY','')=='1':   # служебно: отметить день и сигналы как отправленные, ничего не слать
+    os.makedirs('.tgd',exist_ok=True);open(DF,'w').write(info['d']);open(SG,'w').write('\n'.join(SENT|{info['d']+':'+x['n'] for x in info['sig']}))
+    print('отмечено без отправки:',info['d']);sys.exit(0)
 if ALERT: info['sig']=NEW
 import html as H
 WHY={'C★ LONG': 'потоки ETF 10/30 пересеклись вверх — фонды снова покупают', 'C★ SHORT': 'выдох↓: цена обновила максимум, а MACD нет — покупатели выдыхаются', 'E★ SHORT': 'капитуляция: приток в ETF (EMA20) упал в нижние 10% истории — фонды сливают', 'E★ LONG': 'фандинг за 7 дней ниже нуля — шорты перегружены, их начинают выносить'}
