@@ -7,6 +7,8 @@ on:
     - cron: '7 9 * * *'    # запасной запуск, если сборка не прошла
     - cron: '37 15 * * *'
   workflow_dispatch: {}
+permissions:
+  contents: write   # без записи кэш «уже отправлено» не сохранялся → дневной пост дублировался (11.12.2026)
 concurrency:
   group: tg-shots
   cancel-in-progress: false
