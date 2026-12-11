@@ -1,5 +1,35 @@
 [
 {
+"t": "2026-12-11 14:01",
+"src": "Bitcoin Magazine",
+"title": "Bitcoin Price Slides Below $47,000 Overnight After Wall Street’s Worst Day Since November",
+"link": "https://bitcoinmagazine.com/markets/bitcoin-price-slides-below-47000"
+},
+{
+"t": "2026-12-11 13:33",
+"src": "Decrypt",
+"title": "Morning Minute: Crypto’s Race to Post-Quantum Accelerates",
+"link": "https://decrypt.co/385003/morning-minute-cryptos-race-to-post-quantum-accelerates"
+},
+{
+"t": "2026-12-11 13:14",
+"src": "The Block",
+"title": "Ledger confirms flaw in older Bitcoin app versions, urges affected Taproot users to move funds today",
+"link": "https://www.theblock.co/news/business/2026-12-11-ledger-confirms-flaw-in-older-bitcoin-app-versions-urges-affected-taproot-users-to-move-funds-today-454711"
+},
+{
+"t": "2026-12-11 12:41",
+"src": "Cointelegraph",
+"title": "Zcash testnet adds post-quantum addresses, freezes Sapling deposits",
+"link": "https://cointelegraph.com/news/zcash-post-quantum-addresses-testnet-freezes-sapling-deposits?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-11 12:37",
+"src": "Decrypt",
+"title": "Zcash Activates Quantum-Resistant Signatures on Testnet as Mainnet Upgrade Nears",
+"link": "https://decrypt.co/385001/zcash-activates-quantum-resistant-signatures-on-testnet-as-mainnet-upgrade-nears"
+},
+{
 "t": "2026-12-11 11:52",
 "src": "Cointelegraph",
 "title": "Ledger says Bitcoin Taproot flaw was patched in November",
@@ -868,35 +898,5 @@
 "src": "The Block",
 "title": "Bitcoin developers detail post-quantum upgrade as industry giants pledge support for security efforts",
 "link": "https://www.theblock.co/news/ecosystems/2026-12-08-bitcoin-developers-post-quantum-upgrade-proposal-451186"
-},
-{
-"t": "2026-12-08 04:57",
-"src": "Cointelegraph",
-"title": "Bitcoin devs pitch high-level design for upgrading Bitcoin’s cryptography",
-"link": "https://cointelegraph.com/news/bitcoin-devs-pitch-high-level-design-for-upgrading-bitcoins-cryptography?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-08 03:22",
-"src": "Cointelegraph",
-"title": "Tempo forms post-quantum alliance with Stripe, Coinbase, Uniswap",
-"link": "https://cointelegraph.com/news/tempo-forms-post-quantum-alliance-with-stripe-coinbase-uniswap?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-07 23:30",
-"src": "Bitcoin Magazine",
-"title": "Danielle DiMartino Booth: Freezing Credit Could Force a 2019-Style Fed Pivot",
-"link": "https://bitcoinmagazine.com/videos/danielle-dimartino-booth-freezing-credit-could-force-a-2019-style-fed-pivot"
-},
-{
-"t": "2026-12-07 22:31",
-"src": "Decrypt",
-"title": "Bitcoin OG Who Called Craig Wright a Fraud Moves $714 Million as Dormant BTC Awakens",
-"link": "https://decrypt.co/384774/bitcoin-og-craig-wright-fraud-moves-714-million-dormant-btc"
-},
-{
-"t": "2026-12-07 22:30",
-"src": "Bitcoin Magazine",
-"title": "Satoshi’s Fortune & Bitcoin’s Post-Quantum Debate",
-"link": "https://bitcoinmagazine.com/videos/satoshis-fortune-bitcoins-post-quantum-debate"
 }
 ]
