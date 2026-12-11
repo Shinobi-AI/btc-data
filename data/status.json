@@ -1,24 +1,24 @@
 {
- "run_utc": "2026-12-11 03:02",
+ "run_utc": "2026-12-11 09:10",
  "sources": {
   "btc_daily": {
    "ok": true,
    "rows": 4397,
    "last": "2026-12-11",
    "src": "Bitstamp BTC/USD",
-   "sec": 1.1
+   "sec": 0.8
   },
   "btc_4h": {
    "ok": true,
-   "rows": 752,
-   "last": "2026-12-11T00",
+   "rows": 754,
+   "last": "2026-12-11T08",
    "src": "Bitstamp BTC/USD",
    "sec": 1.8
   },
   "funding": {
    "ok": true,
-   "rows": 299,
-   "last": "2026-12-11T00",
+   "rows": 300,
+   "last": "2026-12-11T08",
    "src": "OKX BTC-USDT-SWAP",
    "sec": 1.5
   },
@@ -58,21 +58,21 @@
    "rows": 3300,
    "last": "2026-12-11",
    "src": "DefiLlama",
-   "sec": 0.2
+   "sec": 0.1
   },
   "etf_flows": {
    "ok": true,
    "rows": 748,
    "last": "2026-12-10",
    "src": "Farside Investors",
-   "sec": 1.1
+   "sec": 1.2
   },
   "delta": {
    "ok": true,
    "rows": 3403,
    "last": "2026-12-10",
    "src": "Binance data.binance.vision (BTCUSDT спот и USDT-фьючерс)",
-   "sec": 6.3
+   "sec": 7.7
   },
   "coinmetrics": {
    "ok": true,
@@ -80,10 +80,10 @@
    "last": "2026-12-10",
    "metrics": {
     "PriceUSD": 5458,
-    "CapMrktCurUSD": 5457,
+    "CapMrktCurUSD": 5458,
     "CapRealUSD": "нет: HTTP Error 403: Forbidden",
-    "CapMVRVCur": 5457,
-    "SplyCur": 5457,
+    "CapMVRVCur": 5458,
+    "SplyCur": 5458,
     "HashRate": 5458,
     "RevUSD": "нет: HTTP Error 403: Forbidden",
     "IssTotUSD": 5458,
@@ -92,7 +92,7 @@
     "TxTfrValAdjUSD": "нет: HTTP Error 403: Forbidden"
    },
    "src": "Coin Metrics Community API",
-   "sec": 55.0
+   "sec": 55.2
   },
   "hashrate": {
    "ok": true,
@@ -114,24 +114,24 @@
     }
    },
    "src": "ALFRED (FRED, первые публикации)",
-   "sec": 1.2
+   "sec": 23.9
   },
   "binance_lev": {
    "ok": true,
-   "rows": 1701,
-   "last": "2026-12-09",
-   "new": 2,
+   "rows": 1702,
+   "last": "2026-12-10",
+   "new": 3,
    "funding_rows": 2526,
    "funding_last": "2026-11-30",
    "src": "Binance data.binance.vision (metrics, fundingRate)",
-   "sec": 42.5
+   "sec": 51.0
   },
   "coinbase": {
    "ok": true,
    "rows": 4163,
    "last": "2026-12-11",
    "src": "Coinbase Exchange API",
-   "sec": 7.6
+   "sec": 7.7
   }
  }
 }
