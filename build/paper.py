@@ -97,6 +97,15 @@ RULES3='2026-12-06';HOTX=0.08
 def hot(i):return i>=49 and c[i]/(sum(c[i-49:i+1])/50)-1>HOTX
 # 06.12.2026 ПРОВЕРКА НА ЗАГЛЯДЫВАНИЕ: сигнал известен только на ЗАКРЫТИИ дня i — входим по закрытию следующего дня (i+1).
 DELAY=1
+# ПРАВИЛО СОБЫТИЙ (11.12.2026, Игорь: «чтобы ребят не путало»): накануне и в день ФРС/CPI/NFP новых входов нет —
+# бумажные счета соблюдают то же правило, что и люди. Даты — из календаря D['cal'] (важность 3); в истории до ноября 2026
+# календаря нет, поэтому бэктесты прошлых лет это правило не затрагивает.
+import datetime as _dt
+EVD=set()
+for _e in D.get('cal',[]):
+  if (_e.get('imp') or 0)>=3:
+    _d=_dt.date.fromisoformat(_e['d']);EVD|={_d.isoformat(),(_d-_dt.timedelta(days=1)).isoformat()}
+def _next(dstr):return (_dt.date.fromisoformat(dstr)+_dt.timedelta(days=DELAY)).isoformat()
 def simulate(P,reentry=False,noknife=False,atr=False,hs=None,hotf=False):
   R=P['rules'];S=sorted(x for x in sig if dd[x[0]]>=P['start'] and x[0]<n)   # 10.12: сигнал последнего закрытого дня тоже виден — как «вход на следующем закрытии»
   bal=P['bal0'];trades=[];free=0;openp=None;re_left=0;stopped=False;sset={x[0]:x for x in S}
@@ -115,6 +124,7 @@ def simulate(P,reentry=False,noknife=False,atr=False,hs=None,hotf=False):
     if hotf and dd[i]>=RULES3 and d>0 and hot(i):i+=1;continue
     st=max(R['stop'],2*atrp(i)) if (new and atr) else R['stop']
     k=i+DELAY
+    if (dd[k] if k<n else _next(dd[i])) in EVD:i+=1;continue   # вход выпал на день события или канун — пропуск
     if k>=n:openp={'d':dd[i],'dir':d,'why':why+' (вход на следующем закрытии)','e':None,'stop':None,'exit_by':'—','mg':round(bal*R['margin'],2),'pnl_now':0};break
     e=c[k];mg=bal*R['margin'];nom=mg*R['lev']*R['stop']/st;stp=e*(1-d*st);ex=None
     HD=hs if (hs and d<0 and new) else R['hold']
