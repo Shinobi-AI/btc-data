@@ -1,5 +1,42 @@
 [
 {
+"t": "2026-12-11 16:22",
+"tag": "подтверждено_СМИ",
+"title": "TD Cowen снижает цель биткойнов на 2027 год до $104 000 после квантовой распродажи",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/td-cowen-cuts-2027-bitcoin-target"
+],
+[
+"The Block",
+"https://www.theblock.co/news/markets/2026-12-11-td-cowen-cuts-year-end-2027-bitcoin-forecast-to-104000-lowers-crypto-treasury-stock-targets-after-quantum-selloff-454733"
+]
+]
+},
+{
+"t": "2026-12-11 16:22",
+"tag": "не_проверено",
+"title": "Биткойн упал ниже 46 тысяч долларов, поскольку сила доллара и повышение ставок ФРС оказывают давление на криптовалюту",
+"src": [
+[
+"Decrypt",
+"https://decrypt.co/385009/bitcoin-slides-under-46k-as-dollar-strength-and-fed-rate-hikes-weigh-on-crypto"
+]
+]
+},
+{
+"t": "2026-12-11 16:22",
+"tag": "не_проверено",
+"title": "Block (XYZ) ускоряет работу по постквантовой безопасности и заявляет, что оценивает дизайн обновления разработчиков биткойнов",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/block-xyz-speeds-up-post-quantum"
+]
+]
+},
+{
 "t": "2026-12-11 14:59",
 "tag": "не_проверено",
 "title": "Цена биткойна упала ниже $47 000 за ночь после худшего дня на Уолл-стрит с ноября",
