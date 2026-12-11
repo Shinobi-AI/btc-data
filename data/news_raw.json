@@ -1,5 +1,35 @@
 [
 {
+"t": "2026-12-11 16:15",
+"src": "Bitcoin Magazine",
+"title": "TD Cowen Cuts 2027 Bitcoin Target to $104,000 After Quantum Selloff",
+"link": "https://bitcoinmagazine.com/news/td-cowen-cuts-2027-bitcoin-target"
+},
+{
+"t": "2026-12-11 15:39",
+"src": "The Block",
+"title": "TD Cowen cuts year-end 2027 bitcoin forecast to $104,000, lowers crypto treasury stock targets after quantum selloff",
+"link": "https://www.theblock.co/news/markets/2026-12-11-td-cowen-cuts-year-end-2027-bitcoin-forecast-to-104000-lowers-crypto-treasury-stock-targets-after-quantum-selloff-454733"
+},
+{
+"t": "2026-12-11 15:03",
+"src": "Decrypt",
+"title": "Bitcoin Slides Under $46K as Dollar Strength and Fed Rate Hikes Weigh on Crypto",
+"link": "https://decrypt.co/385009/bitcoin-slides-under-46k-as-dollar-strength-and-fed-rate-hikes-weigh-on-crypto"
+},
+{
+"t": "2026-12-11 14:55",
+"src": "Bitcoin Magazine",
+"title": "Block (XYZ) Speeds Up Post-Quantum Security Work, Says It Is Evaluating Bitcoin Developers’ Upgrade Design",
+"link": "https://bitcoinmagazine.com/news/block-xyz-speeds-up-post-quantum"
+},
+{
+"t": "2026-12-11 14:26",
+"src": "Bitcoin Magazine",
+"title": "Ledger Confirms Flaw in Older Bitcoin App Can Expose Taproot Keys, Galaxy Says 1,211 BTC At Risk",
+"link": "https://bitcoinmagazine.com/news/ledger-confirms-flaw-in-older-bitcoin"
+},
+{
 "t": "2026-12-11 14:01",
 "src": "Bitcoin Magazine",
 "title": "Bitcoin Price Slides Below $47,000 Overnight After Wall Street’s Worst Day Since November",
@@ -868,35 +898,5 @@
 "src": "Cointelegraph",
 "title": "Fidelity’s $340M haul drags Bitcoin ETFs out of slump",
 "link": "https://cointelegraph.com/markets/fidelitys-340m-haul-bitcoin-etfs-out-slump?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-08 07:43",
-"src": "Cointelegraph",
-"title": "Ionic Digital sells remaining Bitcoin for $175M to fund data center push",
-"link": "https://cointelegraph.com/news/ionic-digital-sells-bitcoin-data-center-push?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-08 07:38",
-"src": "The Block",
-"title": "Bitcoin OG miner moves $879 million in BTC then pauses: onchain analysts",
-"link": "https://www.theblock.co/news/web3/2026-12-08-bitcoin-og-miner-pauses-transfers-after-moving-879-million-451216"
-},
-{
-"t": "2026-12-08 05:57",
-"src": "Cointelegraph",
-"title": "Can Bitcoin ETFs meet redemptions during a quantum upgrade?",
-"link": "https://cointelegraph.com/news/can-bitcoin-etfs-meet-redemptions-during-a-quantum-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-08 05:40",
-"src": "The Block",
-"title": "Musk says bitcoin holders needn’t panic over quantum threats, BlackRock and others back Bitcoin’s security push, and more",
-"link": "https://www.theblock.co/newsletters/the-daily/2026-12-08-musk-says-bitcoin-holders-neednt-panic-over-quantum-threats-blackrock-and-others-back-bitcoins-security-push-and-more-451174"
-},
-{
-"t": "2026-12-08 05:11",
-"src": "The Block",
-"title": "Bitcoin developers detail post-quantum upgrade as industry giants pledge support for security efforts",
-"link": "https://www.theblock.co/news/ecosystems/2026-12-08-bitcoin-developers-post-quantum-upgrade-proposal-451186"
 }
 ]
