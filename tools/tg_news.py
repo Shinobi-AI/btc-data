@@ -98,4 +98,13 @@ else:
         print('отправлено', len(new), r.get('ok'))
         sent |= {key(n) for n in new} | {i['link'] for c in newauto+newsingle for i in c['items']}
     else: print('новых подтверждённых нет')
+# ИТОГ ДНЯ от Kairos (вечерняя проверка по расписанию пишет digest в news_verified.json) — шлём один раз
+try:
+    DG = json.load(open('data/news_verified.json')).get('digest') or {}
+    if sent is not None and DG.get('id') and 'digest:' + DG['id'] not in sent and DG.get('lines'):
+        T = ['🧭 <b>KAIROS · итог дня</b>  ' + H.escape(DG.get('when', DG['id'])), ''] + [H.escape(x) for x in DG['lines']]
+        T += ['', '<i>#проверено_Kairos · вход — только по ★ на карте</i>']
+        r = call('sendMessage', {'chat_id': chat, 'text': '\n'.join(T)[:4000], 'parse_mode': 'HTML', 'disable_web_page_preview': 'true', 'reply_markup': KB})
+        print('итог дня', r.get('ok')); sent.add('digest:' + DG['id'])
+except Exception as e: print('итог дня:', e)
 os.makedirs('.tgn', exist_ok=True); json.dump(sorted(sent), open(SF, 'w'))
