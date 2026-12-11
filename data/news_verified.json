@@ -1,6 +1,60 @@
 {
- "updated": "11.12 10:20",
+ "updated": "11.12 21:44",
  "items": [
+  {
+   "t": "2026-12-11 15:03",
+   "src": "Decrypt",
+   "link": "https://decrypt.co/385009/bitcoin-slides-under-46k-as-dollar-strength-and-fed-rate-hikes-weigh-on-crypto",
+   "title": "Bitcoin Slides Under $46K as Dollar Strength and Fed Rate Hikes Weigh on Crypto",
+   "title_ru": "BTC опускался ниже $46K на фоне сильного доллара и повышения ставки ФРС",
+   "verdict": "правда",
+   "note": "ФРС 9.12 подняла ставку на 0,25 п.п. до 4–4,25% (12–0, пресс-релиз Fed), медиана прогнозов — ещё два повышения в 2027; минимум BTC 11.12 — $45 620 (Bitstamp)."
+  },
+  {
+   "t": "2026-12-11 13:14",
+   "src": "The Block",
+   "link": "https://www.theblock.co/news/business/2026-12-11-ledger-confirms-flaw-in-older-bitcoin-app-versions-urges-affected-taproot-users-to-move-funds-today-454711",
+   "title": "Ledger confirms flaw in older Bitcoin app versions, urges affected Taproot users to move funds today",
+   "title_ru": "Ledger подтвердил уязвимость старых версий Bitcoin-приложения и призвал владельцев Taproot-адресов перевести средства",
+   "verdict": "частично",
+   "note": "Об уязвимости и призыве Ledger сообщают The Block, Decrypt, Cointelegraph, CoinMarketCap; оценка Galaxy в 1 211 BTC под риском и масштаб реальных краж (по Cryptobriefing — около 1 BTC) первоисточником не проверены."
+  },
+  {
+   "t": "2026-12-11 15:39",
+   "src": "The Block",
+   "link": "https://www.theblock.co/news/markets/2026-12-11-td-cowen-cuts-year-end-2027-bitcoin-forecast-to-104000-lowers-crypto-treasury-stock-targets-after-quantum-selloff-454733",
+   "title": "TD Cowen cuts year-end 2027 bitcoin forecast to $104,000 after quantum selloff",
+   "title_ru": "TD Cowen снизил прогноз BTC на конец 2027 до $104 000 после квантовой распродажи",
+   "verdict": "правда",
+   "note": "Снижение прогноза до $104K и целей по акциям Strategy/Strive независимо сообщают The Block, Benzinga, Bitcoin Magazine, Cryptobriefing; сам отчёт банка не публичен."
+  },
+  {
+   "t": "2026-12-11 17:51",
+   "src": "The Block",
+   "link": "https://www.theblock.co/news/markets/2026-12-11-goldman-sachs-drops-plans-bitcoin-premium-income-etf-after-neos-acquisition",
+   "title": "Goldman Sachs drops plans for Bitcoin Premium Income ETF after NEOS acquisition",
+   "title_ru": "Goldman Sachs отказался от запуска Bitcoin Premium Income ETF после покупки NEOS",
+   "verdict": "частично",
+   "note": "Отзыв заявки до запуска сообщают The Block, Bitcoin Magazine, Cointelegraph, StockAnalysis, Yahoo Finance; сам документ об отзыве в SEC я не открыл."
+  },
+  {
+   "t": "2026-12-11 09:10",
+   "src": "The Block",
+   "link": "https://www.theblock.co/news/regulation/2026-12-11-fdic-board-approves-final-rule-genius-act",
+   "title": "FDIC board approves final rule implementing GENIUS Act for payment stablecoins",
+   "title_ru": "Совет FDIC утвердил окончательное правило по закону GENIUS для платёжных стейблкоинов",
+   "verdict": "не подтверждено",
+   "note": "На fdic.gov нашёл только проекты правил (декабрь 2025, апрель 2026); пресс-релиза об окончательном правиле не нашёл — это не опровержение."
+  },
+  {
+   "t": "2026-12-11 05:35",
+   "src": "The Block",
+   "link": "https://www.theblock.co/newsletters/the-daily/2026-12-11-bitcoin-long-liquidations-near-10",
+   "title": "Bitcoin long liquidations near $10 billion in Q4",
+   "title_ru": "Ликвидации лонгов по BTC в IV квартале — около $10 млрд",
+   "verdict": "не подтверждено",
+   "note": "Цифра только из рассылки The Block, первоисточник (Coinglass) не проверил; известно подтверждённое: 04–05.12 ликвидации ~$3,6 млрд."
+  },
   {
    "t": "2026-12-08 19:38",
    "title": "US Labor Department finalizes 401(k) rule easing crypto and alternatives",
@@ -82,5 +136,18 @@
    "verdict": "частично",
    "note": "Снижение прогнозов Standard Chartered вдвое (до $60 000 на конец 2026) подтверждают The Block и Seeking Alpha; возможную продажу BTC Metaplanet на $320 млн первоисточником не подтвердил."
   }
- ]
+ ],
+ "digest": {
+  "id": "2026-12-11",
+  "when": "11.12 21:44",
+  "lines": [
+   "День: BTC ~$46,8K, минимум $45 620; ФРС 9.12 подняла ставку до 4–4,25% и рисует ещё два повышения в 2027 (правда, пресс-релиз Fed) — дорогой доллар давит на риск.",
+   "Негатив дня: TD Cowen срезал прогноз на конец 2027 до $104K (правда), Goldman отозвал свой BTC-ETF с доходом (частично), Ledger признал дыру в старом BTC-приложении для Taproot (частично; оценка 1 211 BTC под риском не проверена).",
+   "ETF 10.12: чистый отток −$40,8M (Farside) — фонды не покупают; фандинг около нуля и ниже — толпа в шортах, топливо для отскока есть, но покупателя пока нет.",
+   "Ближайшие дни: фон медвежий/боковой; квантовая тема и ставки ФРС держат давление, без притоков в ETF рост выше $50K маловероятен — моя оценка, не факт.",
+   "Счета: C — без позиции, конфликта нет. E — LONG по сигналу «фандинг < 0» (вход на закрытии 11.12) — идёт ПРОТИВ новостного фона, держать только по правилам: стоп 2×ATR, без доливок.",
+   "Календарь: ФРС и CPI позади; следующее — PCE 23.12 (новых входов 22–23.12 нет), протокол ФРС 30.12, следующее решение ФРС 27.01.",
+   "Вывод: фон против лонгов — новых входов не добавляем, E держим строго по стопу."
+  ]
+ }
 }
