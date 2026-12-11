@@ -4,6 +4,7 @@ import os, sys, json, urllib.request, urllib.parse, urllib.error, html as H
 T = os.environ.get('TG_TOKEN', '').strip()
 if not T: print('нет TG_TOKEN'); sys.exit(0)
 API = f'https://api.telegram.org/bot{T}/'
+KB='{"inline_keyboard":[[{"text":"📊 Открыть карту","url":"https://shinobi-ai.github.io/btc-data/"}]]}'
 def call(m, d): 
     with urllib.request.urlopen(API + m, data=urllib.parse.urlencode(d).encode(), timeout=30) as r: return json.load(r)
 chat = os.environ.get('TG_CHAT', '').strip() or (open('.tg/chat').read().strip() if os.path.exists('.tg/chat') else '')
@@ -74,7 +75,7 @@ else:
                 L.append(f"• {H.escape(t)}")
                 L.append('  #подтверждено_СМИ · ' + ' · '.join(f"<a href=\"{H.escape(next(i['link'] for i in c['items'] if i['src']==s_))}\">{H.escape(s_)}</a>" for s_ in srcs))
         L += ['', '<i>#проверено_Kairos — я сверил с первоисточником; #подтверждено_СМИ — робот нашёл одно событие в 2+ изданиях, без меня. Вход — только по ★ на карте.</i>']
-        r = call('sendMessage', {'chat_id': chat, 'text': '\n'.join(L), 'parse_mode': 'HTML', 'disable_web_page_preview': 'true'})
+        r = call('sendMessage', {'chat_id': chat, 'text': '\n'.join(L), 'parse_mode': 'HTML', 'disable_web_page_preview': 'true', 'reply_markup': KB})
         print('отправлено', len(new), r.get('ok'))
         sent |= {key(n) for n in new} | {i['link'] for c in newauto for i in c['items']}
     else: print('новых подтверждённых нет')

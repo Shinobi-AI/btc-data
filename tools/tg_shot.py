@@ -6,6 +6,7 @@ if not TOKEN:
     print('TG_TOKEN не задан — пропускаю'); sys.exit(0)
 API = f'https://api.telegram.org/bot{TOKEN}/'
 CF = '.tg/chat'
+KB='{"inline_keyboard":[[{"text":"📊 Открыть карту","url":"https://shinobi-ai.github.io/btc-data/"}]]}'
 def call(m, data=None):
     with urllib.request.urlopen(API + m, data=urllib.parse.urlencode(data).encode() if data else None, timeout=30) as r:
         return json.load(r)
@@ -96,9 +97,9 @@ except Exception as e:print('новости:',e)
 L+=["","<i>Вход только по ★. Карта:</i> shinobi-ai.github.io/btc-data"]
 text='\n'.join(L)
 import subprocess
-out=subprocess.run(['curl','-s','-F',f'chat_id={chat}','-F','photo=@shot_chart.png','--form-string',f"caption=BTC 1Д · {dd(info['d'])} · {f(info['c'])}",API+'sendPhoto'],capture_output=True,text=True).stdout
+out=subprocess.run(['curl','-s','-F',f'chat_id={chat}','-F','photo=@shot_chart.png','--form-string','reply_markup='+KB,'--form-string',f"caption=BTC 1Д · {dd(info['d'])} · {f(info['c'])}",API+'sendPhoto'],capture_output=True,text=True).stdout
 print('график', 'ok' if '"ok":true' in out else out[:300])
-try:r=call('sendMessage',{'chat_id':chat,'text':text,'parse_mode':'HTML','disable_web_page_preview':'true'})
+try:r=call('sendMessage',{'chat_id':chat,'text':text,'parse_mode':'HTML','disable_web_page_preview':'true','reply_markup':KB})
 except Exception as e:
     import re;print('HTML не прошёл:',e);r=call('sendMessage',{'chat_id':chat,'text':re.sub('<[^>]+>','',text),'disable_web_page_preview':'true'})
 print('текст', 'ok' if r.get('ok') else r)
