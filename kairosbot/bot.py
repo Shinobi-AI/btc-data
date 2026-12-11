@@ -8,7 +8,7 @@ API = f'https://api.telegram.org/bot{TG}/'
 RAW = 'https://raw.githubusercontent.com/Shinobi-AI/btc-data/main/'
 NAME = re.compile(r'\b(ка[йи]рос\w*|kairos\w*|кайр\w*)', re.I)
 ASK = re.compile(r'\?|глян|посмотр|скаж|подска|оцени|что (там|по)|как (там|думаешь)|можно (ли )?(входить|заходить)|расскажи|объясни|проверь', re.I)
-LIMIT = int(os.environ.get('DAILY_LIMIT', '40'))           # ответов в день на человека (защита баланса)
+LIMIT = int(os.environ.get('DAILY_LIMIT', '0'))            # 0 = без лимита (решение Игоря 11.12); число — ответов в день на человека
 hist = collections.defaultdict(lambda: collections.deque(maxlen=30))   # последние сообщения чата — только в памяти
 last_bot = {}                                               # chat → (user_id, время) последнего ответа Kairos
 used = collections.Counter(); used_day = [dt.date.today()]
@@ -87,7 +87,7 @@ def handle(u):
     if not addressed(chat, msg, text): return
     if used_day[0] != dt.date.today(): used.clear(); used_day[0] = dt.date.today()
     uid = msg['from']['id']; used[uid] += 1
-    if used[uid] > LIMIT:
+    if LIMIT and used[uid] > LIMIT:
         if used[uid] == LIMIT + 1: tg('sendMessage', chat_id=chat, text='Бро, на сегодня лимит ответов исчерпан — до завтра 🙏', reply_to_message_id=msg['message_id'])
         return
     now = dt.datetime.utcnow() + dt.timedelta(hours=1)
