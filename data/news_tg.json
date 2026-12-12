@@ -1,5 +1,29 @@
 [
 {
+"t": "2026-12-12 09:13",
+"tag": "проверено_Kairos",
+"title": "Скарамуччи: BTC может провалиться до $30–35K",
+"note": "Слова основателя SkyBridge подтверждают несколько изданий (Cointelegraph, Bitcoin.com, The Crypto Basic) — это его мнение о сценарии паники, а не факт о рынке.",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/scaramucci-says-bitcoin-price-may-drop-into-the-low-30000-range-report"
+]
+]
+},
+{
+"t": "2026-12-12 08:00",
+"tag": "проверено_Kairos",
+"title": "Спотовые BTC-ETF 11.12: чистый отток −$197M, второй день подряд",
+"note": "−$197,2M за 11.12, лидер оттока FBTC (−$121M), IBIT −$75,8M — совпадает с данными робота и сводками TokenPost/PANews.",
+"src": [
+[
+"Farside / TokenPost",
+"https://www.tokenpost.com/news/investing/73650"
+]
+]
+},
+{
 "t": "2026-12-12 17:08",
 "tag": "не_проверено",
 "title": "«gg no re»: хакер заработал 5,2 миллиона долларов на протоколе Solana Hylo за 12 секунд",
