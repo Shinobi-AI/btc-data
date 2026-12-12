@@ -1,5 +1,17 @@
 [
 {
+"t": "2026-12-12 16:12",
+"src": "The Block",
+"title": "‘gg no re’: Hacker nets $5.2 million from Solana protocol Hylo in 12 seconds",
+"link": "https://www.theblock.co/news/defi/2026-12-12-gg-no-re-hacker-nets-5-2-million-from-solana-protocol-hylo-in-12-seconds-455033"
+},
+{
+"t": "2026-12-12 15:00",
+"src": "Bitcoin Magazine",
+"title": "Shinobi: Bitcoin’s Post-Quantum Tripwire Design “Coercive” — Users MUST be Free to Choose",
+"link": "https://bitcoinmagazine.com/videos/shinobi-bitcoins-post-quantum-tripwire-design-coercive-users-must-be-free-to-choose"
+},
+{
 "t": "2026-12-12 12:02",
 "src": "Cointelegraph",
 "title": "Coinbase chief Armstrong says crypto will become preferred currency of AI",
@@ -886,17 +898,5 @@
 "src": "Bitcoin Magazine",
 "title": "SEC Proposes Rules Letting Broker-Dealers Custody Bitcoin Alongside Stocks",
 "link": "https://bitcoinmagazine.com/news/sec-proposes-rules-letting-broker-dealers"
-},
-{
-"t": "2026-12-08 15:43",
-"src": "Cointelegraph",
-"title": "Should Bitcoin honor old keys if quantum computers can forge signatures?",
-"link": "https://cointelegraph.com/news/should-bitcoin-honor-old-keys-if-quantum-computers-can-forge-signatures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-08 15:35",
-"src": "Bitcoin Magazine",
-"title": "Labor Department Finalizes 401(k) Rule Clearing Path for Bitcoin, Crypto and Private Assets",
-"link": "https://bitcoinmagazine.com/news/labor-department-finalizes-rule-crypto"
 }
 ]
