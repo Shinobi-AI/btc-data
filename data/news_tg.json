@@ -1,5 +1,31 @@
 [
 {
+"t": "2026-12-12 14:02",
+"tag": "подтверждено_СМИ",
+"title": "Ledger подтверждает наличие уязвимости в приложении Bitcoin, генеральный директор BitGo о сбросе монет Сатоши и многое другое",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/ledger-confirms-flaw-in-older-bitcoin"
+],
+[
+"The Block",
+"https://www.theblock.co/newsletters/the-daily/2026-12-12-ledger-confirms-bitcoin-app-flaw-bitgo-ceo-a-satoshi-coin-dump-more-crypto-news-455016"
+]
+]
+},
+{
+"t": "2026-12-12 14:02",
+"tag": "не_проверено",
+"title": "Скарамуччи говорит, что цена биткоина может упасть до уровня около 30 000 $: отчет",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/scaramucci-says-bitcoin-price-may-drop-into-the-low-30000-range-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
 "t": "2026-12-12 00:23",
 "tag": "не_проверено",
 "title": "Кейт Маккалоу: «Мать всех пузырей» столкнулась с политической ошибкой ФРС",
