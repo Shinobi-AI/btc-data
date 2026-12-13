@@ -1,5 +1,5 @@
 # Бумажный счёт Kairos (с 01.12.2026, по просьбе Shinobi_Di): торгуем ТОЛЬКО сигналами карты, механически, без своего мнения.
-# Правила: старт $1000; плечо x5; маржа 30% баланса; стоп 5% по цене; выход через 14 дней по закрытию; комиссия 0,11% от номинала;
+# Правила: старт $1000; риск 1,5% депозита на стоп (с 13.12; до этого маржа 30%×5 = 7,5%); плечо x5; стоп 5% по цене; выход через 14 дней по закрытию; комиссия 0,11% от номинала;
 # одна позиция за раз; вход по закрытию дня сигнала. LONG = пересечение ETF 5/20 вверх; SHORT = «покупатели выдохлись» (фильтр 0,5σ).
 # Счёт B — как A + повторный вход; счёт C (03.12.2026) — как A, но сглаживание ETF 10/30 вместо 5/20;
 # счёт D (04.12.2026) — LONG по 5/20 только при 10/30 выше (разрешение глобального намерения);
@@ -295,6 +295,40 @@ def _setF():
   sig+=sh
 RP['F']=_rp(_setF,noknife=True)
 _PR=P['rules'];P['rules']=KR;RP['K']=_rp(_setK,noknife=True);P['rules']=_PR
+# ФАВОРИТ C+E НА ВЕСЬ ДЕПОЗИТ (13.12.2026, решение Shinobi_Di «использовать весь депозит, риск не трогать»):
+# один общий счёт, обе системы торгуют от ВСЕГО баланса, каждая сделка — 1,5% депозита на стоп (в момент входа).
+# Раньше реплей делил деньги пополам ($500 + $500) → фактически 0,75% всего депозита на сделку.
+# Одновременно открыто не больше 2 сделок (C и E) → общий риск ≤ 3% (лимит закона — 4,5%).
+def merge_ce(TC,TE,b0=1000,openC=None,openE=None,bC=1000,bE=1000):
+  def fr(T,b):
+    out=[];bb=b
+    for t in T:out.append(dict(t,f=t['pnl']/bb));bb=t['bal']
+    return out
+  ev=[dict(t,src='C') for t in fr(TC,bC)]+[dict(t,src='E') for t in fr(TE,bE)]
+  ev.sort(key=lambda t:(t['d'],t['src']))
+  B=b0;opn=[];out=[]
+  def close_until(day,strict):
+    nonlocal B,opn
+    opn.sort(key=lambda t:t['xd'])
+    while opn and (opn[0]['xd']<day if strict else opn[0]['xd']<=day):
+      t=opn.pop(0);pnl=round(t['f']*t['be'],2);B+=pnl;t['pnl']=pnl;t['bal']=round(B,2);out.append(t)
+  for t in ev:
+    close_until(t['d'],False)   # выходы на закрытии того же дня — раньше входа
+    t=dict(t);t['be']=round(B,2);opn.append(t)
+  close_until('9999',False)
+  out.sort(key=lambda t:(t['d'],t['src']))
+  res={'trades':out,'bal':round(B,2)}
+  op=[]
+  for nm,o,bb in (('C',openC,bC),('E',openE,bE)):
+    if o and o.get('e'):op.append(dict(o,src=nm,f_now=(o.get('pnl_now') or 0)/bb,pnl_now=round((o.get('pnl_now') or 0)/bb*B,2)))
+  res['open_all']=op;res['open']=op[0] if op else None
+  return res
+RP['CE']=dict(merge_ce(RP['C']['trades'],RP['E']['trades'],openC=RP['C'].get('open'),openE=RP['E'].get('open')),from_='2024-01-11',note='C+E на весь депозит: каждая сделка 1,5% на стоп от общего баланса')
+RP['CE']['from']='2024-01-11'
+_ce=merge_ce(PC['trades'],PE['trades'],openC=PC.get('open'),openE=PE.get('open'))
+D['paper_ce']={'start':P['start'],'bal0':1000,'rules':dict(P['rules']),'note':'живой фаворит C+E на весь депозит: каждая сделка 1,5% от общего баланса',**_ce,'checked':dd[-1]}
+print('C+E весь депозит: реплей',RP['CE']['bal'],'сделок',len(RP['CE']['trades']),'| живой',D['paper_ce']['bal'],'открыто',len(_ce['open_all']))
+
 # ДЛИННАЯ ИСТОРИЯ (05.12.2026, просьба Shinobi_Di «реплей работает с ограниченной историей»): дневные свечи Bitstamp 2014–2023
 # (файл btc_bitstamp_daily_2014_2026.csv, прислал Shinobi_Di; сверка с нашими 2024–26: медиана расхождения 0,02%) + наши 2024–26.
 # На всей истории можно честно гонять только ЦЕНОВЫЕ системы — потоков ETF до 2024 не было.

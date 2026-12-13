@@ -36,6 +36,8 @@ def market():
         for k, n in (('paper_c', 'C (ETF 10/30 + выдох)'), ('paper_e', 'E (капитуляция ↓↑)')):
             P = D.get(k) or {}; o = P.get('open')
             L.append(f"Счёт {n}: баланс ${P.get('bal')}; " + (f"позиция {'LONG' if o['dir']>0 else 'SHORT'} с {o['d']} по {o.get('e')}, стоп {o.get('stop')}" if o else 'вне рынка'))
+        _ce = D.get('paper_ce') or {}
+        L.append(f"Фаворит C+E — общий счёт на весь депозит (каждая сделка 1,5% на стоп): баланс ${_ce.get('bal')}, открыто {len(_ce.get('open_all') or [])}")
         for k in ('C', 'E'):
             tr = (D.get('replay', {}).get(k) or {}).get('trades', [])[-3:]
             L.append(f"Последние сделки {k} (бэктест): " + '; '.join(f"{t['d']} {'L' if t['dir']>0 else 'S'} {t['e']}→{t['x']} {t['how']} {t['pnl']:+}" for t in tr))
