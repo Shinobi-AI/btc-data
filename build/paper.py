@@ -435,6 +435,61 @@ if _os.path.exists(_HF):
   bl,tl,ol=_t2(PT['start']);PT.update({'bal':round(bl,2),'open':ol,'trades':tl,'checked':_d[-1]});D['paper_t2']=PT
   print('реплей T2 (12 лет, маржа по силе):',round(b2),'сделок',len(t2),'| живой T2:',PT['bal'],len(tl),ol)
   print('реплей T (12 лет):',round(bal),'сделок',len(tr))
+# ФАВОРИТ = ПОРТФЕЛЬ C+E+T3+O (13.12.2026, решение Shinobi_Di: «10–15 сделок — это год, обновляй фаворит после успешных тестов»).
+# Один счёт на весь депозит, каждая сделка 1,5% на стоп от баланса в момент входа, одновременно ≤3 сделок (общий риск ≤4,5%);
+# если открыто 3 — новый сигнал пропускаем. Тест 13.12 (tools/research/portfolio.py): реплей с 11.01.2024 39%/год, просадка 5,5%.
+def merge_pf(srcs,FROM,maxpos=3,b0=1000):
+  ev=[]
+  for nm,T,b in srcs:
+    bb=b
+    for t in T:
+      f=t['pnl']/bb;bb=t['bal']
+      if t['d']>=FROM:ev.append(dict(t,f=f,src=nm))
+  ev.sort(key=lambda t:(t['d'],t['src']))
+  B=b0;opn=[];out=[];skip=[]
+  def close_to(day):
+    nonlocal B
+    opn.sort(key=lambda t:t['xd'])
+    while opn and opn[0]['xd']<=day:
+      t=opn.pop(0);pnl=round(t['f']*t['be'],2);B+=pnl;t['pnl']=pnl;t['bal']=round(B,2);out.append(t)
+  for t in ev:
+    close_to(t['d'])
+    if len(opn)>=maxpos:skip.append({'d':t['d'],'src':t['src'],'dir':t['dir']});continue
+    t=dict(t);t['be']=round(B,2);opn.append(t)
+  close_to('9999')
+  out.sort(key=lambda t:(t['d'],t['src']))
+  return {'trades':out,'bal':round(B,2),'skipped':skip,'from':FROM}
+def _opens(lst,B):
+  op=[];pend=[]
+  for nm,o,b in lst:
+    if not o:continue
+    if o.get('e'):op.append(dict(o,src=nm,pnl_now=round((o.get('pnl_now') or 0)/b*B,2)))
+    else:pend.append(dict(o,src=nm))
+  return op[:3],pend
+PFK=('C','E','T3','O')
+if all(k in RP for k in PFK):
+  RP['PF']=merge_pf([(k,RP[k]['trades'],1000) for k in PFK],'2024-01-11')
+  RP['PF']['note']='★ фаворит: C+E+T3+O на весь депозит, 1,5% на сделку, ≤3 одновременно'
+  RP['PF']['open_all'],RP['PF']['pending']=_opens([(k,RP[k].get('open'),RP[k]['bal']) for k in PFK],RP['PF']['bal'])
+  # живой счёт с 01.12.2026: C, E — живые счета; T3 и O досчитаны по тем же механическим правилам с 01.12
+  _LV={'C':(PC['trades'],PC.get('open'),PC['bal']),'E':(PE['trades'],PE.get('open'),PE['bal'])}
+  if '_t2' in dir():
+    _bt,_tt,_ot=_t2('2026-12-01',reg=True);_LV['T3']=(_tt,_ot,_bt)
+  setup_oi();_bo,_to,_oo=simulate({'start':'2026-12-01','bal0':1000,'rules':P['rules']},atr=True,hs=7);_LV['O']=(_to,_oo,_bo)
+  _pf=merge_pf([(k,v[0],1000) for k,v in _LV.items()],'2026-12-01')
+  _pf['open_all'],_pf['pending']=_opens([(k,v[1],v[2]) for k,v in _LV.items()],_pf['bal'])
+  D['paper_pf']={'start':'2026-12-01','bal0':1000,'rules':dict(P['rules']),'note':'★ живой фаворит C+E+T3+O (с 13.12; T3 и O досчитаны по правилам с 01.12)',**_pf,'checked':dd[-1]}
+  # сигналы ★ T3 и O для графика, таблички и ТГ (день сигнала = день до входа)
+  import datetime as _dtt
+  _pv=lambda x:(_dtt.date.fromisoformat(x)-_dtt.timedelta(days=1)).isoformat()
+  SG=[]
+  for k in ('T3','O'):
+    for t in RP[k]['trades']:
+      if t['d']>='2024-01-11':SG.append([_pv(t['d']),k+'★ '+('LONG' if t['dir']>0 else 'SHORT'),t['dir']])
+    o=RP[k].get('open')
+    if o:SG.append([o['d'] if not o.get('e') else _pv(o['d']),k+'★ '+('LONG' if o['dir']>0 else 'SHORT'),o['dir']])
+  D['sig_pf']=sorted(SG)
+  print('ПОРТФЕЛЬ: реплей',RP['PF']['bal'],'сделок',len(RP['PF']['trades']),'пропущено',len(RP['PF']['skipped']),'| живой',D['paper_pf']['bal'],'открыто',len(_pf['open_all']),'ждут входа',len(_pf['pending']))
 for _k,_v in RP.items():
   if isinstance(_v,dict) and 'trades' in _v:
     _v.setdefault('from','2024-01-11');_v.setdefault('margin',0.15 if _k=='K' else P['rules']['margin'])
