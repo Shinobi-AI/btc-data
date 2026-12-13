@@ -185,6 +185,16 @@ for x in TR:
     up = px(d90) > px(x['d'])
     if x['dir'] > 0: T24['up'][0] += up; T24['up'][1] += 1
     else: T24['dn'][0] += (not up); T24['dn'][1] += 1
+# по зонам (13.12, вопрос Игоря): где был поворот — над нулём (>0,2), у нуля, под нулём (<−0,2)
+ZN = {}
+for x in TR:
+    i0 = idx.get(x['d']); d90 = (CAL[i0] + dt.timedelta(days=90)).isoformat()
+    x['z'] = 1 if A20[i0] > 0.2 else (-1 if A20[i0] < -0.2 else 0)
+    if d90 > bk[-1]: continue
+    ok = (px(d90) > px(x['d'])) == (x['dir'] > 0)
+    for per in ('2014', '2024'):
+        if x['d'] >= per + '-01-01':
+            k = f"{per}|{'up' if x['dir'] > 0 else 'dn'}|{x['z']}"; ZN.setdefault(k, [0, 0]); ZN[k][0] += ok; ZN[k][1] += 1
 done = [y for y in SIG if 'hit' in y]
 first = [y for y in done if y['n'] == 1]
 step = 7  # история по неделям (компактно), последние 3 года — по дням
@@ -204,7 +214,7 @@ D['compass'] = {
     'upd': CAL[i].isoformat(), 'P': round(P[i], 3), 'S': round(S[i], 3),
     'Q': None if Q[i] is None else round(Q[i] * 100, 2), 'NL': None if NL[i] is None else round(NL[i] / 1000, 3),
     'wind': wind_at(i), 'last': X[-1] if X else None, 'kind60': last_kind(CAL[i].isoformat()),
-    'hist': hist, 'cross': X[-120:], 'sig': SIG, 'trend': TR[-80:], 'tstat': TS, 't24': T24, 'probc': probc, 'cyc': ST[i], 'cyc_from': TR[-1]['d'] if TR else None, 'hits': [sum(y['hit'] for y in done), len(done)], 'hits1': [sum(y['hit'] for y in first), len(first)], 'prob': prob,
+    'hist': hist, 'cross': X[-120:], 'sig': SIG, 'trend': TR[-80:], 'tstat': TS, 't24': T24, 'zn': ZN, 'probc': probc, 'cyc': ST[i], 'cyc_from': TR[-1]['d'] if TR else None, 'hits': [sum(y['hit'] for y in done), len(done)], 'hits1': [sum(y['hit'] for y in first), len(first)], 'prob': prob,
     'note': 'Фон, не сигнал. Метка и вероятности — эпоха ETF (2024+); на 12 годах эффект не подтверждён. В правила — после 15+ живых случаев.',
 }
 json.dump(D, open(os.path.join(HERE, 'data.json'), 'w'), ensure_ascii=False)
