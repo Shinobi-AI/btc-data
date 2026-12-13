@@ -117,16 +117,34 @@ for x in X:
     if d90 <= bk[-1]:
         r_ = px(d90) / px(x['d']) - 1; y['r90'] = round(r_ * 100, 1); y['hit'] = (r_ > 0) == (x['kind'] > 0)
     SIG.append(y)
+# 13.12 (после замечания Игоря): «трейдерское» сглаживание — EMA20 кривой против EMA60, как MACD.
+# Тест (research/macro_smooth.py): разворот самой экономики продолжается в 65% случаев (сырые пересечения — 51%),
+# а вот BTC по стрелкам угадывается ≈ как монетка (40–60% при базе 59%) — поэтому прогнозных стрелок для BTC больше нет.
+def ema(a, n):
+    o = [None] * len(a); e = None; k = 2 / (n + 1)
+    for i, x in enumerate(a):
+        if x is None: continue
+        e = x if e is None else x * k + e * (1 - k); o[i] = e
+    return o
+A20, B60 = ema(P, 20), ema(P, 60); TR = []; run = 0; prev_sg = None; cur = None
+for i, (x, y) in enumerate(zip(A20, B60)):
+    if x is None or y is None: continue
+    sg = 1 if x > y else -1
+    run = run + 1 if sg == prev_sg else 1; prev_sg = sg
+    # разворот засчитываем, когда новое направление держится 7 дней подряд (без заглядывания вперёд) и отличается от прошлого
+    if run == 7 and sg != cur:
+        if cur is not None: TR.append({'d': CAL[i].isoformat(), 'dir': sg, 'p': round(x, 2)})
+        cur = sg
 done = [y for y in SIG if 'hit' in y]
 first = [y for y in done if y['n'] == 1]
 step = 7  # история по неделям (компактно), последние 3 года — по дням
-hist = [[CAL[j].isoformat(), round(P[j], 3), round(S[j], 3), None if Q[j] is None else round(Q[j] * 100, 2), BTC.get(CAL[j].isoformat())]
+hist = [[CAL[j].isoformat(), round(P[j], 3), round(S[j], 3), None if Q[j] is None else round(Q[j] * 100, 2), BTC.get(CAL[j].isoformat()), wind_at(j), None if A20[j] is None else round(A20[j], 3), None if B60[j] is None else round(B60[j], 3)]
         for j in range(len(CAL)) if P[j] is not None and S[j] is not None and (j % step == 0 or j > len(CAL) - 1100)]
 D['compass'] = {
     'upd': CAL[i].isoformat(), 'P': round(P[i], 3), 'S': round(S[i], 3),
     'Q': None if Q[i] is None else round(Q[i] * 100, 2), 'NL': None if NL[i] is None else round(NL[i] / 1000, 3),
     'wind': wind_at(i), 'last': X[-1] if X else None, 'kind60': last_kind(CAL[i].isoformat()),
-    'hist': hist, 'cross': X[-120:], 'sig': SIG, 'hits': [sum(y['hit'] for y in done), len(done)], 'hits1': [sum(y['hit'] for y in first), len(first)], 'prob': prob,
+    'hist': hist, 'cross': X[-120:], 'sig': SIG, 'trend': TR[-80:], 'hits': [sum(y['hit'] for y in done), len(done)], 'hits1': [sum(y['hit'] for y in first), len(first)], 'prob': prob,
     'note': 'Фон, не сигнал. Метка и вероятности — эпоха ETF (2024+); на 12 годах эффект не подтверждён. В правила — после 15+ живых случаев.',
 }
 json.dump(D, open(os.path.join(HERE, 'data.json'), 'w'), ensure_ascii=False)
