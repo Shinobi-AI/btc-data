@@ -176,6 +176,15 @@ for j in range(len(CAL) - 90):
     if d >= '2014-01-01' and d in BTC:
         base_up[0] += px((CAL[j] + dt.timedelta(days=90)).isoformat()) > BTC[d]; base_up[1] += 1
 TS['base'] = round(base_up[0] / base_up[1] * 100) if base_up[1] else None
+# с 2024 года (эпоха ETF) — то, что Игорь берёт за основу
+T24 = {'up': [0, 0], 'dn': [0, 0], 'from': '2024-01-01'}
+for x in TR:
+    if x['d'] < '2024-01-01': continue
+    i0 = idx.get(x['d']); d90 = (CAL[i0] + dt.timedelta(days=90)).isoformat()
+    if d90 > bk[-1]: continue
+    up = px(d90) > px(x['d'])
+    if x['dir'] > 0: T24['up'][0] += up; T24['up'][1] += 1
+    else: T24['dn'][0] += (not up); T24['dn'][1] += 1
 done = [y for y in SIG if 'hit' in y]
 first = [y for y in done if y['n'] == 1]
 step = 7  # история по неделям (компактно), последние 3 года — по дням
@@ -195,7 +204,7 @@ D['compass'] = {
     'upd': CAL[i].isoformat(), 'P': round(P[i], 3), 'S': round(S[i], 3),
     'Q': None if Q[i] is None else round(Q[i] * 100, 2), 'NL': None if NL[i] is None else round(NL[i] / 1000, 3),
     'wind': wind_at(i), 'last': X[-1] if X else None, 'kind60': last_kind(CAL[i].isoformat()),
-    'hist': hist, 'cross': X[-120:], 'sig': SIG, 'trend': TR[-80:], 'tstat': TS, 'probc': probc, 'cyc': ST[i], 'cyc_from': TR[-1]['d'] if TR else None, 'hits': [sum(y['hit'] for y in done), len(done)], 'hits1': [sum(y['hit'] for y in first), len(first)], 'prob': prob,
+    'hist': hist, 'cross': X[-120:], 'sig': SIG, 'trend': TR[-80:], 'tstat': TS, 't24': T24, 'probc': probc, 'cyc': ST[i], 'cyc_from': TR[-1]['d'] if TR else None, 'hits': [sum(y['hit'] for y in done), len(done)], 'hits1': [sum(y['hit'] for y in first), len(first)], 'prob': prob,
     'note': 'Фон, не сигнал. Метка и вероятности — эпоха ETF (2024+); на 12 годах эффект не подтверждён. В правила — после 15+ живых случаев.',
 }
 json.dump(D, open(os.path.join(HERE, 'data.json'), 'w'), ensure_ascii=False)
