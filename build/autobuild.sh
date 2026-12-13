@@ -4,6 +4,7 @@ set -e
 cd "$(dirname "$0")"
 python3 robot_sync.py ..          # свежие данные робота (свечи, ETF, фандинг, деривативы, стресс, S/S2)
 python3 paper.py                  # все счета и реплей (вход на следующем закрытии)
+python3 macro_compass.py          # макро-компас: ветер и пометки (фон, на сигналы не влияет)
 python3 updater.py validate data.json
 python3 updater.py inject btc_cycle_map.html data.json
 { cat head.html; cat btc_cycle_map.html; printf '</body></html>'; } > ../index.html

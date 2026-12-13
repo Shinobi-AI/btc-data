@@ -1,0 +1,114 @@
+# МАКРО-КОМПАС (13.12.2026, по просьбе Игоря). Только фон и пометки — на входы и выходы НЕ влияет (закон п.10).
+# Считает из FRED (../data/fred_*.csv), без pandas — работает в автосборке GitHub.
+#   P  — индекс «цены денег»: −(z реальной доходности 10л + z доллара + z NFCI)/3, где z — изменение за 126 дн.,
+#        делённое на его стандартное отклонение. Выше нуля = деньги дешевеют.
+#   S  — сигнальная линия EMA40 от P. Пересечения P/S: «откат над нулём» — бычье, «перегрев» и «спуск под нулём» — медвежье.
+#   Q  — чистая ликвидность ФРС (баланс − TGA − обратное РЕПО), изменение за 90 дн., %.
+#   Ветер: попутный (P>0 и Q>−1%), встречный (P<0 и Q<+1%), иначе смешанный.
+# Вероятности по типам сигналов — из реплея (эпоха ETF, 2024+), с n. Меньше 10 случаев — «мало данных».
+import csv, json, math, datetime as dt, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__)); DD = os.path.join(HERE, '..', 'data')
+D = json.load(open(os.path.join(HERE, 'data.json')))
+days = [r[0] for r in D['day']]
+d0, d1 = dt.date(2013, 1, 1), dt.date.fromisoformat(days[-1])   # с 2013: z-оценки по всей истории
+CAL = [d0 + dt.timedelta(days=i) for i in range((d1 - d0).days + 1)]
+
+
+def series(name, lag):
+    p = os.path.join(DD, f'fred_{name}.csv')
+    if not os.path.exists(p): return None
+    obs = []
+    for r in csv.reader(open(p)):
+        try: obs.append((dt.date.fromisoformat(r[0]), float(r[1])))
+        except Exception: pass
+    obs.sort(); out = []; j = -1
+    for d in CAL:
+        t = d - dt.timedelta(days=lag)            # данные известны с запаздыванием
+        while j + 1 < len(obs) and obs[j + 1][0] <= t: j += 1
+        out.append(obs[j][1] if j >= 0 else None)
+    return out
+
+
+def chg(a, n, log=False):
+    o = [None] * len(a)
+    for i in range(n, len(a)):
+        if a[i] is not None and a[i - n] is not None and (not log or (a[i] > 0 and a[i - n] > 0)):
+            o[i] = (math.log(a[i]) - math.log(a[i - n])) if log else a[i] - a[i - n]
+    return o
+
+
+def zs(a):
+    v = [x for x in a if x is not None]; m = sum(v) / len(v); sd = (sum((x - m) ** 2 for x in v) / len(v)) ** .5
+    return [None if x is None else x / sd for x in a]
+
+
+RY, USD, NF = series('DFII10', 1), series('DTWEXBGS', 1), series('NFCI', 7)
+W, T, R = series('WALCL', 2), series('WTREGEN', 2), series('RRPONTSYD', 1)
+if not (RY and USD and NF):
+    print('макро: нет рядов FRED — пропускаю'); sys.exit(0)
+a, b, c = zs(chg(RY, 126)), zs(chg(USD, 126, True)), zs(chg(NF, 126))
+P = [None if None in (x, y, z) else -(x + y + z) / 3 for x, y, z in zip(a, b, c)]
+S = [None] * len(P); e = None; k = 2 / 41
+for i, x in enumerate(P):
+    if x is None: continue
+    e = x if e is None else x * k + e * (1 - k); S[i] = e
+NL = [None if None in (w, t) else w / 1000 - t / 1000 - (r or 0) for w, t, r in zip(W or [None] * len(CAL), T or [None] * len(CAL), R or [None] * len(CAL))]
+Q = chg(NL, 90, True)
+
+# пересечения P/S
+X = []; prev = None
+for i, (p, s) in enumerate(zip(P, S)):
+    if p is None or s is None: continue
+    sg = 1 if p > s else -1
+    if prev is not None and sg != prev:
+        zone = 1 if p > 0 else -1
+        kind = 1 if (sg == -1 and zone == 1) else (-1 if ((sg == 1 and zone == 1) or (sg == -1 and zone == -1)) else 0)
+        X.append({'d': CAL[i].isoformat(), 'dir': sg, 'zone': zone, 'kind': kind, 'p': round(p, 2)})
+    prev = sg
+idx = {d.isoformat(): i for i, d in enumerate(CAL)}
+
+
+def last_kind(day, n=60):
+    """тип последнего пересечения за n дней до даты (вкл.): 1 бычье, −1 медвежье, 0 нет/нейтр."""
+    lo = (dt.date.fromisoformat(day) - dt.timedelta(days=n)).isoformat(); r = 0
+    for x in X:
+        if lo <= x['d'] <= day: r = x['kind']
+    return r
+
+
+def wind_at(i):
+    p, q = P[i], Q[i]
+    if p is None: return 0
+    if p > 0 and (q is None or q > -0.01): return 1
+    if p < 0 and (q is None or q < 0.01): return -1
+    return 0
+
+
+# вероятности по типам сигналов фаворита (реплей)
+RP = D.get('replay', {}); prob = {}
+for acc in ('C', 'E'):
+    for t in RP.get(acc, {}).get('trades', []):
+        if t.get('d') not in idx: continue
+        key = f"{acc} {'LONG' if t['dir'] > 0 else 'SHORT'}"
+        k_ = last_kind(t['d']) * (1 if t['dir'] > 0 else -1)
+        m = 'попутное' if k_ == 1 else ('встречное' if k_ == -1 else 'нет')
+        for kk in ('все', m):
+            s_ = prob.setdefault(key, {}).setdefault(kk, [0, 0]); s_[0] += t['pnl'] > 0; s_[1] += 1
+prob = {k: {kk: {'win': v[0], 'n': v[1], 'p': round(v[0] / v[1] * 100) if v[1] else None} for kk, v in g.items()} for k, g in prob.items()}
+
+i = len(CAL) - 1
+while i > 0 and P[i] is None: i -= 1
+step = 7  # история по неделям (компактно), последние 3 года — по дням
+hist = [[CAL[j].isoformat(), round(P[j], 3), round(S[j], 3), None if Q[j] is None else round(Q[j] * 100, 2)]
+        for j in range(len(CAL)) if P[j] is not None and S[j] is not None and (j % step == 0 or j > len(CAL) - 1100)]
+D['compass'] = {
+    'upd': CAL[i].isoformat(), 'P': round(P[i], 3), 'S': round(S[i], 3),
+    'Q': None if Q[i] is None else round(Q[i] * 100, 2), 'NL': None if NL[i] is None else round(NL[i] / 1000, 3),
+    'wind': wind_at(i), 'last': X[-1] if X else None, 'kind60': last_kind(CAL[i].isoformat()),
+    'hist': hist, 'cross': X[-120:], 'prob': prob,
+    'note': 'Фон, не сигнал. Метка и вероятности — эпоха ETF (2024+); на 12 годах эффект не подтверждён. В правила — после 15+ живых случаев.',
+}
+json.dump(D, open(os.path.join(HERE, 'data.json'), 'w'), ensure_ascii=False)
+w = {1: 'попутный', -1: 'встречный', 0: 'смешанный'}[D['compass']['wind']]
+print(f"макро: {CAL[i]} P={P[i]:+.2f} S={S[i]:+.2f} Q={D['compass']['Q']}% ветер {w}; пересечений {len(X)}; вероятности {json.dumps({k: v['все'] for k, v in prob.items()}, ensure_ascii=False)}")
