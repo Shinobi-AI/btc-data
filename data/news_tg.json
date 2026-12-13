@@ -1,5 +1,27 @@
 [
 {
+"t": "2026-12-13 00:23",
+"tag": "не_проверено",
+"title": "Криптограф Биткойна говорит, что переход на новую криптографию подписи «должен быть главным приоритетом Биткойна»",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/ecosystems/2026-12-12-bitcoin-cryptographer-says-moving-to-new-signature-cryptography-has-to-be-bitcoins-top-priority-455046"
+]
+]
+},
+{
+"t": "2026-12-13 00:23",
+"tag": "не_проверено",
+"title": "Биткойн-ETFs прервали шестинедельную полосу оттока с еженедельным притоком в 571 миллион долларов, несмотря на потери в пятницу",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/markets/2026-12-12-bitcoin-etfs-snap-six-week-outflow-streak-with-571-million-weekly-inflow-despite-friday-losses-455042"
+]
+]
+},
+{
 "t": "2026-12-12 09:13",
 "tag": "проверено_Kairos",
 "title": "Скарамуччи: BTC может провалиться до $30–35K",
