@@ -123,6 +123,8 @@ text='\n'.join(L)
 import subprocess
 out=subprocess.run(['curl','-s','-F',f'chat_id={chat}','-F','photo=@shot_chart.png','--form-string','reply_markup='+KB,'--form-string',f"caption=BTC 1Д · {dd(info['d'])} · {f(info['c'])}",API+'sendPhoto'],capture_output=True,text=True).stdout
 print('график', 'ok' if '"ok":true' in out else out[:300])
+if os.environ.get('PHOTO_ONLY','')=='1':   # 13.12: только скрин с кнопкой (ручной запуск), без текста и новостей; день не отмечаем
+    sys.exit(0)
 try:r=call('sendMessage',{'chat_id':chat,'text':text,'parse_mode':'HTML','disable_web_page_preview':'true','reply_markup':KB})
 except Exception as e:
     import re;print('HTML не прошёл:',e);r=call('sendMessage',{'chat_id':chat,'text':re.sub('<[^>]+>','',text),'disable_web_page_preview':'true'})
