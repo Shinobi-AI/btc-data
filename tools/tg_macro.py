@@ -1,4 +1,4 @@
-# Скрин вкладки «🌍 Макро» в Telegram — тихо (без звука), с кнопкой «Открыть карту». Запуск вручную (13.12.2026, просьба Игоря).
+# Скрин вкладки «🌍 Макро» в Telegram — только картинка с кнопкой, без новостей «Открыть карту». Запуск вручную (13.12.2026, просьба Игоря).
 import os, sys, json, asyncio, subprocess
 TOKEN = os.environ.get('TG_TOKEN', '').strip(); CHAT = os.environ.get('TG_CHAT', '').strip()
 if not TOKEN or not CHAT: print('нет TG_TOKEN/TG_CHAT'); sys.exit(0)
@@ -17,7 +17,7 @@ async def main():
         await b.close(); return info
 info = asyncio.run(main())
 w = {1: 'попутный', -1: 'встречный', 0: 'смешанный'}.get(info.get('w'), '—')
-out = subprocess.run(['curl', '-s', '-F', f'chat_id={CHAT}', '-F', 'photo=@shot_macro.png', '--form-string', 'disable_notification=true',
+out = subprocess.run(['curl', '-s', '-F', f'chat_id={CHAT}', '-F', 'photo=@shot_macro.png',
                       '--form-string', 'reply_markup=' + KB, '--form-string', f"caption=🌍 Макро-компас · ветер {w}", API + 'sendPhoto'],
                      capture_output=True, text=True).stdout
 print('макро-скрин', 'ok' if '"ok":true' in out else out[:300])
