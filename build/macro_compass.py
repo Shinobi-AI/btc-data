@@ -49,7 +49,23 @@ def zs(a):
     return o
 
 
-RY, USD, NF = series('DFII10', 1), series('DTWEXBGS', 7), series('NFCI', 7)   # доллар ФРС публикует раз в неделю → запаздывание 7 дн.
+def first_release(name):
+    """13.12: NFCI ФРС Чикаго задним числом пересматривает. Берём ПЕРВУЮ публикацию и считаем её известной только с даты выхода —
+    так робот видит ровно то, что видел рынок в тот день (без подглядывания в поздние пересмотры)."""
+    p = os.path.join(DD, f'fred_{name}_first.csv')
+    if not os.path.exists(p): return None
+    obs = []
+    for r in csv.DictReader(open(p)):
+        try: obs.append((dt.date.fromisoformat(r['published']), float(r[name])))
+        except Exception: pass
+    obs.sort(); out = []; j = -1
+    for d in CAL:
+        while j + 1 < len(obs) and obs[j + 1][0] <= d: j += 1
+        out.append(obs[j][1] if j >= 0 else None)
+    return out
+
+
+RY, USD, NF = series('DFII10', 1), series('DTWEXBGS', 7), (first_release('NFCI') or series('NFCI', 7))   # доллар ФРС публикует раз в неделю → запаздывание 7 дн.
 W, T, R = series('WALCL', 2), series('WTREGEN', 2), series('RRPONTSYD', 1)
 if not (RY and USD and NF):
     print('макро: нет рядов FRED — пропускаю'); sys.exit(0)
