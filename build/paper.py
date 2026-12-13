@@ -441,37 +441,17 @@ if _os.path.exists(_HF):
 # 13.12 (поздний вечер, решение Kairos по поручению Shinobi_Di «решение за тобой»; аудит tools/research/pf_audit.py):
 #  • в портфеле риск КАЖДОЙ сделки ≤1,5% — T3 бралась с риском до 2,2% (1,5% × сила сигнала), теперь срезается до 1,5%;
 #  • стоп-кран: если счёт ниже своего пика на 11% и больше — новые сделки вполовину риска, пока пик не обновлён;
-#  • честная просадка: внутри дня (min/max свечи), с комиссией и фандингом: C+E+T3+O ~33%/год, просадка 7,5% (было «39% и 5,5%»).
+#  • расчёт — единый движок build/pf_engine.py (просадка внутри дня, комиссия, фандинг); статистика → replay.PF.stats.
 PF_RISK=RISK;PF_BRAKE=0.11
 import re
 def _pf_scale(t):return min(1.0,PF_RISK/t['rk']) if t.get('rk') else 1.0
 def merge_pf(srcs,FROM,maxpos=3,b0=1000):
-  ev=[]
-  for nm,T,b in srcs:
-    bb=b
-    for t in T:
-      f=t['pnl']/bb;bb=t['bal']
-      if t['d']>=FROM:ev.append(dict(t,f=f,src=nm))
-  ev.sort(key=lambda t:(t['d'],t['src']))
-  B=b0;opn=[];out=[];skip=[]
-  PK=b0
-  def close_to(day):
-    nonlocal B,PK
-    opn.sort(key=lambda t:t['xd'])
-    while opn and opn[0]['xd']<=day:
-      t=opn.pop(0);pnl=round(t['f']*t['be'],2);B+=pnl;PK=max(PK,B);t['pnl']=pnl;t['bal']=round(B,2);out.append(t)
-  for t in ev:
-    close_to(t['d'])
-    if len(opn)>=maxpos:skip.append({'d':t['d'],'src':t['src'],'dir':t['dir']});continue
-    t=dict(t);t['be']=round(B,2)
-    k=_pf_scale(t)
-    if B<=PK*(1-PF_BRAKE):k*=0.5;t['brake']=True   # стоп-кран
-    if k!=1:t['f']*=k
-    if t.get('rk',PF_RISK)>PF_RISK:t['why']=re.sub(r'риск [\d.]+%','риск 1.5% (в портфеле)',t.get('why',''))
-    opn.append(t)
-  close_to('9999')
-  out.sort(key=lambda t:(t['d'],t['src']))
-  return {'trades':out,'bal':round(B,2),'skipped':skip,'from':FROM}
+  # 13.12 (поздно): единый движок build/pf_engine.py — тот же расчёт для реплея, живого счёта, сайта и исследований
+  import pf_engine
+  OH={}
+  for r in (D.get('hist') or [])+(D.get('dayx') or [])+D['day']:OH[r[0]]=(r[1],r[2],r[3])
+  r=pf_engine.run([(nm,T) for nm,T,b in srcs],OH,FD,FROM,maxpos=maxpos,b0=b0,risk=PF_RISK,cap=PF_RISK,brake=PF_BRAKE)
+  r.pop('eq',None);return r
 def _opens(lst,B):
   op=[];pend=[]
   for nm,o,b in lst:
