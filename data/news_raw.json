@@ -1,5 +1,17 @@
 [
 {
+"t": "2026-12-13 15:01",
+"src": "Decrypt",
+"title": "What Are Hash-Based Signatures? Crypto's Back-to-Basics Quantum Fix",
+"link": "https://decrypt.co/resources/what-are-hash-based-signatures-cryptos-back-to-basics-quantum-fix"
+},
+{
+"t": "2026-12-13 07:07",
+"src": "Cointelegraph",
+"title": "Hylo offers 10% bounty to recover funds after $9.86M Solana exploit",
+"link": "https://cointelegraph.com/news/hylo-offers-10-bounty-to-recover-funds-after-986m-solana-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
 "t": "2026-12-12 21:12",
 "src": "The Block",
 "title": "Bitcoin cryptographer says moving to new signature cryptography ‘has to be Bitcoin’s top priority’",
@@ -886,17 +898,5 @@
 "src": "The Block",
 "title": "Zcash holders back post-quantum upgrades and shielded pool safeguards in near-unanimous vote",
 "link": "https://www.theblock.co/news/ecosystems/2026-12-08-zcash-holders-back-post-quantum-upgrades-shielded-pool-safeguards-near-unanimous-vote-451502"
-},
-{
-"t": "2026-12-08 16:18",
-"src": "The Block",
-"title": "SEC proposes broker-dealer custody and capital rules for crypto, sets test for 20% haircut",
-"link": "https://www.theblock.co/news/markets/2026-12-08-sec-proposes-broker-dealer-financial-responsibility-rules-crypto-assets-451551"
-},
-{
-"t": "2026-12-08 16:18",
-"src": "Cointelegraph",
-"title": "SEC proposes broker-dealer overhaul to bring crypto, securities under one roof",
-"link": "https://cointelegraph.com/news/sec-proposes-new-rules-broker-dealers-crypto-tokenized-securities?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
 }
 ]
