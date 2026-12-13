@@ -181,11 +181,21 @@ first = [y for y in done if y['n'] == 1]
 step = 7  # история по неделям (компактно), последние 3 года — по дням
 hist = [[CAL[j].isoformat(), round(P[j], 3), round(S[j], 3), None if Q[j] is None else round(Q[j] * 100, 2), BTC.get(CAL[j].isoformat()), wind_at(j), None if A20[j] is None else round(A20[j], 3), None if B60[j] is None else round(B60[j], 3), ST[j]]
         for j in range(len(CAL)) if P[j] is not None and S[j] is not None and (j % step == 0 or j > len(CAL) - 1100)]
+# 13.12: фон для фаворита — ЦИКЛ экономики (▲…▼) на дату входа; доля сделок в плюсе по реплею
+probc = {}
+for acc in ('C', 'E'):
+    for t in RP.get(acc, {}).get('trades', []):
+        j = idx.get(t.get('d'))
+        if j is None: continue
+        key = f"{acc} {'LONG' if t['dir'] > 0 else 'SHORT'}"; m = {1: 'дешевеют', -1: 'дорожают'}.get(ST[j], 'нет')
+        for kk in ('все', m):
+            s_ = probc.setdefault(key, {}).setdefault(kk, [0, 0]); s_[0] += t['pnl'] > 0; s_[1] += 1
+probc = {k: {kk: {'win': v[0], 'n': v[1], 'p': round(v[0] / v[1] * 100) if v[1] else None} for kk, v in g.items()} for k, g in probc.items()}
 D['compass'] = {
     'upd': CAL[i].isoformat(), 'P': round(P[i], 3), 'S': round(S[i], 3),
     'Q': None if Q[i] is None else round(Q[i] * 100, 2), 'NL': None if NL[i] is None else round(NL[i] / 1000, 3),
     'wind': wind_at(i), 'last': X[-1] if X else None, 'kind60': last_kind(CAL[i].isoformat()),
-    'hist': hist, 'cross': X[-120:], 'sig': SIG, 'trend': TR[-80:], 'tstat': TS, 'hits': [sum(y['hit'] for y in done), len(done)], 'hits1': [sum(y['hit'] for y in first), len(first)], 'prob': prob,
+    'hist': hist, 'cross': X[-120:], 'sig': SIG, 'trend': TR[-80:], 'tstat': TS, 'probc': probc, 'cyc': ST[i], 'cyc_from': TR[-1]['d'] if TR else None, 'hits': [sum(y['hit'] for y in done), len(done)], 'hits1': [sum(y['hit'] for y in first), len(first)], 'prob': prob,
     'note': 'Фон, не сигнал. Метка и вероятности — эпоха ETF (2024+); на 12 годах эффект не подтверждён. В правила — после 15+ живых случаев.',
 }
 json.dump(D, open(os.path.join(HERE, 'data.json'), 'w'), ensure_ascii=False)
