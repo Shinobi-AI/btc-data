@@ -418,11 +418,11 @@ if _os.path.exists(_HF):
         if (dr>0 and _L[j]<=stp) or (dr<0 and _H[j]>=stp):ex=(j,stp,'стоп' if add is None else 'безубыток');break
         if add is None and dr*(_c[j]/e-1)>0.10:add=_c[j];stp=e   # добор половиной при +10%, стоп всей позиции — в цену входа
       if ex is None and i+_R['hold']<_n:j=i+_R['hold'];ex=(j,_c[j],f"{_R['hold']} дн.")
-      if ex is None:op={'d':_d[i],'dir':dr,'why':f'тренд, риск {RISK*w/0.12*0.12*100:.1f}%'+(' + добор' if add else ''),'e':round(e),'stop':round(stp),'exit_by':'+14 дн.','mg':round(nom/_R['lev'],2),'pnl_now':round(nom*dr*(_c[-1]/e-1)+(0.5*nom*dr*(_c[-1]/add-1) if add else 0),2)};break
+      if ex is None:op={'d':_d[i],'dir':dr,'why':f'тренд, риск {RISK*w/0.12*0.12*100:.1f}%'+(' + добор' if add else ''),'e':round(e),'stop':round(stp),'exit_by':'+14 дн.','mg':round(nom/_R['lev'],2),'pnl_now':round(nom*dr*(_c[-1]/e-1)+(0.5*nom*dr*(_c[-1]/add-1) if add else 0),2),'rk':RISK*w};break
       j,px,how=ex;pnl=nom*dr*(px/e-1)-nom*_R['fee']
       if add:pnl+=0.5*(nom*dr*(px/add-1)-nom*_R['fee'])
       bal+=pnl
-      tr.append({'d':_d[i],'dir':dr,'why':f"тренд {'↑' if dr>0 else '↓'} · риск {RISK*w*100:.1f}%"+(' + добор' if add else ''),'e':round(e),'x':round(px),'xd':_d[j],'how':how,'pnl':round(pnl,2),'bal':round(bal,2),'stp':round(stp),'mg':round(mg,3)});i=j+1
+      tr.append({'d':_d[i],'dir':dr,'why':f"тренд {'↑' if dr>0 else '↓'} · риск {RISK*w*100:.1f}%"+(' + добор' if add else ''),'e':round(e),'x':round(px),'xd':_d[j],'how':how,'pnl':round(pnl,2),'bal':round(bal,2),'stp':round(stp),'mg':round(mg,3),'rk':RISK*w});i=j+1
     return bal,tr,op
   b2,t2,o2=_t2('2015-01-01')
   RP['T2']={'trades':t2,'open':o2,'bal':round(b2,2),'from':'2015-01-01','margin':0.12,'note':'тренд, маржа по силе (база 12%)'}
@@ -437,7 +437,14 @@ if _os.path.exists(_HF):
   print('реплей T (12 лет):',round(bal),'сделок',len(tr))
 # ФАВОРИТ = ПОРТФЕЛЬ C+E+T3+O (13.12.2026, решение Shinobi_Di: «10–15 сделок — это год, обновляй фаворит после успешных тестов»).
 # Один счёт на весь депозит, каждая сделка 1,5% на стоп от баланса в момент входа, одновременно ≤3 сделок (общий риск ≤4,5%);
-# если открыто 3 — новый сигнал пропускаем. Тест 13.12 (tools/research/portfolio.py): реплей с 11.01.2024 39%/год, просадка 5,5%.
+# если открыто 3 — новый сигнал пропускаем.
+# 13.12 (поздний вечер, решение Kairos по поручению Shinobi_Di «решение за тобой»; аудит tools/research/pf_audit.py):
+#  • в портфеле риск КАЖДОЙ сделки ≤1,5% — T3 бралась с риском до 2,2% (1,5% × сила сигнала), теперь срезается до 1,5%;
+#  • стоп-кран: если счёт ниже своего пика на 11% и больше — новые сделки вполовину риска, пока пик не обновлён;
+#  • честная просадка: внутри дня (min/max свечи), с комиссией и фандингом: C+E+T3+O ~33%/год, просадка 7,5% (было «39% и 5,5%»).
+PF_RISK=RISK;PF_BRAKE=0.11
+import re
+def _pf_scale(t):return min(1.0,PF_RISK/t['rk']) if t.get('rk') else 1.0
 def merge_pf(srcs,FROM,maxpos=3,b0=1000):
   ev=[]
   for nm,T,b in srcs:
@@ -447,15 +454,21 @@ def merge_pf(srcs,FROM,maxpos=3,b0=1000):
       if t['d']>=FROM:ev.append(dict(t,f=f,src=nm))
   ev.sort(key=lambda t:(t['d'],t['src']))
   B=b0;opn=[];out=[];skip=[]
+  PK=b0
   def close_to(day):
-    nonlocal B
+    nonlocal B,PK
     opn.sort(key=lambda t:t['xd'])
     while opn and opn[0]['xd']<=day:
-      t=opn.pop(0);pnl=round(t['f']*t['be'],2);B+=pnl;t['pnl']=pnl;t['bal']=round(B,2);out.append(t)
+      t=opn.pop(0);pnl=round(t['f']*t['be'],2);B+=pnl;PK=max(PK,B);t['pnl']=pnl;t['bal']=round(B,2);out.append(t)
   for t in ev:
     close_to(t['d'])
     if len(opn)>=maxpos:skip.append({'d':t['d'],'src':t['src'],'dir':t['dir']});continue
-    t=dict(t);t['be']=round(B,2);opn.append(t)
+    t=dict(t);t['be']=round(B,2)
+    k=_pf_scale(t)
+    if B<=PK*(1-PF_BRAKE):k*=0.5;t['brake']=True   # стоп-кран
+    if k!=1:t['f']*=k
+    if t.get('rk',PF_RISK)>PF_RISK:t['why']=re.sub(r'риск [\d.]+%','риск 1.5% (в портфеле)',t.get('why',''))
+    opn.append(t)
   close_to('9999')
   out.sort(key=lambda t:(t['d'],t['src']))
   return {'trades':out,'bal':round(B,2),'skipped':skip,'from':FROM}
@@ -463,13 +476,14 @@ def _opens(lst,B):
   op=[];pend=[]
   for nm,o,b in lst:
     if not o:continue
-    if o.get('e'):op.append(dict(o,src=nm,pnl_now=round((o.get('pnl_now') or 0)/b*B,2)))
+    k=_pf_scale(o)
+    if o.get('e'):op.append(dict(o,src=nm,pnl_now=round((o.get('pnl_now') or 0)/b*B*k,2),mg=round((o.get('mg') or 0)/b*B*k,2)))
     else:pend.append(dict(o,src=nm))
   return op[:3],pend
 PFK=('C','E','T3','O')
 if all(k in RP for k in PFK):
   RP['PF']=merge_pf([(k,RP[k]['trades'],1000) for k in PFK],'2024-01-11')
-  RP['PF']['note']='★ фаворит: C+E+T3+O на весь депозит, 1,5% на сделку, ≤3 одновременно'
+  RP['PF']['note']='★ фаворит: C+E+T3+O на весь депозит, ≤1,5% на сделку (T3 срезана до 1,5%), ≤3 одновременно, стоп-кран −11% → риск ×0,5'
   RP['PF']['open_all'],RP['PF']['pending']=_opens([(k,RP[k].get('open'),RP[k]['bal']) for k in PFK],RP['PF']['bal'])
   # живой счёт с 01.12.2026: C, E — живые счета; T3 и O досчитаны по тем же механическим правилам с 01.12
   _LV={'C':(PC['trades'],PC.get('open'),PC['bal']),'E':(PE['trades'],PE.get('open'),PE['bal'])}
