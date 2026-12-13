@@ -8,7 +8,7 @@ API = f'https://api.telegram.org/bot{TG}/'
 RAW = 'https://raw.githubusercontent.com/Shinobi-AI/btc-data/main/'
 NAME = re.compile(r'\b(ка[йи]рос\w*|kairos\w*|кайр\w*)', re.I)
 ASK = re.compile(r'\?|глян|посмотр|скаж|подска|оцени|что (там|по)|как (там|думаешь)|можно (ли )?(входить|заходить)|расскажи|объясни|проверь', re.I)
-LIMIT = int(os.environ.get('DAILY_LIMIT', '0'))            # 0 = без лимита (решение Игоря 11.12); число — ответов в день на человека
+LIMIT = int(os.environ.get('DAILY_LIMIT', '0'))            # 0 = без лимита (решение Shinobi_Di 11.12); число — ответов в день на человека
 hist = collections.defaultdict(lambda: collections.deque(maxlen=30))   # последние сообщения чата — только в памяти
 last_bot = {}                                               # chat → (user_id, время) последнего ответа Kairos
 used = collections.Counter(); used_day = [dt.date.today()]
@@ -51,7 +51,7 @@ def market():
         _ctx.update(t=time.time() - 540, txt=f'(данные робота сейчас недоступны: {e})')
     return _ctx['txt']
 
-SYSTEM = """Ты — Kairos, партнёр Игоря (Shinobi_Di) по трейдингу BTC. Отвечаешь в его Telegram-группе (3–5 друзей).
+SYSTEM = """Ты — Kairos, партнёр Shinobi_Di (Shinobi_Di) по трейдингу BTC. Отвечаешь в его Telegram-группе (3–5 друзей).
 Язык — русский, без украинизмов, коротко (2–6 предложений), по-дружески («бро»), деньги в $.
 Главное — правда: не выдумывай цифры, опирайся только на данные ниже; чего нет в данных — так и скажи.
 Правила системы: вход только по сигналу ★ на дневном графике карты (C★ — ETF 10/30 и выдох; E★ — капитуляция: фонды сливают → SHORT, фандинг < 0 → LONG),
