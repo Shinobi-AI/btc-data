@@ -1,5 +1,18 @@
 [
 {
+"t": "2026-12-13 17:01",
+"tag": "проверено_Kairos",
+"title": "FT: подсанкционная российская A7 обменяла наличные из Москвы на USDT в схеме на $10 млрд",
+"note": "Расследование FT по утёкшим файлам A7: $10,4 млрд в USDT за 6 месяцев 2025 г. через 169 кошельков; Tether заморозила 6 из них и заявила FT, что сотрудничает с правоохранителями.",
+"en": "Sanctioned Russian firm A7 swapped Moscow cash for Tether’s USDT in $10 billion scheme: FT",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/regulation/2026-12-13-sanctioned-russian-firm-a7-swapped-moscow-cash-for-tethers-usdt-in-10-billion-scheme-ft-455059"
+]
+]
+},
+{
 "t": "2026-12-13 16:33",
 "tag": "не_проверено",
 "title": "Hylo предлагает вознаграждение в размере 10% за возврат средств после эксплойта Solana на сумму 9,86 миллиона долларов.",
