@@ -12,11 +12,11 @@ def call(m, data=None):
         return json.load(r)
 chat = os.environ.get('TG_CHAT', '').strip() or (open(CF).read().strip() if os.path.exists(CF) else '')
 if not chat:
-    up = call('getUpdates').get('result', [])
-    ids = [u[k]['chat']['id'] for u in up for k in ('message', 'my_chat_member') if k in u]
-    if not ids:
-        print('нет chat_id: открой бота в Telegram и нажми Start, потом перезапусти'); sys.exit(0)
-    chat = str(ids[-1]); os.makedirs('.tg', exist_ok=True); open(CF, 'w').write(chat)
+    # 13.12.2026: НЕ берём «последнего, кто написал боту» — так чужой мог бы перехватить посты. Чат закреплён: секрет TG_CHAT
+    print('нет chat_id (секрет TG_CHAT пуст и кэша нет) — ничего не шлю'); sys.exit(0)
+if os.environ.get('SHOW_CHAT', '') == '1':   # служебно: прислать номер чата в сам чат (не в публичные логи), чтобы вписать его в секрет
+    call('sendMessage', {'chat_id': chat, 'text': f'🔒 Номер этого чата для секрета TG_CHAT: {chat}\n(GitHub → Settings → Secrets → Actions → TG_CHAT)'})
+    print('номер чата отправлен в чат'); sys.exit(0)
 from playwright.async_api import async_playwright
 async def snap(pg, sels, path):
     # снимок области элемента через страницу (screenshot элемента ждёт «стабильности» и на живом графике может висеть)

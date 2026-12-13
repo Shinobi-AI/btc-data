@@ -10,6 +10,7 @@ on:
     inputs:
       mark_only: {description: 'только отметить как отправленное', default: '0'}
       photo_only: {description: 'только скрин с кнопкой', default: '0'}
+      show_chat: {description: 'прислать номер чата в чат', default: '0'}
 permissions:
   contents: write   # без записи кэш «уже отправлено» не сохранялся → дневной пост дублировался (11.12.2026)
 concurrency:
@@ -36,6 +37,7 @@ jobs:
           FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.mark_only != '1' && '1' || '0' }}
           MARK_ONLY: ${{ inputs.mark_only || '0' }}
           PHOTO_ONLY: ${{ inputs.photo_only || '0' }}
+          SHOW_CHAT: ${{ inputs.show_chat || '0' }}
       - uses: actions/cache/save@v4
         if: always()
         with: {path: .tgd, key: 'tg-day-${{ github.run_id }}'}
