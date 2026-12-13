@@ -113,11 +113,12 @@ for x in X:
     if x['kind'] == 0 or abs(x['p']) < 0.3: continue
     if (dt.date.fromisoformat(x['d']) - dt.date.fromisoformat(last)).days < 15: continue
     last = x['d']; d90 = (dt.date.fromisoformat(x['d']) + dt.timedelta(days=90)).isoformat()
-    y = dict(x)
+    y = dict(x); y['n'] = (SIG[-1]['n'] + 1) if SIG and SIG[-1]['zone'] == x['zone'] else 1   # номер по счёту в зоне
     if d90 <= bk[-1]:
         r_ = px(d90) / px(x['d']) - 1; y['r90'] = round(r_ * 100, 1); y['hit'] = (r_ > 0) == (x['kind'] > 0)
     SIG.append(y)
 done = [y for y in SIG if 'hit' in y]
+first = [y for y in done if y['n'] == 1]
 step = 7  # история по неделям (компактно), последние 3 года — по дням
 hist = [[CAL[j].isoformat(), round(P[j], 3), round(S[j], 3), None if Q[j] is None else round(Q[j] * 100, 2), BTC.get(CAL[j].isoformat())]
         for j in range(len(CAL)) if P[j] is not None and S[j] is not None and (j % step == 0 or j > len(CAL) - 1100)]
@@ -125,7 +126,7 @@ D['compass'] = {
     'upd': CAL[i].isoformat(), 'P': round(P[i], 3), 'S': round(S[i], 3),
     'Q': None if Q[i] is None else round(Q[i] * 100, 2), 'NL': None if NL[i] is None else round(NL[i] / 1000, 3),
     'wind': wind_at(i), 'last': X[-1] if X else None, 'kind60': last_kind(CAL[i].isoformat()),
-    'hist': hist, 'cross': X[-120:], 'sig': SIG, 'hits': [sum(y['hit'] for y in done), len(done)], 'prob': prob,
+    'hist': hist, 'cross': X[-120:], 'sig': SIG, 'hits': [sum(y['hit'] for y in done), len(done)], 'hits1': [sum(y['hit'] for y in first), len(first)], 'prob': prob,
     'note': 'Фон, не сигнал. Метка и вероятности — эпоха ETF (2024+); на 12 годах эффект не подтверждён. В правила — после 15+ живых случаев.',
 }
 json.dump(D, open(os.path.join(HERE, 'data.json'), 'w'), ensure_ascii=False)
