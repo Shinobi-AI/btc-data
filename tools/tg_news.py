@@ -73,9 +73,24 @@ key = lambda n: n.get('link') or n.get('title')
 if sent is None:  # первый запуск: запоминаем, что уже было, ничего не шлём
     sent = {key(n) for n in ok} | {i['link'] for c in auto+single for i in c['items']}; print('первый запуск, запомнил', len(sent))
 else:
-    new = [n for n in ok if key(n) not in sent][:8]
-    newauto = [c for c in auto if not any(i['link'] in sent for i in c['items'])][:6]
-    newsingle = [c for c in single if not any(i['link'] in sent for i in c['items'])][:5]
+    # 13.12.2026 «новости повторяются»: защита от повторов в два слоя.
+    # 1) Ссылки уже отправленного берём и из ленты data/news_tg.json (она в git — не теряется, как кэш Actions).
+    try: _tg = json.load(open('data/news_tg.json'))
+    except Exception: _tg = []
+    for e_ in _tg:
+        for s_ in e_.get('src', []):
+            if len(s_) > 1 and s_[1]: sent.add(s_[1])
+    # 2) Тот же СЮЖЕТ другими словами/с другого сайта — тоже повтор: сравниваем ключевые слова с уже отправленным (англ. заголовки).
+    HIST = [toks(r['title']) for r in raw if r.get('link') in sent] + [toks(e_['en']) for e_ in _tg if e_.get('en')]
+    _sim = lambda T, h: bool(T and h) and ((len(T & h) >= 3 and len(T & h) / len(T | h) >= 0.25) or len(T & h) / len(T | h) >= 0.5)
+    seen_topic = lambda T: any(_sim(T, h) for h in HIST)
+    new = [n for n in ok if key(n) not in sent and not seen_topic(toks(n.get('title', '')))][:8]
+    newauto = [c for c in auto if not any(i['link'] in sent for i in c['items']) and not seen_topic(c['T'])][:6]
+    newsingle = [c for c in single if not any(i['link'] in sent for i in c['items']) and not seen_topic(c['T'])][:5]
+    # внутри одной отправки тоже без повторов: проверенное Kairos важнее авто-кластера про то же самое
+    _nT = [toks(n.get('title', '')) for n in new]
+    newauto = [c for c in newauto if not any(_sim(c['T'], h) for h in _nT)]
+    newsingle = [c for c in newsingle if not any(_sim(c['T'], h) for h in _nT)]
     # переводим один раз; если перевод не вышел — такие новости откладываем до следующего запуска (не шлём по-английски)
     _o = lambda L: [c['items'][0]['title'] for c in L]
     TA = ru(_o(newauto)) if newauto else []
@@ -117,13 +132,13 @@ else:
         # ЛЕНТА ДЛЯ СТРАНИЦЫ — то же, что ушло в Телеграм (11.12.2026: «новости на сайте не синхронны с ТГ»)
         now_ = __import__('datetime').datetime.utcnow().strftime('%Y-%m-%d %H:%M')
         FE = []
-        for n in new: FE.append({'t': n.get('t') or now_, 'tag': 'проверено_Kairos', 'title': n.get('title_ru') or n.get('title', ''), 'note': n.get('note', ''), 'src': [[n.get('src', ''), n.get('link', '')]]})
+        for n in new: FE.append({'t': n.get('t') or now_, 'tag': 'проверено_Kairos', 'title': n.get('title_ru') or n.get('title', ''), 'note': n.get('note', ''), 'en': n.get('title', ''), 'src': [[n.get('src', ''), n.get('link', '')]]})
         if newauto:
             for c, t in zip(newauto, TA):
-                FE.append({'t': now_, 'tag': 'подтверждено_СМИ', 'title': t, 'src': [[s_, next(i['link'] for i in c['items'] if i['src'] == s_)] for s_ in sorted({i['src'] for i in c['items']})]})
+                FE.append({'t': now_, 'tag': 'подтверждено_СМИ', 'title': t, 'en': c['items'][0]['title'], 'src': [[s_, next(i['link'] for i in c['items'] if i['src'] == s_)] for s_ in sorted({i['src'] for i in c['items']})]})
         if newsingle:
             for c, t in zip(newsingle, TS):
-                FE.append({'t': now_, 'tag': 'не_проверено', 'title': t, 'src': [[c['items'][0]['src'], c['items'][0]['link']]]})
+                FE.append({'t': now_, 'tag': 'не_проверено', 'title': t, 'en': c['items'][0]['title'], 'src': [[c['items'][0]['src'], c['items'][0]['link']]]})
         try: old_ = json.load(open('data/news_tg.json'))
         except Exception: old_ = []
         json.dump((FE + old_)[:80], open('data/news_tg.json', 'w'), ensure_ascii=False, indent=0)
