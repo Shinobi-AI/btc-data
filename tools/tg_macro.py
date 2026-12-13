@@ -1,6 +1,6 @@
 # Скрин вкладки «🌍 Макро» в Telegram — только картинка с кнопкой, без новостей «Открыть карту». Запуск вручную (13.12.2026, просьба Игоря).
 import os, sys, json, asyncio, subprocess
-TOKEN = os.environ.get('TG_TOKEN', '').strip(); CHAT = os.environ.get('TG_CHAT', '').strip()
+TOKEN = os.environ.get('TG_TOKEN', '').strip(); CHAT = os.environ.get('TG_CHAT', '').strip() or (open('.tg/chat').read().strip() if os.path.exists('.tg/chat') else '')
 if not TOKEN or not CHAT: print('нет TG_TOKEN/TG_CHAT'); sys.exit(0)
 API = f'https://api.telegram.org/bot{TOKEN}/'
 KB = '{"inline_keyboard":[[{"text":"📊 Открыть карту","url":"https://shinobi-ai.github.io/btc-data/"}]]}'
