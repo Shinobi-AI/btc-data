@@ -310,7 +310,8 @@ def coinmetrics():
         raise RuntimeError('Coin Metrics не ответил: ' + json.dumps(got, ensure_ascii=False)[:150])
     rows = [[d] + [cols[d].get(m, '') for m in ok] for d in sorted(cols)]
     n, last = save_csv('coinmetrics_btc.csv', ['date'] + ok, rows)
-    return {'rows': n, 'last': last, 'metrics': got, 'src': 'Coin Metrics Community API'}
+    miss = [m for m in CM_METRICS if m not in ok]   # 13.12 (аудит GPT): ok — значит источник ответил; complete — пришли ВСЕ показатели
+    return {'rows': n, 'last': last, 'metrics': got, 'src': 'Coin Metrics Community API', 'complete': not miss, 'missing': miss}
 
 
 # ---------- 8. Майнеры: хешрейт и сложность (mempool.space) ----------
