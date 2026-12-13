@@ -39,11 +39,17 @@ def chg(a, n, log=False):
 
 
 def zs(a):
-    v = [x for x in a if x is not None]; m = sum(v) / len(v); sd = (sum((x - m) ** 2 for x in v) / len(v)) ** .5
-    return [None if x is None else x / sd for x in a]
+    """13.12: без заглядывания вперёд — делим на стандартное отклонение, известное НА ТОТ ДЕНЬ (растущее окно, ≥1 год)."""
+    o = [None] * len(a); n = 0; s1 = 0.0; s2 = 0.0
+    for i, x in enumerate(a):
+        if x is None: continue
+        n += 1; s1 += x; s2 += x * x
+        if n >= 365:
+            m = s1 / n; sd = max((s2 / n - m * m), 1e-12) ** .5; o[i] = x / sd
+    return o
 
 
-RY, USD, NF = series('DFII10', 1), series('DTWEXBGS', 1), series('NFCI', 7)
+RY, USD, NF = series('DFII10', 1), series('DTWEXBGS', 7), series('NFCI', 7)   # доллар ФРС публикует раз в неделю → запаздывание 7 дн.
 W, T, R = series('WALCL', 2), series('WTREGEN', 2), series('RRPONTSYD', 1)
 if not (RY and USD and NF):
     print('макро: нет рядов FRED — пропускаю'); sys.exit(0)
@@ -126,8 +132,9 @@ def ema(a, n):
         if x is None: continue
         e = x if e is None else x * k + e * (1 - k); o[i] = e
     return o
-A20, B60 = ema(P, 20), ema(P, 60); TR = []; run = 0; prev_sg = None; cur = None
+A20, B60 = ema(P, 20), ema(P, 60); TR = []; run = 0; prev_sg = None; cur = None; ST = [0] * len(CAL)   # ST — фаза цикла на каждый день
 for i, (x, y) in enumerate(zip(A20, B60)):
+    ST[i] = cur or 0
     if x is None or y is None: continue
     sg = 1 if x > y else -1
     run = run + 1 if sg == prev_sg else 1; prev_sg = sg
@@ -135,16 +142,34 @@ for i, (x, y) in enumerate(zip(A20, B60)):
     if run == 7 and sg != cur:
         if cur is not None: TR.append({'d': CAL[i].isoformat(), 'dir': sg, 'p': round(x, 2)})
         cur = sg
+# ПРОВЕРКА ТОЧНОГО АЛГОРИТМА СТРЕЛОК (то, что на странице): продолжила ли экономика поворот через 30/60 дн. и что сделал BTC за 90 дн.
+TS = {'n': 0, 'c30': 0, 'c60': 0, 'b90': 0, 'nb': 0, 'up_b': [0, 0], 'dn_b': [0, 0]}
+for x in TR:
+    i0 = idx.get(x['d'])
+    if i0 is None or i0 + 60 >= len(CAL): continue
+    TS['n'] += 1
+    TS['c30'] += (A20[i0 + 30] - A20[i0]) * x['dir'] > 0
+    TS['c60'] += (A20[i0 + 60] - A20[i0]) * x['dir'] > 0
+    d90 = (CAL[i0] + dt.timedelta(days=90)).isoformat()
+    if d90 <= bk[-1]:
+        up = px(d90) > px(x['d']); TS['nb'] += 1; TS['b90'] += up == (x['dir'] > 0)
+        k_ = 'up_b' if x['dir'] > 0 else 'dn_b'; TS[k_][0] += up; TS[k_][1] += 1
+base_up = [0, 0]
+for j in range(len(CAL) - 90):
+    d = CAL[j].isoformat()
+    if d >= '2014-01-01' and d in BTC:
+        base_up[0] += px((CAL[j] + dt.timedelta(days=90)).isoformat()) > BTC[d]; base_up[1] += 1
+TS['base'] = round(base_up[0] / base_up[1] * 100) if base_up[1] else None
 done = [y for y in SIG if 'hit' in y]
 first = [y for y in done if y['n'] == 1]
 step = 7  # история по неделям (компактно), последние 3 года — по дням
-hist = [[CAL[j].isoformat(), round(P[j], 3), round(S[j], 3), None if Q[j] is None else round(Q[j] * 100, 2), BTC.get(CAL[j].isoformat()), wind_at(j), None if A20[j] is None else round(A20[j], 3), None if B60[j] is None else round(B60[j], 3)]
+hist = [[CAL[j].isoformat(), round(P[j], 3), round(S[j], 3), None if Q[j] is None else round(Q[j] * 100, 2), BTC.get(CAL[j].isoformat()), wind_at(j), None if A20[j] is None else round(A20[j], 3), None if B60[j] is None else round(B60[j], 3), ST[j]]
         for j in range(len(CAL)) if P[j] is not None and S[j] is not None and (j % step == 0 or j > len(CAL) - 1100)]
 D['compass'] = {
     'upd': CAL[i].isoformat(), 'P': round(P[i], 3), 'S': round(S[i], 3),
     'Q': None if Q[i] is None else round(Q[i] * 100, 2), 'NL': None if NL[i] is None else round(NL[i] / 1000, 3),
     'wind': wind_at(i), 'last': X[-1] if X else None, 'kind60': last_kind(CAL[i].isoformat()),
-    'hist': hist, 'cross': X[-120:], 'sig': SIG, 'trend': TR[-80:], 'hits': [sum(y['hit'] for y in done), len(done)], 'hits1': [sum(y['hit'] for y in first), len(first)], 'prob': prob,
+    'hist': hist, 'cross': X[-120:], 'sig': SIG, 'trend': TR[-80:], 'tstat': TS, 'hits': [sum(y['hit'] for y in done), len(done)], 'hits1': [sum(y['hit'] for y in first), len(first)], 'prob': prob,
     'note': 'Фон, не сигнал. Метка и вероятности — эпоха ETF (2024+); на 12 годах эффект не подтверждён. В правила — после 15+ живых случаев.',
 }
 json.dump(D, open(os.path.join(HERE, 'data.json'), 'w'), ensure_ascii=False)
