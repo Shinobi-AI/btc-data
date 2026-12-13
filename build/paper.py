@@ -9,6 +9,14 @@ import json,statistics as st
 D=json.load(open('data.json'))
 P=D.get('paper') or {'start':'2026-12-01','bal0':1000,'rules':{'lev':5,'margin':0.3,'stop':0.05,'hold':14,'fee':0.0011}}
 R=P['rules']
+# РИСК НА СДЕЛКУ (13.12.2026, аудит GPT, решение Shinobi_Di «на твоё усмотрение»): размер позиции считается от риска,
+# а не от маржи. Номинал = баланс × 1,5% ÷ расстояние до стопа → один стоп стоит 1,5% депозита (правило 1–2%).
+# Раньше: маржа 30% × плечо 5 = номинал 1,5 баланса → стоп 5% стоил 7,5% депозита (в 5 раз больше правила).
+# Плечо теперь влияет только на маржу (номинал ÷ плечо) и на ликвидацию, но не на размер риска.
+RISK=0.015
+for _a in ('paper','paper_b','paper_c','paper_d','paper_e','paper_k','paper_t2','paper_t3'):
+  if isinstance(D.get(_a),dict) and isinstance(D[_a].get('rules'),dict):D[_a]['rules']['risk']=RISK
+R['risk']=RISK
 rows=[(r[0],r[1],r[2],r[3]) for r in D.get('dayx',[])]+[(r[0],r[1],r[2],r[3]) for r in D['day']]
 dd=[r[0] for r in rows];H=[r[1] for r in rows];L=[r[2] for r in rows];c=[r[3] for r in rows];n=len(c)
 def ema(a,k):
@@ -149,8 +157,8 @@ def simulate(P,reentry=False,noknife=False,atr=False,hs=None,hotf=False):
     st=max(R['stop'],2*atrp(i)) if (new and atr) else R['stop']
     k=i+DELAY
     if (dd[k] if k<n else _next(dd[i])) in EVD:i+=1;continue   # вход выпал на день события или канун — пропуск
-    if k>=n:openp={'d':dd[i],'dir':d,'why':why+' (вход на следующем закрытии)','e':None,'stop':None,'exit_by':'—','mg':round(bal*R['margin'],2),'pnl_now':0};break
-    e=c[k];mg=bal*R['margin'];nom=mg*R['lev']*R['stop']/st;stp=e*(1-d*st);ex=None
+    if k>=n:openp={'d':dd[i],'dir':d,'why':why+' (вход на следующем закрытии)','e':None,'stop':None,'exit_by':'—','mg':round(bal*R.get('risk',RISK)/R['stop']/R['lev'],2),'pnl_now':0};break
+    e=c[k];nom=bal*R.get('risk',RISK)/st;mg=nom/R['lev'];stp=e*(1-d*st);ex=None   # 13.12: от риска
     HD=hs if (hs and d<0 and new) else R['hold']
     i=k
     for j in range(i+1,min(n,i+HD+1)):
@@ -313,7 +321,7 @@ if _os.path.exists(_HF):
     if dr==0 or (dr>0 and _kn(i)):i+=1;continue
     if i+DELAY>=_n:op={'d':_d[i],'dir':dr,'e':None,'stop':None};break
     i+=DELAY   # вход на следующем закрытии
-    e=_c[i];nom=bal*_R['margin']*_R['lev'];stp=e*(1-dr*_R['stop']);ex=None
+    e=_c[i];nom=bal*RISK/_R['stop'];stp=e*(1-dr*_R['stop']);ex=None   # 13.12: от риска
     for j in range(i+1,min(_n,i+_R['hold']+1)):
       if (dr>0 and _L[j]<=stp) or (dr<0 and _H[j]>=stp):ex=(j,stp,'стоп');break
     if ex is None and i+_R['hold']<_n:j=i+_R['hold'];ex=(j,_c[j],f"{_R['hold']} дн.")
@@ -369,18 +377,18 @@ if _os.path.exists(_HF):
       if _nfp(i):i+=1;continue
       if reg and not _reg(i,dr):i+=1;continue
       w=_w(i,dr)
-      if i+DELAY>=_n:op={'d':_d[i],'dir':dr,'why':'сигнал, вход на следующем закрытии','e':None,'stop':None,'exit_by':'—','mg':round(bal*0.12*w,2),'pnl_now':0};break
+      if i+DELAY>=_n:op={'d':_d[i],'dir':dr,'why':'сигнал, вход на следующем закрытии','e':None,'stop':None,'exit_by':'—','mg':round(bal*RISK*w/_R['stop']/_R['lev'],2),'pnl_now':0};break
       i+=DELAY   # вход на следующем закрытии
-      e=_c[i];mg=0.12*w;nom=bal*mg*_R['lev'];stp=e*(1-dr*_R['stop']);ex=None;add=None
+      e=_c[i];mg=0.12*w;nom=bal*RISK*w/_R['stop'];stp=e*(1-dr*_R['stop']);ex=None;add=None   # 13.12: риск 1,5% × сила сигнала
       for j in range(i+1,min(_n,i+_R['hold']+1)):
         if (dr>0 and _L[j]<=stp) or (dr<0 and _H[j]>=stp):ex=(j,stp,'стоп' if add is None else 'безубыток');break
         if add is None and dr*(_c[j]/e-1)>0.10:add=_c[j];stp=e   # добор половиной при +10%, стоп всей позиции — в цену входа
       if ex is None and i+_R['hold']<_n:j=i+_R['hold'];ex=(j,_c[j],f"{_R['hold']} дн.")
-      if ex is None:op={'d':_d[i],'dir':dr,'why':f'тренд, маржа {mg*100:.0f}%'+(' + добор' if add else ''),'e':round(e),'stop':round(stp),'exit_by':'+14 дн.','mg':round(bal*mg,2),'pnl_now':round(nom*dr*(_c[-1]/e-1)+(0.5*nom*dr*(_c[-1]/add-1) if add else 0),2)};break
+      if ex is None:op={'d':_d[i],'dir':dr,'why':f'тренд, риск {RISK*w/0.12*0.12*100:.1f}%'+(' + добор' if add else ''),'e':round(e),'stop':round(stp),'exit_by':'+14 дн.','mg':round(nom/_R['lev'],2),'pnl_now':round(nom*dr*(_c[-1]/e-1)+(0.5*nom*dr*(_c[-1]/add-1) if add else 0),2)};break
       j,px,how=ex;pnl=nom*dr*(px/e-1)-nom*_R['fee']
       if add:pnl+=0.5*(nom*dr*(px/add-1)-nom*_R['fee'])
       bal+=pnl
-      tr.append({'d':_d[i],'dir':dr,'why':f"тренд {'↑' if dr>0 else '↓'} · маржа {mg*100:.0f}%"+(' + добор' if add else ''),'e':round(e),'x':round(px),'xd':_d[j],'how':how,'pnl':round(pnl,2),'bal':round(bal,2),'stp':round(stp),'mg':round(mg,3)});i=j+1
+      tr.append({'d':_d[i],'dir':dr,'why':f"тренд {'↑' if dr>0 else '↓'} · риск {RISK*w*100:.1f}%"+(' + добор' if add else ''),'e':round(e),'x':round(px),'xd':_d[j],'how':how,'pnl':round(pnl,2),'bal':round(bal,2),'stp':round(stp),'mg':round(mg,3)});i=j+1
     return bal,tr,op
   b2,t2,o2=_t2('2015-01-01')
   RP['T2']={'trades':t2,'open':o2,'bal':round(b2,2),'from':'2015-01-01','margin':0.12,'note':'тренд, маржа по силе (база 12%)'}

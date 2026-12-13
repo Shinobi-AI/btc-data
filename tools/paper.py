@@ -9,6 +9,14 @@ import json,statistics as st
 D=json.load(open('data.json'))
 P=D.get('paper') or {'start':'2026-12-01','bal0':1000,'rules':{'lev':5,'margin':0.3,'stop':0.05,'hold':14,'fee':0.0011}}
 R=P['rules']
+# РИСК НА СДЕЛКУ (13.12.2026, аудит GPT, решение Shinobi_Di «на твоё усмотрение»): размер позиции считается от риска,
+# а не от маржи. Номинал = баланс × 1,5% ÷ расстояние до стопа → один стоп стоит 1,5% депозита (правило 1–2%).
+# Раньше: маржа 30% × плечо 5 = номинал 1,5 баланса → стоп 5% стоил 7,5% депозита (в 5 раз больше правила).
+# Плечо теперь влияет только на маржу (номинал ÷ плечо) и на ликвидацию, но не на размер риска.
+RISK=0.015
+for _a in ('paper','paper_b','paper_c','paper_d','paper_e','paper_k','paper_t2','paper_t3'):
+  if isinstance(D.get(_a),dict) and isinstance(D[_a].get('rules'),dict):D[_a]['rules']['risk']=RISK
+R['risk']=RISK
 rows=[(r[0],r[1],r[2],r[3]) for r in D.get('dayx',[])]+[(r[0],r[1],r[2],r[3]) for r in D['day']]
 dd=[r[0] for r in rows];H=[r[1] for r in rows];L=[r[2] for r in rows];c=[r[3] for r in rows];n=len(c)
 def ema(a,k):
@@ -75,6 +83,26 @@ def setup_capS(SK=20,lo=0.1,minh=60,cool=20):
     if prev is not None and prev>=0>v and fd[k] in idx and idx[fd[k]]-lastf>20:sig.append((idx[fd[k]],1,'фандинг < 0: шорты сдались'));lastf=idx[fd[k]]
     prev=v
   sig.sort()
+def setup_oi(PT=0.05,OT=0.05,cool=7):
+  # Счёт O — «рост на плечах» → SHORT (11.12.2026, исследование Kairos, Shinobi_Di: «добавляй, хочу на истории посмотреть»).
+  # Цена за 7 дн. выросла >5% И открытый интерес Binance (в BTC) за те же 7 дн. вырос >5% — рост толкают новые лонги с плечом.
+  # Проверка 2022–26 (вход назавтра, 7 дн.): 41 событие, верно 70.7%, половины 64%/74%; тот же рост БЕЗ условия ОИ — 50%.
+  # НАБЛЮДЕНИЕ: в торговые правила — только после 10–15 живых случаев.
+  global sig,reg
+  import csv,os
+  sig=[];reg={};oi={}
+  p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','data','binance_metrics_daily.csv')
+  try:
+    for r in csv.DictReader(open(p)):
+      try:oi[r['date']]=float(r['oi_btc'])
+      except Exception:pass
+  except Exception as e:print('ОИ:',e);return
+  last=-99
+  for i in range(7,n):
+    a,b=oi.get(dd[i-7]),oi.get(dd[i])
+    if not a or not b:continue
+    rp=c[i]/c[i-7]-1;ro=b/a-1
+    if rp>PT and ro>OT and i-last>cool:sig.append((i,-1,f'рост на плечах: цена +{rp*100:.0f}%, ОИ +{ro*100:.0f}% за 7 дн.'));last=i
 # Правила с 04.12.2026 (утверждено Shinobi_Di после разбора убытков; проверено по каждому счёту отдельно):
 #  A, B, D — «без ножа»: не входить в LONG, если цена ниже максимума 30 дн. больше чем на 10% и MACD 1Д падает (за 3 дня);
 #  C — стоп = max(5%, 2×ATR14 в %), объём уменьшается, чтобы риск в $ остался как при стопе 5%.
@@ -97,11 +125,24 @@ RULES3='2026-12-06';HOTX=0.08
 def hot(i):return i>=49 and c[i]/(sum(c[i-49:i+1])/50)-1>HOTX
 # 06.12.2026 ПРОВЕРКА НА ЗАГЛЯДЫВАНИЕ: сигнал известен только на ЗАКРЫТИИ дня i — входим по закрытию следующего дня (i+1).
 DELAY=1
+# ПРАВИЛО СОБЫТИЙ (11.12.2026, Shinobi_Di: «чтобы ребят не путало»): накануне и в день ФРС/CPI/NFP новых входов нет —
+# бумажные счета соблюдают то же правило, что и люди. Даты — из календаря D['cal'] (важность 3); в истории до ноября 2026
+# календаря нет, поэтому бэктесты прошлых лет это правило не затрагивает.
+import datetime as _dt
+EVD=set()
+for _e in D.get('cal',[]):
+  if (_e.get('imp') or 0)>=3:
+    _d=_dt.date.fromisoformat(_e['d']);EVD|={_d.isoformat(),(_d-_dt.timedelta(days=1)).isoformat()}
+# ФАНДИНГ (11.12.2026, Shinobi_Di: «правила, фандинг и комиссии — как на бирже»): каждый день удержания позиции
+# платим/получаем сумму 3 выплат за день (Binance BTCUSDT, у Bybit ставки почти те же). LONG платит при плюсе, SHORT получает.
+FD={k:v for k,v in D.get('funding',[])}
+def fsum(a,b):return sum(FD.get(dd[t],0.0) for t in range(a+1,b+1))   # дни строго после входа и до дня выхода включительно
+def _next(dstr):return (_dt.date.fromisoformat(dstr)+_dt.timedelta(days=DELAY)).isoformat()
 def simulate(P,reentry=False,noknife=False,atr=False,hs=None,hotf=False):
-  R=P['rules'];S=sorted(x for x in sig if dd[x[0]]>=P['start'] and x[0]<n-1)
+  R=P['rules'];S=sorted(x for x in sig if dd[x[0]]>=P['start'] and x[0]<n)   # 10.12: сигнал последнего закрытого дня тоже виден — как «вход на следующем закрытии»
   bal=P['bal0'];trades=[];free=0;openp=None;re_left=0;stopped=False;sset={x[0]:x for x in S}
   i=0
-  while i<n-1:
+  while i<n:
     if dd[i]<P['start'] or i<free:i+=1;continue
     x=sset.get(i);rr=reg.get(i)
     if x is None and reentry and stopped and re_left>0 and rr and rr[0] and rr[1]>=0:x=(i,1,'ETF↑ повтор');re_left-=1
@@ -115,16 +156,17 @@ def simulate(P,reentry=False,noknife=False,atr=False,hs=None,hotf=False):
     if hotf and dd[i]>=RULES3 and d>0 and hot(i):i+=1;continue
     st=max(R['stop'],2*atrp(i)) if (new and atr) else R['stop']
     k=i+DELAY
-    if k>=n:openp={'d':dd[i],'dir':d,'why':why+' (вход на следующем закрытии)','e':None,'stop':None,'exit_by':'—','mg':round(bal*R['margin'],2),'pnl_now':0};break
-    e=c[k];mg=bal*R['margin'];nom=mg*R['lev']*R['stop']/st;stp=e*(1-d*st);ex=None
+    if (dd[k] if k<n else _next(dd[i])) in EVD:i+=1;continue   # вход выпал на день события или канун — пропуск
+    if k>=n:openp={'d':dd[i],'dir':d,'why':why+' (вход на следующем закрытии)','e':None,'stop':None,'exit_by':'—','mg':round(bal*R.get('risk',RISK)/R['stop']/R['lev'],2),'pnl_now':0};break
+    e=c[k];nom=bal*R.get('risk',RISK)/st;mg=nom/R['lev'];stp=e*(1-d*st);ex=None   # 13.12: от риска
     HD=hs if (hs and d<0 and new) else R['hold']
     i=k
     for j in range(i+1,min(n,i+HD+1)):
       if (d>0 and L[j]<=stp) or (d<0 and H[j]>=stp):ex=(j,stp,'стоп');break
     if ex is None and i+HD<n:j=i+HD;ex=(j,c[j],f'{HD} дн.')
-    if ex is None:openp={'d':dd[i],'dir':d,'why':why,'e':round(e),'stop':round(stp),'exit_by':'+14 дн.','mg':round(mg,2),'pnl_now':round(nom*d*(c[-1]/e-1),2)};break
-    j,px,how=ex;pnl=nom*d*(px/e-1)-nom*R['fee'];bal+=pnl
-    trades.append({'d':dd[i],'dir':d,'why':why,'e':round(e),'x':round(px),'xd':dd[j],'how':how,'pnl':round(pnl,2),'bal':round(bal,2),'stp':round(stp)});free=j+1
+    if ex is None:openp={'d':dd[i],'dir':d,'why':why,'e':round(e),'stop':round(stp),'exit_by':'+14 дн.','mg':round(mg,2),'fund':round(-nom*d*fsum(i,n-1),2),'pnl_now':round(nom*d*(c[-1]/e-1)-nom*d*fsum(i,n-1),2)};break
+    j,px,how=ex;fu=-nom*d*fsum(i,j);pnl=nom*d*(px/e-1)-nom*R['fee']+fu;bal+=pnl
+    trades.append({'d':dd[i],'dir':d,'why':why,'e':round(e),'x':round(px),'xd':dd[j],'how':how,'pnl':round(pnl,2),'fund':round(fu,2),'bal':round(bal,2),'stp':round(stp)});free=j+1
     stopped=(how=='стоп' and d>0);i=j+1
   return bal,trades,openp
 setup(5,20)
@@ -243,6 +285,7 @@ RP['B']=_rp(lambda:setup(5,20),reentry=True,noknife=True)
 RP['C']=_rp(lambda:setup(10,30),atr=True,hs=10)
 RP['D']=_rp(lambda:setup(5,20,gate=True),noknife=True,hs=10,hotf=True)
 RP['E']=_rp(lambda:setup_capS())
+RP['O']=_rp(lambda:setup_oi(),atr=True,hs=7);RP['O']['note']='наблюдение: рост на плечах → SHORT'
 def _setF():
   global sig
   setup(5,20);sh=[x for x in sig if x[1]<0];sig=[]
@@ -278,7 +321,7 @@ if _os.path.exists(_HF):
     if dr==0 or (dr>0 and _kn(i)):i+=1;continue
     if i+DELAY>=_n:op={'d':_d[i],'dir':dr,'e':None,'stop':None};break
     i+=DELAY   # вход на следующем закрытии
-    e=_c[i];nom=bal*_R['margin']*_R['lev'];stp=e*(1-dr*_R['stop']);ex=None
+    e=_c[i];nom=bal*RISK/_R['stop'];stp=e*(1-dr*_R['stop']);ex=None   # 13.12: от риска
     for j in range(i+1,min(_n,i+_R['hold']+1)):
       if (dr>0 and _L[j]<=stp) or (dr<0 and _H[j]>=stp):ex=(j,stp,'стоп');break
     if ex is None and i+_R['hold']<_n:j=i+_R['hold'];ex=(j,_c[j],f"{_R['hold']} дн.")
@@ -334,18 +377,18 @@ if _os.path.exists(_HF):
       if _nfp(i):i+=1;continue
       if reg and not _reg(i,dr):i+=1;continue
       w=_w(i,dr)
-      if i+DELAY>=_n:op={'d':_d[i],'dir':dr,'why':'сигнал, вход на следующем закрытии','e':None,'stop':None,'exit_by':'—','mg':round(bal*0.12*w,2),'pnl_now':0};break
+      if i+DELAY>=_n:op={'d':_d[i],'dir':dr,'why':'сигнал, вход на следующем закрытии','e':None,'stop':None,'exit_by':'—','mg':round(bal*RISK*w/_R['stop']/_R['lev'],2),'pnl_now':0};break
       i+=DELAY   # вход на следующем закрытии
-      e=_c[i];mg=0.12*w;nom=bal*mg*_R['lev'];stp=e*(1-dr*_R['stop']);ex=None;add=None
+      e=_c[i];mg=0.12*w;nom=bal*RISK*w/_R['stop'];stp=e*(1-dr*_R['stop']);ex=None;add=None   # 13.12: риск 1,5% × сила сигнала
       for j in range(i+1,min(_n,i+_R['hold']+1)):
         if (dr>0 and _L[j]<=stp) or (dr<0 and _H[j]>=stp):ex=(j,stp,'стоп' if add is None else 'безубыток');break
         if add is None and dr*(_c[j]/e-1)>0.10:add=_c[j];stp=e   # добор половиной при +10%, стоп всей позиции — в цену входа
       if ex is None and i+_R['hold']<_n:j=i+_R['hold'];ex=(j,_c[j],f"{_R['hold']} дн.")
-      if ex is None:op={'d':_d[i],'dir':dr,'why':f'тренд, маржа {mg*100:.0f}%'+(' + добор' if add else ''),'e':round(e),'stop':round(stp),'exit_by':'+14 дн.','mg':round(bal*mg,2),'pnl_now':round(nom*dr*(_c[-1]/e-1)+(0.5*nom*dr*(_c[-1]/add-1) if add else 0),2)};break
+      if ex is None:op={'d':_d[i],'dir':dr,'why':f'тренд, риск {RISK*w/0.12*0.12*100:.1f}%'+(' + добор' if add else ''),'e':round(e),'stop':round(stp),'exit_by':'+14 дн.','mg':round(nom/_R['lev'],2),'pnl_now':round(nom*dr*(_c[-1]/e-1)+(0.5*nom*dr*(_c[-1]/add-1) if add else 0),2)};break
       j,px,how=ex;pnl=nom*dr*(px/e-1)-nom*_R['fee']
       if add:pnl+=0.5*(nom*dr*(px/add-1)-nom*_R['fee'])
       bal+=pnl
-      tr.append({'d':_d[i],'dir':dr,'why':f"тренд {'↑' if dr>0 else '↓'} · маржа {mg*100:.0f}%"+(' + добор' if add else ''),'e':round(e),'x':round(px),'xd':_d[j],'how':how,'pnl':round(pnl,2),'bal':round(bal,2),'stp':round(stp),'mg':round(mg,3)});i=j+1
+      tr.append({'d':_d[i],'dir':dr,'why':f"тренд {'↑' if dr>0 else '↓'} · риск {RISK*w*100:.1f}%"+(' + добор' if add else ''),'e':round(e),'x':round(px),'xd':_d[j],'how':how,'pnl':round(pnl,2),'bal':round(bal,2),'stp':round(stp),'mg':round(mg,3)});i=j+1
     return bal,tr,op
   b2,t2,o2=_t2('2015-01-01')
   RP['T2']={'trades':t2,'open':o2,'bal':round(b2,2),'from':'2015-01-01','margin':0.12,'note':'тренд, маржа по силе (база 12%)'}
