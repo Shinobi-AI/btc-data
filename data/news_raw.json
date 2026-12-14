@@ -1,5 +1,17 @@
 [
 {
+"t": "2026-12-14 07:36",
+"src": "Cointelegraph",
+"title": "Bitcoin ETFs draw $571M in first weekly inflows in seven weeks",
+"link": "https://cointelegraph.com/markets/bitcoin-etfs-first-weekly-inflows-seven-weeks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-14 07:26",
+"src": "The Block",
+"title": "South Korea’s Kbank partners with SBI Holdings for stablecoin remittance system: reports",
+"link": "https://www.theblock.co/news/business/2026-12-14-kbank-partners-sbi-stablecoin-remittance-455087"
+},
+{
 "t": "2026-12-14 04:34",
 "src": "The Block",
 "title": "Bitcoin OG wallet moves $186 million worth of BTC after six years of dormancy",
@@ -886,17 +898,5 @@
 "src": "Cointelegraph",
 "title": "Tether plans stake in Ethena Labs to widen its DeFi reach",
 "link": "https://cointelegraph.com/news/tether-invest-ethena-labs-widen-defi-stablecoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-08 19:25",
-"src": "Bitcoin Magazine",
-"title": "Anthropic Bans Claude From Breaking Cryptography, Including Bitcoin’s Post-Quantum Replacements",
-"link": "https://bitcoinmagazine.com/news/anthropic-bans-claude-from-cryptography"
-},
-{
-"t": "2026-12-08 19:18",
-"src": "Bitcoin Magazine",
-"title": "Jordi Visser: Bitcoin & Crypto Are the Quantum High Ground",
-"link": "https://bitcoinmagazine.com/videos/jordi-visser-bitcoin-crypto-are-the-quantum-high-ground"
 }
 ]
