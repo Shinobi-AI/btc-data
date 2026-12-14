@@ -1,5 +1,23 @@
 [
 {
+"t": "2026-12-14 11:28",
+"src": "Decrypt",
+"title": "Bitcoin Back Under $47K as ETFs Snap Six-Week Losing Streak",
+"link": "https://decrypt.co/385041/bitcoin-back-under-47k-as-etfs-snap-six-week-losing-streak"
+},
+{
+"t": "2026-12-14 10:25",
+"src": "Cointelegraph",
+"title": "Japan’s SBI and Upbit’s banking partner eye cross-border stablecoin payments",
+"link": "https://cointelegraph.com/news/japans-sbi-upbit-banking-partner-cross-border-stablecoin-payments?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-14 10:24",
+"src": "The Block",
+"title": "Etherscan says attackers exploited two Microsoft flaws on some of its servers",
+"link": "https://www.theblock.co/news/defi/2026-12-14-etherscan-microsoft-exploitation-vulnerabilities-455127"
+},
+{
 "t": "2026-12-14 08:13",
 "src": "Cointelegraph",
 "title": "Worst December in 13 years? Three things to know in Bitcoin this week",
@@ -880,23 +898,5 @@
 "src": "Bitcoin Magazine",
 "title": "TD Cowen’s Lance Vitanza: Bitcoin is BETTER Off After Quantum Test",
 "link": "https://bitcoinmagazine.com/videos/td-cowens-lance-vitanza-bitcoin-is-better-off-after-quantum-test"
-},
-{
-"t": "2026-12-08 20:46",
-"src": "Bitcoin Magazine",
-"title": "Jordi Visser: Bitcoin Isn’t Going to Zero, but Quantum Fear Will Hit Banks",
-"link": "https://bitcoinmagazine.com/news/jordi-visser-bitcoin-isnt-going-to-zero"
-},
-{
-"t": "2026-12-08 20:36",
-"src": "Decrypt",
-"title": "Bitcoin Developers Have a Plan B if AI or Quantum Computers Break Its Future Security",
-"link": "https://decrypt.co/384846/bitcoin-developers-plan-b-quantum-computers-break-future-security"
-},
-{
-"t": "2026-12-08 20:30",
-"src": "Bitcoin Magazine",
-"title": "Bitwise’s Bradley Duke: Bitcoin Will Defeat Its “Final Boss”, Investors Bought the Dip at $41K",
-"link": "https://bitcoinmagazine.com/videos/bitwises-bradley-duke-bitcoin-will-defeat-its-final-boss-investors-bought-the-dip-at-41k"
 }
 ]
