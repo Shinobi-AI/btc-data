@@ -11,7 +11,7 @@
 #    min(счёт при Low, счёт при High).
 #  • просадка внутри дня = от пика по закрытиям до худшей точки дня.
 import re
-RISK=0.015;FEE=0.0011;MAXPOS=3;BRAKE=0.11
+RISK=0.015;FEE=0.0011;MAXPOS=3;BRAKE=0.11   # FEE = 0,055% × 2 — ПОЛНЫЙ КРУГ (вход + выход, тейкер Bybit), вычитается один раз на сделку
 def trade_risk(t):
   if t.get('rk'):return t['rk']
   m=re.search(r'риск ([\d.]+)%',t.get('why','')) if t.get('src')=='T3' else None
@@ -74,9 +74,11 @@ def run(srcs,OH,FD,FROM,maxpos=MAXPOS,b0=1000.,risk=RISK,cap=RISK,brake=BRAKE,sl
   return {'trades':out,'skipped':skip,'bal':round(B,2),'from':FROM,'eq':eqc,'stats':stats(days,eqc,eqw,len(out),len(skip),b0)}
 def stats(days,eqc,eqw,n,nskip,b0):
   if len(days)<2:return {}
-  pk=0;ddc=0;ddw=0
+  # 14.12 (аудит GPT): сначала сравниваем день с пиком, известным ДО этого дня, потом обновляем пик закрытием.
+  # Было наоборот: минимум дня сравнивался с закрытием того же дня, которое наступило ПОЗЖЕ минимума → просадка завышалась.
+  pk=b0;ddc=0;ddw=0
   for d in days:
-    pk=max(pk,eqc[d]);ddc=max(ddc,1-eqc[d]/pk);ddw=max(ddw,1-eqw[d]/pk)
+    ddc=max(ddc,1-eqc[d]/pk);ddw=max(ddw,1-eqw[d]/pk);pk=max(pk,eqc[d])
   v=[eqc[d] for d in days];yrs=len(days)/365
   s={'cagr':round((v[-1]/b0)**(1/yrs)-1,4) if yrs>=0.5 else None,'dd_day':round(ddw,4),'dd_close':round(ddc,4),
      'w30':round(min(v[i+30]/v[i]-1 for i in range(len(v)-30)),4) if len(v)>31 else None,
