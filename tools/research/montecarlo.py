@@ -22,3 +22,26 @@ for name,gen in (('перемешивание',lambda:random.sample(f,len(f))),(
   print(f"{name}: просадка медиана {q(DD,.5)*100:.1f}% · 95% {q(DD,.95)*100:.1f}% · 99% {q(DD,.99)*100:.1f}% · худшая {max(DD)*100:.1f}%"
         f" | серия убытков медиана {q(MS,.5)} · 95% {q(MS,.95)} · макс {max(MS)}"
         f" | итог ×: 5% {q(B,.05):.2f} · медиана {q(B,.5):.2f} · в минусе {sum(b<1 for b in B)/N*100:.1f}%")
+
+# --- 14.12 (по аудиту Gemini): прибыль без лучших сделок и блочный бутстрэп (серии убытков в плохой фазе рынка)
+fs=sorted(f,reverse=True)
+for k in (1,3,5,10):
+  r=run([x for x in f if x not in fs[:k]]) if k else base
+  print(f"без {k:2} лучших: итог ×{r[0]:.2f} ({(r[0]-1)*100:+.0f}%), просадка {r[1]*100:.1f}%")
+top5=sum(fs[:5]);print(f"5 лучших сделок дали {top5*100:.0f}% к балансу (по сумме долей); всего {sum(f)*100:.0f}%")
+for L in (5,10):
+  R=[]
+  for _ in range(N):
+    seq=[]
+    while len(seq)<len(f):
+      i=random.randrange(0,len(f)-L+1);seq+=f[i:i+L]
+    R.append(run(seq[:len(f)]))
+  B=[r[0] for r in R];DD=[r[1] for r in R];MS=[r[2] for r in R]
+  print(f"блоки по {L}: просадка медиана {q(DD,.5)*100:.1f}% · 95% {q(DD,.95)*100:.1f}% · 99% {q(DD,.99)*100:.1f}% · худшая {max(DD)*100:.1f}%"
+        f" | серия убытков 95% {q(MS,.95)} · макс {max(MS)} | итог ×: 5% {q(B,.05):.2f} · медиана {q(B,.5):.2f} · в минусе {sum(b<1 for b in B)/N*100:.1f}%")
+# по системам: вклад каждой
+import collections
+c=collections.defaultdict(list)
+for t in T:
+  if t.get('be'):c[t['src']].append(t['pnl']/t['be'])
+for k,v in sorted(c.items()):print(f"{k}: сделок {len(v)}, сумма {sum(v)*100:+.0f}%, побед {sum(x>0 for x in v)}/{len(v)}, лучшая {max(v)*100:+.1f}%")
