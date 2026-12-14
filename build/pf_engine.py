@@ -62,7 +62,7 @@ def run(srcs,OH,FD,FROM,maxpos=MAXPOS,b0=1000.,risk=RISK,cap=RISK,brake=BRAKE,sl
       t=dict(ev[ei]);ei+=1
       if t['d']<d:continue
       if len(opn)>=maxpos:skip.append({'d':t['d'],'src':t['src'],'dir':t['dir']});continue
-      r0=trade_risk(t);r=min(r0,cap)
+      r0=trade_risk(t)*risk/RISK;r=min(r0,cap)   # 14.12: параметр risk теперь реально масштабирует риск (раньше игнорировался; при risk=1,5% ничего не меняется)
       if B<=PK*(1-brake):r*=0.5;t['brake']=True
       t['be']=round(B,2);t['risk']=round(r,5);t['nom']=B*r/_stopdist(t)
       if r0>cap:t['why']=re.sub(r'риск [\d.]+%',f'риск {cap*100:.1f}% (в портфеле)',t.get('why',''))
