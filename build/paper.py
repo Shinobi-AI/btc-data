@@ -452,12 +452,12 @@ PF_RISK=RISK;PF_BRAKE=0.11
 PF_SLIP=0.002
 import re
 def _pf_scale(t):return min(1.0,PF_RISK/t['rk']) if t.get('rk') else 1.0
-def merge_pf(srcs,FROM,maxpos=3,b0=1000):
+def merge_pf(srcs,FROM,maxpos=3,b0=1000,risk=None):
   # 13.12 (поздно): единый движок build/pf_engine.py — тот же расчёт для реплея, живого счёта, сайта и исследований
   import pf_engine
   OH={}
   for r in (D.get('hist') or [])+(D.get('dayx') or [])+D['day']:OH[r[0]]=(r[1],r[2],r[3])
-  r=pf_engine.run([(nm,T) for nm,T,b in srcs],OH,FD,FROM,maxpos=maxpos,b0=b0,risk=PF_RISK,cap=PF_RISK,brake=PF_BRAKE,slip=PF_SLIP)
+  r=pf_engine.run([(nm,T) for nm,T,b in srcs],OH,FD,FROM,maxpos=maxpos,b0=b0,risk=risk or PF_RISK,cap=risk or PF_RISK,brake=PF_BRAKE,slip=PF_SLIP)
   # 14.12 (аудит GPT): кривая капитала движка идёт на сайт как есть (eq по закрытиям: комиссии, фандинг, добор T3) —
   # страница больше не пересчитывает её своей формулой
   r['eq']=[[d,round(v,2)] for d,v in sorted(r['eq'].items())];return r
@@ -473,6 +473,10 @@ PFK=('C','E','T3','O')
 if all(k in RP for k in PFK):
   RP['PF']=merge_pf([(k,RP[k]['trades'],1000) for k in PFK],'2024-01-11')
   RP['PF']['note']='★ фаворит: C+E+T3+O на весь депозит, ≤1,5% на сделку (T3 срезана до 1,5%), ≤3 одновременно, стоп-кран −11% → риск ×0,5'
+  # СТУПЕНЬ 3% (14.12, просьба Shinobi_Di «добавь переключатель»): тот же фаворит, риск 3% на стоп — ТОЛЬКО для сравнения
+  # в реплее. Не действует: ни живой счёт, ни сигналы его не используют. Переход — по закону после 10–15 живых сделок.
+  RP['PF3']=merge_pf([(k,RP[k]['trades'],1000) for k in PFK],'2024-01-11',risk=0.03)
+  RP['PF3']['note']='СТУПЕНЬ (не действует): фаворит C+E+T3+O с риском 3% на стоп — для сравнения'
   RP['PF']['open_all'],RP['PF']['pending']=_opens([(k,RP[k].get('open'),RP[k]['bal']) for k in PFK],RP['PF']['bal'])
   # живой счёт с 01.12.2026: C, E — живые счета; T3 и O досчитаны по тем же механическим правилам с 01.12
   _LV={'C':(PC['trades'],PC.get('open'),PC['bal']),'E':(PE['trades'],PE.get('open'),PE['bal'])}
@@ -503,7 +507,7 @@ for _k in ('S','S2'):   # счета S и S2 строит robot_sync/stress_inde
 D['replay']=RP
 print('реплей:',' '.join(f"{k} ${RP[k]['bal']:.0f}" for k in 'ABCDEFK'))
 import datetime as _dU
-D['updated']=_dU.datetime.utcnow().strftime('%d.%m.%Y %H:%M UTC')+' · сборка робота (данные по '+dd[-1]+')'   # 14.12: автоматически, раньше вписывалось руками и устарело
+D['updated']=_dU.datetime.now(_dU.timezone.utc).strftime('%d.%m.%Y %H:%M UTC')+' · сборка робота (данные по '+dd[-1]+')'   # 14.12: автоматически, раньше вписывалось руками и устарело
 json.dump(D,open('data.json','w'),ensure_ascii=False,separators=(',',':'))
 print('E: баланс',PE['bal'],'| сделок',len(te),'| открыта',oe)
 print('D: баланс',PD['bal'],'| сделок',len(td),'| открыта',od)

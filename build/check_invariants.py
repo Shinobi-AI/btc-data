@@ -7,7 +7,7 @@ D=json.load(open('data.json',encoding='utf-8'))
 bad=[]
 def need(ok,what):
   if not ok:bad.append(what)
-need('🤖 Живой счёт Kairos' in H,'вкладка называется «🤖 Живой счёт Kairos»')
+need('data-t="kai">🤖 Живой счёт Kairos' in H and 'data-t="kai">🤖 Счёт Kairos' not in H,'кнопка вкладки называется «🤖 Живой счёт Kairos»')
 need('Игор' not in H and 'Игор' not in json.dumps(D,ensure_ascii=False),'настоящее имя нигде не пишется (только Shinobi_Di)')
 need(re.search(r"nom=bal\*R\.get\('risk',RISK\)/st",P) is not None,'paper.py: номинал от риска (баланс × 1,5% ÷ стоп)')
 need('RISK=0.015' in P and 'RISK=0.015' in E,'риск на сделку 1,5%')
@@ -21,7 +21,8 @@ need("kw.setdefault('slip',SLIP)" in open('../tools/research/pf_audit.py',encodi
 need('PK=max(PK,B)   # 14.12' in E,'пик стоп-крана — после всех выходов дня')
 pf=(D.get('replay') or {}).get('PF') or {}
 need(bool(pf.get('eq')) and abs(pf['eq'][-1][1]-pf.get('bal',0))<1,'кривая фаворита заканчивается на его балансе')
+_i=P.index('_pf=merge_pf');need('risk=0.03' not in P[_i:_i+200] and 'PF_RISK=RISK' in P and abs(((D.get("replay") or {}).get("PF") or {}).get("bal",0)-((D.get("replay") or {}).get("PF3") or {}).get("bal",0))>1,'живой счёт фаворита — риск 1,5%; ступень 3% только в реплее')
 need(isinstance(D.get('updated'),str) and 'сборка робота' in D['updated'],'дата обновления ставится роботом')
 if bad:
   print('ИНВАРИАНТЫ НАРУШЕНЫ:');[print(' ✘',b) for b in bad];sys.exit(1)
-print('инварианты: все',14,'на месте')
+print('инварианты: все',15,'на месте')
