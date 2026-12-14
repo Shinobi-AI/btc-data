@@ -446,6 +446,10 @@ if _os.path.exists(_HF):
 #  • стоп-кран: если счёт ниже своего пика на 11% и больше — новые сделки вполовину риска, пока пик не обновлён;
 #  • расчёт — единый движок build/pf_engine.py (просадка внутри дня, комиссия, фандинг); статистика → replay.PF.stats.
 PF_RISK=RISK;PF_BRAKE=0.11
+# ПРОСКАЛЬЗЫВАНИЕ СТОПА (14.12, аудит GPT): было 0 — стоп исполнялся точно по цене. Теперь 0,2% от цены стопа (рыночный
+# стоп BTC-perp в обычный день ~0,05–0,2%, в обвал больше). Чувствительность фаворита: 0% → $2315 (33,2%/год, просадка 6,53%);
+# 0,1% → $2302; 0,2% → $2288 (32,7%, 6,57%); 0,5% → $2248 (31,9%, 6,63%) — результат устойчив.
+PF_SLIP=0.002
 import re
 def _pf_scale(t):return min(1.0,PF_RISK/t['rk']) if t.get('rk') else 1.0
 def merge_pf(srcs,FROM,maxpos=3,b0=1000):
@@ -453,8 +457,10 @@ def merge_pf(srcs,FROM,maxpos=3,b0=1000):
   import pf_engine
   OH={}
   for r in (D.get('hist') or [])+(D.get('dayx') or [])+D['day']:OH[r[0]]=(r[1],r[2],r[3])
-  r=pf_engine.run([(nm,T) for nm,T,b in srcs],OH,FD,FROM,maxpos=maxpos,b0=b0,risk=PF_RISK,cap=PF_RISK,brake=PF_BRAKE)
-  r.pop('eq',None);return r
+  r=pf_engine.run([(nm,T) for nm,T,b in srcs],OH,FD,FROM,maxpos=maxpos,b0=b0,risk=PF_RISK,cap=PF_RISK,brake=PF_BRAKE,slip=PF_SLIP)
+  # 14.12 (аудит GPT): кривая капитала движка идёт на сайт как есть (eq по закрытиям: комиссии, фандинг, добор T3) —
+  # страница больше не пересчитывает её своей формулой
+  r['eq']=[[d,round(v,2)] for d,v in sorted(r['eq'].items())];return r
 def _opens(lst,B):
   op=[];pend=[]
   for nm,o,b in lst:
