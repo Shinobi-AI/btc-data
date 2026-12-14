@@ -1,5 +1,67 @@
 [
 {
+"t": "2026-12-14 14:31",
+"tag": "проверено_Kairos",
+"title": "Strive купила 99 BTC по $50 327, запас — 44 310 BTC",
+"note": "Bitcoin Magazine со ссылкой на 8-K Strive от 14.12: 99 BTC (~$5M), всего 44 310 BTC; сам документ SEC я не открывал.",
+"en": "Strive (ASST) Buys 99 Bitcoin at $50,327, Lifting Holdings to 44,310 BTC",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/strive-asst-buys-99-bitcoin-at-50327"
+]
+]
+},
+{
+"t": "2026-12-14 13:22",
+"tag": "проверено_Kairos",
+"title": "Strategy купила 500 BTC и подняла лимит выкупа привилегированных акций до $5 млрд",
+"note": "Форма 8-K от 14.12 и пресс-релиз Strategy: 500 BTC за $23,8M по $47 590 (7–13.12), выкуп STRC на $307,2M, лимит программы +$1 млрд до $5 млрд; всего 853 500 BTC по средней $75 392.",
+"en": "Strategy buys 500 Bitcoin, raises preferred stock buyback limit to $5B",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/strategy-500-bitcoin-buy-buyback-program-5-billion"
+]
+]
+},
+{
+"t": "2026-12-14 20:47",
+"tag": "не_проверено",
+"title": "Криптовалютная биржа Kraken запускает ончейн-кредиты в USDC под залог биткоина",
+"en": "Crypto exchange Kraken launches onchain USDC loans backed by bitcoin",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/business/2026-12-14-crypto-exchange-kraken-onchain-borrow-usdc-loans-bitcoin-455241"
+]
+]
+},
+{
+"t": "2026-12-14 20:47",
+"tag": "не_проверено",
+"title": "Дэвид Чаум выпускает Q-Proof — постквантовый теневой ключ для биткоина, который не требует хардфорка",
+"en": "David Chaum Releases Q-Proof, a Post-Quantum Shadow Key for Bitcoin That Needs No Fork",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/david-chaum-releases-quantum-proof"
+]
+]
+},
+{
+"t": "2026-12-14 20:47",
+"tag": "не_проверено",
+"title": "Утренний выпуск новостей: Вашингтон использует ИИ против хакеров",
+"en": "Morning Minute: Washington Turns AI on the Hackers",
+"src": [
+[
+"Decrypt",
+"https://decrypt.co/385046/morning-minute-washington-turns-ai-on-the-hackers"
+]
+]
+},
+{
 "t": "2026-12-14 19:41",
 "tag": "подтверждено_СМИ",
 "title": "Кашкари из ФРС говорит, что у криптовалюты «нет реального варианта использования», рекламируя ИИ",
