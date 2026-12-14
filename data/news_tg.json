@@ -1,5 +1,81 @@
 [
 {
+"t": "2026-12-14 19:41",
+"tag": "подтверждено_СМИ",
+"title": "Кашкари из ФРС говорит, что у криптовалюты «нет реального варианта использования», рекламируя ИИ",
+"en": "Fed’s Kashkari says crypto has ‘no actual use case’ while touting AI",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/fed-officials-call-for-more-rate-hikes"
+],
+[
+"The Block",
+"https://www.theblock.co/news/regulation/2026-12-14-minneapolis-fed-neel-kashkari-no-use-case-crypto-ai-bubble-455323"
+]
+]
+},
+{
+"t": "2026-12-14 19:41",
+"tag": "не_проверено",
+"title": "Производитель биткойн-кошельков Trezor заявляет, что было раскрыто больше данных клиентов",
+"en": "Bitcoin Wallet Maker Trezor Says More Customer Data Has Been Exposed",
+"src": [
+[
+"Decrypt",
+"https://decrypt.co/385076/bitcoin-wallet-trezor-more-customer-data-exposed-breach"
+]
+]
+},
+{
+"t": "2026-12-14 19:41",
+"tag": "не_проверено",
+"title": "Джек Маллерс выступает против замораживания биткойнов Сатоши: «Мы не конфискуем собственность людей»",
+"en": "Jack Mallers pushes back against freezing Satoshi’s bitcoin: ‘We do not confiscate people’s property’",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/ecosystems/2026-12-14-jack-mallers-pushes-back-against-freezing-satoshi-bitcoin-we-do-not-confiscate-peoples-property-455324"
+]
+]
+},
+{
+"t": "2026-12-14 19:41",
+"tag": "не_проверено",
+"title": "Биткойн упал ниже $47 тыс., поскольку акции США растут в преддверии переговоров Трампа и Си Цзиньпина",
+"en": "Bitcoin slips below $47K as US stocks rise ahead of Trump-Xi talks",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/bitcoin-hovers-47k-crypto-markets-fall-despite-wall-street-gains?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
+"t": "2026-12-14 19:41",
+"tag": "не_проверено",
+"title": "Хакеры с искусственным интеллектом используют уязвимость Microsoft для взлома НАСА и правительственных агентств США",
+"en": "AI Hackers Exploit Microsoft Flaw to Breach NASA, US Government Agencies",
+"src": [
+[
+"Decrypt",
+"https://decrypt.co/385072/ai-hackers-exploit-microsoft-flaw-breach-nasa-government"
+]
+]
+},
+{
+"t": "2026-12-14 19:41",
+"tag": "не_проверено",
+"title": "Bitget представляет пост-квантовую дорожную карту по перемещению биткойнов из холодного хранения к концу года",
+"en": "Bitget Unveils Post-Quantum Roadmap to Move Cold-Storage Bitcoin by Year-End",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/bitget-unveils-post-quantum-roadmap"
+]
+]
+},
+{
 "t": "2026-12-14 12:41",
 "tag": "не_проверено",
 "title": "Etherscan заявляет, что злоумышленники воспользовались двумя уязвимостями Microsoft на некоторых из ее серверов",
