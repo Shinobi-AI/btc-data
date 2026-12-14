@@ -137,7 +137,7 @@ for _e in D.get('cal',[]):
   if (_e.get('imp') or 0)>=3:
     _d=_dt.date.fromisoformat(_e['d']);EVD|={_d.isoformat(),(_d-_dt.timedelta(days=1)).isoformat()}
 # ФАНДИНГ (11.12.2026, Shinobi_Di: «правила, фандинг и комиссии — как на бирже»): каждый день удержания позиции
-# платим/получаем сумму 3 выплат за день (Binance BTCUSDT, у Bybit ставки почти те же). LONG платит при плюсе, SHORT получает.
+# платим/получаем сумму 3 выплат за день (D['funding']: архив Binance BTCUSDT, после его конца — OKX; у Bybit ставки почти те же). LONG платит при плюсе, SHORT получает.
 FD={k:v for k,v in D.get('funding',[])}
 def fsum(a,b):return sum(FD.get(dd[t],0.0) for t in range(a+1,b+1))   # дни строго после входа и до дня выхода включительно
 def _next(dstr):return (_dt.date.fromisoformat(dstr)+_dt.timedelta(days=DELAY)).isoformat()

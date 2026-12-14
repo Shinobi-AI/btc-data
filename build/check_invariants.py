@@ -17,9 +17,11 @@ need("r['eq']=[[d,round(v,2)]" in P and 'A.eq&&A.eq.length' in H,'сайт ри�
 need('honestRows' in H and 'zAt(Rh,i)' in H,'прогноз без подглядывания (honestRows/zAt)')
 need('simSizeRisk' in H,'симулятор ставит объём под риск 1,5%')
 need('DATA.sig_pf' in H,'сигналы T3★/O★ на странице')
+need("kw.setdefault('slip',SLIP)" in open('../tools/research/pf_audit.py',encoding='utf-8').read(),'аудит портфеля считает с тем же проскальзыванием, что фаворит')
+need('PK=max(PK,B)   # 14.12' in E,'пик стоп-крана — после всех выходов дня')
 pf=(D.get('replay') or {}).get('PF') or {}
 need(bool(pf.get('eq')) and abs(pf['eq'][-1][1]-pf.get('bal',0))<1,'кривая фаворита заканчивается на его балансе')
 need(isinstance(D.get('updated'),str) and 'сборка робота' in D['updated'],'дата обновления ставится роботом')
 if bad:
   print('ИНВАРИАНТЫ НАРУШЕНЫ:');[print(' ✘',b) for b in bad];sys.exit(1)
-print('инварианты: все',12,'на месте')
+print('инварианты: все',14,'на месте')
