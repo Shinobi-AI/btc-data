@@ -1,0 +1,25 @@
+# ПРОВЕРКА ИНВАРИАНТОВ (14.12.2026, после отката названия вкладки параллельной правкой со старой копии).
+# Запускается в autobuild.sh: если ключевое решение пропало из кода — сборка падает и страница не публикуется.
+# Добавил решение в закон — добавь его сюда.
+import json,re,sys
+H=open('btc_cycle_map.html',encoding='utf-8').read();P=open('paper.py',encoding='utf-8').read();E=open('pf_engine.py',encoding='utf-8').read()
+D=json.load(open('data.json',encoding='utf-8'))
+bad=[]
+def need(ok,what):
+  if not ok:bad.append(what)
+need('🤖 Живой счёт Kairos' in H,'вкладка называется «🤖 Живой счёт Kairos»')
+need('Игор' not in H and 'Игор' not in json.dumps(D,ensure_ascii=False),'настоящее имя нигде не пишется (только Shinobi_Di)')
+need(re.search(r"nom=bal\*R\.get\('risk',RISK\)/st",P) is not None,'paper.py: номинал от риска (баланс × 1,5% ÷ стоп)')
+need('RISK=0.015' in P and 'RISK=0.015' in E,'риск на сделку 1,5%')
+need('PF_SLIP=' in P and 'slip=PF_SLIP' in P,'проскальзывание стопа передаётся в движок портфеля')
+need(re.search(r"ddw=max\(ddw,1-eqw\[d\]/pk\);pk=max\(pk,eqc\[d\]\)",E) is not None,'просадка: сначала сравнение с прошлым пиком, потом обновление пика')
+need("r['eq']=[[d,round(v,2)]" in P and 'A.eq&&A.eq.length' in H,'сайт рисует кривую движка портфеля')
+need('honestRows' in H and 'zAt(Rh,i)' in H,'прогноз без подглядывания (honestRows/zAt)')
+need('simSizeRisk' in H,'симулятор ставит объём под риск 1,5%')
+need('DATA.sig_pf' in H,'сигналы T3★/O★ на странице')
+pf=(D.get('replay') or {}).get('PF') or {}
+need(bool(pf.get('eq')) and abs(pf['eq'][-1][1]-pf.get('bal',0))<1,'кривая фаворита заканчивается на его балансе')
+need(isinstance(D.get('updated'),str) and 'сборка робота' in D['updated'],'дата обновления ставится роботом')
+if bad:
+  print('ИНВАРИАНТЫ НАРУШЕНЫ:');[print(' ✘',b) for b in bad];sys.exit(1)
+print('инварианты: все',12,'на месте')
