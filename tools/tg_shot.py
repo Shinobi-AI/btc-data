@@ -66,10 +66,13 @@ async def shots():
         await b.close(); return info
 JS_INFO = r"""(()=>{const L=DATA.day[DATA.day.length-1],P=DATA.day[DATA.day.length-2],d=L[0];
   const R=S.view&&S.view['1d'];let sig=[];
+  /* 15.12 (Shinobi_Di: цена колебалась у сигнала, в Telegram летело «лонг, лонг, лонг»): сигналы считаем ТОЛЬКО на последней
+     ЗАКРЫТОЙ свече робота (DATA.day), как sigBox на странице, а не на живой незакрытой свече — там сигнал то появляется, то пропадает */
   try{if(R&&R.length>60){const N=R.length,T=R.map(r=>r.t),old=ETFSEL['1d'];ETFSEL['1d']=[10,30];const ef=etfSeries(T,N,'1d');let X=etfCross(ef,N,3);ETFSEL['1d']=old;
-    const EL=etfLongSet(R,X,'1d');if(EL.L.some(x=>x.k===N-1&&!x.bl))sig.push(['C★ LONG',1]);
-    if(divFind(R,macdOf(R.map(r=>r.c)).m,3).some(x=>x.dir<0&&x.i===N-1))sig.push(['C★ SHORT',-1]);
-    if(capShort(R).L.includes(N-1))sig.push(['E★ SHORT',-1]);if(capLong(R).L.includes(N-1))sig.push(['E★ LONG',1]);}}catch(e){}
+    const iso=t=>new Date(t).toISOString().slice(0,10);let K=-1;for(let i=N-1;i>=0;i--)if(iso(R[i].t)===d){K=i;break;}
+    if(K>=0){const EL=etfLongSet(R,X,'1d');if(EL.L.some(x=>x.k===K&&!x.bl))sig.push(['C★ LONG',1]);
+    if(divFind(R,macdOf(R.map(r=>r.c)).m,3).some(x=>x.dir<0&&x.i===K))sig.push(['C★ SHORT',-1]);
+    if(capShort(R).L.includes(K))sig.push(['E★ SHORT',-1]);if(capLong(R).L.includes(K))sig.push(['E★ LONG',1]);}}}catch(e){}
   (DATA.sig_pf||[]).forEach(([sd,lb,dr])=>{if(sd===d)sig.push([lb,dr]);});   /* 13.12: ★ T3 и O — часть фаворита */
   sig=sig.map(([n,side])=>{let r=null;try{r=recommend(side)}catch(e){}return {n,side,st:r&&r.st,tk:r&&r.tk,rr:r&&r.rr};});
   const pos=(P,n)=>P&&P.open?{n,dir:P.open.dir,e:P.open.e,stop:P.open.stop,d:P.open.d}:{n};
