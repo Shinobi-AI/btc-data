@@ -73,10 +73,17 @@ def run(srcs,OH,FD,FROM,maxpos=MAXPOS,b0=1000.,risk=RISK,cap=RISK,brake=BRAKE,sl
       opn.append(t)
     c=B+sum(val(t,d,C) for t in opn)
     eqc[d]=c;eqw[d]=min(w,c)
+  # 15.12 (аудит-PDF, P0): пропуск фандинга больше не молчит — дни без записи считаются нулём, но помечаются у сделки и в итоге
+  fmiss=set()
+  for t in out+opn:
+    if funding:
+      m=[x for x in t.get('fd',[]) if x not in FD]
+      if m:t['fund_missing']=m;fmiss.update(m)
   for t in out:
     for k in('fd','nom'):t.pop(k,None)
   out.sort(key=lambda t:(t['d'],t['src']))
-  return {'trades':out,'skipped':skip,'bal':round(B,2),'from':FROM,'eq':eqc,'stats':stats(days,eqc,eqw,len(out),len(skip),b0)}
+  return {'trades':out,'skipped':skip,'bal':round(B,2),'from':FROM,'eq':eqc,'stats':stats(days,eqc,eqw,len(out),len(skip),b0),
+          'fund_missing':sorted(fmiss)}
 def stats(days,eqc,eqw,n,nskip,b0):
   if len(days)<2:return {}
   # 14.12 (аудит GPT): сначала сравниваем день с пиком, известным ДО этого дня, потом обновляем пик закрытием.

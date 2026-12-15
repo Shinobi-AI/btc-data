@@ -418,7 +418,7 @@ if _os.path.exists(_HF):
       i+=DELAY   # вход на следующем закрытии
       e=_c[i];mg=0.12*w;nom=bal*RISK*w/_R['stop'];stp=e*(1-dr*_R['stop']);ex=None;add=None   # 13.12: риск 1,5% × сила сигнала
       for j in range(i+1,min(_n,i+_R['hold']+1)):
-        if (dr>0 and _L[j]<=stp) or (dr<0 and _H[j]>=stp):ex=(j,stp,'стоп' if add is None else 'стоп на цене 1-го входа'   # 15.12 (аудит): было «безубыток», но после добора это убыток всей позиции);break
+        if (dr>0 and _L[j]<=stp) or (dr<0 and _H[j]>=stp):ex=(j,stp,'стоп' if add is None else 'стоп на цене 1-го входа');break   # 15.12 (аудит): было «безубыток», но после добора это убыток всей позиции
         if add is None and dr*(_c[j]/e-1)>0.10:add=_c[j];stp=e   # добор половиной при +10%, стоп всей позиции — в цену входа
       if ex is None and i+_R['hold']<_n:j=i+_R['hold'];ex=(j,_c[j],f"{_R['hold']} дн.")
       if ex is None:op={'d':_d[i],'dir':dr,'why':f'тренд, риск {RISK*w/0.12*0.12*100:.1f}%'+(' + добор' if add else ''),'e':round(e),'stop':round(stp),'exit_by':'+14 дн.','mg':round(nom/_R['lev'],2),'pnl_now':round(nom*dr*(_c[-1]/e-1)+(0.5*nom*dr*(_c[-1]/add-1) if add else 0),2),'rk':RISK*w};break
@@ -484,6 +484,12 @@ def _opens(lst,B):
   op.sort(key=lambda x:x['d'])   # 15.12: при переполнении остаются 3 САМЫЕ РАННИЕ (как в движке), а не первые по списку систем
   return op[:3],pend
 PFK=('C','E','T3','O')
+# ВЕРСИЯ ПРАВИЛ (15.12.2026, аудит-PDF P0): любое изменение правил входа/выхода/риска/состава — НОВАЯ версия (и запись в законе).
+# Каждая сделка и событие несут id (система-дата-сторона) и версию правил, по которым посчитаны.
+RULES_V='PF4-2026.12.13'   # C+E+T3+O, риск 1,5%, ≤3, стоп-кран −11%, ETF D+2, проскальзывание стопа 0,2%
+def _tag(T):
+  for t in T:t['id']=f"{t.get('src','?')}-{t['d']}-{'L' if t['dir']>0 else 'S'}";t['rv']=RULES_V
+  return T
 if all(k in RP for k in PFK):
   RP['PF']=merge_pf([(k,RP[k]['trades'],1000) for k in PFK],'2024-01-11')
   RP['PF']['note']='★ фаворит: C+E+T3+O на весь депозит, ≤1,5% на сделку (T3 срезана до 1,5%), ≤3 одновременно, стоп-кран −11% → риск ×0,5'
@@ -499,7 +505,21 @@ if all(k in RP for k in PFK):
   setup_oi();_bo,_to,_oo=simulate({'start':'2026-12-01','bal0':1000,'rules':P['rules']},atr=True,hs=7);_LV['O']=(_to,_oo,_bo)
   _pf=merge_pf([(k,v[0],1000) for k,v in _LV.items()],'2026-12-01')
   _pf['open_all'],_pf['pending']=_opens([(k,v[1],v[2]) for k,v in _LV.items()],_pf['bal'])
-  D['paper_pf']={'start':'2026-12-01','bal0':1000,'rules':dict(P['rules']),'note':'★ живой фаворит C+E+T3+O (с 13.12; T3 и O досчитаны по правилам с 01.12)',**_pf,'checked':dd[-1]}
+  _tag(_pf['trades']);_tag(_pf['open_all']);_tag(_pf['pending'])
+  D['paper_pf']={'start':'2026-12-01','bal0':1000,'rules':dict(P['rules']),'note':'★ живой фаворит C+E+T3+O (с 13.12; T3 и O досчитаны по правилам с 01.12)',**_pf,'checked':dd[-1],'rv':RULES_V}
+  # ПРОВЕРКА НА НОВЫХ ДАННЫХ (15.12, аудит-PDF: «состав выбран на виденной истории»): с 16.12 параллельно ведём
+  # фаворит C+E+T3+O и прежний вариант C+E на одних и тех же новых свечах, плюс удержание BTC. Правила не меняются — только измеряем.
+  FW='2026-12-16'
+  _fw=lambda ks:merge_pf([(k,_LV[k][0],1000) for k in ks],FW)
+  _fpf,_fce=_fw(PFK),_fw(('C','E'))
+  for _r,_ks in ((_fpf,PFK),(_fce,('C','E'))):
+    _r['open_all'],_r['pending']=_opens([(k,_LV[k][1],_LV[k][2]) for k in _ks],_r['bal']);_tag(_r['trades']);_tag(_r['open_all'])
+  _c0=next((r[3] for r in D['day'] if r[0]>=FW),None)
+  D['fwd']={'from':FW,'rv':RULES_V,'checked':dd[-1],
+    'PF':{k:_fpf[k] for k in('bal','trades','open_all','pending','stats','fund_missing')},
+    'CE':{k:_fce[k] for k in('bal','trades','open_all','pending','stats','fund_missing')},
+    'hold':{'c0':_c0,'c':D['day'][-1][3],'bal':round(1000*D['day'][-1][3]/_c0,2) if _c0 else None},
+    'rule':'сравниваем только на свечах с 16.12.2026; вывод — не раньше 10–15 сделок у каждого; при нуле сделок вывода нет'}
   # сигналы ★ T3 и O для графика, таблички и ТГ (день сигнала = день до входа)
   import datetime as _dtt
   _pv=lambda x:(_dtt.date.fromisoformat(x)-_dtt.timedelta(days=1)).isoformat()
