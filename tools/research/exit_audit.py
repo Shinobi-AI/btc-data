@@ -26,7 +26,7 @@ def chk(name,T,hold_long=14,hold_short=14,brk=False):
       # допуск 0,15%: в data.json цены округлены до $1, а робот сравнивает с неокруглённым стопом
       if (dr>0 and L<stp*(1-0.0015)) or (dr<0 and H>stp*(1+0.0015)):hit=k;break
     how=t.get('how','')
-    if how=='безубыток':continue   # стоп в цену входа действует только после добора — первый день касания здесь не проверить
+    if how in('безубыток','стоп на цене 1-го входа'):continue   # стоп в цену входа действует только после добора — первый день касания здесь не проверить
     if how=='стоп':
       if hit is not None and hit<j:bad.append((d,'стоп не в первый день касания',days[hit] if hit else None,xd))
       if abs(x-stp)>1.5 and how=='стоп':bad.append((d,'выход по стопу не по цене стопа',x,stp))

@@ -418,7 +418,7 @@ if _os.path.exists(_HF):
       i+=DELAY   # вход на следующем закрытии
       e=_c[i];mg=0.12*w;nom=bal*RISK*w/_R['stop'];stp=e*(1-dr*_R['stop']);ex=None;add=None   # 13.12: риск 1,5% × сила сигнала
       for j in range(i+1,min(_n,i+_R['hold']+1)):
-        if (dr>0 and _L[j]<=stp) or (dr<0 and _H[j]>=stp):ex=(j,stp,'стоп' if add is None else 'безубыток');break
+        if (dr>0 and _L[j]<=stp) or (dr<0 and _H[j]>=stp):ex=(j,stp,'стоп' if add is None else 'стоп на цене 1-го входа'   # 15.12 (аудит): было «безубыток», но после добора это убыток всей позиции);break
         if add is None and dr*(_c[j]/e-1)>0.10:add=_c[j];stp=e   # добор половиной при +10%, стоп всей позиции — в цену входа
       if ex is None and i+_R['hold']<_n:j=i+_R['hold'];ex=(j,_c[j],f"{_R['hold']} дн.")
       if ex is None:op={'d':_d[i],'dir':dr,'why':f'тренд, риск {RISK*w/0.12*0.12*100:.1f}%'+(' + добор' if add else ''),'e':round(e),'stop':round(stp),'exit_by':'+14 дн.','mg':round(nom/_R['lev'],2),'pnl_now':round(nom*dr*(_c[-1]/e-1)+(0.5*nom*dr*(_c[-1]/add-1) if add else 0),2),'rk':RISK*w};break

@@ -53,7 +53,7 @@ def run(srcs,OH,FD,FROM,maxpos=MAXPOS,b0=1000.,risk=RISK,cap=RISK,brake=BRAKE,sl
     # 2) выходы дня
     for t in sorted([t for t in opn if t['xd']<=d],key=lambda t:t['xd']):
       x=t['x']
-      if t.get('how') in('стоп','безубыток'):x=x*(1-t['dir']*slip)
+      if t.get('how') in('стоп','безубыток','стоп на цене 1-го входа'):x=x*(1-t['dir']*slip)
       pnl=val(t,t['xd'],x);B+=pnl
       opn.remove(t);t['pnl']=round(pnl,2);t['bal']=round(B,2);out.append(t)
     PK=max(PK,B)   # 14.12 (аудит GPT): пик — после ВСЕХ выходов дня, не между ними (порядок закрытий одного дня не влияет на стоп-кран)
