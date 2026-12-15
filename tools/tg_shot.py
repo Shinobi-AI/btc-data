@@ -44,6 +44,13 @@ async def shots():
             got = await pg.evaluate("DATA.day[DATA.day.length-1][0]")
             if not want or got >= want: break
             print('страница ещё старая', got, '→ жду', want); await pg.wait_for_timeout(52000)
+        # 15.12: свечи робота (в т.ч. текущий незакрытый день) — запасной источник для статуса позиций
+        try:
+            import csv as _csv,datetime as _dt
+            _rows=[r for r in _csv.reader(open('data/btc_daily.csv')) if r and r[0][:2]=='20'][-40:]
+            DY=[{'t':int(_dt.datetime.fromisoformat(r[0]).replace(tzinfo=_dt.timezone.utc).timestamp()*1000),'h':float(r[2]),'l':float(r[3]),'c':float(r[4])} for r in _rows]
+            await pg.evaluate("d=>{window.__DAILY=d}", DY)
+        except Exception as e: print('свечи робота:', e)
         info = await pg.evaluate(JS_INFO)
         # дневной график PRO на весь экран — свечи, сигналы ★, MACD, ETF
         try:
@@ -68,30 +75,54 @@ JS_INFO = r"""(()=>{const L=DATA.day[DATA.day.length-1],P=DATA.day[DATA.day.leng
   const pos=(P,n)=>P&&P.open?{n,dir:P.open.dir,e:P.open.e,stop:P.open.stop,d:P.open.d}:{n};
   const nx=new Date(Date.parse(d+'T00:00:00Z')+864e5).toISOString().slice(0,10),nx2=new Date(Date.parse(d+'T00:00:00Z')+2*864e5).toISOString().slice(0,10);
   const ev=(DATA.cal||[]).filter(x=>(x.imp||0)>=3&&(x.d===nx||x.d===nx2)).map(x=>x.d.slice(8,10)+'.'+x.d.slice(5,7)+' '+x.e);
-  return {d,c:Math.round(L[3]),ch:(L[3]/P[3]-1)*100,pos:(DATA.paper_pf?[...(DATA.paper_pf.open_all||[]),...(DATA.paper_pf.pending||[])].map(o=>({n:o.src,dir:o.dir,e:o.e,stop:o.stop,d:o.d})):[pos(DATA.paper_c,'C'),pos(DATA.paper_e,'E')]),sig,ev,nx};})()"""
+  /* 15.12 (Shinobi_Di: пост ушёл со «сделка открыта», а стоп уже выбило): статус позиций берём с сайта — kaiSimPF считает
+     стоп по минимуму/максимуму, срок по закрытию и вход по закрытию по свечам ПОСЛЕ сверки робота. Свечи — из страницы, а если
+     биржа недоступна с сервера GitHub — из data/btc_daily.csv робота (window.__DAILY). */
+  let evs=[],ent=[];try{const DY=window.__DAILY||[];if(!S.daily||!S.daily.length)S.daily=DY;else{const last=S.daily[S.daily.length-1].t;S.daily=S.daily.concat(DY.filter(r=>r.t>last));}
+    if(DATA.paper_pf){kaiSimPF(DATA.paper_pf);evs=(S.kaiHit||[]).map(x=>({n:x.n,how:x.how,x:Math.round(x.x),u:Math.round(x.u*100)/100,day:x.dk,dir:x.o.dir,d:x.o.d,e:x.o.e}));ent=(S.kaiEnt||[]).map(x=>({n:x.n,dir:x.dir,d:x.d,day:x.day,x:Math.round(x.x)}));}}catch(e){}
+  return {evs,ent,bal:(DATA.paper_pf||{}).bal,d,c:Math.round(L[3]),ch:(L[3]/P[3]-1)*100,pos:(DATA.paper_pf?[...(DATA.paper_pf.open_all||[]),...(DATA.paper_pf.pending||[])].map(o=>({n:o.src,dir:o.dir,e:o.e,stop:o.stop,d:o.d})):[pos(DATA.paper_c,'C'),pos(DATA.paper_e,'E')]),sig,ev,nx};})()"""
 info = asyncio.run(shots())
 DF='.tgd/day'
 # сигнал шлём В МОМЕНТ ПОЯВЛЕНИЯ: если дневной пост уже ушёл, а позже (данные ETF пришли позже) появился новый ★ —
 # отдельное срочное сообщение со скрином. Каждый сигнал — один раз (.tgd/sigs).
 SG='.tgd/sigs'; SENT=set(open(SG).read().split('\n')) if os.path.exists(SG) else set()
 NEW=[x for x in info['sig'] if info['d']+':'+x['n'] not in SENT]
+# 15.12: события позиций фаворита (стоп, срок, вход) — отдельным срочным сообщением, каждое один раз (.tgd/evs)
+EVF='.tgd/evs'; EVS=set(open(EVF).read().split('\n')) if os.path.exists(EVF) else set()
+EVK=lambda x:f"{x['n']}:{x['d']}:{x.get('how','вход')}"
+EVALL=info.get('evs',[])+[dict(x,how='вход') for x in info.get('ent',[])]
+NEWEV=[x for x in EVALL if EVK(x) not in EVS]
 DONE=os.path.exists(DF) and open(DF).read().strip()==info['d']
 FORCE=os.environ.get('FORCE','')=='1'
-if DONE and not NEW and not FORCE:
+if DONE and not NEW and not NEWEV and not FORCE:
     print('за', info['d'], 'уже отправлено, новых сигналов нет — пропускаю'); sys.exit(0)
 ALERT=DONE and NEW and not FORCE
+EVONLY=DONE and NEWEV and not NEW and not FORCE
 if os.environ.get('MARK_ONLY','')=='1':   # служебно: отметить день и сигналы как отправленные, ничего не слать
     os.makedirs('.tgd',exist_ok=True);open(DF,'w').write(info['d']);open(SG,'w').write('\n'.join(SENT|{info['d']+':'+x['n'] for x in info['sig']}))
+    open(EVF,'w').write('\n'.join(EVS|{EVK(x) for x in EVALL}))
     print('отмечено без отправки:',info['d']);sys.exit(0)
 if ALERT: info['sig']=NEW
 import html as H
 WHY={'C★ LONG': 'потоки ETF 10/30 пересеклись вверх — фонды снова покупают', 'C★ SHORT': 'выдох↓: цена обновила максимум, а MACD нет — покупатели выдыхаются', 'E★ SHORT': 'капитуляция: приток в ETF (EMA20) упал в нижние 10% истории — фонды сливают', 'E★ LONG': 'фандинг за 7 дней ниже нуля — шорты перегружены, их начинают выносить', 'T3★ LONG': 'тренд: пробой 20-дн. максимума + MACD растёт, цена выше 200-дн. средней', 'T3★ SHORT': 'тренд: пробой 20-дн. минимума + MACD падает, медвежий режим', 'O★ SHORT': 'рост на плечах: цена +5% и открытый интерес +5% за 7 дней'}
 f=lambda v:'$'+format(int(round(v)),',').replace(',',' ')
 dd=lambda x:x[8:10]+'.'+x[5:7]
+import datetime as _dtz
+try:
+    from zoneinfo import ZoneInfo as _ZI;NOW=_dtz.datetime.now(_ZI('Europe/Amsterdam')).strftime('%d.%m %H:%M')
+except Exception:NOW=_dtz.datetime.utcnow().strftime('%d.%m %H:%M UTC')
+EVBY={x['n']:x for x in info.get('evs',[])}
+def etxt(x):   # событие позиции одной строкой
+    if x['how']=='вход':return f"✅ <b>{x['n']}: вход {'🟢 LONG' if x['dir']>0 else '🔴 SHORT'}</b> на закрытии {dd(x['day'])} ≈ {f(x['x'])} — стоп и размер робот запишет при сверке"
+    s='+' if x['u']>=0 else '−'
+    return (f"⛔ <b>{x['n']}: выбит по стопу</b> {f(x['x'])} ({dd(x['day'])}) · {s}${abs(x['u']):.0f}" if x['how']=='стоп' else
+            f"⏱ <b>{x['n']}: закрыт по сроку</b> {f(x['x'])} ({dd(x['day'])}) · {s}${abs(x['u']):.0f}")+" — место свободно"
 def ptxt(q):
+    if q.get('n') in EVBY:return etxt(EVBY[q['n']])
     if not q.get('dir'):return f"{q['n']}: вне рынка"
     return f"{q['n']}: {'🟢 LONG' if q['dir']>0 else '🔴 SHORT'} с {dd(q['d'])}"+(f" по {f(q['e'])}, стоп {f(q['stop'])}" if q.get('e') else ' — вход на закрытии')
 L=[f"🟠 <b>KAIROS · BTC</b>  {dd(info['d'])}.{info['d'][:4]}",f"<b>{f(info['c'])}</b>  ({info['ch']:+.1f}% за день)","",
+   f"<i>цена и сигналы — по закрытию {dd(info['d'])}; позиции — на {NOW} по Гааге</i>","",
    "<b>★ Фаворит C+E+T3+O</b> (один счёт, 1,5% на сделку)"]+([ptxt(q) for q in info['pos']] or ["все системы вне рынка"])
 if info['sig']:
     L+=["","🚨 <b>НОВЫЙ СИГНАЛ</b> — вход на закрытии "+dd(info['nx'])]
@@ -102,11 +133,14 @@ if info['sig']:
 else:
     L+=["","Новых ★ сигналов нет — ждём."]
 if info['ev']:L+=["","⛔ <b>Без новых входов:</b> "+'; '.join(H.escape(e) for e in info['ev'])]
+if EVONLY:  # 15.12: срочное о позиции — только событие, без сводки и графика
+    _b=(info.get('bal') or 1000)+sum(x.get('u',0) for x in info.get('evs',[]))
+    L=[f"🔔 <b>KAIROS · ПОЗИЦИЯ</b>  {NOW} по Гааге",""]+[etxt(x) for x in NEWEV]+["",f"Баланс фаворита ≈ <b>{f(_b)}</b> (робот подтвердит запись при сверке)"]
 if ALERT:  # срочное: только сигнал (причина, стоп, тейк, события), без сводки и новостей
     k=next(i for i,l in enumerate(L) if 'НОВЫЙ СИГНАЛ' in l)
     L=[f"🚨 <b>KAIROS · СИГНАЛ</b>  {dd(info['d'])}.{info['d'][:4]} · {f(info['c'])}",""]+L[k:]
 try:
-    if ALERT: raise StopIteration
+    if ALERT or EVONLY: raise StopIteration
     N=json.load(open('data/news_verified.json')).get('items',[])
     import datetime as _dt
     _lim=(_dt.datetime.utcnow()-_dt.timedelta(hours=36)).strftime('%Y-%m-%d %H:%M')
@@ -122,7 +156,7 @@ except Exception as e:print('новости:',e)
 L+=["","<i>Вход только по ★. Карта:</i> shinobi-ai.github.io/btc-data"]
 text='\n'.join(L)
 import subprocess
-out=subprocess.run(['curl','-s','-F',f'chat_id={chat}','-F','photo=@shot_chart.png','--form-string','reply_markup='+KB,'--form-string',f"caption=BTC 1Д · {dd(info['d'])} · {f(info['c'])}",API+'sendPhoto'],capture_output=True,text=True).stdout
+out='{"ok":true} (без графика: срочное о позиции)' if EVONLY else subprocess.run(['curl','-s','-F',f'chat_id={chat}','-F','photo=@shot_chart.png','--form-string','reply_markup='+KB,'--form-string',f"caption=BTC 1Д · {dd(info['d'])} · {f(info['c'])}",API+'sendPhoto'],capture_output=True,text=True).stdout
 print('график', 'ok' if '"ok":true' in out else out[:300])
 if os.environ.get('PHOTO_ONLY','')=='1':   # 13.12: только скрин с кнопкой (ручной запуск), без текста и новостей; день не отмечаем
     sys.exit(0)
@@ -132,3 +166,4 @@ except Exception as e:
 print('текст', 'ok' if r.get('ok') else r)
 os.makedirs('.tgd',exist_ok=True);open(DF,'w').write(info['d'])
 open(SG,'w').write('\n'.join(SENT|{info['d']+':'+x['n'] for x in info['sig']}))
+open(EVF,'w').write('\n'.join(EVS|{EVK(x) for x in EVALL}))   # 15.12: события, вошедшие в пост или срочное, — отправлены
