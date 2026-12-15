@@ -513,7 +513,7 @@ if all(k in RP for k in PFK):
   _fw=lambda ks:merge_pf([(k,_LV[k][0],1000) for k in ks],FW)
   _fpf,_fce=_fw(PFK),_fw(('C','E'))
   for _r,_ks in ((_fpf,PFK),(_fce,('C','E'))):
-    _r['open_all'],_r['pending']=_opens([(k,_LV[k][1],_LV[k][2]) for k in _ks],_r['bal']);_tag(_r['trades']);_tag(_r['open_all'])
+    _r['open_all'],_r['pending']=_opens([(k,_LV[k][1],_LV[k][2]) for k in _ks],_r['bal']);_r['open_all']=[o for o in _r['open_all'] if o['d']>=FW];_r['pending']=[o for o in _r['pending'] if o['d']>=FW];_tag(_r['trades']);_tag(_r['open_all'])
   _c0=next((r[3] for r in D['day'] if r[0]>=FW),None)
   D['fwd']={'from':FW,'rv':RULES_V,'checked':dd[-1],
     'PF':{k:_fpf[k] for k in('bal','trades','open_all','pending','stats','fund_missing')},

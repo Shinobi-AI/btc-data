@@ -23,6 +23,10 @@ pf=(D.get('replay') or {}).get('PF') or {}
 need(bool(pf.get('eq')) and abs(pf['eq'][-1][1]-pf.get('bal',0))<1,'кривая фаворита заканчивается на его балансе')
 _i=P.index('_pf=merge_pf');need('risk=0.03' not in P[_i:_i+200] and 'PF_RISK=RISK' in P and abs(((D.get("replay") or {}).get("PF") or {}).get("bal",0)-((D.get("replay") or {}).get("PF3") or {}).get("bal",0))>1,'живой счёт фаворита — риск 1,5%; ступень 3% только в реплее')
 need(isinstance(D.get('updated'),str) and 'сборка робота' in D['updated'],'дата обновления ставится роботом')
+# 15.12 (аудит-PDF P0): версия правил у живого счёта и журнал проверки на новых данных (фаворит vs C+E)
+_rv=re.search(r"RULES_V='([^']+)'",P)
+need(_rv is not None and (D.get('paper_pf') or {}).get('rv')==_rv.group(1) and all(t.get('rv')==_rv.group(1) for t in (D.get('paper_pf') or {}).get('open_all',[])),'версия правил у живого счёта и его сделок')
+need(isinstance(D.get('fwd'),dict) and 'PF' in D['fwd'] and 'CE' in D['fwd'] and 'kaiFwd()' in H,'проверка на новых данных: фаворит и C+E параллельно')
 if bad:
   print('ИНВАРИАНТЫ НАРУШЕНЫ:');[print(' ✘',b) for b in bad];sys.exit(1)
-print('инварианты: все',15,'на месте')
+print('инварианты: все',17,'на месте')
