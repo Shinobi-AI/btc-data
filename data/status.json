@@ -1,12 +1,12 @@
 {
- "run_utc": "2026-12-15 22:00",
+ "run_utc": "2026-12-15 23:00",
  "sources": {
   "btc_daily": {
    "ok": true,
    "rows": 4401,
    "last": "2026-12-15",
    "src": "Bitstamp BTC/USD",
-   "sec": 1.2
+   "sec": 1.1
   },
   "btc_4h": {
    "ok": true,
@@ -20,7 +20,7 @@
    "rows": 313,
    "last": "2026-12-15T16",
    "src": "OKX BTC-USDT-SWAP",
-   "sec": 1.8
+   "sec": 1.5
   },
   "open_interest": {
    "ok": true,
@@ -43,7 +43,7 @@
     "DFII10": "2026-12-14",
     "DTWEXBGS": "2026-12-11",
     "DFF": "2026-12-14",
-    "T10Y2Y": "2026-12-14",
+    "T10Y2Y": "2026-12-15",
     "BAMLH0A0HYM2": "2026-12-14",
     "NFCI": "2026-12-04",
     "STLFSI4": "2026-12-04",
@@ -55,28 +55,28 @@
     "M2SL": "2026-10-01"
    },
    "src": "FRED (St. Louis Fed)",
-   "sec": 49.2
+   "sec": 44.5
   },
   "stablecoins": {
    "ok": true,
    "rows": 3304,
    "last": "2026-12-15",
    "src": "DefiLlama",
-   "sec": 0.3
+   "sec": 0.2
   },
   "etf_flows": {
    "ok": true,
    "rows": 751,
    "last": "2026-12-15",
    "src": "Farside Investors",
-   "sec": 1.0
+   "sec": 1.1
   },
   "delta": {
    "ok": true,
    "rows": 3407,
    "last": "2026-12-14",
    "src": "Binance data.binance.vision (BTCUSDT спот и USDT-фьючерс)",
-   "sec": 12.9
+   "sec": 6.1
   },
   "coinmetrics": {
    "ok": true,
@@ -103,14 +103,14 @@
     "FeeTotUSD",
     "TxTfrValAdjUSD"
    ],
-   "sec": 55.9
+   "sec": 54.7
   },
   "hashrate": {
    "ok": true,
    "rows": 6556,
    "last": "2026-12-15",
    "src": "mempool.space",
-   "sec": 1.1
+   "sec": 0.9
   },
   "fred_first": {
    "ok": true,
@@ -125,7 +125,7 @@
     }
    },
    "src": "ALFRED (FRED, первые публикации)",
-   "sec": 22.7
+   "sec": 1.4
   },
   "binance_lev": {
    "ok": true,
@@ -135,14 +135,14 @@
    "funding_rows": 2526,
    "funding_last": "2026-11-30",
    "src": "Binance data.binance.vision (metrics, fundingRate)",
-   "sec": 85.3
+   "sec": 49.1
   },
   "coinbase": {
    "ok": true,
    "rows": 4167,
    "last": "2026-12-15",
    "src": "Coinbase Exchange API",
-   "sec": 8.2
+   "sec": 7.3
   }
  }
 }
