@@ -125,6 +125,9 @@ RULES3='2026-12-06';HOTX=0.08
 def hot(i):return i>=49 and c[i]/(sum(c[i-49:i+1])/50)-1>HOTX
 # 06.12.2026 ПРОВЕРКА НА ЗАГЛЯДЫВАНИЕ: сигнал известен только на ЗАКРЫТИИ дня i — входим по закрытию следующего дня (i+1).
 DELAY=1
+# ETF: поток за день D уже сдвинут на D+1 (строка lag выше), а DELAY даёт ещё день → вход ETF-сигналов на закрытии D+2.
+# Это на день осторожнее, чем нужно (поток D публикуют до закрытия D+1). Проверено 14.12 (аудит GPT): вход на D+1 —
+# C $1301 (вместо $1287), E $1321 (вместо $1359), фаворит $2272 (вместо $2315) — лучше не становится; оставляем D+2.
 # ПРАВИЛО СОБЫТИЙ (11.12.2026, Shinobi_Di: «чтобы ребят не путало»): накануне и в день ФРС/CPI/NFP новых входов нет —
 # бумажные счета соблюдают то же правило, что и люди. Даты — из календаря D['cal'] (важность 3); в истории до ноября 2026
 # календаря нет, поэтому бэктесты прошлых лет это правило не затрагивает.
@@ -134,7 +137,7 @@ for _e in D.get('cal',[]):
   if (_e.get('imp') or 0)>=3:
     _d=_dt.date.fromisoformat(_e['d']);EVD|={_d.isoformat(),(_d-_dt.timedelta(days=1)).isoformat()}
 # ФАНДИНГ (11.12.2026, Shinobi_Di: «правила, фандинг и комиссии — как на бирже»): каждый день удержания позиции
-# платим/получаем сумму 3 выплат за день (Binance BTCUSDT, у Bybit ставки почти те же). LONG платит при плюсе, SHORT получает.
+# платим/получаем сумму 3 выплат за день (D['funding']: архив Binance BTCUSDT, после его конца — OKX; у Bybit ставки почти те же). LONG платит при плюсе, SHORT получает.
 FD={k:v for k,v in D.get('funding',[])}
 def fsum(a,b):return sum(FD.get(dd[t],0.0) for t in range(a+1,b+1))   # дни строго после входа и до дня выхода включительно
 def _next(dstr):return (_dt.date.fromisoformat(dstr)+_dt.timedelta(days=DELAY)).isoformat()
@@ -418,11 +421,11 @@ if _os.path.exists(_HF):
         if (dr>0 and _L[j]<=stp) or (dr<0 and _H[j]>=stp):ex=(j,stp,'стоп' if add is None else 'безубыток');break
         if add is None and dr*(_c[j]/e-1)>0.10:add=_c[j];stp=e   # добор половиной при +10%, стоп всей позиции — в цену входа
       if ex is None and i+_R['hold']<_n:j=i+_R['hold'];ex=(j,_c[j],f"{_R['hold']} дн.")
-      if ex is None:op={'d':_d[i],'dir':dr,'why':f'тренд, риск {RISK*w/0.12*0.12*100:.1f}%'+(' + добор' if add else ''),'e':round(e),'stop':round(stp),'exit_by':'+14 дн.','mg':round(nom/_R['lev'],2),'pnl_now':round(nom*dr*(_c[-1]/e-1)+(0.5*nom*dr*(_c[-1]/add-1) if add else 0),2)};break
+      if ex is None:op={'d':_d[i],'dir':dr,'why':f'тренд, риск {RISK*w/0.12*0.12*100:.1f}%'+(' + добор' if add else ''),'e':round(e),'stop':round(stp),'exit_by':'+14 дн.','mg':round(nom/_R['lev'],2),'pnl_now':round(nom*dr*(_c[-1]/e-1)+(0.5*nom*dr*(_c[-1]/add-1) if add else 0),2),'rk':RISK*w};break
       j,px,how=ex;pnl=nom*dr*(px/e-1)-nom*_R['fee']
       if add:pnl+=0.5*(nom*dr*(px/add-1)-nom*_R['fee'])
       bal+=pnl
-      tr.append({'d':_d[i],'dir':dr,'why':f"тренд {'↑' if dr>0 else '↓'} · риск {RISK*w*100:.1f}%"+(' + добор' if add else ''),'e':round(e),'x':round(px),'xd':_d[j],'how':how,'pnl':round(pnl,2),'bal':round(bal,2),'stp':round(stp),'mg':round(mg,3)});i=j+1
+      tr.append({'d':_d[i],'dir':dr,'why':f"тренд {'↑' if dr>0 else '↓'} · риск {RISK*w*100:.1f}%"+(' + добор' if add else ''),'e':round(e),'x':round(px),'xd':_d[j],'how':how,'pnl':round(pnl,2),'bal':round(bal,2),'stp':round(stp),'mg':round(mg,3),'rk':RISK*w});i=j+1
     return bal,tr,op
   b2,t2,o2=_t2('2015-01-01')
   RP['T2']={'trades':t2,'open':o2,'bal':round(b2,2),'from':'2015-01-01','margin':0.12,'note':'тренд, маржа по силе (база 12%)'}
@@ -435,6 +438,79 @@ if _os.path.exists(_HF):
   bl,tl,ol=_t2(PT['start']);PT.update({'bal':round(bl,2),'open':ol,'trades':tl,'checked':_d[-1]});D['paper_t2']=PT
   print('реплей T2 (12 лет, маржа по силе):',round(b2),'сделок',len(t2),'| живой T2:',PT['bal'],len(tl),ol)
   print('реплей T (12 лет):',round(bal),'сделок',len(tr))
+# ФАВОРИТ = ПОРТФЕЛЬ C+E+T3+O (13.12.2026, решение Shinobi_Di: «10–15 сделок — это год, обновляй фаворит после успешных тестов»).
+# Один счёт на весь депозит, каждая сделка 1,5% на стоп от баланса в момент входа, одновременно ≤3 сделок (общий риск ≤4,5%);
+# если открыто 3 — новый сигнал пропускаем.
+# 13.12 (поздний вечер, решение Kairos по поручению Shinobi_Di «решение за тобой»; аудит tools/research/pf_audit.py):
+#  • в портфеле риск КАЖДОЙ сделки ≤1,5% — T3 бралась с риском до 2,2% (1,5% × сила сигнала), теперь срезается до 1,5%;
+#  • стоп-кран: если счёт ниже своего пика на 11% и больше — новые сделки вполовину риска, пока пик не обновлён;
+#  • расчёт — единый движок build/pf_engine.py (просадка внутри дня, комиссия, фандинг); статистика → replay.PF.stats.
+PF_RISK=RISK;PF_BRAKE=0.11
+# ПРОСКАЛЬЗЫВАНИЕ СТОПА (14.12, аудит GPT): было 0 — стоп исполнялся точно по цене. Теперь 0,2% от цены стопа (рыночный
+# стоп BTC-perp в обычный день ~0,05–0,2%, в обвал больше). Чувствительность фаворита: 0% → $2315 (33,2%/год, просадка 6,53%);
+# 0,1% → $2302; 0,2% → $2288 (32,7%, 6,57%); 0,5% → $2248 (31,9%, 6,63%) — результат устойчив.
+PF_SLIP=0.002
+import re
+def _pf_scale(t):return min(1.0,PF_RISK/t['rk']) if t.get('rk') else 1.0
+def merge_pf(srcs,FROM,maxpos=3,b0=1000,risk=None):
+  # 13.12 (поздно): единый движок build/pf_engine.py — тот же расчёт для реплея, живого счёта, сайта и исследований
+  import pf_engine
+  OH={}
+  for r in (D.get('hist') or [])+(D.get('dayx') or [])+D['day']:OH[r[0]]=(r[1],r[2],r[3])
+  r=pf_engine.run([(nm,T) for nm,T,b in srcs],OH,FD,FROM,maxpos=maxpos,b0=b0,risk=risk or PF_RISK,cap=risk or PF_RISK,brake=PF_BRAKE,slip=PF_SLIP)
+  # 14.12 (аудит GPT): кривая капитала движка идёт на сайт как есть (eq по закрытиям: комиссии, фандинг, добор T3) —
+  # страница больше не пересчитывает её своей формулой
+  r['eq']=[[d,round(v,2)] for d,v in sorted(r['eq'].items())];return r
+# СРОК УДЕРЖАНИЯ ДЛЯ ОТКРЫТЫХ (15.12.2026, аудит «стопы, тейки, открытия»): у систем разный срок — лонги 14 дн.,
+# шорты C — 10, E и T3 — 14, O — 7. Страница раньше считала «шорт = 10» для всех. Берём срок из самих сделок системы
+# (самый частый «N дн.» по направлению) и кладём в открытую позицию: hd и xd_plan (дата выхода по сроку на закрытии).
+import collections as _col,datetime as _dtm
+def _hdmap():
+  m={}
+  for k in ('C','E','T3','O'):
+    for t in (RP.get(k) or {}).get('trades',[]):
+      h=t.get('how','')
+      if h.endswith('дн.'):m.setdefault((k,t['dir']),_col.Counter())[int(h.split()[0])]+=1
+  return {k:v.most_common(1)[0][0] for k,v in m.items()}
+def _opens(lst,B):
+  op=[];pend=[];HM=_hdmap()
+  for nm,o,b in lst:
+    if not o:continue
+    k=_pf_scale(o)
+    if o.get('e'):
+      hd=HM.get((nm,o['dir']),14);xp=(_dtm.date.fromisoformat(o['d'])+_dtm.timedelta(days=hd)).isoformat()
+      op.append(dict(o,src=nm,hd=hd,xd_plan=xp,exit_by=f'+{hd} дн.',pnl_now=round((o.get('pnl_now') or 0)/b*B*k,2),mg=round((o.get('mg') or 0)/b*B*k,2)))
+    else:pend.append(dict(o,src=nm))
+  op.sort(key=lambda x:x['d'])   # 15.12: при переполнении остаются 3 САМЫЕ РАННИЕ (как в движке), а не первые по списку систем
+  return op[:3],pend
+PFK=('C','E','T3','O')
+if all(k in RP for k in PFK):
+  RP['PF']=merge_pf([(k,RP[k]['trades'],1000) for k in PFK],'2024-01-11')
+  RP['PF']['note']='★ фаворит: C+E+T3+O на весь депозит, ≤1,5% на сделку (T3 срезана до 1,5%), ≤3 одновременно, стоп-кран −11% → риск ×0,5'
+  # СТУПЕНЬ 3% (14.12, просьба Shinobi_Di «добавь переключатель»): тот же фаворит, риск 3% на стоп — ТОЛЬКО для сравнения
+  # в реплее. Не действует: ни живой счёт, ни сигналы его не используют. Переход — по закону после 10–15 живых сделок.
+  RP['PF3']=merge_pf([(k,RP[k]['trades'],1000) for k in PFK],'2024-01-11',risk=0.03)
+  RP['PF3']['note']='СТУПЕНЬ (не действует): фаворит C+E+T3+O с риском 3% на стоп — для сравнения'
+  RP['PF']['open_all'],RP['PF']['pending']=_opens([(k,RP[k].get('open'),RP[k]['bal']) for k in PFK],RP['PF']['bal'])
+  # живой счёт с 01.12.2026: C, E — живые счета; T3 и O досчитаны по тем же механическим правилам с 01.12
+  _LV={'C':(PC['trades'],PC.get('open'),PC['bal']),'E':(PE['trades'],PE.get('open'),PE['bal'])}
+  if '_t2' in dir():
+    _bt,_tt,_ot=_t2('2026-12-01',reg=True);_LV['T3']=(_tt,_ot,_bt)
+  setup_oi();_bo,_to,_oo=simulate({'start':'2026-12-01','bal0':1000,'rules':P['rules']},atr=True,hs=7);_LV['O']=(_to,_oo,_bo)
+  _pf=merge_pf([(k,v[0],1000) for k,v in _LV.items()],'2026-12-01')
+  _pf['open_all'],_pf['pending']=_opens([(k,v[1],v[2]) for k,v in _LV.items()],_pf['bal'])
+  D['paper_pf']={'start':'2026-12-01','bal0':1000,'rules':dict(P['rules']),'note':'★ живой фаворит C+E+T3+O (с 13.12; T3 и O досчитаны по правилам с 01.12)',**_pf,'checked':dd[-1]}
+  # сигналы ★ T3 и O для графика, таблички и ТГ (день сигнала = день до входа)
+  import datetime as _dtt
+  _pv=lambda x:(_dtt.date.fromisoformat(x)-_dtt.timedelta(days=1)).isoformat()
+  SG=[]
+  for k in ('T3','O'):
+    for t in RP[k]['trades']:
+      if t['d']>='2024-01-11':SG.append([_pv(t['d']),k+'★ '+('LONG' if t['dir']>0 else 'SHORT'),t['dir']])
+    o=RP[k].get('open')
+    if o:SG.append([o['d'] if not o.get('e') else _pv(o['d']),k+'★ '+('LONG' if o['dir']>0 else 'SHORT'),o['dir']])
+  D['sig_pf']=sorted(SG)
+  print('ПОРТФЕЛЬ: реплей',RP['PF']['bal'],'сделок',len(RP['PF']['trades']),'пропущено',len(RP['PF']['skipped']),'| живой',D['paper_pf']['bal'],'открыто',len(_pf['open_all']),'ждут входа',len(_pf['pending']))
 for _k,_v in RP.items():
   if isinstance(_v,dict) and 'trades' in _v:
     _v.setdefault('from','2024-01-11');_v.setdefault('margin',0.15 if _k=='K' else P['rules']['margin'])
@@ -444,6 +520,8 @@ for _k in ('S','S2'):   # счета S и S2 строит robot_sync/stress_inde
   if _k in _old and _k not in RP:RP[_k]=_old[_k]
 D['replay']=RP
 print('реплей:',' '.join(f"{k} ${RP[k]['bal']:.0f}" for k in 'ABCDEFK'))
+import datetime as _dU
+D['updated']=_dU.datetime.now(_dU.timezone.utc).strftime('%d.%m.%Y %H:%M UTC')+' · сборка робота (данные по '+dd[-1]+')'   # 14.12: автоматически, раньше вписывалось руками и устарело
 json.dump(D,open('data.json','w'),ensure_ascii=False,separators=(',',':'))
 print('E: баланс',PE['bal'],'| сделок',len(te),'| открыта',oe)
 print('D: баланс',PD['bal'],'| сделок',len(td),'| открыта',od)

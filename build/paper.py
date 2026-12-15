@@ -461,13 +461,27 @@ def merge_pf(srcs,FROM,maxpos=3,b0=1000,risk=None):
   # 14.12 (аудит GPT): кривая капитала движка идёт на сайт как есть (eq по закрытиям: комиссии, фандинг, добор T3) —
   # страница больше не пересчитывает её своей формулой
   r['eq']=[[d,round(v,2)] for d,v in sorted(r['eq'].items())];return r
+# СРОК УДЕРЖАНИЯ ДЛЯ ОТКРЫТЫХ (15.12.2026, аудит «стопы, тейки, открытия»): у систем разный срок — лонги 14 дн.,
+# шорты C — 10, E и T3 — 14, O — 7. Страница раньше считала «шорт = 10» для всех. Берём срок из самих сделок системы
+# (самый частый «N дн.» по направлению) и кладём в открытую позицию: hd и xd_plan (дата выхода по сроку на закрытии).
+import collections as _col,datetime as _dtm
+def _hdmap():
+  m={}
+  for k in ('C','E','T3','O'):
+    for t in (RP.get(k) or {}).get('trades',[]):
+      h=t.get('how','')
+      if h.endswith('дн.'):m.setdefault((k,t['dir']),_col.Counter())[int(h.split()[0])]+=1
+  return {k:v.most_common(1)[0][0] for k,v in m.items()}
 def _opens(lst,B):
-  op=[];pend=[]
+  op=[];pend=[];HM=_hdmap()
   for nm,o,b in lst:
     if not o:continue
     k=_pf_scale(o)
-    if o.get('e'):op.append(dict(o,src=nm,pnl_now=round((o.get('pnl_now') or 0)/b*B*k,2),mg=round((o.get('mg') or 0)/b*B*k,2)))
+    if o.get('e'):
+      hd=HM.get((nm,o['dir']),14);xp=(_dtm.date.fromisoformat(o['d'])+_dtm.timedelta(days=hd)).isoformat()
+      op.append(dict(o,src=nm,hd=hd,xd_plan=xp,exit_by=f'+{hd} дн.',pnl_now=round((o.get('pnl_now') or 0)/b*B*k,2),mg=round((o.get('mg') or 0)/b*B*k,2)))
     else:pend.append(dict(o,src=nm))
+  op.sort(key=lambda x:x['d'])   # 15.12: при переполнении остаются 3 САМЫЕ РАННИЕ (как в движке), а не первые по списку систем
   return op[:3],pend
 PFK=('C','E','T3','O')
 if all(k in RP for k in PFK):
