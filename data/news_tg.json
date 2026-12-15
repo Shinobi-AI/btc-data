@@ -1,5 +1,91 @@
 [
 {
+"t": "2026-12-15 14:01",
+"tag": "проверено_Kairos",
+"title": "CertiK: потери от взломов в 2026 году — рекордные $9,6 млрд",
+"note": "Отчёт CertiK Hack3D в пересказе Decrypt и Cointelegraph: $9,62 млрд с 01.01 по 14.12, из них $6,39 млрд — октябрьский взлом Binance; сам отчёт я не открывал, это итог года, а не новый взлом.",
+"en": "Crypto Hack Losses Hit Record $9.6B in 2026 as Binance Heist Dominates: CertiK",
+"src": [
+[
+"Decrypt",
+"https://decrypt.co/385134/crypto-hack-losses-hit-record-9-6b-in-2026-as-binance-heist-dominates-certik"
+]
+]
+},
+{
+"t": "2026-12-15 12:49",
+"tag": "проверено_Kairos",
+"title": "BTC ночью падал до $43 629, спотовые ETF за понедельник потеряли $289M",
+"note": "Минимум 43 632 (Bitstamp) и отток −$289,0M за 14.12 (IBIT −153,9, FBTC −115,4) совпадают с нашей базой; источник по ETF — Farside.",
+"en": "Bitcoin Price Drops to $43,629 Overnight as Spot Bitcoin ETFs Shed $289 Million Monday",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/bitcoin-price-drops-to-43629-overnight"
+]
+]
+},
+{
+"t": "2026-12-15 20:42",
+"tag": "не_проверено",
+"title": "ANT, NVDA, BTC, ETH, NEAR: самые продаваемые преступники при расшифровке",
+"en": "ANT, NVDA, BTC, ETH, NEAR: Most Traded Perps on Decrypt",
+"src": [
+[
+"Decrypt",
+"https://decrypt.co/385175/ant-nvda-btc-eth-near-most-traded-perps-on-decrypt"
+]
+]
+},
+{
+"t": "2026-12-15 20:42",
+"tag": "не_проверено",
+"title": "Биткойн сейчас упал на 64% от своего пика: что будет дальше?",
+"en": "Bitcoin Is Now Down 64% From Its Peak: What Happens Next?",
+"src": [
+[
+"Decrypt",
+"https://decrypt.co/385159/bitcoin-price-down-64-percent-from-peak-what-happens-next"
+]
+]
+},
+{
+"t": "2026-12-15 20:42",
+"tag": "не_проверено",
+"title": "Доля убыточных поставок биткойнов достигла 11-летнего максимума, поскольку BTC стирает первый недельный прирост с октября",
+"en": "Share of bitcoin supply held at a loss hits 11-year high as BTC erases first weekly gain since October",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/markets/2026-12-15-share-bitcoin-supply-held-at-loss-11-year-high-btc-erases-first-weekly-gain-since-october-455632"
+]
+]
+},
+{
+"t": "2026-12-15 20:42",
+"tag": "не_проверено",
+"title": "Утренняя минута: спасет ли ключица биткойн?",
+"en": "Morning Minute: Will Clavicular Save Bitcoin?",
+"src": [
+[
+"Decrypt",
+"https://decrypt.co/385147/morning-minute-will-clavicular-save-bitcoin"
+]
+]
+},
+{
+"t": "2026-12-15 20:42",
+"tag": "не_проверено",
+"title": "RedStone, Securitize тестирует постквантовые подписи для данных из BUIDL BlackRock и других токенизированных фондов на Ethereum",
+"en": "RedStone, Securitize test post-quantum signatures for data from BlackRock’s BUIDL and other tokenized funds on Ethereum",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/defi/2026-12-15-redstone-securitize-test-post-quantum-signatures-for-data-from-blackrocks-buidl-and-other-tokenized-funds-on-ethereum-455426"
+]
+]
+},
+{
 "t": "2026-12-15 19:42",
 "tag": "подтверждено_СМИ",
 "title": "Ledger обнаружил, что ошибка случайности в ключе Taproot биткоина затрагивает восемь приложений",
