@@ -1,5 +1,47 @@
 [
 {
+"t": "2026-12-15 11:50",
+"src": "Decrypt",
+"title": "Vitalik Buterin Says Ethereum Should Move to 160-Bit Security as AI Threat Looms",
+"link": "https://decrypt.co/385131/vitalik-buterin-says-ethereum-should-move-to-160-bit-security-as-ai-threat-looms"
+},
+{
+"t": "2026-12-15 10:57",
+"src": "Cointelegraph",
+"title": "EU regulator urges crypto users to avoid unauthorized providers",
+"link": "https://cointelegraph.com/news/esma-urge-avoid-unauthorized-providers-mica?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-15 10:40",
+"src": "Decrypt",
+"title": "Bitcoin Dips to $44K as Strong Dollar and Central Bank Week Weigh on Crypto",
+"link": "https://decrypt.co/385126/bitcoin-dips-to-44k-as-strong-dollar-and-central-bank-week-weigh-on-crypto"
+},
+{
+"t": "2026-12-15 10:18",
+"src": "The Block",
+"title": "Circle sets March 2027 target to make USDC, core product keys quantum-safe",
+"link": "https://www.theblock.co/news/business/2026-12-15-circle-march-2027-deadline-quantum-safe-455418"
+},
+{
+"t": "2026-12-15 09:48",
+"src": "Cointelegraph",
+"title": "Crypto hackers shatter theft records with $9.6B haul in 2026: CertiK",
+"link": "https://cointelegraph.com/news/crypto-hackers-shatter-theft-records-with-96b-haul-in-2026-certik?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-15 08:38",
+"src": "The Block",
+"title": "Bitcoin slides to $44,000 amid equities selloff and year-end tax-loss harvesting",
+"link": "https://www.theblock.co/news/markets/2026-12-15-bitcoin-slides-44000-etf-outflows-455411"
+},
+{
+"t": "2026-12-15 07:49",
+"src": "Cointelegraph",
+"title": "Bitcoin falls below $45K as tech sell-off spreads to Asia",
+"link": "https://cointelegraph.com/markets/bitcoin-below-45k-tech-sell-off-asia?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
 "t": "2026-12-15 07:20",
 "src": "The Block",
 "title": "Vitalik Buterin proposes 160-bit security target for Ethereum to make network AI-proof",
@@ -856,47 +898,5 @@
 "src": "Decrypt",
 "title": "Coinbase, Ripple and a16z Among 83 Crypto Firms Pledging Post-Quantum Roadmaps",
 "link": "https://decrypt.co/384906/coinbase-ripple-and-a16z-among-83-crypto-firms-pledging-post-quantum-roadmaps"
-},
-{
-"t": "2026-12-09 19:27",
-"src": "The Block",
-"title": "Coinbase, Ripple and 81 other crypto firms commit to post-quantum security in joint letter",
-"link": "https://www.theblock.co/news/regulation/2026-12-09-coinbase-ripple-81-crypto-firms-commit-post-quantum-security-joint-letter-452800"
-},
-{
-"t": "2026-12-09 19:10",
-"src": "Decrypt",
-"title": "Fed Raises Interest Rates by 25 Basis Points as Bitcoin Again Trades Above $50K",
-"link": "https://decrypt.co/384918/fed-raises-interest-rates-25-basis-points-bitcoin-price"
-},
-{
-"t": "2026-12-09 19:05",
-"src": "Cointelegraph",
-"title": "Fed raises rates by 25 basis points, projects further hikes in 2027",
-"link": "https://cointelegraph.com/news/fed-raises-interest-rates-25-basis-points-crypto-investors-eye-2027-outlook?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-09 18:50",
-"src": "Cointelegraph",
-"title": "Lagarde calls digital euro ‘much better’ than stablecoins as EU talks advance",
-"link": "https://cointelegraph.com/news/lagarde-digital-euro-much-better-stablecoins-eu-cbdc?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-09 18:43",
-"src": "The Block",
-"title": "SEC staff gives Fiat Chain Foundation no-action relief for ‘use it or lose it’ token",
-"link": "https://www.theblock.co/news/regulation/2026-12-09-sec-staff-gives-fiat-chain-foundation-no-action-relief-for-use-it-or-lose-it-token-452681"
-},
-{
-"t": "2026-12-09 18:21",
-"src": "Cointelegraph",
-"title": "Prediction markets, digital dollar face new curbs in Senate defense bill",
-"link": "https://cointelegraph.com/news/prediction-markets-digital-dollar-cbdc-curbs-senate-defense-bill?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-09 17:53",
-"src": "The Block",
-"title": "Binance patches security flaw that let outsiders see users’ trades and positions in real time",
-"link": "https://www.theblock.co/news/ecosystems/2026-12-09-binance-patches-security-flaw-let-outsiders-see-users-trades-positions-real-time-452665"
 }
 ]
