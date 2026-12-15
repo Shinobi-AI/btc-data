@@ -1,5 +1,89 @@
 [
 {
+"t": "2026-12-15 07:53",
+"tag": "подтверждено_СМИ",
+"title": "MicroStrategy (MSTR) покупает 500 биткоинов по цене $47 590 и тратит $307 млн на обратный выкуп STRC",
+"en": "Strategy (MSTR) Buys 500 Bitcoin at $47,590, Spends $307M on STRC Buybacks",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/strategy-mstr-buys-500-bitcoin-at-47590"
+],
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/strategy-500-bitcoin-buy-buyback-program-5-billion?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+],
+[
+"Decrypt",
+"https://decrypt.co/385049/strategy-buys-23-8m-in-bitcoin-adds-another-500-btc-to-holdings"
+],
+[
+"The Block",
+"https://www.theblock.co/news/business/2026-12-14-dots-dont-panic-michael-saylor-strategy-bitcoin-ends-nine-week-losing-streak-455132"
+]
+]
+},
+{
+"t": "2026-12-15 07:53",
+"tag": "не_проверено",
+"title": "Strategy (MSTR) и Strive (ASST) падают на фоне закрытия акций, связанных с биткоином, на новых минимумах",
+"en": "Strategy (MSTR) and Strive (ASST) Sink as Bitcoin-Linked Stocks Close at New Lows",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/strategy-mstr-and-strive-asst-sink"
+]
+]
+},
+{
+"t": "2026-12-15 07:53",
+"tag": "не_проверено",
+"title": "Цена биткоина упала до 45 000 $ в результате вечерней распродажи, что свело на нет рост прошлой недели",
+"en": "Bitcoin Price Falls to $45,000 in Evening Selloff, Erasing Last Week’s Gain",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/markets/bitcoin-price-falls-to-45000"
+]
+]
+},
+{
+"t": "2026-12-15 07:53",
+"tag": "не_проверено",
+"title": "Д-р Комал Шри-Кумар: ФРС «делает вид», что инфляция под контролем, и ожидает значительной коррекции акций компаний, связанных с ИИ",
+"en": "Dr. Komal Sri-Kumar: Fed “Pretending” Inflation is Fixed, Sees Large Correction for AI Stocks",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/videos/dr-komal-sri-kumar-fed-pretending-inflation-is-fixed-sees-large-correction-for-ai-stocks"
+]
+]
+},
+{
+"t": "2026-12-15 07:53",
+"tag": "не_проверено",
+"title": "Аналитик Bloomberg, предсказавший падение биткоина на 50 %: следующим будет фондовый рынок",
+"en": "Bloomberg Analyst Who Called Bitcoin’s 50% Crash: The Stock Market is Next",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/videos/bloomberg-analyst-who-called-bitcoins-50-crash-the-stock-market-is-next"
+]
+]
+},
+{
+"t": "2026-12-15 07:53",
+"tag": "не_проверено",
+"title": "Регулятор США начинает лицензирование стейблкоинов в соответствии с новыми федеральными правилами",
+"en": "US regulator kicks off stablecoin licensing under new federal rules",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/us-regulator-occ-genius-act-stablecoin-licensing-new-rules?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
 "t": "2026-12-14 14:31",
 "tag": "проверено_Kairos",
 "title": "Strive купила 99 BTC по $50 327, запас — 44 310 BTC",
