@@ -1,5 +1,85 @@
 [
 {
+"t": "2026-12-15 19:42",
+"tag": "подтверждено_СМИ",
+"title": "Ledger обнаружил, что ошибка случайности в ключе Taproot биткоина затрагивает восемь приложений",
+"en": "Ledger Traces Bitcoin Taproot Key Flaw to Randomness Bug, Affecting Eight Apps",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/ledger-traces-bitcoin-taproot-flaw"
+],
+[
+"Decrypt",
+"https://decrypt.co/385155/ledger-traces-bitcoin-taproot-key-flaw-to-randomness-bug-affecting-eight-apps"
+],
+[
+"The Block",
+"https://www.theblock.co/news/business/2026-12-15-ledger-details-randomness-flaw-affecting-some-bitcoin-taproot-users-and-multiple-wallet-apps-in-postmortem-455465"
+]
+]
+},
+{
+"t": "2026-12-15 19:42",
+"tag": "не_проверено",
+"title": "SEC только что открыла WisdomTree возможность разместить акции ETF напрямую в блокчейне",
+"en": "The SEC Just Cleared the Way for WisdomTree to Put ETF Shares Directly Onchain",
+"src": [
+[
+"Decrypt",
+"https://decrypt.co/385204/sec-clears-wisdomtree-etf-shares-onchain"
+]
+]
+},
+{
+"t": "2026-12-15 19:42",
+"tag": "не_проверено",
+"title": "Правила стейблкоинов США могут подтолкнуть Circle и SoFi к казначейским облигациям",
+"en": "US stablecoin rules could push Circle and SoFi toward Treasurys",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/us-stablecoin-rules-could-push-circle-and-sofi-toward-treasurys?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
+"t": "2026-12-15 19:42",
+"tag": "не_проверено",
+"title": "Цены производителей в США упали меньше, чем ожидалось, поскольку биткойн упал до 44 тысяч долларов",
+"en": "US producer prices fall less than expected as Bitcoin slides to $44K",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/markets/us-producer-prices-fall-inflation-pressures-persist-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
+"t": "2026-12-15 19:42",
+"tag": "не_проверено",
+"title": "Письмо SEC об отказе от действий открывает двери для токенизированного ETF WisdomTree на 500 компаний",
+"en": "SEC no-action letter opens the door for WisdomTree’s tokenized 500-company ETF",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/regulation/2026-12-15-sec-no-action-letter-opens-door-wisdomtrees-tokenized-500-company-etf-455657"
+]
+]
+},
+{
+"t": "2026-12-15 19:42",
+"tag": "не_проверено",
+"title": "В отчете Накамото и UTXO объясняется предлагаемое квантовое обновление Биткойна, основанное на SHRINCS",
+"en": "Nakamoto and UTXO Report Explains Bitcoin’s Proposed Quantum Upgrade Built on SHRINCS",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/nakamoto-and-utxo-report-explains-bitcoins"
+]
+]
+},
+{
 "t": "2026-12-15 16:46",
 "tag": "не_проверено",
 "title": "Питер Шифф обсуждает постквантовое будущее Биткойна",
