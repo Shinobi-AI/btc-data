@@ -1,5 +1,77 @@
 [
 {
+"t": "2026-12-16 19:17",
+"src": "Decrypt",
+"title": "Cathie Wood Buys the Dip Again: ARK Adds $16M of Coinbase and Circle at One-Year Lows",
+"link": "https://decrypt.co/385253/cathie-wood-buys-dip-again-ark-16m-coinbase-circle"
+},
+{
+"t": "2026-12-16 18:54",
+"src": "Cointelegraph",
+"title": "Gemini seeks $50M debt raise, flags potential Bitcoin sales",
+"link": "https://cointelegraph.com/news/gemini-50m-debt-raise-flags-potential-bitcoin-sales?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-16 18:19",
+"src": "Decrypt",
+"title": "US Justice Department Hit by AI-Powered Hackers Exploiting Microsoft Flaw",
+"link": "https://decrypt.co/385250/justice-department-ai-powered-hack-microsoft-flaw"
+},
+{
+"t": "2026-12-16 18:12",
+"src": "The Block",
+"title": "Bitcoin supply exposed to quantum risk drops by 919,000 BTC as coins move: CryptoQuant",
+"link": "https://www.theblock.co/news/macro/2026-12-16-bitcoin-supply-exposed-to-quantum-risk-drops-cryptoquant-455839"
+},
+{
+"t": "2026-12-16 17:30",
+"src": "Bitcoin Magazine",
+"title": "Why Bitcoin is The Cybersecurity Highground",
+"link": "https://bitcoinmagazine.com/videos/why-bitcoin-is-the-cybersecurity-highground"
+},
+{
+"t": "2026-12-16 16:45",
+"src": "The Block",
+"title": "Stablecoin Supply Lowest Level Since 2025",
+"link": "https://www.theblock.co/newsletters/data-and-insights/2026-12-16-stablecoin-supply-lowest-level-since-2025-455785"
+},
+{
+"t": "2026-12-16 16:44",
+"src": "Bitcoin Magazine",
+"title": "AI-Built Paper Claims New Method for Bitcoin’s Elliptic Curve Keys, Author Sees No Practical Threat",
+"link": "https://bitcoinmagazine.com/news/ai-built-paper-claims-new-method-bitcoin"
+},
+{
+"t": "2026-12-16 16:24",
+"src": "Cointelegraph",
+"title": "Bitcoin sinks below $43K as investors pull $780M from ETFs",
+"link": "https://cointelegraph.com/markets/bitcoin-sinks-43k-investors-pull-780m-etfs?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-16 16:18",
+"src": "Decrypt",
+"title": "Bitcoin Keeps Sliding as Extreme Fear Grips Crypto Market",
+"link": "https://decrypt.co/385229/bitcoin-price-sliding-extreme-fear-crypto-market"
+},
+{
+"t": "2026-12-16 16:07",
+"src": "The Block",
+"title": "Initia hit with $3.5 million exploit in third attack in less than two months",
+"link": "https://www.theblock.co/news/ecosystems/2026-12-16-initia-hit-with-3-5-million-exploit-third-attack-in-less-two-months-455821"
+},
+{
+"t": "2026-12-16 15:15",
+"src": "The Block",
+"title": "Bitcoin stalls below $44,000 as ETF outflows raise doubts over sustained demand",
+"link": "https://www.theblock.co/news/markets/2026-12-16-bitcoin-stalls-below-44000-etf-outflows-raise-doubts-over-sustained-demand-455803"
+},
+{
+"t": "2026-12-16 14:58",
+"src": "Bitcoin Magazine",
+"title": "Coinbase Launches 11 Tokens Tracking BlackRock’s IBIT and Other iShares ETFs on Base",
+"link": "https://bitcoinmagazine.com/news/coinbase-launches-11-tokens-tracking"
+},
+{
 "t": "2026-12-16 14:07",
 "src": "Bitcoin Magazine",
 "title": "Bitcoin Price Falls Near $43,000 as ETF Outflows Continue",
@@ -826,77 +898,5 @@
 "src": "The Block",
 "title": "Washington judge rules Coinbase staking is not a security, ends 3.5-year legal battle",
 "link": "https://www.theblock.co/news/business/2026-12-11-washington-coinbase-staking-case-454684"
-},
-{
-"t": "2026-12-11 05:35",
-"src": "The Block",
-"title": "Bitcoin long liquidations near $10 billion in Q4, dormant BTC whale moves $28 million after 15 years, and more",
-"link": "https://www.theblock.co/newsletters/the-daily/2026-12-11-bitcoin-long-liquidations-near-10-billion-in-q4-dormant-btc-whale-moves-28-million-after-15-years-and-more-454665"
-},
-{
-"t": "2026-12-11 03:06",
-"src": "The Block",
-"title": "Bitcoin developer issues ‘urgent security warning’ on older Ledger devices involving Taproot keys",
-"link": "https://www.theblock.co/news/web3/2026-12-10-bitcoin-developer-security-warning-ledger-devices-454668"
-},
-{
-"t": "2026-12-11 02:43",
-"src": "Cointelegraph",
-"title": "Tezos co-founder pitches emergency ‘rescue keys’ in post-quantum upgrade",
-"link": "https://cointelegraph.com/news/tezos-co-founder-pitches-emergency-rescue-keys-in-post-quantum-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-11 00:55",
-"src": "Cointelegraph",
-"title": "Triple-leveraged Bitcoin ETF sheds 16.5% on first day of trading",
-"link": "https://cointelegraph.com/news/triple-leveraged-bitcoin-etf-sheds-first-day-trading?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-11 00:11",
-"src": "Cointelegraph",
-"title": "Ledger users urged to update devices over Bitcoin Taproot flaw",
-"link": "https://cointelegraph.com/news/outdated-ledger-users-warned-of-possible-bitcoin-taproot-security-flaw?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-10 23:16",
-"src": "Cointelegraph",
-"title": "Hong Kong’s quantum warning, 7 blockchains already PQAI: Asia Express",
-"link": "https://cointelegraph.com/magazine/hong-kongs-quantum-warning-wh-asia-express?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-10 22:16",
-"src": "Decrypt",
-"title": "A Free AI Tool Let Chinese Hackers Attack 290 Targets Worldwide, Says CrowdStrike",
-"link": "https://decrypt.co/384992/free-ai-tool-china-hackers-artex-crowdstrike"
-},
-{
-"t": "2026-12-10 21:29",
-"src": "Cointelegraph",
-"title": "Coinbase sets January deadline for Bitcoin quantum security upgrades",
-"link": "https://cointelegraph.com/news/coinbase-targets-january-deadline-to-protect-bitcoin-holdings-against-quantum-threats?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-10 21:14",
-"src": "Cointelegraph",
-"title": "US regulators push ahead with crypto rules before Democrats take control",
-"link": "https://cointelegraph.com/news/us-regulators-push-crypto-rules-democrats-take-control?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-10 21:03",
-"src": "Bitcoin Magazine",
-"title": "Doomberg Says Bitcoin Could Harden Itself Against Quantum Before Banks Do",
-"link": "https://bitcoinmagazine.com/news/doomberg-says-bitcoin-could-harden"
-},
-{
-"t": "2026-12-10 21:00",
-"src": "Bitcoin Magazine",
-"title": "Mike Flaum: Bitcoin Sees “Asymmetric” Upside After Quantum Panic",
-"link": "https://bitcoinmagazine.com/videos/mike-flaum-bitcoin-sees-asymmetric-upside-after-quantum-panic"
-},
-{
-"t": "2026-12-10 20:52",
-"src": "Cointelegraph",
-"title": "Ethereum weighs greater power for large validators to counter quantum threats",
-"link": "https://cointelegraph.com/news/ethereum-considers-consensus-overhaul-in-race-against-quantum-threats?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
 }
 ]
