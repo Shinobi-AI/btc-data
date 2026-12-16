@@ -1,5 +1,65 @@
 [
 {
+"t": "2026-12-16 03:23",
+"tag": "не_проверено",
+"title": "Криптограф из Йельского университета раскрывает новый метод сделать ваш биткойн квантовобезопасным",
+"en": "Yale Cryptographer Reveals New Method to Make Your Bitcoin Quantum-Safe",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/videos/yale-cryptographer-reveals-new-method-to-make-your-bitcoin-quantum-safe"
+]
+]
+},
+{
+"t": "2026-12-16 03:23",
+"tag": "не_проверено",
+"title": "WisdomTree обеспечивает освобождение SEC от токенизированных акций ETF",
+"en": "WisdomTree secures SEC relief for tokenized ETF shares",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/wisdomtree-gets-sec-no-action-letter-for-tokenized-etf-shares?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
+"t": "2026-12-16 03:23",
+"tag": "не_проверено",
+"title": "Глава Федерального резервного банка Нью-Йорка Уильямс прогнозирует дальнейшее ужесточение политики в следующем году, инфляция составит 2% в 2029 году",
+"en": "New York Fed’s Williams Sees More Tightening Next Year, 2% Inflation in 2029",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/new-york-feds-williams-sees-tightening"
+]
+]
+},
+{
+"t": "2026-12-16 03:23",
+"tag": "не_проверено",
+"title": "Лин Олден об угрозе биткойнов и взлома ИИ для рынков",
+"en": "Lyn Alden on Bitcoin & AI Hacking’s Threat to Markets",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/videos/lyn-alden-on-bitcoin-ai-hackings-threat-to-markets"
+]
+]
+},
+{
+"t": "2026-12-16 03:23",
+"tag": "не_проверено",
+"title": "МакГлоун из Bloomberg называет Биткойн «полноценной биржевой марионеткой» и предупреждает, что следующий шаг — $10 000",
+"en": "Bloomberg’s McGlone Calls Bitcoin a ‘Complete Stock Puppet,’ Warns $10,000 Is Next",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/bloombergs-mike-mcglone-calls-stock-slide"
+]
+]
+},
+{
 "t": "2026-12-15 14:01",
 "tag": "проверено_Kairos",
 "title": "CertiK: потери от взломов в 2026 году — рекордные $9,6 млрд",
@@ -915,50 +975,6 @@
 [
 "Decrypt",
 "https://decrypt.co/384992/free-ai-tool-china-hackers-artex-crowdstrike"
-]
-]
-},
-{
-"t": "2026-12-11 09:18",
-"tag": "не_проверено",
-"title": "Думберг: повышение ставки ФРС — это «театр» для запуска принтера денег",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/videos/doomberg-the-fed-hike-is-theater-to-unleash-the-money-printer"
-]
-]
-},
-{
-"t": "2026-12-11 09:18",
-"tag": "не_проверено",
-"title": "Последний законопроект биткойн-сенатора о криптовалюте устраняет угрозу квантового форка",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/384971/bitcoin-senator-final-crypto-bill-quantum-fork-threat"
-]
-]
-},
-{
-"t": "2026-12-11 09:18",
-"tag": "не_проверено",
-"title": "Навра из Кэгни говорит, что инвесторы купили и профинансировали ончейн-облигации с рейтингом ААА в сделке Рисунок HELOC на сумму 261 миллион долларов",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/defi/2026-12-10-navra-figure-aaa-onchain-heloc-bonds-custody-financing-454237"
-]
-]
-},
-{
-"t": "2026-12-11 09:18",
-"tag": "не_проверено",
-"title": "Инфляция в США держится на уровне 3,7%, что не приносит облегчения пострадавшим рынкам криптовалют.",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/us-inflation-cpi-november-little-relief-battered-crypto-markets?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
 ]
 ]
 }
