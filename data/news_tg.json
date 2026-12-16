@@ -1,5 +1,57 @@
 [
 {
+"t": "2026-12-16 14:42",
+"tag": "подтверждено_СМИ",
+"title": "От акций Apple до казначейских облигаций: Coinbase добавляет ETF BlackRock в свою базовую линейку",
+"en": "From Apple Shares to Treasuries: Coinbase Adds BlackRock ETFs to Its Base Lineup",
+"src": [
+[
+"Decrypt",
+"https://decrypt.co/385223/coinbase-blackrock-etfs-base-lineup"
+],
+[
+"The Block",
+"https://www.theblock.co/news/markets/2026-12-16-coinbase-tokenized-blackrock-ishares-etfs-base-455714"
+]
+]
+},
+{
+"t": "2026-12-16 14:42",
+"tag": "не_проверено",
+"title": "Цена биткойнов упала почти до $43 000, поскольку отток из ETF продолжается",
+"en": "Bitcoin Price Falls Near $43,000 as ETF Outflows Continue",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/markets/bitcoin-price-continues-falling-near-43000"
+]
+]
+},
+{
+"t": "2026-12-16 14:42",
+"tag": "не_проверено",
+"title": "Исследование, проведенное с помощью ИИ, заявляет о новом теоретическом прорыве в взломе криптографии, используемой в Биткойне, но метод остается непрактичным",
+"en": "AI-generated research claims new theoretical advance in breaking cryptography used by Bitcoin, but method remains impractical",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/ecosystems/2026-12-16-ai-generated-research-claims-new-theoretical-advance-in-breaking-cryptography-used-by-bitcoin-but-method-remains-impractical-455792"
+]
+]
+},
+{
+"t": "2026-12-16 14:42",
+"tag": "не_проверено",
+"title": "Статья об искусственном интеллекте утверждает, что криптографический прогресс не представляет непосредственной угрозы Биткойну",
+"en": "AI paper claims cryptographic advance, poses no immediate Bitcoin threat",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/ai-paper-cryptographic-advance-no-bitcoin-threat?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
 "t": "2026-12-16 12:41",
 "tag": "подтверждено_СМИ",
 "title": "Стратегия признает чрезмерную эмиссию STRC и ожидает наличных денег для спада биткойнов",
@@ -944,50 +996,6 @@
 [
 "Bitcoin Magazine",
 "https://bitcoinmagazine.com/markets/bitcoin-price-slides-below-47000"
-]
-]
-},
-{
-"t": "2026-12-11 14:17",
-"tag": "не_проверено",
-"title": "Утренняя минута: гонка криптовалют к постквантовому ускорению",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/385003/morning-minute-cryptos-race-to-post-quantum-accelerates"
-]
-]
-},
-{
-"t": "2026-12-11 14:17",
-"tag": "не_проверено",
-"title": "Биткойн упал ниже $48 000, поскольку высокая инфляция в США потрясла мировые рынки",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/384952/bitcoin-price-below-48000-sticky-us-inflation"
-]
-]
-},
-{
-"t": "2026-12-11 12:16",
-"tag": "не_проверено",
-"title": "Baltimore Sues Two Bitcoin ATM Firms as Crypto Kiosk Crackdown Spreads",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/384997/baltimore-sues-two-bitcoin-atm-firms-as-crypto-kiosk-crackdown-spreads"
-]
-]
-},
-{
-"t": "2026-12-11 10:42",
-"tag": "не_проверено",
-"title": "Разработчик Bitcoin Core может продать биткойны, хранящиеся с 2011 года, если к марту не будет осуществлена ​​миграция безопасности",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/ecosystems/2026-12-10-bitcoin-core-developer-may-sell-bitcoin-held-since-2011-unless-security-migration-advances-by-march-454244"
 ]
 ]
 }
