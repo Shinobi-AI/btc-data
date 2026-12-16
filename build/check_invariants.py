@@ -27,6 +27,10 @@ need(isinstance(D.get('updated'),str) and 'сборка робота' in D['upda
 _rv=re.search(r"RULES_V='([^']+)'",P)
 need(_rv is not None and (D.get('paper_pf') or {}).get('rv')==_rv.group(1) and all(t.get('rv')==_rv.group(1) for t in (D.get('paper_pf') or {}).get('open_all',[])),'версия правил у живого счёта и его сделок')
 need(isinstance(D.get('fwd'),dict) and 'PF' in D['fwd'] and 'CE' in D['fwd'] and 'kaiFwd()' in H,'проверка на новых данных: фаворит и C+E параллельно')
+# 16.12 (16): Реплей = только системы на едином движке, архив не возвращается
+_rp=D.get('replay') or {}
+need(all(k in _rp and _rp[k].get('eq') for k in ('PF','CEc','Cc','Ec','T3c','Oc')) and not any(k in _rp for k in ('A','B','D','F','K','S','S2','T','T2'))
+     and "RPENG={PF:'PF',CE:'CEc',C:'Cc',E:'Ec',T3:'T3c',O:'Oc'}" in H and 'accountsBlock' not in H,'Реплей: все кнопки на движке фаворита, архива нет')
 if bad:
   print('ИНВАРИАНТЫ НАРУШЕНЫ:');[print(' ✘',b) for b in bad];sys.exit(1)
-print('инварианты: все',17,'на месте')
+print('инварианты: все',18,'на месте')

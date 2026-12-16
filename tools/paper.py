@@ -552,6 +552,11 @@ D['replay']=RP
 print('реплей:',' '.join(f"{k} ${RP[k]['bal']:.0f}" for k in 'ABCDEFK'))
 import datetime as _dU
 D['updated']=_dU.datetime.now(_dU.timezone.utc).strftime('%d.%m.%Y %H:%M UTC')+' · сборка робота (данные по '+dd[-1]+')'   # 14.12: автоматически, раньше вписывалось руками и устарело
+# 16.12 (Shinobi_Di: «старое убрать, всё в соответствии»): архивные модели в data.json не выгружаем — на странице их нет,
+# чтобы аудит видел только то, что реально работает. Исходные сделки C/E/T3/O остаются как вход для движка (результат — *c).
+for _k in ('A','B','D','F','K','S','S2','T','T2'):RP.pop(_k,None)
+for _k,_src in (('C','Cc'),('E','Ec'),('T3','T3c'),('O','Oc'),('CE','CEc')):
+  if _k in RP:RP[_k]['note']=f'ИСХОДНЫЕ сделки {_k} — вход для движка; итог на движке фаворита: replay.{_src}'
 json.dump(D,open('data.json','w'),ensure_ascii=False,separators=(',',':'))
 print('E: баланс',PE['bal'],'| сделок',len(te),'| открыта',oe)
 print('D: баланс',PD['bal'],'| сделок',len(td),'| открыта',od)
