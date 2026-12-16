@@ -1,5 +1,65 @@
 [
 {
+"t": "2026-12-16 01:55",
+"src": "Cointelegraph",
+"title": "Rushing to quantum-safe wallets isn’t worth the risk, Ethereum dev says",
+"link": "https://cointelegraph.com/news/rushing-to-quantum-safe-wallets-isnt-worth-the-risk-ethereum-dev-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-16 01:25",
+"src": "The Block",
+"title": "The quantum sell-off and what’s next for crypto liquid funds",
+"link": "https://www.theblock.co/newsletters/the-funding/2026-12-15-quantum-sell-off-whats-next-for-crypto-liquid-funds-455072"
+},
+{
+"t": "2026-12-15 23:00",
+"src": "Bitcoin Magazine",
+"title": "Yale Cryptographer Reveals New Method to Make Your Bitcoin Quantum-Safe",
+"link": "https://bitcoinmagazine.com/videos/yale-cryptographer-reveals-new-method-to-make-your-bitcoin-quantum-safe"
+},
+{
+"t": "2026-12-15 22:02",
+"src": "Cointelegraph",
+"title": "Bitcoin dormant for 15 years moves at record pace: Galaxy",
+"link": "https://cointelegraph.com/news/record-23100-btc-dormant-15-years-moves-galaxy?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-15 21:56",
+"src": "The Block",
+"title": "DOJ charges alleged facilitator of multimillion-dollar crypto scam center in Myanmar",
+"link": "https://www.theblock.co/news/regulation/2026-12-15-doj-charges-alleged-facilitator-multimillion-dollar-crypto-scam-center-myanmar-455701"
+},
+{
+"t": "2026-12-15 21:47",
+"src": "Cointelegraph",
+"title": "WisdomTree secures SEC relief for tokenized ETF shares",
+"link": "https://cointelegraph.com/news/wisdomtree-gets-sec-no-action-letter-for-tokenized-etf-shares?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-15 20:58",
+"src": "Bitcoin Magazine",
+"title": "New York Fed’s Williams Sees More Tightening Next Year, 2% Inflation in 2029",
+"link": "https://bitcoinmagazine.com/news/new-york-feds-williams-sees-tightening"
+},
+{
+"t": "2026-12-15 20:46",
+"src": "Decrypt",
+"title": "Zcash Is Preparing to Go Quantum-Resistant: Here's How",
+"link": "https://decrypt.co/385211/zcash-quantum-resistant-upgrade-mainnet"
+},
+{
+"t": "2026-12-15 20:44",
+"src": "Cointelegraph",
+"title": "Bank of England lays out final terms for sterling stablecoins",
+"link": "https://cointelegraph.com/news/bank-of-england-final-rules-systemic-sterling-stablecoins?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-15 20:00",
+"src": "Bitcoin Magazine",
+"title": "Lyn Alden on Bitcoin & AI Hacking’s Threat to Markets",
+"link": "https://bitcoinmagazine.com/videos/lyn-alden-on-bitcoin-ai-hackings-threat-to-markets"
+},
+{
 "t": "2026-12-15 19:16",
 "src": "Decrypt",
 "title": "Anthropic Stock Jumps as Claude Maker Secures $1.9 Billion Australian Data Center Deal",
@@ -838,65 +898,5 @@
 "src": "The Block",
 "title": "Bitcoin Core developer may sell bitcoin held since 2011 unless security migration advances by March",
 "link": "https://www.theblock.co/news/ecosystems/2026-12-10-bitcoin-core-developer-may-sell-bitcoin-held-since-2011-unless-security-migration-advances-by-march-454244"
-},
-{
-"t": "2026-12-10 17:00",
-"src": "Bitcoin Magazine",
-"title": "AJ Scaramucci: Bitcoin & the Singularity Supercycle",
-"link": "https://bitcoinmagazine.com/videos/aj-scaramucci-bitcoin-the-singularity-supercycle"
-},
-{
-"t": "2026-12-10 16:58",
-"src": "The Block",
-"title": "Strategy and Strive executives say Bitcoin’s quantum threat is overblown: StoneX",
-"link": "https://www.theblock.co/news/markets/2026-12-10-strategy-strive-executives-bitcoin-quantum-threat-overblown-stonex-454239"
-},
-{
-"t": "2026-12-10 16:45",
-"src": "Cointelegraph",
-"title": "Bitcoin sinks to $47K as US inflation data, Fed outlook weigh on markets",
-"link": "https://cointelegraph.com/markets/bitcoin-sinks-47k-us-inflation-data-fed-outlook-markets?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-10 16:30",
-"src": "Cointelegraph",
-"title": "Aptos Labs names new CTO to lead post-quantum push",
-"link": "https://cointelegraph.com/news/aptos-labs-taps-founding-engineer-as-cto-to-lead-post-quantum-push?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-10 16:03",
-"src": "Bitcoin Magazine",
-"title": "Remixpoint Approves Up to ¥500 Million More Bitcoin, Funded With Surplus Cash",
-"link": "https://bitcoinmagazine.com/news/remixpoint-approves-million-more-bitcoin"
-},
-{
-"t": "2026-12-10 15:01",
-"src": "The Block",
-"title": "Bitwise CIO sees path to new crypto highs as bitcoin Christmas crash bets fall",
-"link": "https://www.theblock.co/news/markets/2026-12-10-bitwise-sees-path-new-crypto-highs-bitcoin-christmas-crash-bets-ease-453364"
-},
-{
-"t": "2026-12-10 14:31",
-"src": "Bitcoin Magazine",
-"title": "Bitcoin Price Falls Below $48,000 Overnight, Losing Its Rebound Above $50,000",
-"link": "https://bitcoinmagazine.com/news/bitcoin-price-falls-below-48000"
-},
-{
-"t": "2026-12-10 14:24",
-"src": "Bitcoin Magazine",
-"title": "Coinbase Targets Jan. 19 to Make All Its Stored Bitcoin Quantum-Resistant as Exchanges Move Wallets",
-"link": "https://bitcoinmagazine.com/news/coinbase-targets-jan-19-to-make-all"
-},
-{
-"t": "2026-12-10 14:11",
-"src": "Decrypt",
-"title": "Morning Minute: The Fed Hikes, Provides Forward Guidance",
-"link": "https://decrypt.co/384934/morning-minute-the-fed-hikes-provides-forward-guidance"
-},
-{
-"t": "2026-12-10 14:02",
-"src": "Decrypt",
-"title": "Another $24M of Irish Drug Dealer's 'Lost' Bitcoin Moves to Coinbase",
-"link": "https://decrypt.co/384944/another-24m-of-irish-drug-dealers-lost-bitcoin-moves-to-coinbase"
 }
 ]
