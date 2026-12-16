@@ -1,5 +1,42 @@
 [
 {
+"t": "2026-12-15 22:02",
+"tag": "проверено_Kairos",
+"title": "За 30 дней сдвинулись рекордные 23 100 BTC, спавшие 15+ лет",
+"note": "Цифра — Galaxy Research в пересказе Cointelegraph; в отчёте Galaxy от 11.12 — 19 860 BTC одного раннего майнера, следов перевода на биржи не найдено: похоже на перенос на защищённые адреса, а не на продажу.",
+"en": "Bitcoin dormant for 15 years moves at record pace: Galaxy",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/record-23100-btc-dormant-15-years-moves-galaxy?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
+"t": "2026-12-16 20:42",
+"tag": "не_проверено",
+"title": "Initia получила эксплойт стоимостью 3,5 миллиона долларов в результате третьей атаки менее чем за два месяца",
+"en": "Initia hit with $3.5 million exploit in third attack in less than two months",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/ecosystems/2026-12-16-initia-hit-with-3-5-million-exploit-third-attack-in-less-two-months-455821"
+]
+]
+},
+{
+"t": "2026-12-16 20:42",
+"tag": "не_проверено",
+"title": "Биткойн остановился ниже $44 000, поскольку отток ETF вызывает сомнения в устойчивом спросе",
+"en": "Bitcoin stalls below $44,000 as ETF outflows raise doubts over sustained demand",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/markets/2026-12-16-bitcoin-stalls-below-44000-etf-outflows-raise-doubts-over-sustained-demand-455803"
+]
+]
+},
+{
 "t": "2026-12-16 19:42",
 "tag": "не_проверено",
 "title": "Gemini добивается увеличения долга на 50 миллионов долларов и отмечает потенциальные продажи биткойнов",
@@ -956,47 +993,6 @@
 [
 "The Block",
 "https://www.theblock.co/news/ecosystems/2026-12-11-bitgo-ceo-says-bitcoin-would-recover-pretty-fast-hackers-stole-dumped-satoshis-coins-454761"
-]
-]
-},
-{
-"t": "2026-12-11 18:28",
-"tag": "подтверждено_СМИ",
-"title": "Goldman Sachs drops plans for Bitcoin Premium Income ETF after NEOS acquisition",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/news/goldman-sachs-gs-withdraws-planned-bitcoin"
-],
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/goldman-sachs-withdraws-bitcoin-income-etf-after-acquisitions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-],
-[
-"The Block",
-"https://www.theblock.co/news/markets/2026-12-11-goldman-sachs-drops-plans-bitcoin-premium-income-etf-after-neos-acquisition-454762"
-]
-]
-},
-{
-"t": "2026-12-11 18:28",
-"tag": "не_проверено",
-"title": "Bitcoin eyes $45K as oil tumbles, tech stocks rebound",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/markets/bitcoin-45k-oil-tumbles-tech-stocks-rebound?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-11 18:28",
-"tag": "не_проверено",
-"title": "Bitcoin’s Quantum Fix Could Be Coded in Weeks. Consensus Will Take Longer",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/videos/bitcoins-quantum-fix-could-be-coded-in-weeks-consensus-will-take-longer"
 ]
 ]
 }
