@@ -4,7 +4,8 @@
 #  2) стоп не «проспан»: ни в один день между входом и выходом цена не касалась стопа раньше;
 #  3) выход по стопу — ровно по цене стопа и в первый день касания;
 #  4) выход по сроку — по закрытию ровно через N дней (C/E/T3 — 14, O-шорт — 7), если стоп не тронут;
-#  5) в ★PF одновременно не больше 3 позиций.
+#  5) в ★PF одновременно не больше 3 позиций;
+#  6) (16.12) сигнал ≠ вход: у каждой сделки есть день сигнала sd, и вход ровно на закрытии СЛЕДУЮЩЕЙ свечи (sd + 1 день).
 import json,csv,sys
 D=json.load(open('build/data.json'));RP=D['replay']
 # те же свечи, что у робота (paper.py): история Bitstamp до начала + D['dayx'] + D['day'] (H, L, C)
@@ -19,6 +20,9 @@ def chk(name,T,hold_long=14,hold_short=14,brk=False):
     if not xd or d not in OH or xd not in OH:continue
     n+=1;i=days.index(d);j=days.index(xd)
     if abs(OH[d][2]-e)>1.5:bad.append((d,'вход не по закрытию',e,round(OH[d][2])))
+    sd=t.get('sd')
+    if sd is None:bad.append((d,'нет дня сигнала sd'))
+    elif sd in OH and days.index(d)-days.index(sd)!=1:bad.append((d,'вход не на следующей свече после сигнала',sd))
     if stp is None:continue
     hit=None
     for k in range(i+1,j+1):

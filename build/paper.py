@@ -160,16 +160,16 @@ def simulate(P,reentry=False,noknife=False,atr=False,hs=None,hotf=False):
     st=max(R['stop'],2*atrp(i)) if (new and atr) else R['stop']
     k=i+DELAY
     if (dd[k] if k<n else _next(dd[i])) in EVD:i+=1;continue   # вход выпал на день события или канун — пропуск
-    if k>=n:openp={'d':dd[i],'dir':d,'why':why+' (вход на следующем закрытии)','e':None,'stop':None,'exit_by':'—','mg':round(bal*R.get('risk',RISK)/R['stop']/R['lev'],2),'pnl_now':0};break
+    if k>=n:openp={'d':dd[i],'sd':dd[i],'dir':d,'why':why+' (вход на следующем закрытии)','e':None,'stop':None,'exit_by':'—','mg':round(bal*R.get('risk',RISK)/R['stop']/R['lev'],2),'pnl_now':0};break
     e=c[k];nom=bal*R.get('risk',RISK)/st;mg=nom/R['lev'];stp=e*(1-d*st);ex=None   # 13.12: от риска
     HD=hs if (hs and d<0 and new) else R['hold']
-    i=k
+    si=i;i=k   # 16.12: si — день сигнала (свеча закрыта), i — день входа (закрытие следующей свечи)
     for j in range(i+1,min(n,i+HD+1)):
       if (d>0 and L[j]<=stp) or (d<0 and H[j]>=stp):ex=(j,stp,'стоп');break
     if ex is None and i+HD<n:j=i+HD;ex=(j,c[j],f'{HD} дн.')
-    if ex is None:openp={'d':dd[i],'dir':d,'why':why,'e':round(e),'stop':round(stp),'exit_by':'+14 дн.','mg':round(mg,2),'fund':round(-nom*d*fsum(i,n-1),2),'pnl_now':round(nom*d*(c[-1]/e-1)-nom*d*fsum(i,n-1),2)};break
+    if ex is None:openp={'d':dd[i],'sd':dd[si],'dir':d,'why':why,'e':round(e),'stop':round(stp),'exit_by':'+14 дн.','mg':round(mg,2),'fund':round(-nom*d*fsum(i,n-1),2),'pnl_now':round(nom*d*(c[-1]/e-1)-nom*d*fsum(i,n-1),2)};break
     j,px,how=ex;fu=-nom*d*fsum(i,j);pnl=nom*d*(px/e-1)-nom*R['fee']+fu;bal+=pnl
-    trades.append({'d':dd[i],'dir':d,'why':why,'e':round(e),'x':round(px),'xd':dd[j],'how':how,'pnl':round(pnl,2),'fund':round(fu,2),'bal':round(bal,2),'stp':round(stp)});free=j+1
+    trades.append({'d':dd[i],'sd':dd[si],'dir':d,'why':why,'e':round(e),'x':round(px),'xd':dd[j],'how':how,'pnl':round(pnl,2),'fund':round(fu,2),'bal':round(bal,2),'stp':round(stp)});free=j+1
     stopped=(how=='стоп' and d>0);i=j+1
   return bal,trades,openp
 setup(5,20)
@@ -357,14 +357,14 @@ if _os.path.exists(_HF):
     dr=_tr(i)
     if dr==0 or (dr>0 and _kn(i)):i+=1;continue
     if i+DELAY>=_n:op={'d':_d[i],'dir':dr,'e':None,'stop':None};break
-    i+=DELAY   # вход на следующем закрытии
+    si=i;i+=DELAY   # вход на следующем закрытии
     e=_c[i];nom=bal*RISK/_R['stop'];stp=e*(1-dr*_R['stop']);ex=None   # 13.12: от риска
     for j in range(i+1,min(_n,i+_R['hold']+1)):
       if (dr>0 and _L[j]<=stp) or (dr<0 and _H[j]>=stp):ex=(j,stp,'стоп');break
     if ex is None and i+_R['hold']<_n:j=i+_R['hold'];ex=(j,_c[j],f"{_R['hold']} дн.")
     if ex is None:op={'d':_d[i],'dir':dr,'e':round(e),'stop':round(stp)};break
     j,px,how=ex;pnl=nom*dr*(px/e-1)-nom*_R['fee'];bal+=pnl
-    tr.append({'d':_d[i],'dir':dr,'why':'тренд '+('↑' if dr>0 else '↓'),'e':round(e),'x':round(px),'xd':_d[j],'how':how,'pnl':round(pnl,2),'bal':round(bal,2),'stp':round(stp)});i=j+1
+    tr.append({'d':_d[i],'sd':_d[si],'dir':dr,'why':'тренд '+('↑' if dr>0 else '↓'),'e':round(e),'x':round(px),'xd':_d[j],'how':how,'pnl':round(pnl,2),'bal':round(bal,2),'stp':round(stp)});i=j+1
   RP['T']={'trades':tr,'open':op,'bal':round(bal,2),'from':'2015-01-01','margin':_R['margin'],'note':'только цена, 2015–2026'}
   # T2 (05.12.2026, идея Shinobi_Di «маржа от силы сигнала», проверено): те же сигналы тренда, база маржи 12%;
   #  по большому тренду (цена с той же стороны 200-дн. средней) ×1,25, против ×0,5;
@@ -415,17 +415,17 @@ if _os.path.exists(_HF):
       if reg and not _reg(i,dr):i+=1;continue
       w=_w(i,dr)
       if i+DELAY>=_n:op={'d':_d[i],'dir':dr,'why':'сигнал, вход на следующем закрытии','e':None,'stop':None,'exit_by':'—','mg':round(bal*RISK*w/_R['stop']/_R['lev'],2),'pnl_now':0};break
-      i+=DELAY   # вход на следующем закрытии
+      si=i;i+=DELAY   # вход на следующем закрытии
       e=_c[i];mg=0.12*w;nom=bal*RISK*w/_R['stop'];stp=e*(1-dr*_R['stop']);ex=None;add=None   # 13.12: риск 1,5% × сила сигнала
       for j in range(i+1,min(_n,i+_R['hold']+1)):
         if (dr>0 and _L[j]<=stp) or (dr<0 and _H[j]>=stp):ex=(j,stp,'стоп' if add is None else 'стоп на цене 1-го входа');break   # 15.12 (аудит): было «безубыток», но после добора это убыток всей позиции
         if add is None and dr*(_c[j]/e-1)>0.10:add=_c[j];stp=e   # добор половиной при +10%, стоп всей позиции — в цену входа
       if ex is None and i+_R['hold']<_n:j=i+_R['hold'];ex=(j,_c[j],f"{_R['hold']} дн.")
-      if ex is None:op={'d':_d[i],'dir':dr,'why':f'тренд, риск {RISK*w/0.12*0.12*100:.1f}%'+(' + добор' if add else ''),'e':round(e),'stop':round(stp),'exit_by':'+14 дн.','mg':round(nom/_R['lev'],2),'pnl_now':round(nom*dr*(_c[-1]/e-1)+(0.5*nom*dr*(_c[-1]/add-1) if add else 0),2),'rk':RISK*w};break
+      if ex is None:op={'d':_d[i],'sd':_d[si],'dir':dr,'why':f'тренд, риск {RISK*w/0.12*0.12*100:.1f}%'+(' + добор' if add else ''),'e':round(e),'stop':round(stp),'exit_by':'+14 дн.','mg':round(nom/_R['lev'],2),'pnl_now':round(nom*dr*(_c[-1]/e-1)+(0.5*nom*dr*(_c[-1]/add-1) if add else 0),2),'rk':RISK*w};break
       j,px,how=ex;pnl=nom*dr*(px/e-1)-nom*_R['fee']
       if add:pnl+=0.5*(nom*dr*(px/add-1)-nom*_R['fee'])
       bal+=pnl
-      tr.append({'d':_d[i],'dir':dr,'why':f"тренд {'↑' if dr>0 else '↓'} · риск {RISK*w*100:.1f}%"+(' + добор' if add else ''),'e':round(e),'x':round(px),'xd':_d[j],'how':how,'pnl':round(pnl,2),'bal':round(bal,2),'stp':round(stp),'mg':round(mg,3),'rk':RISK*w});i=j+1
+      tr.append({'d':_d[i],'sd':_d[si],'dir':dr,'why':f"тренд {'↑' if dr>0 else '↓'} · риск {RISK*w*100:.1f}%"+(' + добор' if add else ''),'e':round(e),'x':round(px),'xd':_d[j],'how':how,'pnl':round(pnl,2),'bal':round(bal,2),'stp':round(stp),'mg':round(mg,3),'rk':RISK*w});i=j+1
     return bal,tr,op
   b2,t2,o2=_t2('2015-01-01')
   RP['T2']={'trades':t2,'open':o2,'bal':round(b2,2),'from':'2015-01-01','margin':0.12,'note':'тренд, маржа по силе (база 12%)'}
