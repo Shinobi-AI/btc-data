@@ -1,5 +1,49 @@
 [
 {
+"t": "2026-12-16 12:41",
+"tag": "подтверждено_СМИ",
+"title": "Стратегия признает чрезмерную эмиссию STRC и ожидает наличных денег для спада биткойнов",
+"en": "Strategy admits STRC overissuance, eyes cash for Bitcoin downturns",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/strategy-mstr-admits-it-over-issued-strc"
+],
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/strategy-strc-overissued-cash-bitcoin-downturns?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+],
+[
+"Decrypt",
+"https://decrypt.co/385190/saylos-strategy-admits-overissued-strc-fuel-bitcoin-buying"
+]
+]
+},
+{
+"t": "2026-12-16 12:41",
+"tag": "не_проверено",
+"title": "Curve Finance интегрирует Chainlink в Block Oracle для работы вместе с LayerZero",
+"en": "Curve Finance integrates Chainlink into Block Oracle to work alongside LayerZero",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/defi/2026-12-16-curve-finance-chainlink-layerzero-455755"
+]
+]
+},
+{
+"t": "2026-12-16 12:41",
+"tag": "не_проверено",
+"title": "Биткойн может упасть до $40 000 или упасть до $30 000, говорит генеральный директор CryptoQuant",
+"en": "Bitcoin could bottom at $40K or sink to $30K, CryptoQuant CEO says",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/markets/bitcoin-could-bottom-40k-sink-30k-cryptoquant-ceo?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
 "t": "2026-12-16 07:41",
 "tag": "не_проверено",
 "title": "Потери биткойнов указывают на худший медвежий рынок с 2015 года, сенаторы тщательно изучают устав банка WLFI и многое другое",
@@ -944,39 +988,6 @@
 [
 "The Block",
 "https://www.theblock.co/news/ecosystems/2026-12-10-bitcoin-core-developer-may-sell-bitcoin-held-since-2011-unless-security-migration-advances-by-march-454244"
-]
-]
-},
-{
-"t": "2026-12-11 10:42",
-"tag": "не_проверено",
-"title": "Эй Джей Скарамуччи: Биткойн и суперцикл сингулярности",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/videos/aj-scaramucci-bitcoin-the-singularity-supercycle"
-]
-]
-},
-{
-"t": "2026-12-11 10:42",
-"tag": "не_проверено",
-"title": "Утренняя минута: повышение ставок ФРС дает прогнозы на будущее",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/384934/morning-minute-the-fed-hikes-provides-forward-guidance"
-]
-]
-},
-{
-"t": "2026-12-11 10:42",
-"tag": "не_проверено",
-"title": "Еще 24 миллиона долларов «потерянного» биткойна ирландского наркоторговца переходят на Coinbase",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/384944/another-24m-of-irish-drug-dealers-lost-bitcoin-moves-to-coinbase"
 ]
 ]
 }
