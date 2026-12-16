@@ -1,5 +1,5 @@
 {
- "run_utc": "2026-12-16 02:00",
+ "run_utc": "2026-12-16 03:00",
  "sources": {
   "btc_daily": {
    "ok": true,
@@ -13,14 +13,14 @@
    "rows": 782,
    "last": "2026-12-16T00",
    "src": "Bitstamp BTC/USD",
-   "sec": 1.2
+   "sec": 1.4
   },
   "funding": {
    "ok": true,
    "rows": 314,
    "last": "2026-12-16T00",
    "src": "OKX BTC-USDT-SWAP",
-   "sec": 1.6
+   "sec": 2.2
   },
   "open_interest": {
    "ok": true,
@@ -34,7 +34,7 @@
    "rows": 190,
    "last": "2026-12-15",
    "src": "OKX rubik",
-   "sec": 0.5
+   "sec": 0.2
   },
   "fred": {
    "ok": true,
@@ -55,7 +55,7 @@
     "M2SL": "2026-10-01"
    },
    "src": "FRED (St. Louis Fed)",
-   "sec": 19.5
+   "sec": 16.2
   },
   "stablecoins": {
    "ok": true,
@@ -76,7 +76,7 @@
    "rows": 3407,
    "last": "2026-12-14",
    "src": "Binance data.binance.vision (BTCUSDT спот и USDT-фьючерс)",
-   "sec": 8.2
+   "sec": 10.4
   },
   "coinmetrics": {
    "ok": true,
@@ -84,10 +84,10 @@
    "last": "2026-12-15",
    "metrics": {
     "PriceUSD": 5463,
-    "CapMrktCurUSD": 5462,
+    "CapMrktCurUSD": 5463,
     "CapRealUSD": "нет: HTTP Error 403: Forbidden",
-    "CapMVRVCur": 5462,
-    "SplyCur": 5462,
+    "CapMVRVCur": 5463,
+    "SplyCur": 5463,
     "HashRate": 5463,
     "RevUSD": "нет: HTTP Error 403: Forbidden",
     "IssTotUSD": 5463,
@@ -103,14 +103,14 @@
     "FeeTotUSD",
     "TxTfrValAdjUSD"
    ],
-   "sec": 55.1
+   "sec": 54.9
   },
   "hashrate": {
    "ok": true,
    "rows": 6557,
    "last": "2026-12-16",
    "src": "mempool.space",
-   "sec": 0.8
+   "sec": 1.0
   },
   "fred_first": {
    "ok": true,
@@ -125,7 +125,7 @@
     }
    },
    "src": "ALFRED (FRED, первые публикации)",
-   "sec": 1.6
+   "sec": 1.4
   },
   "binance_lev": {
    "ok": true,
@@ -135,14 +135,14 @@
    "funding_rows": 2526,
    "funding_last": "2026-11-30",
    "src": "Binance data.binance.vision (metrics, fundingRate)",
-   "sec": 67.9
+   "sec": 71.1
   },
   "coinbase": {
    "ok": true,
    "rows": 4168,
    "last": "2026-12-16",
    "src": "Coinbase Exchange API",
-   "sec": 7.9
+   "sec": 7.8
   }
  }
 }
