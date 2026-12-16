@@ -1,5 +1,53 @@
 [
 {
+"t": "2026-12-16 22:28",
+"tag": "не_проверено",
+"title": "Майнинг биткойнов может вернуться по мере изменения экономики искусственного интеллекта: стратег Schwab",
+"en": "Bitcoin mining could make a comeback as AI economics shift: Schwab strategist",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/interview/bitcoin-mining-comeback-ai-economics-shift-schwab-strategist?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
+"t": "2026-12-16 22:28",
+"tag": "не_проверено",
+"title": "Виллем Мидделькооп видит дно биткойна на уровне 35 тысяч долларов перед «невероятным движением вверх»",
+"en": "Willem Middelkoop Sees Bitcoin Bottom at $35K Before “Unbelievable Moves to the Upside”",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/videos/willem-middelkoop-sees-bitcoin-bottom-at-35k-before-unbelievable-moves-to-the-upside"
+]
+]
+},
+{
+"t": "2026-12-16 22:28",
+"tag": "не_проверено",
+"title": "Китайский исследователь использует OpenAI для атаки на криптографию Биткойна — стоит ли волноваться держателям?",
+"en": "Chinese Researcher Uses OpenAI to Attack Bitcoin's Cryptography—Should Holders Be Worried?",
+"src": [
+[
+"Decrypt",
+"https://decrypt.co/385258/chinese-researcher-uses-openai-attack-bitcoin-cryptography"
+]
+]
+},
+{
+"t": "2026-12-16 22:28",
+"tag": "не_проверено",
+"title": "Мэтт Коул: Обновление Биткойна — это событие «покупайте новости»",
+"en": "Matt Cole: Bitcoin’s Upgrade a “Buy The News” Event",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/videos/matt-cole-bitcoins-upgrade-a-buy-the-news-event"
+]
+]
+},
+{
 "t": "2026-12-15 22:02",
 "tag": "проверено_Kairos",
 "title": "За 30 дней сдвинулись рекордные 23 100 BTC, спавшие 15+ лет",
@@ -949,50 +997,6 @@
 [
 "The Block",
 "https://www.theblock.co/newsletters/the-daily/2026-12-12-ledger-confirms-bitcoin-app-flaw-bitgo-ceo-a-satoshi-coin-dump-more-crypto-news-455016"
-]
-]
-},
-{
-"t": "2026-12-12 14:02",
-"tag": "не_проверено",
-"title": "Скарамуччи говорит, что цена биткоина может упасть до уровня около 30 000 $: отчет",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/scaramucci-says-bitcoin-price-may-drop-into-the-low-30000-range-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-12 00:23",
-"tag": "не_проверено",
-"title": "Кейт Маккалоу: «Мать всех пузырей» столкнулась с политической ошибкой ФРС",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/videos/keith-mccullough-the-mother-of-all-bubbles-meets-a-fed-policy-mistake"
-]
-]
-},
-{
-"t": "2026-12-12 00:23",
-"tag": "не_проверено",
-"title": "Уоллер из ФРС говорит, что «криптовалютные братья DeFi» не могут избежать необходимости доверия",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/defi/2026-12-11-feds-waller-says-defi-crypto-bros-cant-escape-the-need-for-trust-454916"
-]
-]
-},
-{
-"t": "2026-12-11 19:09",
-"tag": "не_проверено",
-"title": "Биткойн восстановится «довольно быстро», если хакеры украдут и сбросят монеты Сатоши, говорит генеральный директор BitGo",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/ecosystems/2026-12-11-bitgo-ceo-says-bitcoin-would-recover-pretty-fast-hackers-stole-dumped-satoshis-coins-454761"
 ]
 ]
 }
