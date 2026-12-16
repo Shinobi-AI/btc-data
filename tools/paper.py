@@ -552,6 +552,24 @@ D['replay']=RP
 print('реплей:',' '.join(f"{k} ${RP[k]['bal']:.0f}" for k in 'ABCDEFK'))
 import datetime as _dU
 D['updated']=_dU.datetime.now(_dU.timezone.utc).strftime('%d.%m.%Y %H:%M UTC')+' · сборка робота (данные по '+dd[-1]+')'   # 14.12: автоматически, раньше вписывалось руками и устарело
+# 16.12 (аудит DeepSeek №2: «нет статистической оценки значимости»): 95% интервал итога реплея — бутстрэп по сделкам.
+# Доходность сделки r = pnl / баланс до входа; 4000 раз тянем столько же сделок с возвращением и перемножаем (1+r).
+# Оговорка: сделки считаются независимыми, перекрытие позиций и порядок не учтены — интервал скорее узкий, чем широкий.
+import random as _rnd
+def _ci(T,B=4000,b0=1000):
+  r=[t['pnl']/t['be'] for t in T if t.get('be')]
+  if len(r)<8:return None
+  g=_rnd.Random(16);fin=[];mr=[]
+  for _ in range(B):
+    s=[r[g.randrange(len(r))] for _ in r];v=b0
+    for x in s:v*=1+x
+    fin.append(v);mr.append(sum(s)/len(s))
+  fin.sort();mr.sort();q=lambda a,p:a[min(len(a)-1,int(p*len(a)))]
+  return {'n':len(r),'B':B,'bal_lo':round(q(fin,.025)),'bal_med':round(q(fin,.5)),'bal_hi':round(q(fin,.975)),
+          'mean_r':round(sum(r)/len(r),5),'mean_lo':round(q(mr,.025),5),'mean_hi':round(q(mr,.975),5),
+          'p_loss':round(sum(1 for v in fin if v<b0)/B,4)}
+for _k in ('PF','CEc','Cc','Ec','T3c','Oc'):
+  if _k in RP and RP[_k].get('trades'):RP[_k]['ci']=_ci(RP[_k]['trades'])
 # 16.12 (Shinobi_Di: «старое убрать, всё в соответствии»): архивные модели в data.json не выгружаем — на странице их нет,
 # чтобы аудит видел только то, что реально работает. Исходные сделки C/E/T3/O остаются как вход для движка (результат — *c).
 for _k in ('A','B','D','F','K','S','S2','T','T2'):RP.pop(_k,None)

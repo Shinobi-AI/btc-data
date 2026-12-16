@@ -1,0 +1,133 @@
+# ТЕСТЫ МАТЕМАТИКИ (16.12.2026, по аудиту DeepSeek №2: «логика индикаторов не покрыта unit-тестами»).
+# Каждый тест — известный вход и посчитанный вручную ответ. Запуск: python3 tools/tests/test_math.py (или pytest tools/tests).
+# Блокирующий шаг в build/autobuild.sh: если формула сломается, сборка остановится.
+#  • движок портфеля build/pf_engine.py: размер позиции от риска 1,5%, комиссия, проскальзывание стопа, фандинг,
+#    не больше 3 позиций, стоп-кран −11%, пометка пропусков фандинга;
+#  • индикаторы страницы (EMA, MACD, пересечение линий ETF) — в браузере, сверка с независимым расчётом на Python;
+#  • вход робота: день входа = день сигнала + 1 (сигнал ≠ вход).
+import os,sys,json,math
+ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0,os.path.join(ROOT,'build'))
+import pf_engine as E
+
+def near(a,b,eps=0.01):return abs(a-b)<=eps
+
+def days(n,start=(2025,1,1)):
+  import datetime as dt
+  d0=dt.date(*start);return [(d0+dt.timedelta(days=i)).isoformat() for i in range(n)]
+
+def flat_oh(D,p=100.0):return {d:(p,p,p) for d in D}
+
+# ── движок ──────────────────────────────────────────────────────────────────────────────
+def test_stop_loss_sizing_fee_slip():
+  # LONG 100, стоп 95 (5%). Риск 1,5% от $1000 = $15 → номинал $300. Выход по стопу с проскальзыванием 0,2%: 95×0,998=94,81.
+  # PnL = 300×(94,81/100−1) − 300×0,0011 = −15,57 − 0,33 = −15,90
+  D=days(10);OH=flat_oh(D)
+  t={'d':D[1],'xd':D[3],'dir':1,'e':100,'x':95,'stp':95,'how':'стоп','why':'тест'}
+  r=E.run([('C',[t])],OH,{},D[0],slip=0.002)
+  assert len(r['trades'])==1 and near(r['trades'][0]['pnl'],-15.90),r['trades']
+  assert near(r['bal'],984.10)
+
+def test_time_exit_profit():
+  # выход по сроку на +10%: 300×0,10 − 0,33 = 29,67; проскальзывание на выход по сроку не действует
+  D=days(20);OH=flat_oh(D)
+  t={'d':D[1],'xd':D[15],'dir':1,'e':100,'x':110,'stp':95,'how':'14 дн.','why':'тест'}
+  r=E.run([('C',[t])],OH,{},D[0],slip=0.002)
+  assert near(r['trades'][0]['pnl'],29.67),r['trades']
+
+def test_short_mirror():
+  # SHORT 100, стоп 105, выход по стопу: 300×(−(105×1,002/100−1)) − 0,33 = −300×0,0521 − 0,33 = −15,96
+  D=days(10);OH=flat_oh(D)
+  t={'d':D[1],'xd':D[3],'dir':-1,'e':100,'x':105,'stp':105,'how':'стоп','why':'тест'}
+  r=E.run([('E',[t])],OH,{},D[0],slip=0.002)
+  assert near(r['trades'][0]['pnl'],-15.96),r['trades']
+
+def test_funding_long_pays():
+  # LONG держим 3 дня после входа, фандинг 0,01% в день → платим 300×0,0003 = 0,09
+  D=days(10);OH=flat_oh(D);FD={D[2]:0.0001,D[3]:0.0001,D[4]:0.0001}
+  t={'d':D[1],'xd':D[4],'dir':1,'e':100,'x':100,'stp':95,'how':'3 дн.','why':'тест'}
+  r=E.run([('C',[t])],OH,FD,D[0])
+  assert near(r['trades'][0]['pnl'],-0.33-0.09),r['trades']
+  assert r['fund_missing']==[]
+
+def test_funding_missing_flagged():
+  D=days(10);OH=flat_oh(D)
+  t={'d':D[1],'xd':D[4],'dir':1,'e':100,'x':100,'stp':95,'how':'3 дн.','why':'тест'}
+  r=E.run([('C',[t])],OH,{},D[0])
+  assert r['fund_missing']==[D[2],D[3],D[4]] and r['trades'][0].get('fund_missing')
+
+def test_max_three_positions():
+  D=days(30);OH=flat_oh(D)
+  T=[{'d':D[1],'xd':D[20],'dir':1,'e':100,'x':100,'stp':95,'how':'14 дн.','why':str(k)} for k in range(4)]
+  r=E.run([('C',T[:2]),('E',T[2:])],OH,{},D[0])
+  assert len(r['trades'])==3 and len(r['skipped'])==1,(len(r['trades']),r['skipped'])
+
+def test_brake_halves_risk():
+  # 8 стопов подряд по −1,59% → счёт ниже пика больше чем на 11% → следующая сделка с риском 0,75%
+  D=days(60);OH=flat_oh(D);T=[]
+  for k in range(9):
+    T.append({'d':D[1+k*5],'xd':D[3+k*5],'dir':1,'e':100,'x':95,'stp':95,'how':'стоп','why':str(k)})
+  r=E.run([('C',T)],OH,{},D[0],slip=0.002)
+  lost=1-r['trades'][7]['bal']/1000
+  assert lost>0.11,lost
+  assert r['trades'][8].get('brake') and near(r['trades'][8]['risk'],0.0075,1e-6),r['trades'][8]
+
+def test_drawdown_uses_intraday_low():
+  # LONG 100 со стопом 90 (10%), номинал $150; на следующий день минимум 92 → худшая точка счёта −150×0,08 −0,165 = −12,17 → ≈1,22%
+  D=days(10);OH=flat_oh(D);OH[D[2]]=(100,92,100)
+  t={'d':D[1],'xd':D[5],'dir':1,'e':100,'x':100,'stp':90,'how':'4 дн.','why':'тест'}
+  r=E.run([('C',[t])],OH,{},D[0])
+  assert near(r['stats']['dd_day'],0.0122,0.0002),r['stats']
+
+# ── индикаторы страницы (браузер) против независимого Python ───────────────────────────────
+def ema_py(a,n):
+  k=2/(n+1);e=None;o=[]
+  for v in a:
+    if v is None:o.append(e);continue
+    e=v if e is None else v*k+e*(1-k);o.append(e)
+  return o
+
+def page_eval(js):
+  from playwright.sync_api import sync_playwright
+  stub=open(os.path.join(ROOT,'tools','tests','chart_stub.js')).read()
+  with sync_playwright() as p:
+    b=p.chromium.launch();pg=b.new_page()
+    def h(r):
+      u=r.request.url
+      if 'cdnjs' in u and 'chart' in u.lower():r.fulfill(body=stub,content_type='application/javascript')
+      elif u.startswith('file:'):r.continue_()
+      else:r.abort()
+    pg.route('**/*',h);pg.goto('file://'+os.path.join(ROOT,'index.html'));pg.wait_for_timeout(1500)
+    out=pg.evaluate(js);b.close();return out
+
+def test_page_ema_macd_cross():
+  # в сборке (autobuild.yml) браузера нет — там тест пропускается; полностью он идёт в tg.yml перед отправкой в Telegram
+  try:import playwright  # noqa
+  except ImportError:print('  (пропущен: нет браузера в этой среде)');return
+  import random
+  random.seed(7);c=[100.0]
+  for i in range(299):c.append(c[-1]*(1+random.gauss(0,0.02)))
+  # две линии, которые пересекаются ровно на индексе 50 вверх и на 120 вниз
+  f=[(-1 if i<50 else 1)*(1 if i<120 else -1)*1.0 for i in range(200)];s=[0.0]*200
+  R=page_eval("(()=>{const c=%s;const M=macdOf(c);const X=etfCross({f:%s,s:%s},200,1);return {e12:emaArr(c,12),m:M.m,s:M.s,x:X.map(o=>[o.i,o.dir])}})()"%(json.dumps(c),json.dumps(f),json.dumps(s)))
+  e12=ema_py(c,12);e26=ema_py(c,26);m=[(a-b) for a,b in zip(e12,e26)]
+  sg=ema_py([v if i>=25 else None for i,v in enumerate(m)],9)
+  assert all(near(a,b,1e-9) for a,b in zip(R['e12'],e12))
+  assert all(R['m'][i] is None for i in range(33)) and all(near(R['m'][i],m[i],1e-9) for i in range(33,300))
+  assert all(near(R['s'][i],sg[i],1e-9) for i in range(33,300))
+  assert R['x']==[[50,1],[120,-1]],R['x']
+
+# ── сигнал ≠ вход у живого счёта ───────────────────────────────────────────────────────────
+def test_live_entry_is_next_candle():
+  D=json.load(open(os.path.join(ROOT,'build','data.json')))
+  import datetime as dt
+  for t in (D.get('paper_pf') or {}).get('trades',[])+(D.get('paper_pf') or {}).get('open_all',[]):
+    assert t.get('sd'),t
+    assert (dt.date.fromisoformat(t['d'])-dt.date.fromisoformat(t['sd'])).days==1,t
+
+if __name__=='__main__':
+  bad=0;T=[(k,v) for k,v in sorted(globals().items()) if k.startswith('test_') and callable(v)]
+  for k,f in T:
+    try:f();print('✔',k)
+    except Exception as e:bad+=1;print('✘',k,'→',repr(e)[:300])
+  print(f'ИТОГО: {len(T)-bad}/{len(T)} прошло');sys.exit(1 if bad else 0)

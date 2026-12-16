@@ -30,6 +30,7 @@ jobs:
         with: {python-version: '3.12'}
       - run: mkdir -p .tgd .tg
       - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: python tools/tests/test_math.py   # 16.12 (аудит DeepSeek №2): движок и индикаторы на известных примерах, вместе с браузерной частью
       - run: python tools/tests/test_alerts.py   # 15.12 (аудит-PDF P0): мигание сигнала, повтор после перезапуска, ночной стоп — провал = не отправляем
       - run: python tools/tg_shot.py
         env:

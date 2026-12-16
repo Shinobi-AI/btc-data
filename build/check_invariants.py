@@ -33,10 +33,12 @@ need(all(k in _rp and _rp[k].get('eq') for k in ('PF','CEc','Cc','Ec','T3c','Oc'
      and "RPENG={PF:'PF',CE:'CEc',C:'Cc',E:'Ec',T3:'T3c',O:'Oc'}" in H and 'accountsBlock' not in H,'Реплей: все кнопки на движке фаворита, архива нет')
 # 16.12 (20): сигнал ≠ вход — у сделок живого счёта есть день сигнала, на странице есть метки сделок и серые «пропуски»
 need(all(t.get('sd') for t in (D.get('paper_pf') or {}).get('trades',[])) and 'robotTradesLine()' in H and 'evSkip(' in H and 'calWarn()' in H,'сигнал ≠ вход: sd у сделок, метки входа/выхода, пропуски по событиям')
+# 16.12 (25): тесты математики в сборке, интервалы реплея, хронология аудитов
+need(all(((D.get('replay') or {}).get(k) or {}).get('ci') for k in ('PF','CEc','Cc','Ec','T3c','Oc')) and 'rpCiTxt(' in H and 'AUDIT_LOG.md' in H and 'test_math.py' in open('autobuild.sh',encoding='utf-8').read(),'интервалы реплея, хронология аудитов, тесты математики в сборке')
 # 16.12 (22): календарь событий не должен кончаться (иначе правило событий молча выключается) — предупреждение, сборку не останавливает
 import datetime as _dt3
 _lim=(_dt3.date.today()+_dt3.timedelta(days=21)).isoformat();_ev=sorted(e['d'] for e in D.get('cal',[]) if (e.get('imp') or 0)>=3)
 if not _ev or _ev[-1]<_lim:print('⚠ ПРЕДУПРЕЖДЕНИЕ: календарь ФРС/CPI/NFP заканчивается',_ev[-1] if _ev else '—','— внести новые даты (federalreserve.gov, bls.gov)')
 if bad:
   print('ИНВАРИАНТЫ НАРУШЕНЫ:');[print(' ✘',b) for b in bad];sys.exit(1)
-print('инварианты: все',19,'на месте')
+print('инварианты: все',20,'на месте')
