@@ -1,5 +1,29 @@
 [
 {
+"t": "2026-12-16 07:41",
+"tag": "не_проверено",
+"title": "Потери биткойнов указывают на худший медвежий рынок с 2015 года, сенаторы тщательно изучают устав банка WLFI и многое другое",
+"en": "Bitcoin losses point to worst bear market since 2015, senators scrutinize WLFI’s bank charter, and more",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/newsletters/the-daily/2026-12-16-bitcoin-worst-bear-market-since-2015-senators-scrutinize-wlfis-bank-charter-more-crypto-news-455704"
+]
+]
+},
+{
+"t": "2026-12-16 07:41",
+"tag": "не_проверено",
+"title": "Chainlink передает в режиме реального времени данные об акциях NYSE и ETF в более чем 70 блокчейнов.",
+"en": "Chainlink brings real-time NYSE stock and ETF data to 70+ blockchains",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/markets/2026-12-15-chainlink-nyse-market-data-datalink-70-blockchains-455390"
+]
+]
+},
+{
 "t": "2026-12-16 03:23",
 "tag": "не_проверено",
 "title": "Криптограф из Йельского университета раскрывает новый метод сделать ваш биткойн квантовобезопасным",
@@ -953,28 +977,6 @@
 [
 "Decrypt",
 "https://decrypt.co/384944/another-24m-of-irish-drug-dealers-lost-bitcoin-moves-to-coinbase"
-]
-]
-},
-{
-"t": "2026-12-11 10:42",
-"tag": "не_проверено",
-"title": "Биткойн-майнер OG проснулся после 15 лет, чтобы перевести 27 миллионов долларов в BTC",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/384935/og-bitcoin-miner-wakes-after-15-years-to-move-27m-in-btc"
-]
-]
-},
-{
-"t": "2026-12-11 09:18",
-"tag": "не_проверено",
-"title": "Бесплатный инструмент искусственного интеллекта позволяет китайским хакерам атаковать 290 целей по всему миру, утверждает CrowdStrike",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/384992/free-ai-tool-china-hackers-artex-crowdstrike"
 ]
 ]
 }
