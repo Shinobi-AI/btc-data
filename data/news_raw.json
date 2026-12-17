@@ -1,5 +1,17 @@
 [
 {
+"t": "2026-12-17 07:16",
+"src": "The Block",
+"title": "Solana’s Anatoly Yakovenko says Q1 target for post-quantum finality ‘pretty easy’",
+"link": "https://www.theblock.co/news/defi/2026-12-17-solana-anatoly-yakovenko-q1-post-quantum-finality-pretty-easy-455887"
+},
+{
+"t": "2026-12-17 04:35",
+"src": "The Block",
+"title": "BTC holders are reducing their quantum exposure, AI research claims impractical way to break Bitcoin’s cryptography, and more",
+"link": "https://www.theblock.co/newsletters/the-daily/2026-12-16-btc-holders-reducing-quantum-exposure-ai-research-impractical-break-bitcoin-cryptography-more-crypto-news-455864"
+},
+{
 "t": "2026-12-17 00:44",
 "src": "Cointelegraph",
 "title": "SEC staff says certain DeFi lending activities don’t require registration",
@@ -886,17 +898,5 @@
 "src": "Decrypt",
 "title": "Zcash Activates Quantum-Resistant Signatures on Testnet as Mainnet Upgrade Nears",
 "link": "https://decrypt.co/385001/zcash-activates-quantum-resistant-signatures-on-testnet-as-mainnet-upgrade-nears"
-},
-{
-"t": "2026-12-11 11:52",
-"src": "Cointelegraph",
-"title": "Ledger says Bitcoin Taproot flaw was patched in November",
-"link": "https://cointelegraph.com/news/ledger-bitcoin-taproot-flaw-patched-november?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-11 11:35",
-"src": "Decrypt",
-"title": "Baltimore Sues Two Bitcoin ATM Firms as Crypto Kiosk Crackdown Spreads",
-"link": "https://decrypt.co/384997/baltimore-sues-two-bitcoin-atm-firms-as-crypto-kiosk-crackdown-spreads"
 }
 ]
