@@ -1,5 +1,17 @@
 [
 {
+"t": "2026-12-17 14:24",
+"tag": "не_проверено",
+"title": "В статье, созданной искусственным интеллектом, утверждается новый метод для ключей эллиптической кривой Биткойна, автор не видит практической угрозы",
+"en": "AI-Built Paper Claims New Method for Bitcoin’s Elliptic Curve Keys, Author Sees No Practical Threat",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/ai-built-paper-claims-new-method-bitcoin"
+]
+]
+},
+{
 "t": "2026-12-17 02:40",
 "tag": "подтверждено_СМИ",
 "title": "Сотрудники SEC говорят, что некоторые виды кредитования DeFi не требуют регистрации",
@@ -988,17 +1000,6 @@
 [
 "Farside / TokenPost",
 "https://www.tokenpost.com/news/investing/73650"
-]
-]
-},
-{
-"t": "2026-12-12 17:08",
-"tag": "не_проверено",
-"title": "«gg no re»: хакер заработал 5,2 миллиона долларов на протоколе Solana Hylo за 12 секунд",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/defi/2026-12-12-gg-no-re-hacker-nets-5-2-million-from-solana-protocol-hylo-in-12-seconds-455033"
 ]
 ]
 }
