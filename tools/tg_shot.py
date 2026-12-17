@@ -177,6 +177,18 @@ try:
             L.append(f"{TAG.get(n.get('tag'),'•')} {H.escape(n.get('title',''))} — <a href=\"{H.escape(s0[1] if len(s0)>1 else '')}\">{H.escape(s0[0])}</a>")
         L.append("<i>✅ проверено Kairos · ☑️ совпадает в 2+ изданиях · ⚪ пока один источник</i>")
     else:L+=["","📰 Новых новостей с прошлого выпуска нет."]
+    # 17.12: отпечатки дельты (наблюдение, не сигнал) — новые с прошлого выпуска и те, что ещё идут
+    try:
+        PR=(json.load(open('build/data.json')).get('prints') or {}).get('items',[])
+        _lp=_last.replace(' ','T')[:13]
+        PN=[z for z in PR if z['t']>=_lp or z.get('status')=='идёт']
+        if PN:
+            L+=["","🔎 <b>Отпечатки дельты 4Ч</b> <i>(наблюдение, не сигнал)</i>"]
+            for z in PN[-4:]:
+                g=z['side']=='покупатель'
+                L.append(f"{'🟢' if g else '🔴'} {z['side']} · {dd(z['t'][:10])} {z['t'][11:13]}:00 UTC · всплески {' → '.join(('+' if v>0 else '')+str(v) for _,v in z['spikes'])} $M"
+                         +(f" · вход {f(z['e'])}, стоп {f(z['stop'])}, цель {f(z['tp'])} · <b>{z['status']}</b>"+(f" ({z['r']:+.2f}R)" if z.get('r') is not None else '') if z.get('e') else ''))
+    except Exception as e:print('отпечатки:',e)
     if SLOT=='вечер':
         if DGOK:L+=["",f"🧭 <b>Итог дня</b>  {H.escape(DG.get('when',''))}"]+[H.escape(x) for x in DG['lines']]
         else:L+=["","🧭 Итог дня сегодня не готов — Kairos допишет его в утреннем выпуске."]
