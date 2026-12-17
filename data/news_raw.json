@@ -1,5 +1,11 @@
 [
 {
+"t": "2026-12-17 08:17",
+"src": "Cointelegraph",
+"title": "Bitcoin reclaims $45K as tech stocks rally on US-China chip optimism",
+"link": "https://cointelegraph.com/markets/bitcoin-45k-tech-stocks-rally-us-china-chips?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
 "t": "2026-12-17 07:16",
 "src": "The Block",
 "title": "Solana’s Anatoly Yakovenko says Q1 target for post-quantum finality ‘pretty easy’",
@@ -892,11 +898,5 @@
 "src": "Cointelegraph",
 "title": "Zcash testnet adds post-quantum addresses, freezes Sapling deposits",
 "link": "https://cointelegraph.com/news/zcash-post-quantum-addresses-testnet-freezes-sapling-deposits?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-11 12:37",
-"src": "Decrypt",
-"title": "Zcash Activates Quantum-Resistant Signatures on Testnet as Mainnet Upgrade Nears",
-"link": "https://decrypt.co/385001/zcash-activates-quantum-resistant-signatures-on-testnet-as-mainnet-upgrade-nears"
 }
 ]
