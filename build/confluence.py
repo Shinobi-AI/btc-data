@@ -37,6 +37,31 @@ def tag(dr, w, e, p):
     pp = 0 if not p else ((1 if p['side'] == 'покупатель' else -1) * dr)
     return {'ветер': pw, 'etf5': pe, 'отпечаток': pp, 'за': sum(x > 0 for x in (pw, pe, pp)), 'против': sum(x < 0 for x in (pw, pe, pp))}
 
+def cycles(H):
+    # 17.12 (37): периоды наблюдения = макро-ЦИКЛЫ (колонка 8 истории компаса: 1 — деньги дешевеют, −1 — дорожают), а не дневной
+    # «ветер»: ветер с 2024 переключался 113 раз (дрожит), цикл — 16 раз (~раз в 2 месяца). Цикл сменился — период закрыт, итог.
+    out = []
+    for r in H:
+        c = r[8] if len(r) > 8 else None
+        if c is None: continue
+        if not out or out[-1]['dir'] != c:
+            if out: out[-1]['to'] = r[0]
+            out.append({'dir': c, 'from': r[0], 'to': None})
+    return out
+
+def periods(H, J, P):
+    # только циклы, пересекающиеся с журналом (с FROM); в каждом — ★-сделки и отпечатки этого цикла и итог
+    out = []
+    for c in cycles(H):
+        if c['to'] and c['to'] <= FROM: continue
+        inn = lambda d: d >= c['from'] and (c['to'] is None or d < c['to'])
+        tr = [x for x in J if inn(x['sd'])]; pr = [z for z in P if inn(z['t'][:10]) and z['t'][:10] >= '2026-12-16']
+        done = [x for x in tr if x.get('pnl') is not None and x['how'] != 'открыта']; pd = [z for z in pr if z.get('r') is not None]
+        out.append({**c, 'trades': len(tr), 'trades_closed': len(done), 'pnl': round(sum(x['pnl'] for x in done), 2) if done else None,
+                    'за_больше': sum(1 for x in done if x['за'] > x['против']), 'prints': len(pr), 'prints_closed': len(pd),
+                    'printsR': round(sum(z['r'] for z in pd), 2) if pd else None})
+    return out
+
 def run(D):
     H = D['compass']['hist']; F = load_etf(); fd = sorted(F); P = (D.get('prints') or {}).get('items', [])
     last = max(r[0] for r in H); w = wind_at(H, '9999'); e = etf5(F, fd, '9999-12-31'); p = print_at(P, '9999-12-31')
@@ -51,7 +76,8 @@ def run(D):
         J.append({'id': t.get('id'), 'sd': sd, 'src': t.get('src'), 'dir': t.get('dir'), 'wind': ww, 'etf5': ee,
                   'print': pp and pp['side'], **tag(t.get('dir') or 0, ww, ee, pp),
                   'pnl': t.get('pnl'), 'how': t.get('how') or 'открыта'})
-    return {'note': 'наблюдение, не фильтр: на сигналы и риск не влияет; решение после 10–15 живых ★-сделок', 'from': FROM, 'now': now, 'journal': J}
+    PR = periods(H, J, P); now['cycle'] = PR[-1] if PR else None
+    return {'note': 'наблюдение, не фильтр: на сигналы и риск не влияет; периоды — макро-циклы; решение после 10–15 живых ★-сделок', 'from': FROM, 'now': now, 'journal': J, 'periods': PR}
 
 if __name__ == '__main__':
     D = json.load(open('data.json'))
