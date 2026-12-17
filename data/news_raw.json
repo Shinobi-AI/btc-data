@@ -1,9 +1,27 @@
 [
 {
+"t": "2026-12-17 00:44",
+"src": "Cointelegraph",
+"title": "SEC staff says certain DeFi lending activities don’t require registration",
+"link": "https://cointelegraph.com/news/sec-staff-says-certain-defi-lending-activities-dont-require-registration?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-16 22:35",
+"src": "The Block",
+"title": "SEC clarifies certain lending pools fall outside securities registration requirements",
+"link": "https://www.theblock.co/news/regulation/2026-12-16-sec-clarifies-certain-lending-pools-fall-outside-securities-registration-requirements-455866"
+},
+{
 "t": "2026-12-16 21:44",
 "src": "Cointelegraph",
 "title": "Bitcoin mining could make a comeback as AI economics shift: Schwab strategist",
 "link": "https://cointelegraph.com/interview/bitcoin-mining-comeback-ai-economics-shift-schwab-strategist?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-16 21:30",
+"src": "Bitcoin Magazine",
+"title": "Alex Thorn: “People Will Be Shocked” at Speed of Bitcoin’s Post-Quantum Upgrade",
+"link": "https://bitcoinmagazine.com/videos/alex-thorn-people-will-be-shocked-at-speed-of-bitcoins-post-quantum-upgrade"
 },
 {
 "t": "2026-12-16 21:00",
@@ -880,23 +898,5 @@
 "src": "Decrypt",
 "title": "Baltimore Sues Two Bitcoin ATM Firms as Crypto Kiosk Crackdown Spreads",
 "link": "https://decrypt.co/384997/baltimore-sues-two-bitcoin-atm-firms-as-crypto-kiosk-crackdown-spreads"
-},
-{
-"t": "2026-12-11 10:02",
-"src": "Cointelegraph",
-"title": "Blockchain.com among first crypto exchanges registered by Nigerian SEC",
-"link": "https://cointelegraph.com/news/blockchaincom-secures-nigerian-sec-registration?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-11 10:01",
-"src": "Decrypt",
-"title": "Ledger Confirms Taproot Flaw in Older Bitcoin App, Urges Users to Move Funds Today",
-"link": "https://decrypt.co/384994/ledger-users-urged-to-move-taproot-bitcoin-after-researcher-flags-key-exposure-flaw"
-},
-{
-"t": "2026-12-11 09:14",
-"src": "Cointelegraph",
-"title": "Washington state judge rules Coinbase staking is not a security",
-"link": "https://cointelegraph.com/news/washington-judge-rules-coinbase-staking-service-not-securities?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
 }
 ]
