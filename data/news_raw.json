@@ -1,5 +1,59 @@
 [
 {
+"t": "2026-12-17 15:45",
+"src": "Bitcoin Magazine",
+"title": "US Jobless Claims Fall to 181,000 as Housing Starts Slide, Bitcoin Tops $46,000",
+"link": "https://bitcoinmagazine.com/news/us-jobless-claims-fall-to-181000"
+},
+{
+"t": "2026-12-17 15:27",
+"src": "Decrypt",
+"title": "Morning Minute: AI Takes Aim at Bitcoin’s Cryptography",
+"link": "https://decrypt.co/385273/morning-minute-ai-bitcoin-cryptography"
+},
+{
+"t": "2026-12-17 14:58",
+"src": "Bitcoin Magazine",
+"title": "SEC Staff Says Permissionless Onchain Lending Pools for Bitcoin Fall Outside Securities Laws",
+"link": "https://bitcoinmagazine.com/news/sec-staff-says-permissionless-lending"
+},
+{
+"t": "2026-12-17 14:00",
+"src": "The Block",
+"title": "Avalanche unveils Quill to bring post-quantum security to multisig wallets",
+"link": "https://www.theblock.co/news/ecosystems/2026-12-17-avalanche-unveils-quill-bring-post-quantum-security-multisig-wallets-455835"
+},
+{
+"t": "2026-12-17 14:00",
+"src": "Cointelegraph",
+"title": "Crypto theft hits record $10B in 2026 as AI reshapes security threats: Chainalysis",
+"link": "https://cointelegraph.com/news/crypto-theft-hits-record-10b-2026-ai-security-threats-chainalysis?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-17 14:00",
+"src": "Bitcoin Magazine",
+"title": "Bitcoin Price Rebounds to $45,800 From Wednesday’s $42,450 Low as Chip Stocks Rally",
+"link": "https://bitcoinmagazine.com/markets/bitcoin-price-rebounds-to-45800-from"
+},
+{
+"t": "2026-12-17 13:53",
+"src": "Bitcoin Magazine",
+"title": "CleanSpark (CLSK) Sells 7,442 Bitcoin for $372 Million to Fund Texas Data Centers",
+"link": "https://bitcoinmagazine.com/news/cleanspark-clsk-sells-7442-bitcoin"
+},
+{
+"t": "2026-12-17 13:30",
+"src": "Bitcoin Magazine",
+"title": "Onramp Says Bitcoin’s 68% Drop Came From Weak Support Around It, Not Bitcoin Itself",
+"link": "https://bitcoinmagazine.com/news/onramp-says-bitcoins-68-drop"
+},
+{
+"t": "2026-12-17 13:13",
+"src": "Cointelegraph",
+"title": "Crypto ETFs face uncertain 2027 recovery after billions in US outflows",
+"link": "https://cointelegraph.com/news/crypto-etfs-recovery-uncertain-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
 "t": "2026-12-17 12:30",
 "src": "Cointelegraph",
 "title": "Fireblocks claims its security tool prevented $500M in potential crypto theft",
@@ -844,59 +898,5 @@
 "src": "Cointelegraph",
 "title": "Bitcoin eyes $45K as oil tumbles, tech stocks rebound",
 "link": "https://cointelegraph.com/markets/bitcoin-45k-oil-tumbles-tech-stocks-rebound?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-11 17:30",
-"src": "Bitcoin Magazine",
-"title": "Bitcoin’s Quantum Fix Could Be Coded in Weeks. Consensus Will Take Longer",
-"link": "https://bitcoinmagazine.com/videos/bitcoins-quantum-fix-could-be-coded-in-weeks-consensus-will-take-longer"
-},
-{
-"t": "2026-12-11 17:15",
-"src": "Bitcoin Magazine",
-"title": "Goldman Sachs Withdraws Planned Bitcoin Premium Income ETF Before Launch",
-"link": "https://bitcoinmagazine.com/news/goldman-sachs-gs-withdraws-planned-bitcoin"
-},
-{
-"t": "2026-12-11 17:05",
-"src": "Cointelegraph",
-"title": "Goldman Sachs scraps Bitcoin income ETF as acquisitions change the playbook",
-"link": "https://cointelegraph.com/news/goldman-sachs-withdraws-bitcoin-income-etf-after-acquisitions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-11 17:00",
-"src": "The Block",
-"title": "Bitcoin miners face revenue squeeze as hashprice falls 63% below 2022 bear market lows",
-"link": "https://www.theblock.co/news/ecosystems/2026-12-11-bitcoin-miners-face-revenue-squeeze-hashprice-falls-63-below-2022-bear-market-lows-454729"
-},
-{
-"t": "2026-12-11 16:15",
-"src": "Bitcoin Magazine",
-"title": "TD Cowen Cuts 2027 Bitcoin Target to $104,000 After Quantum Selloff",
-"link": "https://bitcoinmagazine.com/news/td-cowen-cuts-2027-bitcoin-target"
-},
-{
-"t": "2026-12-11 15:39",
-"src": "The Block",
-"title": "TD Cowen cuts year-end 2027 bitcoin forecast to $104,000, lowers crypto treasury stock targets after quantum selloff",
-"link": "https://www.theblock.co/news/markets/2026-12-11-td-cowen-cuts-year-end-2027-bitcoin-forecast-to-104000-lowers-crypto-treasury-stock-targets-after-quantum-selloff-454733"
-},
-{
-"t": "2026-12-11 15:03",
-"src": "Decrypt",
-"title": "Bitcoin Slides Under $46K as Dollar Strength and Fed Rate Hikes Weigh on Crypto",
-"link": "https://decrypt.co/385009/bitcoin-slides-under-46k-as-dollar-strength-and-fed-rate-hikes-weigh-on-crypto"
-},
-{
-"t": "2026-12-11 14:55",
-"src": "Bitcoin Magazine",
-"title": "Block (XYZ) Speeds Up Post-Quantum Security Work, Says It Is Evaluating Bitcoin Developers’ Upgrade Design",
-"link": "https://bitcoinmagazine.com/news/block-xyz-speeds-up-post-quantum"
-},
-{
-"t": "2026-12-11 14:26",
-"src": "Bitcoin Magazine",
-"title": "Ledger Confirms Flaw in Older Bitcoin App Can Expose Taproot Keys, Galaxy Says 1,211 BTC At Risk",
-"link": "https://bitcoinmagazine.com/news/ledger-confirms-flaw-in-older-bitcoin"
 }
 ]
