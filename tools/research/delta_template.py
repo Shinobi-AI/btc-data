@@ -44,6 +44,17 @@ def load():
     fn=f'{CACHE}/d-2026-12-{dd:02d}.zip'
     if get(f'{B}/daily/klines/BTCUSDT/4h/BTCUSDT-4h-2026-12-{dd:02d}.zip',fn):parse(fn,rows)
     else:print('нет дня',dd,file=sys.stderr)
+  # дневного файла за последние дни может ещё не быть — добираем из API фьючерсов Binance (те же поля, taker buy)
+  have=max(r[0] for r in rows) if rows else 0
+  for host in ('https://fapi.binance.com','https://fapi1.binance.com','https://fapi2.binance.com'):
+    try:
+      u=f'{host}/fapi/v1/klines?symbol=BTCUSDT&interval=4h&startTime={int(have)+1}&limit=100'
+      js=json.loads(urllib.request.urlopen(u,timeout=20).read())
+      now=time.time()*1000
+      for k in js:
+        if int(k[6])<now:rows.append((int(k[0]),float(k[1]),float(k[2]),float(k[3]),float(k[4]),float(k[7]),float(k[10])))
+      print('из API',host,'закрытых свечей',sum(1 for k in js if int(k[6])<now));break
+    except Exception as e:print('API',host,e,file=sys.stderr)
   a=np.array(rows);a=a[np.argsort(a[:,0])];_,u=np.unique(a[:,0],return_index=True);return a[u]
 
 def ts(ms):return dt.datetime.utcfromtimestamp(ms/1000).strftime('%Y-%m-%d %H:%M')
