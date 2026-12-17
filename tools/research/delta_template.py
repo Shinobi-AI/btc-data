@@ -122,7 +122,7 @@ if __name__=='__main__':
   for k in ('A_похожая_дельта','B_дельта_и_цена','база_все_окна'):print(json.dumps(OUT[k],ensure_ascii=False))
   print('ТОП-15 похожих:');[print(' ',json.dumps(x,ensure_ascii=False)) for x in M[:15]]
   # свечи окон для картинок: 24 свечи формации + 12 свечей после (что было дальше)
-  def win(i):return [[ts(t[k]),round(float(o[k])),round(float(h[k])),round(float(l[k])),round(float(c[k])),round(float(d[k]/1e6),1)] for k in range(i-N+1,min(len(c),i+13))]
+  def win(i):return [[ts(t[k]),round(float(o[k])),round(float(h[k])),round(float(l[k])),round(float(c[k])),round(float(d[k]/1e6),1)] for k in range(i-N-23,min(len(c),i+13))]   # 24 свечи до формации для контекста + 24 формации + 12 после
   OUT['окна']={'слепок':win(E)}
   for cr,i,pc in pick[:10]:OUT['окна'][ts(t[i])]=win(i)
   os.makedirs('data/research',exist_ok=True);json.dump(OUT,open('data/research/delta_template.json','w'),ensure_ascii=False,indent=1)
