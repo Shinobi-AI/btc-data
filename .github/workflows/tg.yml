@@ -26,6 +26,13 @@ jobs:
         with: {path: .tg, key: tg-chat-v1}
       - uses: actions/cache/restore@v4
         with: {path: .tgd, key: tg-day-none, restore-keys: tg-day-}
+      # 17.12: с июня 2026 GitHub даёт запуску по workflow_run кэш только на чтение — «уже отправлено» не сохранялось,
+      # и каждая часовая сборка слала дневной пост заново. Теперь состояние живёт в отдельной ветке tg-state (только файлы .tgd).
+      - name: состояние «уже отправлено» из ветки tg-state
+        run: |
+          mkdir -p .tgd
+          if git fetch -q --depth=1 origin tg-state 2>/dev/null; then rm -rf .tgd && mkdir -p .tgd && git archive FETCH_HEAD | tar -x -C .tgd; echo "из ветки:"; else echo "ветки нет — беру кэш"; fi
+          ls .tgd
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: mkdir -p .tgd .tg
@@ -43,3 +50,11 @@ jobs:
       - uses: actions/cache/save@v4
         if: always()
         with: {path: .tgd, key: 'tg-day-${{ github.run_id }}'}
+      - name: сохранить «уже отправлено» в ветку tg-state
+        if: always()
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          [ -d .tgd ] && [ -n "$(ls -A .tgd)" ] || exit 0
+          cd .tgd && rm -rf .git && git init -q -b tg-state && git add -A
+          git -c user.name=kairos-bot -c user.email=kairos-bot@users.noreply.github.com commit -qm "tg state $(date -u +%FT%TZ)"
+          for i in 1 2 3; do git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" tg-state && break; sleep 3; done
