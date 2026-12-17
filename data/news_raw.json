@@ -1,5 +1,101 @@
 [
 {
+"t": "2026-12-17 19:19",
+"src": "Bitcoin Magazine",
+"title": "Bitcoin Price Soars Above $46,000 as Strategy (MSTR) and Strive (ASST) Jump 10%",
+"link": "https://bitcoinmagazine.com/markets/bitcoin-price-soars-above-46000"
+},
+{
+"t": "2026-12-17 19:09",
+"src": "Bitcoin Magazine",
+"title": "Solo Bitcoin Miner Wins 3.1379 BTC Block as Bitcoin’s Smallest Rigs Beat Long Odds",
+"link": "https://bitcoinmagazine.com/news/solo-bitcoin-miner-wins-3-1379-btc-block"
+},
+{
+"t": "2026-12-17 19:08",
+"src": "The Block",
+"title": "Binance lays out post-quantum plan with infrastructure upgrades, wallet migration and $10M funding",
+"link": "https://www.theblock.co/news/business/2026-12-17-binance-post-quantum-plan-infrastructure-upgrades-wallet-migration-10m-funding-456008"
+},
+{
+"t": "2026-12-17 18:46",
+"src": "Decrypt",
+"title": "The SEC Just Blessed DeFi Lending—Without Writing a Rule",
+"link": "https://decrypt.co/385310/sec-just-blessed-defi-lending-without-writing-rule"
+},
+{
+"t": "2026-12-17 18:45",
+"src": "Cointelegraph",
+"title": "Russia, Brazil move to close gaps in crypto regulation",
+"link": "https://cointelegraph.com/news/russia-brazil-move-close-gaps-crypto-regulation?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-17 18:35",
+"src": "Bitcoin Magazine",
+"title": "Bitcoin’s “Existential Crisis” is A Buying Opportunity | Frank Corva",
+"link": "https://bitcoinmagazine.com/videos/bitcoins-existential-crisis-is-a-buying-opportunity-frank-corva"
+},
+{
+"t": "2026-12-17 18:05",
+"src": "The Block",
+"title": "Ondo Perps adopts Chainlink Data Streams for 16 US stock perps, including Apple, Coinbase and Tesla",
+"link": "https://www.theblock.co/news/business/2026-12-17-ondo-perps-chainlink-data-streams-us-stock-perpetuals-455969"
+},
+{
+"t": "2026-12-17 18:01",
+"src": "Decrypt",
+"title": "Bitcoin Bounces But Fear Index Stays Low: Is a Double Bottom Forming?",
+"link": "https://decrypt.co/385303/bitcoin-bounces-fear-index-double-bottom-forming"
+},
+{
+"t": "2026-12-17 17:35",
+"src": "Cointelegraph",
+"title": "Bitcoin holds above $45K as tech stocks rally, ECB raises rates",
+"link": "https://cointelegraph.com/news/bitcoin-reclaims-45k-tech-stocks-rally-ecb-raises-rates?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-17 17:12",
+"src": "Cointelegraph",
+"title": "Crypto lobby resets Washington strategy as Democrats take Congress",
+"link": "https://cointelegraph.com/news/crypto-advocacy-groups-seek-to-depoliticize-industry-after-us-midterms?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-17 17:00",
+"src": "The Block",
+"title": "Bitcoin Fell 32%. Tokenized Assets Grew 65%",
+"link": "https://www.theblock.co/newsletters/tokenization-briefing/2026-12-17-bitcoin-fell-32-tokenized-assets-grew-65-455688"
+},
+{
+"t": "2026-12-17 16:55",
+"src": "The Block",
+"title": "Eigen Labs proposes ending token inflation and scaling back crypto operations to focus on AI",
+"link": "https://www.theblock.co/news/markets/2026-12-17-eigen-labs-proposes-ending-token-inflation-scaling-back-crypto-operations-focus-on-ai-455974"
+},
+{
+"t": "2026-12-17 16:55",
+"src": "Bitcoin Magazine",
+"title": "European Central Bank Raises Rates and Bank of England Holds at 4%, Adding to Pressure on Bitcoin",
+"link": "https://bitcoinmagazine.com/news/ecb-raises-rates-and-bank-of-england"
+},
+{
+"t": "2026-12-17 16:26",
+"src": "Decrypt",
+"title": "Ethereum Foundation Found a 'Much More Devastating Attack' on Bitcoin's Cryptography",
+"link": "https://decrypt.co/385298/ethereum-foundation-much-more-devastating-attack-cryptography-bitcoin"
+},
+{
+"t": "2026-12-17 16:20",
+"src": "The Block",
+"title": "Bitcoin rebounds back above $45,000 as 24-hour liquidations top $500 million",
+"link": "https://www.theblock.co/news/markets/2026-12-17-bitcoin-rebounds-above-45000-24-hour-liquidations-top-500-million-455966"
+},
+{
+"t": "2026-12-17 16:01",
+"src": "The Block",
+"title": "CleanSpark sells 7,442 BTC and secures 585 MW in Texas from ERCOT",
+"link": "https://www.theblock.co/news/business/2026-12-17-cleanspark-ercot-585-mw-sells-7442-btc-455953"
+},
+{
 "t": "2026-12-17 15:45",
 "src": "Bitcoin Magazine",
 "title": "US Jobless Claims Fall to 181,000 as Housing Starts Slide, Bitcoin Tops $46,000",
@@ -802,101 +898,5 @@
 "src": "The Block",
 "title": "Sanctioned Russian firm A7 swapped Moscow cash for Tether’s USDT in $10 billion scheme: FT",
 "link": "https://www.theblock.co/news/regulation/2026-12-13-sanctioned-russian-firm-a7-swapped-moscow-cash-for-tethers-usdt-in-10-billion-scheme-ft-455059"
-},
-{
-"t": "2026-12-13 15:01",
-"src": "Decrypt",
-"title": "What Are Hash-Based Signatures? Crypto's Back-to-Basics Quantum Fix",
-"link": "https://decrypt.co/resources/what-are-hash-based-signatures-cryptos-back-to-basics-quantum-fix"
-},
-{
-"t": "2026-12-13 15:00",
-"src": "Bitcoin Magazine",
-"title": "Cynthia Lummis’ Parting Warning to Bitcoiners: “The Government’s Going to Be Up to No Good”",
-"link": "https://bitcoinmagazine.com/videos/cynthia-lummis-parting-warning-to-bitcoiners-the-governments-going-to-be-up-to-no-good"
-},
-{
-"t": "2026-12-13 07:07",
-"src": "Cointelegraph",
-"title": "Hylo offers 10% bounty to recover funds after $9.86M Solana exploit",
-"link": "https://cointelegraph.com/news/hylo-offers-10-bounty-to-recover-funds-after-986m-solana-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-12 21:12",
-"src": "The Block",
-"title": "Bitcoin cryptographer says moving to new signature cryptography ‘has to be Bitcoin’s top priority’",
-"link": "https://www.theblock.co/news/ecosystems/2026-12-12-bitcoin-cryptographer-says-moving-to-new-signature-cryptography-has-to-be-bitcoins-top-priority-455046"
-},
-{
-"t": "2026-12-12 19:01",
-"src": "The Block",
-"title": "Bitcoin ETFs snap six-week outflow streak with $571 million weekly inflow, despite Friday losses",
-"link": "https://www.theblock.co/news/markets/2026-12-12-bitcoin-etfs-snap-six-week-outflow-streak-with-571-million-weekly-inflow-despite-friday-losses-455042"
-},
-{
-"t": "2026-12-12 16:12",
-"src": "The Block",
-"title": "‘gg no re’: Hacker nets $5.2 million from Solana protocol Hylo in 12 seconds",
-"link": "https://www.theblock.co/news/defi/2026-12-12-gg-no-re-hacker-nets-5-2-million-from-solana-protocol-hylo-in-12-seconds-455033"
-},
-{
-"t": "2026-12-12 15:00",
-"src": "Bitcoin Magazine",
-"title": "Shinobi: Bitcoin’s Post-Quantum Tripwire Design “Coercive” — Users MUST be Free to Choose",
-"link": "https://bitcoinmagazine.com/videos/shinobi-bitcoins-post-quantum-tripwire-design-coercive-users-must-be-free-to-choose"
-},
-{
-"t": "2026-12-12 12:02",
-"src": "Cointelegraph",
-"title": "Coinbase chief Armstrong says crypto will become preferred currency of AI",
-"link": "https://cointelegraph.com/news/coinbase-chief-armstrong-says-crypto-will-be-preferred-currency-of-ai?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-12 09:13",
-"src": "Cointelegraph",
-"title": "Scaramucci says Bitcoin’s price may drop into the low-$30,000 range: Report",
-"link": "https://cointelegraph.com/news/scaramucci-says-bitcoin-price-may-drop-into-the-low-30000-range-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-12 05:40",
-"src": "The Block",
-"title": "Ledger confirms Bitcoin app flaw, BitGo CEO on a Satoshi coin dump, and more",
-"link": "https://www.theblock.co/newsletters/the-daily/2026-12-12-ledger-confirms-bitcoin-app-flaw-bitgo-ceo-a-satoshi-coin-dump-more-crypto-news-455016"
-},
-{
-"t": "2026-12-11 21:19",
-"src": "Bitcoin Magazine",
-"title": "Keith McCullough: “The Mother of All Bubbles” Meets a Fed Policy Mistake",
-"link": "https://bitcoinmagazine.com/videos/keith-mccullough-the-mother-of-all-bubbles-meets-a-fed-policy-mistake"
-},
-{
-"t": "2026-12-11 20:16",
-"src": "The Block",
-"title": "Fed’s Waller says ‘DeFi crypto bros’ can’t escape the need for trust",
-"link": "https://www.theblock.co/news/defi/2026-12-11-feds-waller-says-defi-crypto-bros-cant-escape-the-need-for-trust-454916"
-},
-{
-"t": "2026-12-11 18:40",
-"src": "Bitcoin Magazine",
-"title": "US Regulators Push 2027 Crypto Rules Even After Senate Stalls CLARITY Act",
-"link": "https://bitcoinmagazine.com/news/us-regulators-push-2027-crypto"
-},
-{
-"t": "2026-12-11 18:39",
-"src": "The Block",
-"title": "Bitcoin would recover ‘pretty fast’ if hackers stole and dumped Satoshi’s coins, BitGo CEO says",
-"link": "https://www.theblock.co/news/ecosystems/2026-12-11-bitgo-ceo-says-bitcoin-would-recover-pretty-fast-hackers-stole-dumped-satoshis-coins-454761"
-},
-{
-"t": "2026-12-11 17:51",
-"src": "The Block",
-"title": "Goldman Sachs drops plans for Bitcoin Premium Income ETF after NEOS acquisition",
-"link": "https://www.theblock.co/news/markets/2026-12-11-goldman-sachs-drops-plans-bitcoin-premium-income-etf-after-neos-acquisition-454762"
-},
-{
-"t": "2026-12-11 17:43",
-"src": "Cointelegraph",
-"title": "Bitcoin eyes $45K as oil tumbles, tech stocks rebound",
-"link": "https://cointelegraph.com/markets/bitcoin-45k-oil-tumbles-tech-stocks-rebound?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
 }
 ]
