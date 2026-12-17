@@ -1,5 +1,29 @@
 [
 {
+"t": "2026-12-17 12:30",
+"src": "Cointelegraph",
+"title": "Fireblocks claims its security tool prevented $500M in potential crypto theft",
+"link": "https://cointelegraph.com/news/fireblocks-api-system-prevented-500m-crypto-theft?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-17 11:39",
+"src": "Cointelegraph",
+"title": "Solana co-founder eyes quantum-resistant block finality in Q1 2027",
+"link": "https://cointelegraph.com/news/solana-founder-q1-2027-quantum-resistant-consensus-finality?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-17 11:08",
+"src": "The Block",
+"title": "Zcash launches quantum-resistant transparent addresses ahead of planned upgrade for shielded transactions",
+"link": "https://www.theblock.co/news/ecosystems/2026-12-17-zcash-launches-quantum-resistant-transparent-addresses-ahead-of-planned-upgrade-for-shielded-transactions-455903"
+},
+{
+"t": "2026-12-17 09:26",
+"src": "Cointelegraph",
+"title": "Zcash activates quantum-resistant payments in latest network upgrade",
+"link": "https://cointelegraph.com/news/zcash-introduces-quantum-resistant-payments-nu8-mainnet-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
 "t": "2026-12-17 08:17",
 "src": "Cointelegraph",
 "title": "Bitcoin reclaims $45K as tech stocks rally on US-China chip optimism",
@@ -874,29 +898,5 @@
 "src": "Bitcoin Magazine",
 "title": "Ledger Confirms Flaw in Older Bitcoin App Can Expose Taproot Keys, Galaxy Says 1,211 BTC At Risk",
 "link": "https://bitcoinmagazine.com/news/ledger-confirms-flaw-in-older-bitcoin"
-},
-{
-"t": "2026-12-11 14:01",
-"src": "Bitcoin Magazine",
-"title": "Bitcoin Price Slides Below $47,000 Overnight After Wall Street’s Worst Day Since November",
-"link": "https://bitcoinmagazine.com/markets/bitcoin-price-slides-below-47000"
-},
-{
-"t": "2026-12-11 13:33",
-"src": "Decrypt",
-"title": "Morning Minute: Crypto’s Race to Post-Quantum Accelerates",
-"link": "https://decrypt.co/385003/morning-minute-cryptos-race-to-post-quantum-accelerates"
-},
-{
-"t": "2026-12-11 13:14",
-"src": "The Block",
-"title": "Ledger confirms flaw in older Bitcoin app versions, urges affected Taproot users to move funds today",
-"link": "https://www.theblock.co/news/business/2026-12-11-ledger-confirms-flaw-in-older-bitcoin-app-versions-urges-affected-taproot-users-to-move-funds-today-454711"
-},
-{
-"t": "2026-12-11 12:41",
-"src": "Cointelegraph",
-"title": "Zcash testnet adds post-quantum addresses, freezes Sapling deposits",
-"link": "https://cointelegraph.com/news/zcash-post-quantum-addresses-testnet-freezes-sapling-deposits?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
 }
 ]
