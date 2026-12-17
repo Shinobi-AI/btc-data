@@ -1,5 +1,18 @@
 [
 {
+"t": "2026-12-17 16:55",
+"tag": "проверено_Kairos",
+"title": "ЕЦБ повысил ставку, Банк Англии оставил 4%",
+"note": "Релиз ЕЦБ от 17.12: все три ставки +0,25 п.п., депозитная 2,75% с 23.12, прогноз инфляции на 2027 год 3,1%; Банк Англии на своём сайте подтвердил ставку 4%.",
+"en": "European Central Bank Raises Rates and Bank of England Holds at 4%, Adding to Pressure on Bitcoin",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/ecb-raises-rates-and-bank-of-england"
+]
+]
+},
+{
 "t": "2026-12-17 20:17",
 "tag": "не_проверено",
 "title": "Бразильский Mercado Bitcoin возобновляет вывод криптовалют через шесть недель после взлома",
@@ -994,18 +1007,6 @@
 [
 "The Block",
 "https://www.theblock.co/news/ecosystems/2026-12-14-jack-mallers-pushes-back-against-freezing-satoshi-bitcoin-we-do-not-confiscate-peoples-property-455324"
-]
-]
-},
-{
-"t": "2026-12-14 19:41",
-"tag": "не_проверено",
-"title": "Биткойн упал ниже $47 тыс., поскольку акции США растут в преддверии переговоров Трампа и Си Цзиньпина",
-"en": "Bitcoin slips below $47K as US stocks rise ahead of Trump-Xi talks",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/bitcoin-hovers-47k-crypto-markets-fall-despite-wall-street-gains?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
 ]
 ]
 }
