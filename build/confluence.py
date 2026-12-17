@@ -1,0 +1,61 @@
+# 17.12.2026 — СОВОКУПНОСТЬ ФАКТОРОВ (идея Shinobi_Di: «дешёвые деньги попутного ветра пойдут в ETF — брать совокупность в анализ»).
+# НАБЛЮДЕНИЕ, НЕ ФИЛЬТР: на сигналы, вход, риск и состав фаворита не влияет (закон, З1).
+# Проверка 17.12 на данных с 2024: после ▲ компаса приток ETF за 30 дней не выше обычного (+1,3 млрд против базы +2,1);
+# у ★-сделок реплея «ветер и ETF по направлению» +0,69R (n 20) против +0,56R у остальных — интервалы пересекаются.
+# Поэтому ведём журнал наперёд: каждая живая ★-сделка с 17.12 получает метки (ветер, ETF за 5 дней, отпечаток 4Ч)
+# на день сигнала, без заглядывания вперёд. Решение — после 10–15 живых сделок, только новой версией правил.
+import json, csv, bisect
+
+FROM = '2026-12-17'
+
+def load_etf(path='../data/etf_flows_farside.csv'):
+    F = {}
+    for r in csv.DictReader(open(path)):
+        try: F[r['date']] = float(r['Total'])
+        except (ValueError, TypeError, KeyError): pass
+    return F
+
+def etf5(F, fd, d):
+    # сумма потоков за 5 торговых дней СТРОГО до дня d ($ млн); пустые дни (0.0 — ещё не опубликовано) пропускаем
+    i = bisect.bisect_left(fd, d); xs = [F[x] for x in fd[:i] if F[x] != 0.0][-5:]
+    return round(sum(xs), 1) if len(xs) == 5 else None
+
+def wind_at(H, d):
+    dates = [r[0] for r in H]; i = bisect.bisect_right(dates, d) - 1
+    return H[i][5] if i >= 0 else None
+
+def print_at(P, d):
+    # последний отпечаток 4Ч, найденный до конца дня d (по UTC), и его статус на тот момент не важен — важна сторона и ср. цена
+    I = [z for z in P if z['t'][:10] <= d]
+    if not I: return None
+    z = I[-1]; return {'t': z['t'], 'side': z['side'], 'avg': z.get('avg'), 'status': z.get('status')}
+
+def tag(dr, w, e, p):
+    # совпадает ли фактор с направлением сделки: 1 — по направлению, −1 — против, 0 — нейтрально/нет данных
+    s = lambda v: 0 if not v else (1 if v > 0 else -1)
+    pw = s(w) * dr; pe = s(e) * dr
+    pp = 0 if not p else ((1 if p['side'] == 'покупатель' else -1) * dr)
+    return {'ветер': pw, 'etf5': pe, 'отпечаток': pp, 'за': sum(x > 0 for x in (pw, pe, pp)), 'против': sum(x < 0 for x in (pw, pe, pp))}
+
+def run(D):
+    H = D['compass']['hist']; F = load_etf(); fd = sorted(F); P = (D.get('prints') or {}).get('items', [])
+    last = max(r[0] for r in H); w = wind_at(H, '9999'); e = etf5(F, fd, '9999-12-31'); p = print_at(P, '9999-12-31')
+    PF = D.get('paper_pf') or {}
+    stars = [{'sd': x.get('sd'), 'src': x.get('src'), 'dir': x.get('dir')} for x in (PF.get('pending') or []) + (PF.get('open_all') or [])]
+    now = {'d': last, 'wind': w, 'P': D['compass'].get('P'), 'etf5': e, 'etf_last': fd[-1] if fd else None, 'print': p, 'stars': stars}
+    J = []
+    for t in (PF.get('trades') or []) + (PF.get('open_all') or []):
+        sd = t.get('sd')
+        if not sd or sd < FROM: continue
+        ww, ee, pp = wind_at(H, sd), etf5(F, fd, sd), print_at(P, sd)
+        J.append({'id': t.get('id'), 'sd': sd, 'src': t.get('src'), 'dir': t.get('dir'), 'wind': ww, 'etf5': ee,
+                  'print': pp and pp['side'], **tag(t.get('dir') or 0, ww, ee, pp),
+                  'pnl': t.get('pnl'), 'how': t.get('how') or 'открыта'})
+    return {'note': 'наблюдение, не фильтр: на сигналы и риск не влияет; решение после 10–15 живых ★-сделок', 'from': FROM, 'now': now, 'journal': J}
+
+if __name__ == '__main__':
+    D = json.load(open('data.json'))
+    try: D['conf'] = run(D)
+    except Exception as ex: print('совокупность: не посчитана —', ex); D.setdefault('conf', {'now': None, 'journal': []})
+    json.dump(D, open('data.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+    C = D['conf']; print('совокупность:', (C.get('now') or {}).get('wind'), (C.get('now') or {}).get('etf5'), '| журнал', len(C.get('journal', [])))

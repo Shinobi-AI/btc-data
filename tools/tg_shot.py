@@ -190,6 +190,16 @@ try:
                          +(f" · ср. цена {f(z['avg'])}" if z.get('avg') else '')
                          +(f" · вход {f(z['e'])}, стоп {f(z['stop'])}, цель {f(z['tp'])} · <b>{z['status']}</b>"+(f" ({z['r']:+.2f}R)" if z.get('r') is not None else '') if z.get('e') else ''))
     except Exception as e:print('отпечатки:',e)
+    # 17.12: 🧩 совокупность факторов (наблюдение, не фильтр) — одна строка в каждом выпуске
+    try:
+        CN=(json.load(open('build/data.json')).get('conf') or {}).get('now') or {}
+        if CN:
+            w={1:'▲ попутный',-1:'▼ встречный'}.get(CN.get('wind'),'нейтральный');e=CN.get('etf5')
+            es='нет данных' if e is None else f"{'+' if e>0 else '−'}${abs(round(e))} млн"
+            pz=CN.get('print');ps='нет' if not pz else (('▲ скрыт. покупатель' if pz['side']=='покупатель' else '▼ скрыт. продавец')+(f" · ср. ${round(pz['avg']):,}" if pz.get('avg') else ''))
+            ss=', '.join(f"{x.get('src')} {'LONG' if (x.get('dir') or 0)>0 else 'SHORT'}" for x in CN.get('stars') or []) or 'нет ★ — входа нет'
+            L+=["",f"🧩 <b>Совокупность</b>: ветер {w} · ETF 5 дн {es} · отпечаток 4Ч: {ps} · сигнал: {ss} <i>(наблюдение, не фильтр)</i>"]
+    except Exception as e:print('совокупность:',e)
     if SLOT=='вечер':
         if DGOK:L+=["",f"🧭 <b>Итог дня</b>  {H.escape(DG.get('when',''))}"]+[H.escape(x) for x in DG['lines']]
         else:L+=["","🧭 Итог дня сегодня не готов — Kairos допишет его в утреннем выпуске."]
