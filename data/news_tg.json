@@ -1,5 +1,17 @@
 [
 {
+"t": "2026-12-17 20:17",
+"tag": "не_проверено",
+"title": "Бразильский Mercado Bitcoin возобновляет вывод криптовалют через шесть недель после взлома",
+"en": "Brazil’s Mercado Bitcoin Reopens Crypto Withdrawals Six Weeks After Hack",
+"src": [
+[
+"Decrypt",
+"https://decrypt.co/385319/brazil-mercado-bitcoin-reopens-crypto-withdrawals-six-weeks-after-hack"
+]
+]
+},
+{
 "t": "2026-12-17 19:44",
 "tag": "не_проверено",
 "title": "Биткоин упал на 32%. Токенизированные активы выросли на 65%",
@@ -994,18 +1006,6 @@
 [
 "Cointelegraph",
 "https://cointelegraph.com/news/bitcoin-hovers-47k-crypto-markets-fall-despite-wall-street-gains?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-14 19:41",
-"tag": "не_проверено",
-"title": "Хакеры с искусственным интеллектом используют уязвимость Microsoft для взлома НАСА и правительственных агентств США",
-"en": "AI Hackers Exploit Microsoft Flaw to Breach NASA, US Government Agencies",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/385072/ai-hackers-exploit-microsoft-flaw-breach-nasa-government"
 ]
 ]
 }
