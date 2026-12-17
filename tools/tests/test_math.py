@@ -136,6 +136,8 @@ def test_prints_page_equals_robot():
 
 def test_prints_avg_page_equals_robot():
   # средняя цена отпечатка: printsAvg (страница) = avg_price (робот)
+  try:import playwright  # noqa
+  except ImportError:print('  (пропущен: нет браузера в этой среде)');return
   import random,prints as PR
   random.seed(7);cs=[]
   for _ in range(20):
