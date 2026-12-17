@@ -3,7 +3,8 @@
 # для поиска»).
 #
 # ПРАВИЛА ЗАПИСАНЫ ДО ЗАПУСКА:
-#  • Данные: Binance USDⓈ-M BTCUSDT 4Ч, 2020-01 … 2026-12-16 (data.binance.vision, месячные + дневные файлы декабря).
+#  • Данные: Binance СПОТ BTCUSDT 4Ч, 2020-01 … 2026-12-16 (data.binance.vision + data-api.binance.vision) — та же дельта,
+#    что на нашей странице (страница берёт спот). (Первая версия брала фьючерсы — архив за 16.12 не вышел, API из США закрыт.)
 #    Дельта свечи d = 2 × покупки по рынку ($) − весь объём ($).
 #  • Слепок: 24 свечи 4Ч (4 дня), последняя — 16.12.2026 16:00 UTC (та, что Shinobi_Di видел, когда сказал «тут будет рост»).
 #    Нормировка: d / среднее |d| за эти 24 свечи — важны высота и порядок столбиков, а не масштаб объёма.
@@ -31,24 +32,24 @@ def parse(fn,rows):
   z=zipfile.ZipFile(fn);txt=z.read(z.namelist()[0]).decode()
   for ln in txt.splitlines():
     if ln and ln[0].isdigit():
-      p=ln.split(',');rows.append((int(p[0]),float(p[1]),float(p[2]),float(p[3]),float(p[4]),float(p[7]),float(p[10])))
+      p=ln.split(',');ts0=int(p[0]);ts0=ts0//1000 if ts0>1e14 else ts0;rows.append((ts0,float(p[1]),float(p[2]),float(p[3]),float(p[4]),float(p[7]),float(p[10])))
 
 def load():
-  rows=[];B='https://data.binance.vision/data/futures/um'
+  rows=[];B='https://data.binance.vision/data/spot'
   for y in range(2020,2027):
     for m in range(1,13):
       if (y,m)>(2026,11):break
-      fn=f'{CACHE}/m-{y}-{m:02d}.zip'
+      fn=f'{CACHE}/s-m-{y}-{m:02d}.zip'
       if get(f'{B}/monthly/klines/BTCUSDT/4h/BTCUSDT-4h-{y}-{m:02d}.zip',fn):parse(fn,rows)
   for dd in range(1,17):
-    fn=f'{CACHE}/d-2026-12-{dd:02d}.zip'
+    fn=f'{CACHE}/s-d-2026-12-{dd:02d}.zip'
     if get(f'{B}/daily/klines/BTCUSDT/4h/BTCUSDT-4h-2026-12-{dd:02d}.zip',fn):parse(fn,rows)
     else:print('нет дня',dd,file=sys.stderr)
-  # дневного файла за последние дни может ещё не быть — добираем из API фьючерсов Binance (те же поля, taker buy)
+  # дневного файла за последние дни может ещё не быть — добираем из открытого API спота Binance (те же поля, taker buy)
   have=max(r[0] for r in rows) if rows else 0
-  for host in ('https://fapi.binance.com','https://fapi1.binance.com','https://fapi2.binance.com'):
+  for host in ('https://data-api.binance.vision',):
     try:
-      u=f'{host}/fapi/v1/klines?symbol=BTCUSDT&interval=4h&startTime={int(have)+1}&limit=100'
+      u=f'{host}/api/v3/klines?symbol=BTCUSDT&interval=4h&startTime={int(have)+1}&limit=100'
       js=json.loads(urllib.request.urlopen(u,timeout=20).read())
       now=time.time()*1000
       for k in js:
