@@ -96,7 +96,9 @@ if __name__=='__main__':
   A=load();t,o,h,l,c,qv,tb=A.T;d=2*tb-qv
   print('свечей 4Ч',len(A),ts(t[0]),'…',ts(t[-1]))
   e_ms=int(dt.datetime.strptime(END,'%Y-%m-%d %H:%M').replace(tzinfo=dt.timezone.utc).timestamp()*1000)
-  E=int(np.where(t==e_ms)[0][0]);T0=E-N+1
+  w=np.where(t==e_ms)[0]
+  if not len(w):print('ЖДЁМ ДАННЫЕ: свечи',END,'UTC ещё нет в архиве Binance — запуск закончен без результата');sys.exit(0)   # без «Run failed» на почту
+  E=int(w[0]);T0=E-N+1
   tpl=nz(d[T0:E+1]);tpp=c[T0:E+1]/c[T0]
   print('СЛЕПОК (последние 24 свечи 4Ч до',ts(t[E]),'UTC):')
   for k in range(T0,E+1):print(' ',ts(t[k]),'цена',round(c[k]),'дельта $M',round(d[k]/1e6,1),'норм',round(float(d[k]/np.abs(d[T0:E+1]).mean()),2))
