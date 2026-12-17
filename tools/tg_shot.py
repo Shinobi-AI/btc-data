@@ -97,14 +97,33 @@ EVALL=info.get('evs',[])+[dict(x,how='вход') for x in info.get('ent',[])]
 NEWEV=[x for x in EVALL if EVK(x) not in EVS]
 DONE=os.path.exists(DF) and open(DF).read().strip()==info['d']
 FORCE=os.environ.get('FORCE','')=='1'
+# 17.12.2026 (Shinobi_Di: «три раза в день новости и итог, итог в третьем вечернем, к сообщениям скрин и кнопку; спам исключить»):
+# плановые посты — ТОЛЬКО в три окна по Гааге: утро 08:30, обед 13:00, вечер 21:40 (итог дня Kairos пишет в 21:38; ждём его до 23:00).
+# Каждое окно — один раз за день (.tgd/slots, хранится в ветке tg-state). Ночью плановых постов нет. Срочные (новый ★, стоп/срок/вход)
+# — как раньше, сразу и по одному разу. Предохранитель: не больше 10 сообщений бота за сутки (3 выпуска × 2 + срочные).
+import datetime as _dts
+from zoneinfo import ZoneInfo as _ZIs
+_NH=_dts.datetime.now(_ZIs('Europe/Amsterdam'));_hm=_NH.strftime('%H:%M');TODAY=_NH.strftime('%Y-%m-%d')
+SLOT='утро' if '08:30'<=_hm<'13:00' else 'обед' if '13:00'<=_hm<'21:40' else 'вечер' if _hm>='21:40' else None
+SLF='.tgd/slots';SLS=set(open(SLF).read().split('\n')) if os.path.exists(SLF) else set()
+try:DG=json.load(open('data/news_verified.json')).get('digest') or {}
+except Exception:DG={}
+DGOK=DG.get('id')==TODAY and bool(DG.get('lines'))
+WAIT=SLOT=='вечер' and not DGOK and _hm<'23:00'
+CNF='.tgd/count';CNT=dict(x.split('=') for x in open(CNF).read().split() if '=' in x) if os.path.exists(CNF) else {}
+NSENT=int(CNT.get(TODAY,0))
+DONE=(SLOT is None or f'{TODAY}:{SLOT}' in SLS or WAIT)
+print('окно:',SLOT or 'ночь — плановых постов нет','| уже было:',f'{TODAY}:{SLOT}' in SLS,'| ждём итог дня:',WAIT,'| сообщений сегодня:',NSENT)
+if NSENT>=10 and not FORCE:print('ПРЕДОХРАНИТЕЛЬ: 10 сообщений за сутки — больше не шлю');sys.exit(0)
 if DONE and not NEW and not NEWEV and not FORCE:
-    print('за', info['d'], 'уже отправлено, новых сигналов нет — пропускаю'); sys.exit(0)
+    print('окно', SLOT, 'уже отправлено или не время, новых сигналов и событий нет — пропускаю'); sys.exit(0)
 ALERT=DONE and NEW and not FORCE
 EVONLY=DONE and NEWEV and not NEW and not FORCE
 if os.environ.get('MARK_ONLY','')=='1':   # служебно: отметить день и сигналы как отправленные, ничего не слать
     os.makedirs('.tgd',exist_ok=True);open(DF,'w').write(info['d']);open(SG,'w').write('\n'.join(SENT|{info['d']+':'+x['n'] for x in info['sig']}))
     open(EVF,'w').write('\n'.join(EVS|{EVK(x) for x in EVALL}))
-    print('отмечено без отправки:',info['d']);sys.exit(0)
+    if SLOT:open(SLF,'w').write('\n'.join(SLS|{f'{TODAY}:{SLOT}'}))
+    print('отмечено без отправки:',info['d'],SLOT);sys.exit(0)
 if ALERT: info['sig']=NEW
 import html as H
 WHY={'C★ LONG': 'потоки ETF 10/30 пересеклись вверх — фонды снова покупают', 'C★ SHORT': 'выдох↓: цена обновила максимум, а MACD нет — покупатели выдыхаются', 'E★ SHORT': 'капитуляция: приток в ETF (EMA20) упал в нижние 10% истории — фонды сливают', 'E★ LONG': 'фандинг за 7 дней ниже нуля — шорты перегружены, их начинают выносить', 'T3★ LONG': 'тренд: пробой 20-дн. максимума + MACD растёт, цена выше 200-дн. средней', 'T3★ SHORT': 'тренд: пробой 20-дн. минимума + MACD падает, медвежий режим', 'O★ SHORT': 'рост на плечах: цена +5% и открытый интерес +5% за 7 дней'}
@@ -124,7 +143,8 @@ def ptxt(q):
     if q.get('n') in EVBY:return etxt(EVBY[q['n']])
     if not q.get('dir'):return f"{q['n']}: вне рынка"
     return f"{q['n']}: {'🟢 LONG' if q['dir']>0 else '🔴 SHORT'} с {dd(q['d'])}"+(f" по {f(q['e'])}, стоп {f(q['stop'])}" if q.get('e') else ' — вход на закрытии')
-L=[f"🟠 <b>KAIROS · BTC</b>  {dd(info['d'])}.{info['d'][:4]}",f"<b>{f(info['c'])}</b>  ({info['ch']:+.1f}% за день)","",
+SLN={'утро':'☀️ утро','обед':'🕐 обед','вечер':'🌙 вечер'}.get(SLOT,'')
+L=[f"🟠 <b>KAIROS · BTC · {SLN}</b>  {NOW}",f"<b>{f(info['c'])}</b>  ({info['ch']:+.1f}% за день)","",
    f"<i>цена и сигналы — по закрытию {dd(info['d'])}; позиции — на {NOW} по Гааге</i>","",
    "<b>★ Фаворит C+E+T3+O</b> (один счёт, 1,5% на сделку)"]+([ptxt(q) for q in info['pos']] or ["все системы вне рынка"])
 if info['sig']:
@@ -144,22 +164,28 @@ if ALERT:  # срочное: только сигнал (причина, стоп
     L=[f"🚨 <b>KAIROS · СИГНАЛ</b>  {dd(info['d'])}.{info['d'][:4]} · {f(info['c'])}",""]+L[k:]
 try:
     if ALERT or EVONLY: raise StopIteration
-    N=json.load(open('data/news_verified.json')).get('items',[])
-    import datetime as _dt
-    _lim=(_dt.datetime.utcnow()-_dt.timedelta(hours=36)).strftime('%Y-%m-%d %H:%M')
-    N=[n for n in N if str(n.get('verdict','')).lower() in ('правда','подтверждено') and str(n.get('t',''))>=_lim]
-    try:_sent={x[1] for e in json.load(open('data/news_tg.json')) for x in e.get('src',[]) if len(x)>1}
-    except Exception:_sent=set()
-    N=[n for n in N if n.get('link') not in _sent][:5]   # 13.12: что уже ушло в ленту новостей — в дневной пост не повторяем   # только свежие — старое не повторяем
+    # 17.12: новости окна — всё, что робот положил в ленту (data/news_tg.json, она же лента сайта) после прошлого окна
+    LTF='.tgd/slot_t';_last=open(LTF).read().strip() if os.path.exists(LTF) else (_dts.datetime.utcnow()-_dts.timedelta(hours=12)).strftime('%Y-%m-%d %H:%M')
+    try:FD=json.load(open('data/news_tg.json'))
+    except Exception:FD=[]
+    N=[e for e in FD if str(e.get('t',''))>_last][:8]
+    TAG={'проверено_Kairos':'✅','подтверждено_СМИ':'☑️','не_проверено':'⚪'}
     if N:
-        L+=["","📰 <b>Проверено Kairos</b>"]
-        for n in N:L.append(f"• {H.escape(n.get('title_ru') or n.get('title',''))} — <a href=\"{H.escape(n.get('link',''))}\">{H.escape(n.get('src',''))}</a>")
+        L+=["",f"📰 <b>Новости с прошлого выпуска</b> ({len(N)})"]
+        for n in N:
+            s0=(n.get('src') or [['','']])[0]
+            L.append(f"{TAG.get(n.get('tag'),'•')} {H.escape(n.get('title',''))} — <a href=\"{H.escape(s0[1] if len(s0)>1 else '')}\">{H.escape(s0[0])}</a>")
+        L.append("<i>✅ проверено Kairos · ☑️ совпадает в 2+ изданиях · ⚪ пока один источник</i>")
+    else:L+=["","📰 Новых новостей с прошлого выпуска нет."]
+    if SLOT=='вечер':
+        if DGOK:L+=["",f"🧭 <b>Итог дня</b>  {H.escape(DG.get('when',''))}"]+[H.escape(x) for x in DG['lines']]
+        else:L+=["","🧭 Итог дня сегодня не готов — Kairos допишет его в утреннем выпуске."]
 except StopIteration: pass
 except Exception as e:print('новости:',e)
 L+=["","<i>Вход только по ★. Карта:</i> shinobi-ai.github.io/btc-data"]
 text='\n'.join(L)
 import subprocess
-out='{"ok":true} (без графика: срочное о позиции)' if EVONLY else subprocess.run(['curl','-s','-F',f'chat_id={chat}','-F','photo=@shot_chart.png','--form-string','reply_markup='+KB,'--form-string',f"caption=BTC 1Д · {dd(info['d'])} · {f(info['c'])}",API+'sendPhoto'],capture_output=True,text=True).stdout
+out='{"ok":true} (без графика: срочное о позиции)' if EVONLY else subprocess.run(['curl','-s','-F',f'chat_id={chat}','-F','photo=@shot_chart.png','--form-string','reply_markup='+KB,'--form-string',f"caption=BTC · {SLN or 'сигнал'} · {NOW}",API+'sendPhoto'],capture_output=True,text=True).stdout
 print('график', 'ok' if '"ok":true' in out else out[:300])
 if os.environ.get('PHOTO_ONLY','')=='1':   # 13.12: только скрин с кнопкой (ручной запуск), без текста и новостей; день не отмечаем
     sys.exit(0)
@@ -168,5 +194,9 @@ except Exception as e:
     import re;print('HTML не прошёл:',e);r=call('sendMessage',{'chat_id':chat,'text':re.sub('<[^>]+>','',text),'disable_web_page_preview':'true'})
 print('текст', 'ok' if r.get('ok') else r)
 os.makedirs('.tgd',exist_ok=True);open(DF,'w').write(info['d'])
+if not ALERT and not EVONLY and SLOT:
+    open(SLF,'w').write('\n'.join(sorted(x for x in SLS|{f'{TODAY}:{SLOT}'} if x[:10]>=(_NH-_dts.timedelta(days=7)).strftime('%Y-%m-%d'))))
+    open('.tgd/slot_t','w').write(_dts.datetime.utcnow().strftime('%Y-%m-%d %H:%M'))
+CNT[TODAY]=str(NSENT+(1 if EVONLY else 2));open(CNF,'w').write(' '.join(f'{k}={v}' for k,v in CNT.items() if k>=(_NH-_dts.timedelta(days=7)).strftime('%Y-%m-%d')))
 open(SG,'w').write('\n'.join(SENT|{info['d']+':'+x['n'] for x in info['sig']}))
 open(EVF,'w').write('\n'.join(EVS|{EVK(x) for x in EVALL}))   # 15.12: события, вошедшие в пост или срочное, — отправлены

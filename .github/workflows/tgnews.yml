@@ -22,13 +22,27 @@ jobs:
         with: {path: .tg, key: tg-chat-v1}
       - uses: actions/cache/restore@v4
         with: {path: .tgn, key: tg-news-none, restore-keys: tg-news-}
+      # 17.12: кэш в запуске по workflow_run только на чтение — список «уже в ленте» держим в ветке tgn-state
+      - name: состояние ленты из ветки tgn-state
+        run: |
+          mkdir -p .tgn
+          if git fetch -q --depth=1 origin tgn-state 2>/dev/null; then rm -rf .tgn && mkdir -p .tgn && git archive FETCH_HEAD | tar -x -C .tgn; fi
+          ls .tgn
       - run: python3 tools/tg_news.py
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT: ${{ secrets.TG_CHAT }}
           GH_MODELS: ${{ secrets.GITHUB_TOKEN }}
+          TG_SEND: '0'   # 17.12: в ТГ — тремя выпусками из tg.yml (утро/обед/вечер со скрином и кнопкой)
       - uses: actions/cache/save@v4
         with: {path: .tgn, key: 'tg-news-${{ github.run_id }}'}
+      - name: сохранить состояние ленты в ветку tgn-state
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          [ -d .tgn ] && [ -n "$(ls -A .tgn)" ] || exit 0
+          cd .tgn && rm -rf .git && git init -q -b tgn-state && git add -A
+          git -c user.name=kairos-bot -c user.email=kairos-bot@users.noreply.github.com commit -qm "tgn state $(date -u +%FT%TZ)"
+          for i in 1 2 3; do git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" tgn-state && break; sleep 3; done
       - name: лента для страницы (то же, что ушло в ТГ)
         run: |
           [ -f data/news_tg.json ] || exit 0

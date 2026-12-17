@@ -9,6 +9,9 @@ def call(m, d):
     with urllib.request.urlopen(API + m, data=urllib.parse.urlencode(d).encode(), timeout=30) as r: return json.load(r)
 chat = os.environ.get('TG_CHAT', '').strip() or (open('.tg/chat').read().strip() if os.path.exists('.tg/chat') else '')
 if not chat: print('нет chat_id — сначала tg-shots'); sys.exit(0)
+# 17.12.2026: в Telegram новости уходят тремя выпусками (tools/tg_shot.py: утро/обед/вечер, со скрином и кнопкой).
+# Здесь каждый час только собираем ленту data/news_tg.json (она же лента сайта); TG_SEND=1 — старое поведение (сразу в ТГ).
+SEND = os.environ.get('TG_SEND', '1') == '1'
 SF = '.tgn/sent.json'; sent = set(json.load(open(SF))) if os.path.exists(SF) else None
 items = json.load(open('data/news_verified.json')).get('items', [])
 # АВТОПРОВЕРКА без Kairos (10.12.2026): событие считается подтверждённым, если о нём независимо пишут 2+ разных издания
@@ -124,11 +127,12 @@ else:
             if len(cur) + len(ln) + 1 > 3800 and cur: parts.append(cur); cur = ''
             cur += ln + '\n'
         parts.append(cur)
-        for k, p in enumerate(parts):
+        r = {'ok': 'в ТГ не шлём — уйдёт в ближайший выпуск'}
+        for k, p in enumerate(parts if SEND else []):
             d_ = {'chat_id': chat, 'text': p, 'parse_mode': 'HTML', 'disable_web_page_preview': 'true'}
             if k == len(parts) - 1: d_['reply_markup'] = KB
             r = call('sendMessage', d_)
-        print('отправлено', len(new), r.get('ok'))
+        print('в ленту', len(new) + len(newauto) + len(newsingle), '| в ТГ сразу:', SEND, r.get('ok'))
         # ЛЕНТА ДЛЯ СТРАНИЦЫ — то же, что ушло в Телеграм (11.12.2026: «новости на сайте не синхронны с ТГ»)
         now_ = __import__('datetime').datetime.utcnow().strftime('%Y-%m-%d %H:%M')
         FE = []
@@ -147,7 +151,7 @@ else:
 # ИТОГ ДНЯ от Kairos (вечерняя проверка по расписанию пишет digest в news_verified.json) — шлём один раз
 try:
     DG = json.load(open('data/news_verified.json')).get('digest') or {}
-    if sent is not None and DG.get('id') and 'digest:' + DG['id'] not in sent and DG.get('lines'):
+    if SEND and sent is not None and DG.get('id') and 'digest:' + DG['id'] not in sent and DG.get('lines'):   # без SEND итог уходит в вечернем выпуске
         T = ['🧭 <b>KAIROS · итог дня</b>  ' + H.escape(DG.get('when', DG['id'])), ''] + [H.escape(x) for x in DG['lines']]
         T += ['', '<i>#проверено_Kairos · вход — только по ★ на карте</i>']
         r = call('sendMessage', {'chat_id': chat, 'text': '\n'.join(T)[:4000], 'parse_mode': 'HTML', 'disable_web_page_preview': 'true', 'reply_markup': KB})
