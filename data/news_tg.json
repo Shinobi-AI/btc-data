@@ -1,5 +1,33 @@
 [
 {
+"t": "2026-12-17 02:40",
+"tag": "подтверждено_СМИ",
+"title": "Сотрудники SEC говорят, что некоторые виды кредитования DeFi не требуют регистрации",
+"en": "SEC staff says certain DeFi lending activities don’t require registration",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/sec-staff-says-certain-defi-lending-activities-dont-require-registration?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+],
+[
+"The Block",
+"https://www.theblock.co/news/regulation/2026-12-16-sec-clarifies-certain-lending-pools-fall-outside-securities-registration-requirements-455866"
+]
+]
+},
+{
+"t": "2026-12-17 02:40",
+"tag": "не_проверено",
+"title": "Алекс Торн: «Люди будут шокированы» скоростью постквантового обновления Биткойна",
+"en": "Alex Thorn: “People Will Be Shocked” at Speed of Bitcoin’s Post-Quantum Upgrade",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/videos/alex-thorn-people-will-be-shocked-at-speed-of-bitcoins-post-quantum-upgrade"
+]
+]
+},
+{
 "t": "2026-12-16 22:28",
 "tag": "не_проверено",
 "title": "Майнинг биткойнов может вернуться по мере изменения экономики искусственного интеллекта: стратег Schwab",
@@ -971,32 +999,6 @@
 [
 "The Block",
 "https://www.theblock.co/news/defi/2026-12-12-gg-no-re-hacker-nets-5-2-million-from-solana-protocol-hylo-in-12-seconds-455033"
-]
-]
-},
-{
-"t": "2026-12-12 17:08",
-"tag": "не_проверено",
-"title": "Шиноби: Постквантовый дизайн Биткойна «принудительный» — пользователи ДОЛЖНЫ иметь свободу выбора",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/videos/shinobi-bitcoins-post-quantum-tripwire-design-coercive-users-must-be-free-to-choose"
-]
-]
-},
-{
-"t": "2026-12-12 14:02",
-"tag": "подтверждено_СМИ",
-"title": "Ledger подтверждает наличие уязвимости в приложении Bitcoin, генеральный директор BitGo о сбросе монет Сатоши и многое другое",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/news/ledger-confirms-flaw-in-older-bitcoin"
-],
-[
-"The Block",
-"https://www.theblock.co/newsletters/the-daily/2026-12-12-ledger-confirms-bitcoin-app-flaw-bitgo-ceo-a-satoshi-coin-dump-more-crypto-news-455016"
 ]
 ]
 }
