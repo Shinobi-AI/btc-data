@@ -424,8 +424,22 @@ def coinbase():
     return {'rows': n, 'last': last, 'src': 'Coinbase Exchange API'}
 
 
+# ---------- 8. 4Ч спот Binance с покупками по рынку — для «отпечатков» дельты (17.12.2026, Shinobi_Di) ----------
+# Открытый API данных спота (data-api.binance.vision доступен с GitHub, в отличие от api/fapi). Только закрытые свечи.
+@source('binance_4h')
+def binance_4h():
+    js = jget('https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=4h&limit=1000')
+    now = time.time() * 1000
+    rows = [[dt.datetime.utcfromtimestamp(int(k[0]) / 1000).strftime('%Y-%m-%dT%H'), float(k[1]), float(k[2]), float(k[3]), float(k[4]),
+             round(float(k[7])), round(float(k[10]))] for k in js if int(k[6]) < now]
+    if not rows:
+        raise RuntimeError('Binance data-api не ответил')
+    n, last = save_csv('binance_btc_4h.csv', ['time_utc', 'open', 'high', 'low', 'close', 'quote_vol_usd', 'taker_buy_quote_usd'], rows)
+    return {'rows': n, 'last': last, 'src': 'Binance спот BTCUSDT 4Ч (data-api.binance.vision)'}
+
+
 if __name__ == '__main__':
-    for fn in (btc_daily, btc_4h, funding, open_interest, long_short, fred, stablecoins, etf_flows, delta, coinmetrics, hashrate, fred_first, binance_lev, coinbase):
+    for fn in (btc_daily, btc_4h, binance_4h, funding, open_interest, long_short, fred, stablecoins, etf_flows, delta, coinmetrics, hashrate, fred_first, binance_lev, coinbase):
         fn()
     with open(os.path.join(DATA, 'status.json'), 'w') as f:
         json.dump(STATUS, f, ensure_ascii=False, indent=1)

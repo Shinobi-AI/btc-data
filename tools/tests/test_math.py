@@ -7,7 +7,7 @@
 #  • вход робота: день входа = день сигнала + 1 (сигнал ≠ вход).
 import os,sys,json,math
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(0,os.path.join(ROOT,'build'))
+sys.path.insert(0,os.path.join(ROOT,'build'))  # pf_engine, prints
 import pf_engine as E
 
 def near(a,b,eps=0.01):return abs(a-b)<=eps
@@ -116,6 +116,31 @@ def test_page_ema_macd_cross():
   assert all(R['m'][i] is None for i in range(33)) and all(near(R['m'][i],m[i],1e-9) for i in range(33,300))
   assert all(near(R['s'][i],sg[i],1e-9) for i in range(33,300))
   assert R['x']==[[50,1],[120,-1]],R['x']
+
+# ── отпечатки дельты: код страницы (printsFind) и робота (build/prints.py) дают одно и то же ─────────────────────────
+def test_prints_page_equals_robot():
+  try:import playwright  # noqa
+  except ImportError:print('  (пропущен: нет браузера в этой среде)');return
+  import random,prints as PR
+  cases=[]
+  for seed in range(6):
+    random.seed(seed);d=[random.gauss(0,1e6) for _ in range(400)]
+    for st in range(40,380,60):   # подсаживаем формацию: три снижающихся всплеска через 6 свечей и пробой
+      sg=1 if (st//60)%2==0 else -1
+      for k,v in ((st,9e6),(st+6,7e6),(st+12,5e6),(st+14,8e6)):d[k]=v*sg
+    cases.append(d)
+  js=page_eval("(()=>{const C=%s;return C.map(d=>[...printsFind(d,1),...printsFind(d,-1)].map(z=>[z.j,z.side,z.s3]))})()"%json.dumps(cases))
+  py=[[[j,side,s3] for side in (1,-1) for j,s3,_ in PR.detect(d,side)] for d in cases]
+  assert sum(len(x) for x in py)>=6,py
+  assert js==py,(js[:2],py[:2])
+
+def test_prints_catches_bet_case():
+  # образец спора 16.12 (спот Binance 4Ч, $M): 24 свечи до 16.12 16:00 и пробой 16.12 20:00 (+33,4) — отпечаток покупателя
+  import prints as PR
+  d=[-21.6,6,-3.5,-24,-20,-0.3,-3.6,-17.3,-0.5,5.4,56.6,7.5,20.2,-3.6,-21.2,16.6,-9.2,37.3,-7.8,10.7,3.0,9.6,-15.7,22.9,33.4]
+  d=[0.0]*10+[v*1e6 for v in d]
+  f=PR.detect(d,1)
+  assert f and f[-1][0]==len(d)-1,f
 
 # ── сигнал ≠ вход у живого счёта ───────────────────────────────────────────────────────────
 def test_live_entry_is_next_candle():

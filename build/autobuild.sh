@@ -5,12 +5,13 @@ cd "$(dirname "$0")"
 python3 robot_sync.py ..          # свежие данные робота (свечи, ETF, фандинг, деривативы, стресс, S/S2)
 python3 paper.py                  # все счета и реплей (вход на следующем закрытии)
 python3 macro_compass.py          # макро-компас: ветер и пометки (фон, на сигналы не влияет)
+python3 prints.py || echo '⚠ отпечатки дельты не посчитаны'   # 17.12: наблюдение, на сигналы не влияет
 python3 updater.py validate data.json
 python3 check_invariants.py        # 14.12: ключевые решения закона на месте (защита от правки старой копии)
 (cd .. && python3 tools/research/exit_audit.py >/dev/null) || { echo '✘ аудит входов/стопов/сроков: есть замечания (tools/research/exit_audit.py)'; exit 1; }   # 15.12
-(cd .. && python3 tools/tests/test_math.py >/dev/null) || { echo '✘ тесты математики (tools/tests/test_math.py): формула движка или индикатора сломана'; exit 1; }   # 16.12 (аудит DeepSeek №2)
 python3 updater.py inject btc_cycle_map.html data.json
 { cat head.html; cat btc_cycle_map.html; printf '</body></html>'; } > ../index.html
+(cd .. && python3 tools/tests/test_math.py >/dev/null) || { echo '✘ тесты математики (tools/tests/test_math.py): формула движка или индикатора сломана'; exit 1; }   # 16.12 (аудит DeepSeek №2); 17.12 — после сборки index.html, чтобы браузерная часть проверяла свежую страницу
 python3 - <<'P'
 import json;D=json.load(open('data.json'));print('сборка: день',D['day'][-1][0],'| C',D['replay']['C']['bal'],'| E',D['replay']['E']['bal'])
 P
