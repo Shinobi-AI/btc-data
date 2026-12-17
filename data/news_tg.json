@@ -1,5 +1,81 @@
 [
 {
+"t": "2026-12-17 15:57",
+"tag": "подтверждено_СМИ",
+"title": "Цена биткойнов подскочила до $45 800 с минимума среды в $42 450 на фоне ралли акций чипов",
+"en": "Bitcoin Price Rebounds to $45,800 From Wednesday’s $42,450 Low as Chip Stocks Rally",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/markets/bitcoin-price-rebounds-to-45800-from"
+],
+[
+"Cointelegraph",
+"https://cointelegraph.com/markets/bitcoin-45k-tech-stocks-rally-us-china-chips?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
+"t": "2026-12-17 15:57",
+"tag": "не_проверено",
+"title": "Число заявок на пособие по безработице в США упало до 181 000, поскольку жилищное строительство начало падать, биткойн превысил 46 000 долларов",
+"en": "US Jobless Claims Fall to 181,000 as Housing Starts Slide, Bitcoin Tops $46,000",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/us-jobless-claims-fall-to-181000"
+]
+]
+},
+{
+"t": "2026-12-17 15:57",
+"tag": "не_проверено",
+"title": "Утренняя минута: ИИ нацеливается на криптографию Биткойна",
+"en": "Morning Minute: AI Takes Aim at Bitcoin’s Cryptography",
+"src": [
+[
+"Decrypt",
+"https://decrypt.co/385273/morning-minute-ai-bitcoin-cryptography"
+]
+]
+},
+{
+"t": "2026-12-17 15:57",
+"tag": "не_проверено",
+"title": "CleanSpark (CLSK) продает 7442 биткойна за 372 миллиона долларов для финансирования техасских центров обработки данных",
+"en": "CleanSpark (CLSK) Sells 7,442 Bitcoin for $372 Million to Fund Texas Data Centers",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/cleanspark-clsk-sells-7442-bitcoin"
+]
+]
+},
+{
+"t": "2026-12-17 15:57",
+"tag": "не_проверено",
+"title": "Onramp говорит, что падение Биткойна на 68% произошло из-за слабой поддержки вокруг него, а не из-за самого Биткойна",
+"en": "Onramp Says Bitcoin’s 68% Drop Came From Weak Support Around It, Not Bitcoin Itself",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/onramp-says-bitcoins-68-drop"
+]
+]
+},
+{
+"t": "2026-12-17 15:57",
+"tag": "не_проверено",
+"title": "Крипто-ETF столкнутся с неопределенным восстановлением в 2027 году после миллиардного оттока средств из США",
+"en": "Crypto ETFs face uncertain 2027 recovery after billions in US outflows",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/crypto-etfs-recovery-uncertain-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
 "t": "2026-12-17 14:24",
 "tag": "не_проверено",
 "title": "В статье, созданной искусственным интеллектом, утверждается новый метод для ключей эллиптической кривой Биткойна, автор не видит практической угрозы",
@@ -929,77 +1005,6 @@
 [
 "The Block",
 "https://www.theblock.co/news/business/2026-12-13-saylor-hints-at-another-bitcoin-buy-as-strategys-strc-buybacks-top-2-billion-this-quarter-455068"
-]
-]
-},
-{
-"t": "2026-12-13 17:01",
-"tag": "проверено_Kairos",
-"title": "FT: подсанкционная российская A7 обменяла наличные из Москвы на USDT в схеме на $10 млрд",
-"note": "Расследование FT по утёкшим файлам A7: $10,4 млрд в USDT за 6 месяцев 2025 г. через 169 кошельков; Tether заморозила 6 из них и заявила FT, что сотрудничает с правоохранителями.",
-"en": "Sanctioned Russian firm A7 swapped Moscow cash for Tether’s USDT in $10 billion scheme: FT",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/regulation/2026-12-13-sanctioned-russian-firm-a7-swapped-moscow-cash-for-tethers-usdt-in-10-billion-scheme-ft-455059"
-]
-]
-},
-{
-"t": "2026-12-13 16:33",
-"tag": "не_проверено",
-"title": "Hylo предлагает вознаграждение в размере 10% за возврат средств после эксплойта Solana на сумму 9,86 миллиона долларов.",
-"en": "Hylo offers 10% bounty to recover funds after $9.86M Solana exploit",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/hylo-offers-10-bounty-to-recover-funds-after-986m-solana-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-13 00:23",
-"tag": "не_проверено",
-"title": "Криптограф Биткойна говорит, что переход на новую криптографию подписи «должен быть главным приоритетом Биткойна»",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/ecosystems/2026-12-12-bitcoin-cryptographer-says-moving-to-new-signature-cryptography-has-to-be-bitcoins-top-priority-455046"
-]
-]
-},
-{
-"t": "2026-12-13 00:23",
-"tag": "не_проверено",
-"title": "Биткойн-ETFs прервали шестинедельную полосу оттока с еженедельным притоком в 571 миллион долларов, несмотря на потери в пятницу",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/markets/2026-12-12-bitcoin-etfs-snap-six-week-outflow-streak-with-571-million-weekly-inflow-despite-friday-losses-455042"
-]
-]
-},
-{
-"t": "2026-12-12 09:13",
-"tag": "проверено_Kairos",
-"title": "Скарамуччи: BTC может провалиться до $30–35K",
-"note": "Слова основателя SkyBridge подтверждают несколько изданий (Cointelegraph, Bitcoin.com, The Crypto Basic) — это его мнение о сценарии паники, а не факт о рынке.",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/scaramucci-says-bitcoin-price-may-drop-into-the-low-30000-range-report"
-]
-]
-},
-{
-"t": "2026-12-12 08:00",
-"tag": "проверено_Kairos",
-"title": "Спотовые BTC-ETF 11.12: чистый отток −$197M, второй день подряд",
-"note": "−$197,2M за 11.12, лидер оттока FBTC (−$121M), IBIT −$75,8M — совпадает с данными робота и сводками TokenPost/PANews.",
-"src": [
-[
-"Farside / TokenPost",
-"https://www.tokenpost.com/news/investing/73650"
 ]
 ]
 }
