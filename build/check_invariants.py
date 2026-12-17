@@ -36,7 +36,7 @@ need(all(t.get('sd') for t in (D.get('paper_pf') or {}).get('trades',[])) and 'r
 # 16.12 (25): тесты математики в сборке, интервалы реплея, хронология аудитов
 need(all(((D.get('replay') or {}).get(k) or {}).get('ci') for k in ('PF','CEc','Cc','Ec','T3c','Oc')) and 'rpCiTxt(' in H and 'AUDIT_LOG.md' in H and 'test_math.py' in open('autobuild.sh',encoding='utf-8').read(),'интервалы реплея, хронология аудитов, тесты математики в сборке')
 # 17.12 (34): совокупность факторов — робот считает, страница и бот показывают; наблюдение, не фильтр
-need((D.get('conf') or {}).get('now') is not None and 'confBlock()' in H and 'Совокупность' in open('../tools/tg_shot.py',encoding='utf-8').read(),'совокупность факторов: D.conf, блок 🧩 на карте, строка в боте')
+need((D.get('conf') or {}).get('now') is not None and '${confBlock()}' in H and 'Совокупность' in open('../tools/tg_shot.py',encoding='utf-8').read(),'совокупность факторов: D.conf, блок 🧩 в журнале Kairos, строка в боте')
 # 16.12 (22): календарь событий не должен кончаться (иначе правило событий молча выключается) — предупреждение, сборку не останавливает
 import datetime as _dt3
 _lim=(_dt3.date.today()+_dt3.timedelta(days=21)).isoformat();_ev=sorted(e['d'] for e in D.get('cal',[]) if (e.get('imp') or 0)>=3)
