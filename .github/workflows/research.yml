@@ -1,0 +1,30 @@
+# 17.12.2026: исследования, которым нужен интернет (архив Binance data.binance.vision) — из среды Kairos он закрыт.
+# Запуск вручную; результат — в логе и в data/research/*.json (коммит), правила не трогает.
+name: research
+on:
+  workflow_dispatch:
+    inputs:
+      script: {description: 'скрипт в tools/research', default: 'delta_squeeze.py'}
+permissions:
+  contents: write
+concurrency: data-commit
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy
+      - uses: actions/cache/restore@v4
+        with: {path: /tmp/bnb3m, key: bnb3m-none, restore-keys: bnb3m-}
+      - run: python tools/research/${{ inputs.script }}
+      - uses: actions/cache/save@v4
+        if: always()
+        with: {path: /tmp/bnb3m, key: 'bnb3m-${{ github.run_id }}'}
+      - name: результат в репозиторий
+        run: |
+          git config user.name "kairos-bot"; git config user.email "kairos-bot@users.noreply.github.com"
+          git add data/research/ && (git diff --cached --quiet || git commit -qm "исследование: ${{ inputs.script }}")
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 5; done
