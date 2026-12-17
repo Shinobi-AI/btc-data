@@ -1,6 +1,60 @@
 {
- "updated": "16.12 21:42",
+ "updated": "17.12 21:45",
  "items": [
+  {
+   "t": "2026-12-17 19:19",
+   "src": "Bitcoin Magazine",
+   "link": "https://bitcoinmagazine.com/markets/bitcoin-price-soars-above-46000",
+   "title": "Bitcoin Price Soars Above $46,000 as Strategy (MSTR) and Strive (ASST) Jump 10%",
+   "title_ru": "Биткоин поднялся выше $46 000, акции Strategy и Strive выросли на 10%",
+   "verdict": "правда",
+   "note": "Максимум дня 46 447 (Bitstamp, наша база) после минимума 42 456 в среду; рост MSTR на 9,8% и ASST на 10,0% — по данным Bitcoin Magazine, сами котировки я не сверял."
+  },
+  {
+   "t": "2026-12-17 16:55",
+   "src": "Bitcoin Magazine",
+   "link": "https://bitcoinmagazine.com/news/ecb-raises-rates-and-bank-of-england",
+   "title": "European Central Bank Raises Rates and Bank of England Holds at 4%, Adding to Pressure on Bitcoin",
+   "title_ru": "ЕЦБ повысил ставку, Банк Англии оставил 4%",
+   "verdict": "правда",
+   "note": "Релиз ЕЦБ от 17.12: все три ставки +0,25 п.п., депозитная 2,75% с 23.12, прогноз инфляции на 2027 год 3,1%; Банк Англии на своём сайте подтвердил ставку 4%."
+  },
+  {
+   "t": "2026-12-17 16:26",
+   "src": "Decrypt",
+   "link": "https://decrypt.co/385298/ethereum-foundation-much-more-devastating-attack-cryptography-bitcoin",
+   "title": "Ethereum Foundation Found a 'Much More Devastating Attack' on Bitcoin's Cryptography",
+   "title_ru": "Ethereum Foundation заявила о «куда более разрушительной атаке» на криптографию биткоина",
+   "verdict": "не подтверждено",
+   "note": "Decrypt приводит слова Джастина Дрейка на вебинаре 16.12, но сама работа не опубликована, и он не сказал, можно ли так получить ключ от кошелька; подтверждений практического взлома не нашёл."
+  },
+  {
+   "t": "2026-12-17 15:45",
+   "src": "Bitcoin Magazine",
+   "link": "https://bitcoinmagazine.com/news/us-jobless-claims-fall-to-181000",
+   "title": "US Jobless Claims Fall to 181,000 as Housing Starts Slide, Bitcoin Tops $46,000",
+   "title_ru": "Заявки на пособие в США упали до 181 000, биткоин выше $46 000",
+   "verdict": "частично",
+   "note": "Минтруд США 17.12: 181 000 заявок против 195 000 неделей раньше, среднее за 4 недели 187 000; цену подтверждает наша база, данные по строительству жилья я не проверял."
+  },
+  {
+   "t": "2026-12-17 13:53",
+   "src": "Bitcoin Magazine",
+   "link": "https://bitcoinmagazine.com/news/cleanspark-clsk-sells-7442-bitcoin",
+   "title": "CleanSpark (CLSK) Sells 7,442 Bitcoin for $372 Million to Fund Texas Data Centers",
+   "title_ru": "CleanSpark продала 7 442 BTC на $372 млн ради дата-центров в Техасе",
+   "verdict": "правда",
+   "note": "Пресс-релиз CleanSpark от 17.12: продано около 7 442 BTC примерно на $372 млн, но это за всё время с 30 сентября, а не за день; на 15.12 осталось около 7 543 BTC."
+  },
+  {
+   "t": "2026-12-17 00:44",
+   "src": "Cointelegraph",
+   "link": "https://cointelegraph.com/news/sec-staff-says-certain-defi-lending-activities-dont-require-registration?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "title": "SEC staff says certain DeFi lending activities don’t require registration",
+   "title_ru": "Сотрудники SEC: часть DeFi-кредитования не требует регистрации",
+   "verdict": "правда",
+   "note": "Заявление отдела корпоративных финансов SEC от 16.12 на sec.gov: речь о пулах, где никто не может существенно влиять на доходность; это мнение сотрудников без юридической силы, а не правило."
+  },
   {
    "t": "2026-12-16 18:54",
    "src": "Cointelegraph",
@@ -306,73 +360,19 @@
    "title_ru": "Биткоин отскочил выше $47 000 через день после касания района $40 000",
    "verdict": "правда",
    "note": "Отскок к ~$47 267 (около +15–16% от минимума) подтверждают Bitcoin Magazine, CoinTurk и TokenPost; при этом CoinTurk отмечает продолжающийся отток институциональных денег."
-  },
-  {
-   "t": "2026-12-06 16:01",
-   "src": "Decrypt",
-   "link": "https://decrypt.co/384650/a16z-espresso-shield-bitcoin-quantum-attacks",
-   "title": "This a16z-Backed Project Says It Can Shield Bitcoin From Quantum Attacks Today—With a Laptop",
-   "title_ru": "Проект при поддержке a16z заявляет, что уже сегодня может защитить биткоин от квантовых атак — с помощью ноутбука",
-   "verdict": "правда",
-   "note": "The Block и Cointelegraph подтверждают: Espresso Systems раскрыла «квантово-устойчивый» метод, проверенный реальной транзакцией в основной сети BTC; это заявление компании, а не изменение протокола."
-  },
-  {
-   "t": "2026-12-05 21:31",
-   "src": "The Block",
-   "link": "https://www.theblock.co/news/ecosystems/2026-12-05-openai-anthropic-say-their-ai-models-found-weaknesses-in-internet-cryptography-as-binance-river-move-coins-450786",
-   "title": "OpenAI, Anthropic say their AI models found weaknesses in internet cryptography as Binance, River move coins",
-   "title_ru": "OpenAI и Anthropic заявили, что их ИИ-модели нашли слабости в интернет-криптографии; Binance и River переводят монеты",
-   "verdict": "правда",
-   "note": "Заявление компаний подтверждают The Hacker News и The Block; Binance и River переводят BTC на новые адреса, чтобы скрыть публичные ключи от будущих квантовых атак."
-  },
-  {
-   "t": "2026-12-05 19:26",
-   "src": "The Block",
-   "link": "https://www.theblock.co/news/ecosystems/2026-12-05-414-million-of-the-earliest-bitcoin-ever-mined-started-moving-for-the-first-time-this-week-450781",
-   "title": "$414 million of the earliest bitcoin ever mined started moving for the first time this week",
-   "title_ru": "Самые ранние добытые биткоины на $414 млн впервые сдвинулись с места на этой неделе",
-   "verdict": "правда",
-   "note": "The Block, Crypto Briefing и PANews по ончейн-данным: 189 наград по 50 BTC 2009–2010 годов переведены, по данным GazeWire — на мультиподпись."
-  },
-  {
-   "t": "2026-12-05 14:23",
-   "src": "Cointelegraph",
-   "link": "https://cointelegraph.com/news/binance-announces-post-quantum-upgrade-for-blockchain-security?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "title": "Binance announces post-quantum upgrade for blockchain security",
-   "title_ru": "Binance объявила пост-квантовое обновление для защиты блокчейна",
-   "verdict": "правда",
-   "note": "Cointelegraph и ряд изданий: Binance выделяет не менее $10 млн на пост-квантовую безопасность и переводит холодные кошельки на новые адреса."
-  },
-  {
-   "t": "2026-12-05 07:46",
-   "src": "Cointelegraph",
-   "link": "https://cointelegraph.com/news/trump-media-transfers-25m-to-cover-margin-call-on-bitcoin-backed-loan-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "title": "Trump Media transfers $25M to cover margin call on Bitcoin-backed loan: Report",
-   "title_ru": "Trump Media перевела $25 млн для покрытия маржин-колла по кредиту под залог биткоина",
-   "verdict": "правда",
-   "note": "Сообщение Reuters (по данным The Block) подтверждают Cointelegraph и AOL: $25 млн отправлены Blockchain.com по кредиту на $200 млн после падения BTC."
-  },
-  {
-   "t": "2026-12-05 04:31",
-   "src": "The Block",
-   "link": "https://www.theblock.co/newsletters/the-daily/2026-12-04-stanchart-bitcoin-price-targets-metaplanet-btc-more-crypto-news-450718",
-   "title": "StanChart slashes bitcoin price targets, Metaplanet could sell $320 million of its BTC, and more",
-   "title_ru": "StanChart урезал прогнозы по биткоину, Metaplanet может продать BTC на $320 млн",
-   "verdict": "частично",
-   "note": "Снижение прогнозов Standard Chartered вдвое (до $60 000 на конец 2026) подтверждают The Block и Seeking Alpha; возможную продажу BTC Metaplanet на $320 млн первоисточником не подтвердил."
   }
  ],
  "digest": {
-  "id": "2026-12-16",
-  "when": "16.12 21:42",
+  "id": "2026-12-17",
+  "when": "17.12 21:45",
   "lines": [
-   "День (ср): BTC падал до $42,5K, сейчас ~$43,7K (правда, Bitstamp). ETF за вторник −$250,8M, четвёртый день оттока, всего −$778M (правда, Farside). Данных за сегодня ещё нет. «Минимум с февраля 2024», как пишут СМИ, неверно: 5 декабря было $40,8K.",
-   "ФРС: Уильямс (Нью-Йорк) сказал, что в 2027 году, вероятно, нужно ещё повышать ставку, а инфляция вернётся к 2% только в 2029-м (правда, текст речи от 15.12). Для BTC это минус.",
-   "Страшилки дня: Gemini допускает продажу BTC ради выплат по нотам на $50M — это возможность, а не продажа (правда, документ SEC). ИИ-статья о взломе криптографии есть, но практического взлома нет (частично). Старые монеты майнера двигаются, следов отправки на биржи Galaxy не нашла (правда).",
-   "Счёт фаворита (C+E+T3+O): 984,12 из 1000. Лонг E с 46 934 закрыт 15.12 по стопу 44 587, убыток −15,88 (−1,6%). Открытых позиций и ожидающих входа нет — фон никому не мешает.",
-   "Ближайшие дни, моя оценка: вчерашняя опора $43,6K сегодня пробита, но цена вернулась к ней. Ниже — $42,5K и минимум 5 декабря $40,8K, выше — вчерашний максимум $46,1K. Пока ETF в оттоке, отскок слабый.",
-   "Календарь: 17.12 — ЕЦБ (рынок ждёт повышения) и Банк Англии, 18.12 — Банк Японии (прогнозы по ним расходятся), возможны рывки цены. PCE 23.12 (22–23.12 новых входов нет), протокол ФРС 30.12, NFP 08.01, CPI 13.01 (накануне и в день — входов нет).",
-   "Вывод: фон против роста, позиций нет — сидим в стороне и ждём сигнала системы, дно не угадываем."
+   "День (чт): BTC отскочил с $42,5K (минимум среды) до $46,4K, в 21:00 было ~$45,9K (правда). Но ETF за среду −$281,6M — пятый день оттока подряд, всего −$1,06B (правда, Farside). Данных за сегодня ещё нет.",
+   "Новости: ЕЦБ поднял ставку до 2,75%, Банк Англии оставил 4% (правда). Заявки на пособие в США 181 тыс. — рынок труда крепкий, ФРС некуда спешить со смягчением (цифра — правда, вывод мой). CleanSpark продала 7 442 BTC на $372M, но с 30 сентября, а не сегодня (правда). «Разрушительная атака» на криптографию BTC: работа не опубликована (не подтверждено).",
+   "Отпечаток 4Ч идёт: покупатель, средняя ~$45 759 (оценка зоны). Цена ~$45 890 — чуть выше, участник около нуля. Вход 44 038, стоп 42 422, цель 47 271. Дельта 4Ч в плюсе семь свечей подряд, около +$222M: отскок подкреплён покупками. Наблюдение, не сигнал.",
+   "🧩 Совокупность: ветер встречный (вниз), ETF за 5 дней −$1,06B (вниз), отпечаток — покупатель (вверх). Вразнобой: крупный фон против роста, короткий поток за отскок. Наблюдение, не фильтр.",
+   "Счёт фаворита (C+E+T3+O): 984,12 из 1000. Открытых позиций и ожидающих входа нет — фону не с чем совпадать или спорить.",
+   "Ближайшие дни, моя оценка: выше — $46,4–46,5K (максимум дня), затем цель отпечатка $47,3K. Ниже — $43,8K (минимум дня) и $42,5K. Завтра, 18.12, Банк Японии: ждут повышения до 1,5%, возможны рывки. PCE 23.12 (22–23.12 новых входов нет), протокол ФРС 30.12, NFP 08.01, CPI 13.01 (накануне и в день — входов нет).",
+   "Вывод: отскок живой, покупатель в дельте виден, но ETF и ветер пока против — разворотом это не называем, без сигнала системы не входим."
   ]
  }
 }
