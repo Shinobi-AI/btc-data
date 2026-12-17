@@ -24,6 +24,12 @@ def wind_at(H, d):
     dates = [r[0] for r in H]; i = bisect.bisect_right(dates, d) - 1
     return H[i][5] if i >= 0 else None
 
+def zone_at(H, d):
+    # 17.12 (38): зона «лёгкости денег» на день d: 1 — выше нуля (деньги дешёвые), −1 — ниже нуля (дорогие)
+    dates = [r[0] for r in H]; i = bisect.bisect_right(dates, d) - 1
+    if i < 0 or H[i][1] is None: return None
+    return 1 if H[i][1] > 0 else -1
+
 def print_at(P, d):
     # последний отпечаток 4Ч, найденный до конца дня d (по UTC), и его статус на тот момент не важен — важна сторона и ср. цена
     I = [z for z in P if z['t'][:10] <= d]
@@ -35,7 +41,7 @@ def tag(dr, w, e, p):
     s = lambda v: 0 if not v else (1 if v > 0 else -1)
     pw = s(w) * dr; pe = s(e) * dr
     pp = 0 if not p else ((1 if p['side'] == 'покупатель' else -1) * dr)
-    return {'ветер': pw, 'etf5': pe, 'отпечаток': pp, 'за': sum(x > 0 for x in (pw, pe, pp)), 'против': sum(x < 0 for x in (pw, pe, pp))}
+    return {'ветер': pw, 'etf': pe, 'отпечаток': pp, 'за': sum(x > 0 for x in (pw, pe, pp)), 'против': sum(x < 0 for x in (pw, pe, pp))}
 
 def cycles(H):
     # 17.12 (37): периоды наблюдения = макро-ЦИКЛЫ (колонка 8 истории компаса: 1 — деньги дешевеют, −1 — дорожают), а не дневной
@@ -49,17 +55,26 @@ def cycles(H):
             out.append({'dir': c, 'from': r[0], 'to': None})
     return out
 
+def cyc_at(H, d):
+    dates = [r[0] for r in H]; i = bisect.bisect_right(dates, d) - 1
+    return H[i][8] if i >= 0 and len(H[i]) > 8 else None
+
 def periods(H, J, P):
     # только циклы, пересекающиеся с журналом (с FROM); в каждом — ★-сделки и отпечатки этого цикла и итог
     out = []
     for c in cycles(H):
         if c['to'] and c['to'] <= FROM: continue
         inn = lambda d: d >= c['from'] and (c['to'] is None or d < c['to'])
-        tr = [x for x in J if inn(x['sd'])]; pr = [z for z in P if inn(z['t'][:10]) and z['t'][:10] >= '2026-12-16']
+        tr = [x for x in J if inn(x['sd'])]; pr = [{**z, 'zone': zone_at(H, z['t'][:10])} for z in P if inn(z['t'][:10]) and z['t'][:10] >= '2026-12-16']
         done = [x for x in tr if x.get('pnl') is not None and x['how'] != 'открыта']; pd = [z for z in pr if z.get('r') is not None]
-        out.append({**c, 'trades': len(tr), 'trades_closed': len(done), 'pnl': round(sum(x['pnl'] for x in done), 2) if done else None,
+        # внутри цикла — разбивка по зоне (выше/ниже нуля): 4 состояния ▲/▼ × выше/ниже 0
+        zs = {}
+        for x in done:
+            k = 'выше 0' if x.get('zone') == 1 else 'ниже 0'; zs.setdefault(k, [0, 0.0]); zs[k][0] += 1; zs[k][1] = round(zs[k][1] + x['pnl'], 2)
+        out.append({**c, 'zones': zs, 'trades': len(tr), 'trades_closed': len(done), 'pnl': round(sum(x['pnl'] for x in done), 2) if done else None,
                     'за_больше': sum(1 for x in done if x['за'] > x['против']), 'prints': len(pr), 'prints_closed': len(pd),
-                    'printsR': round(sum(z['r'] for z in pd), 2) if pd else None})
+                    'printsR': round(sum(z['r'] for z in pd), 2) if pd else None,
+                    'prints_zone': {k: sum(1 for z in pr if (z['zone'] == 1) == (k == 'выше 0')) for k in ('выше 0', 'ниже 0')}})
     return out
 
 def run(D):
@@ -67,13 +82,13 @@ def run(D):
     last = max(r[0] for r in H); w = wind_at(H, '9999'); e = etf5(F, fd, '9999-12-31'); p = print_at(P, '9999-12-31')
     PF = D.get('paper_pf') or {}
     stars = [{'sd': x.get('sd'), 'src': x.get('src'), 'dir': x.get('dir')} for x in (PF.get('pending') or []) + (PF.get('open_all') or [])]
-    now = {'d': last, 'wind': w, 'P': D['compass'].get('P'), 'etf5': e, 'etf_last': fd[-1] if fd else None, 'print': p, 'stars': stars}
+    now = {'d': last, 'wind': w, 'zone': zone_at(H, '9999'), 'P': D['compass'].get('P'), 'etf5': e, 'etf_last': fd[-1] if fd else None, 'print': p, 'stars': stars}
     J = []
     for t in (PF.get('trades') or []) + (PF.get('open_all') or []):
         sd = t.get('sd')
         if not sd or sd < FROM: continue
         ww, ee, pp = wind_at(H, sd), etf5(F, fd, sd), print_at(P, sd)
-        J.append({'id': t.get('id'), 'sd': sd, 'src': t.get('src'), 'dir': t.get('dir'), 'wind': ww, 'etf5': ee,
+        J.append({'id': t.get('id'), 'sd': sd, 'src': t.get('src'), 'dir': t.get('dir'), 'wind': ww, 'zone': zone_at(H, sd), 'cycle': cyc_at(H, sd), 'etf5': ee,
                   'print': pp and pp['side'], **tag(t.get('dir') or 0, ww, ee, pp),
                   'pnl': t.get('pnl'), 'how': t.get('how') or 'открыта'})
     PR = periods(H, J, P); now['cycle'] = PR[-1] if PR else None
