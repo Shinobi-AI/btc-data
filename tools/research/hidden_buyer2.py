@@ -9,6 +9,8 @@
 #    и тех соседей справа, что уже были до текущей свечи — без заглядывания) и d > 2 × шум.
 #  • Формация к свече j: в окне [j−24, j−1] три самых больших всплеска, по времени их высоты СНИЖАЮТСЯ (каждый ниже
 #    предыдущего) — по ним наклонная (через первый и третий).
+#  • Ритм (добавлено Shinobi_Di 17.12 06:14 до запуска): промежутки между всплесками не меньше 3 свечей и примерно равны —
+#    короткий ÷ длинный ≥ 0,6 (образец 16.12: 7 и 6 свечей). Отдельно печатается та же формация без условия ритма.
 #  • Сигнал на свече j: после третьего всплеска прошло не больше 6 свечей, и d[j] > наклонной в точке j, d[j] > третьего
 #    (последнего) всплеска, d[j] > 2 × шум. Пауза после сигнала 12 свечей.
 #  • Сделка LONG: вход — открытие следующей свечи; стоп — минимум формации (24 свечи) −0,2% (пролив-«борода» внутри
@@ -22,7 +24,7 @@ import numpy as np
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from hidden_buyer import load,ts
 
-def run(A,mode='form',W=24,fee=0.0011):
+def run(A,mode='form',W=24,fee=0.0011,even=True):
   t,o,h,l,c,qv,tb=A.T;d=2*tb-qv;n=len(c)
   from numpy.lib.stride_tricks import sliding_window_view as sw
   noise=np.full(n,np.nan);noise[W:]=np.median(sw(np.abs(d),W),1)[:n-W]          # медиана |d| за 24 свечи ДО j
@@ -37,6 +39,9 @@ def run(A,mode='form',W=24,fee=0.0011):
       if len(sp)<3:continue
       s3=np.sort(sp[np.argsort(d[sp])[-3:]]);v=d[s3]
       if not (v[0]>v[1]>v[2]):continue
+      g1,g2=s3[1]-s3[0],s3[2]-s3[1]                    # 17.12 06:14 Shinobi_Di: «всплески распределены через примерно равное время»
+      if min(g1,g2)<3:continue                          # между всплесками есть шум
+      if even and min(g1,g2)/max(g1,g2)<0.6:continue     # промежутки примерно равны (образец 16.12: 7 и 6 свечей → 0,86)
       if j-s3[2]>6:continue
       line=v[0]+(v[2]-v[0])*(j-s3[0])/(s3[2]-s3[0])
       if not (d[j]>line and d[j]>v[2]):continue
@@ -70,13 +75,13 @@ if __name__=='__main__':
   for sym in ('BTCUSDT','ETHUSDT','SOLUSDT'):
     for iv in ('4h','1h'):
       A=load(sym,iv);print('==',sym,iv,len(A),ts(A[0,0]),'…',ts(A[-1,0]))
-      f=run(A,'form');b=run(A,'base');P['form']+=f;P['base']+=b
+      f=run(A,'form');f0=run(A,'form',even=False);b=run(A,'base');P['form']+=f;P['base']+=b;P.setdefault('f0',[]);P['f0']+=f0
       if sym=='BTCUSDT' and iv=='4h':
         hit=[ts(x[0]) for x in f if x[0]>=int(dt.datetime(2026,12,16,tzinfo=dt.timezone.utc).timestamp()*1000)]
         print('ОБРАЗЕЦ: сигналы с 16.12.2026:',hit or 'НЕТ');OUT['образец']=hit
-      for lab,res in (('ФОРМАЦИЯ v2',f),('база: просто большая зелёная',b)):
+      for lab,res in (('ФОРМАЦИЯ v2 (с ритмом)',f),('то же без ритма',f0),('база: просто большая зелёная',b)):
         S=summ(res,f'{sym} {iv} {lab}');OUT['main'].append(S);print(json.dumps(S,ensure_ascii=False))
       S=allbars(A);S['lab']=f'{sym} {iv} '+S['lab'];OUT['main'].append(S);print(json.dumps(S,ensure_ascii=False))
       OUT['случаи'][f'{sym} {iv}']=[[ts(x[0]),x[1],x[2]] for x in f]
-  for m,lab in (('form','ВСЕ: ФОРМАЦИЯ v2'),('base','ВСЕ: база')):OUT['пул'][m]=summ(P[m],lab);print('ПУЛ',json.dumps(OUT['пул'][m],ensure_ascii=False))
+  for m,lab in (('form','ВСЕ: ФОРМАЦИЯ v2 (с ритмом)'),('f0','ВСЕ: без ритма'),('base','ВСЕ: база')):OUT['пул'][m]=summ(P[m],lab);print('ПУЛ',json.dumps(OUT['пул'][m],ensure_ascii=False))
   os.makedirs('data/research',exist_ok=True);json.dump(OUT,open('data/research/hidden_buyer2.json','w'),ensure_ascii=False,indent=1)
