@@ -134,6 +134,17 @@ def test_prints_page_equals_robot():
   assert sum(len(x) for x in py)>=6,py
   assert js==py,(js[:2],py[:2])
 
+def test_prints_avg_page_equals_robot():
+  # средняя цена отпечатка: printsAvg (страница) = avg_price (робот)
+  import random,prints as PR
+  random.seed(7);cs=[]
+  for _ in range(20):
+    n=12;c=[40000+random.uniform(-3000,3000) for _ in range(n)];h=[x+random.uniform(0,500) for x in c];l=[x-random.uniform(0,500) for x in c]
+    d=[random.uniform(-5e7,5e7) for _ in range(n)];s3=sorted(random.sample(range(n),3));cs.append([s3,d,h,l,c])
+  js=page_eval("(()=>{const C=%s;return C.map(a=>Math.round(printsAvg(...a)))})()"%json.dumps(cs))
+  py=[PR.avg_price(*a) for a in cs]
+  assert js==py,(js[:3],py[:3])
+
 def test_prints_catches_bet_case():
   # образец спора 16.12 (спот Binance 4Ч, $M): 24 свечи до 16.12 16:00 и пробой 16.12 20:00 (+33,4) — отпечаток покупателя
   import prints as PR

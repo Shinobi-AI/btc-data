@@ -40,6 +40,11 @@ def detect(d, side):
         out.append((j, s3, line * side)); cool = j + 12
     return out
 
+def avg_price(s3, d, h, l, c):
+    # 17.12: средняя цена скрытого участника — (H+L+C)/3 свечей-всплесков, взвешенная |дельтой|; та же формула, что printsAvg на странице
+    sw = sum(abs(d[k]) for k in s3)
+    return round(sum(abs(d[k]) * (h[k] + l[k] + c[k]) / 3 for k in s3) / sw) if sw else None
+
 def run(path='../data/binance_btc_4h.csv'):
     R = [r for r in csv.reader(open(path)) if r and r[0][:2] == '20']
     t = [r[0] for r in R]; o, h, l, c = ([float(r[i]) for r in R] for i in (1, 2, 3, 4))
@@ -49,7 +54,7 @@ def run(path='../data/binance_btc_4h.csv'):
         for j, s3, line in detect(d, side):
             if t[j][:10] < FW: continue
             it = {'t': t[j], 'side': 'покупатель' if side > 0 else 'продавец', 'spikes': [[t[k], round(d[k] / 1e6, 1)] for k in s3],
-                  'line': round(line / 1e6, 1), 'd': round(d[j] / 1e6, 1)}
+                  'line': round(line / 1e6, 1), 'd': round(d[j] / 1e6, 1), 'avg': avg_price(s3, d, h, l, c)}
             if j + 1 < n:
                 e = o[j + 1]; ex = (min(l[j - W + 1:j + 1]) * 0.998) if side > 0 else (max(h[j - W + 1:j + 1]) * 1.002)
                 R1 = abs(e - ex); tp = e + 2 * R1 * side

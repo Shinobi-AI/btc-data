@@ -187,6 +187,7 @@ try:
             for z in PN[-4:]:
                 g=z['side']=='покупатель'
                 L.append(f"{'🟢' if g else '🔴'} {z['side']} · {dd(z['t'][:10])} {z['t'][11:13]}:00 UTC · всплески {' → '.join(('+' if v>0 else '')+str(v) for _,v in z['spikes'])} $M"
+                         +(f" · ср. цена {f(z['avg'])}" if z.get('avg') else '')
                          +(f" · вход {f(z['e'])}, стоп {f(z['stop'])}, цель {f(z['tp'])} · <b>{z['status']}</b>"+(f" ({z['r']:+.2f}R)" if z.get('r') is not None else '') if z.get('e') else ''))
     except Exception as e:print('отпечатки:',e)
     if SLOT=='вечер':
