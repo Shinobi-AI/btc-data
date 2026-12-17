@@ -1,5 +1,53 @@
 [
 {
+"t": "2026-12-17 23:44",
+"tag": "не_проверено",
+"title": "Дэниел Холбрук: почему капитал проблемной недвижимости может перетекать в биткойн",
+"en": "Daniel Holbrook: Why Distressed Real Estate Capital Could Flow Into Bitcoin",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/videos/daniel-holbrook-why-distressed-real-estate-capital-could-flow-into-bitcoin"
+]
+]
+},
+{
+"t": "2026-12-17 23:44",
+"tag": "не_проверено",
+"title": "Рекордный сбор северокорейских хакеров в 8 миллиардов долларов, IPO ИИ может ударить по криптовалюте: Asia Express",
+"en": "North Korean hackers’ record $8B haul, AI IPOs could hit crypto: Asia Express",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/magazine/north-korean-hackers-record-8b-haul-ai-ipos-could-hit-crypto-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
+"t": "2026-12-17 23:44",
+"tag": "не_проверено",
+"title": "Джо Консорти: ФРС рискует совершить серьезную политическую ошибку – Биткойн станет «самой быстрой лошадью» в 2027 году",
+"en": "Joe Consorti: Fed Risks Massive Policy Error – Bitcoin to be the “Fastest Horse” in 2027",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/videos/joe-consorti-fed-risks-massive-policy-error-bitcoin-to-be-the-fastest-horse-in-2027"
+]
+]
+},
+{
+"t": "2026-12-17 23:44",
+"tag": "не_проверено",
+"title": "JPMorgan говорит, что позиционирование биткойнов становится «чрезвычайно медвежьим» на фоне квантовых опасений",
+"en": "JPMorgan says bitcoin positioning turns ‘extremely bearish’ amid quantum fears",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/markets/2026-12-17-jpmorgan-says-bitcoin-positioning-turns-extremely-bearish-amid-quantum-fears-456018"
+]
+]
+},
+{
 "t": "2026-12-17 16:55",
 "tag": "проверено_Kairos",
 "title": "ЕЦБ повысил ставку, Банк Англии оставил 4%",
@@ -955,58 +1003,6 @@
 [
 "Bitcoin Magazine",
 "https://bitcoinmagazine.com/news/david-chaum-releases-quantum-proof"
-]
-]
-},
-{
-"t": "2026-12-14 20:47",
-"tag": "не_проверено",
-"title": "Утренний выпуск новостей: Вашингтон использует ИИ против хакеров",
-"en": "Morning Minute: Washington Turns AI on the Hackers",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/385046/morning-minute-washington-turns-ai-on-the-hackers"
-]
-]
-},
-{
-"t": "2026-12-14 19:41",
-"tag": "подтверждено_СМИ",
-"title": "Кашкари из ФРС говорит, что у криптовалюты «нет реального варианта использования», рекламируя ИИ",
-"en": "Fed’s Kashkari says crypto has ‘no actual use case’ while touting AI",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/news/fed-officials-call-for-more-rate-hikes"
-],
-[
-"The Block",
-"https://www.theblock.co/news/regulation/2026-12-14-minneapolis-fed-neel-kashkari-no-use-case-crypto-ai-bubble-455323"
-]
-]
-},
-{
-"t": "2026-12-14 19:41",
-"tag": "не_проверено",
-"title": "Производитель биткойн-кошельков Trezor заявляет, что было раскрыто больше данных клиентов",
-"en": "Bitcoin Wallet Maker Trezor Says More Customer Data Has Been Exposed",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/385076/bitcoin-wallet-trezor-more-customer-data-exposed-breach"
-]
-]
-},
-{
-"t": "2026-12-14 19:41",
-"tag": "не_проверено",
-"title": "Джек Маллерс выступает против замораживания биткойнов Сатоши: «Мы не конфискуем собственность людей»",
-"en": "Jack Mallers pushes back against freezing Satoshi’s bitcoin: ‘We do not confiscate people’s property’",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/ecosystems/2026-12-14-jack-mallers-pushes-back-against-freezing-satoshi-bitcoin-we-do-not-confiscate-peoples-property-455324"
 ]
 ]
 }
