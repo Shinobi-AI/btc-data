@@ -1,5 +1,53 @@
 [
 {
+"t": "2026-12-18 15:45",
+"src": "Bitcoin Magazine",
+"title": "Block (XYZ) Charged With Bank Secrecy Act Violation, Agrees to $964 Million Cash App Deal",
+"link": "https://bitcoinmagazine.com/news/block-xyz-charged-with-bank-secrecy"
+},
+{
+"t": "2026-12-18 14:49",
+"src": "Bitcoin Magazine",
+"title": "VanEck Says Bitcoin Whale Buying Is Address Migration, Not Accumulation",
+"link": "https://bitcoinmagazine.com/news/vaneck-says-bitcoin-whale-buying"
+},
+{
+"t": "2026-12-18 14:35",
+"src": "Cointelegraph",
+"title": "Bitget secures Dubai license for spot and margin crypto trading",
+"link": "https://cointelegraph.com/news/bitget-receives-full-vasp-license-dubais-vara?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-18 14:03",
+"src": "Bitcoin Magazine",
+"title": "Bitcoin Price Falls Below $44,000 as Micron Slides and Bank of Japan Hikes Rates",
+"link": "https://bitcoinmagazine.com/markets/bitcoin-price-falls-below-44000-as-micron"
+},
+{
+"t": "2026-12-18 14:00",
+"src": "The Block",
+"title": "Bittensor moves validators to post-quantum signatures, can activate emergency switch in under five minutes",
+"link": "https://www.theblock.co/news/ecosystems/2026-12-18-bittensor-moves-validators-to-post-quantum-signatures-can-activate-emergency-switch-in-under-five-minutes-456121"
+},
+{
+"t": "2026-12-18 13:54",
+"src": "Bitcoin Magazine",
+"title": "JPMorgan Says Bitcoin Positioning Turns Bearish on Quantum Fears as Dimon Sets July Target",
+"link": "https://bitcoinmagazine.com/news/jpmorgan-says-bitcoin-positioning-bearish"
+},
+{
+"t": "2026-12-18 13:18",
+"src": "Decrypt",
+"title": "North Korean Hackers Posed as Crypto Firm 'CITA Lab' to Target DevOps Staff: FBI",
+"link": "https://decrypt.co/385371/north-korean-hackers-posed-as-crypto-firm-cita-lab-to-target-devops-staff-fbi"
+},
+{
+"t": "2026-12-18 12:55",
+"src": "Decrypt",
+"title": "Why Bitcoin's $40K Zone Is 'A Level to Watch Rather Than a Line to Defend'",
+"link": "https://decrypt.co/385365/why-bitcoins-40k-zone-is-a-level-to-watch-rather-than-a-line-to-defend"
+},
+{
 "t": "2026-12-18 12:00",
 "src": "Cointelegraph",
 "title": "Aave weighs $53M treasury contribution to clear Kelp debt on Ethereum",
@@ -850,53 +898,5 @@
 "src": "Cointelegraph",
 "title": "Bitcoin slips below $47K as US stocks rise ahead of Trump-Xi talks",
 "link": "https://cointelegraph.com/news/bitcoin-hovers-47k-crypto-markets-fall-despite-wall-street-gains?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-14 17:06",
-"src": "Decrypt",
-"title": "AI Hackers Exploit Microsoft Flaw to Breach NASA, US Government Agencies",
-"link": "https://decrypt.co/385072/ai-hackers-exploit-microsoft-flaw-breach-nasa-government"
-},
-{
-"t": "2026-12-14 17:01",
-"src": "The Block",
-"title": "Fed’s Kashkari says crypto has ‘no actual use case’ while touting AI",
-"link": "https://www.theblock.co/news/regulation/2026-12-14-minneapolis-fed-neel-kashkari-no-use-case-crypto-ai-bubble-455323"
-},
-{
-"t": "2026-12-14 16:55",
-"src": "Bitcoin Magazine",
-"title": "Bitget Unveils Post-Quantum Roadmap to Move Cold-Storage Bitcoin by Year-End",
-"link": "https://bitcoinmagazine.com/news/bitget-unveils-post-quantum-roadmap"
-},
-{
-"t": "2026-12-14 16:30",
-"src": "Bitcoin Magazine",
-"title": "Fed Officials Call for More Rate Hikes as Kashkari Says Crypto Has ‘No Actual Use Case’",
-"link": "https://bitcoinmagazine.com/news/fed-officials-call-for-more-rate-hikes"
-},
-{
-"t": "2026-12-14 16:23",
-"src": "Decrypt",
-"title": "Bitcoin Whale Moves $186 Million After Six Years as Dormant Wallets Keep Waking Up",
-"link": "https://decrypt.co/385053/bitcoin-whale-moves-186-million-six-years-dormant-wallets"
-},
-{
-"t": "2026-12-14 16:06",
-"src": "The Block",
-"title": "Tether froze more than 3,800 wallets in 2026, bringing its total to $7.2 billion in USDT",
-"link": "https://www.theblock.co/news/regulation/2026-12-14-tether-froze-3800-wallets-2026-7-2-billion-usdt-455309"
-},
-{
-"t": "2026-12-14 15:16",
-"src": "The Block",
-"title": "Crypto exchange Kraken launches onchain USDC loans backed by bitcoin",
-"link": "https://www.theblock.co/news/business/2026-12-14-crypto-exchange-kraken-onchain-borrow-usdc-loans-bitcoin-455241"
-},
-{
-"t": "2026-12-14 14:31",
-"src": "Bitcoin Magazine",
-"title": "Strive (ASST) Buys 99 Bitcoin at $50,327, Lifting Holdings to 44,310 BTC",
-"link": "https://bitcoinmagazine.com/news/strive-asst-buys-99-bitcoin-at-50327"
 }
 ]
