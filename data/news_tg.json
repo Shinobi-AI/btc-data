@@ -1,5 +1,41 @@
 [
 {
+"t": "2026-12-18 19:42",
+"tag": "не_проверено",
+"title": "13 лет назад родился биткойн-мем: кто до сих пор ходлерит?",
+"en": "13 Years Ago, a Bitcoin Meme Was Born: Who Is Still HODLing?",
+"src": [
+[
+"Decrypt",
+"https://decrypt.co/385392/13-years-ago-bitcoin-meme-born-who-still-hodling"
+]
+]
+},
+{
+"t": "2026-12-18 19:42",
+"tag": "не_проверено",
+"title": "Биткойн возвращает 45 тысяч долларов, поскольку Япония повышает процентные ставки до 31-летнего максимума",
+"en": "Bitcoin reclaims $45K as Japan raises interest rates to 31-year high",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/markets/bitcoin-reclaims-45k-japan-raises-interest-rates-31-year-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
+"t": "2026-12-18 19:42",
+"tag": "не_проверено",
+"title": "Данные клиентов Ledger снова раскрыты, на этот раз через обзоры производителей биткойн-кошельков",
+"en": "Ledger Customer Data Exposed Again, This Time Through Bitcoin Wallet Maker’s Reviews Vendor",
+"src": [
+[
+"Decrypt",
+"https://decrypt.co/385337/ledger-customer-data-exposed-bitcoin-wallet-yotpo-breach"
+]
+]
+},
+{
 "t": "2026-12-18 16:25",
 "tag": "не_проверено",
 "title": "ВанЭк говорит, что покупка биткойн-китов — это миграция адресов, а не накопление",
@@ -953,54 +989,6 @@
 [
 "Cointelegraph",
 "https://cointelegraph.com/markets/bitcoin-below-45k-tech-sell-off-asia?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-15 12:43",
-"tag": "не_проверено",
-"title": "Биткоин: взлет вверх",
-"en": "Bitcoin: Crashing Upward",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/videos/bitcoin-crashing-upward"
-]
-]
-},
-{
-"t": "2026-12-15 07:53",
-"tag": "подтверждено_СМИ",
-"title": "MicroStrategy (MSTR) покупает 500 биткоинов по цене $47 590 и тратит $307 млн на обратный выкуп STRC",
-"en": "Strategy (MSTR) Buys 500 Bitcoin at $47,590, Spends $307M on STRC Buybacks",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/news/strategy-mstr-buys-500-bitcoin-at-47590"
-],
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/strategy-500-bitcoin-buy-buyback-program-5-billion?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-],
-[
-"Decrypt",
-"https://decrypt.co/385049/strategy-buys-23-8m-in-bitcoin-adds-another-500-btc-to-holdings"
-],
-[
-"The Block",
-"https://www.theblock.co/news/business/2026-12-14-dots-dont-panic-michael-saylor-strategy-bitcoin-ends-nine-week-losing-streak-455132"
-]
-]
-},
-{
-"t": "2026-12-15 07:53",
-"tag": "не_проверено",
-"title": "Strategy (MSTR) и Strive (ASST) падают на фоне закрытия акций, связанных с биткоином, на новых минимумах",
-"en": "Strategy (MSTR) and Strive (ASST) Sink as Bitcoin-Linked Stocks Close at New Lows",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/news/strategy-mstr-and-strive-asst-sink"
 ]
 ]
 }
