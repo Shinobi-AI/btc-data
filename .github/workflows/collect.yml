@@ -36,4 +36,4 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add data
           git diff --cached --quiet || git commit -m "данные $(date -u +%Y-%m-%d)"
-          git pull --rebase -q && git push
+          git pull --rebase -X theirs -q && git push || (sleep 20; git pull --rebase -X theirs -q && git push)   # 18.12: два запуска подряд писали data/status.json — при конфликте берём свежие данные этого запуска

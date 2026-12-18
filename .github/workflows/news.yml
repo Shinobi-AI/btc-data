@@ -29,4 +29,4 @@ jobs:
           git add data/news_raw.json data/news_status.json
           git diff --cached --quiet && exit 0
           git commit -m "новости $(date -u +%H:%M)"
-          git pull --rebase -q && git push
+          git pull --rebase -X theirs -q && git push || (sleep 20; git pull --rebase -X theirs -q && git push)   # 18.12: два запуска подряд писали data/status.json — при конфликте берём свежие данные этого запуска
