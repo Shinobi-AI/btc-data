@@ -1,5 +1,29 @@
 [
 {
+"t": "2026-12-18 12:42",
+"tag": "не_проверено",
+"title": "Aave рассчитывает внести казначейский вклад в размере 53 миллионов долларов на погашение долга Kelp на Ethereum",
+"en": "Aave weighs $53M treasury contribution to clear Kelp debt on Ethereum",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/aave-weighs-treasury-contribution-clear-kelp-exploit-debt?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
+"t": "2026-12-18 12:42",
+"tag": "не_проверено",
+"title": "Четыре бездействующих биткойн-адреса перевели почти 92 миллиона долларов в BTC впервые за более чем десятилетие.",
+"en": "Four dormant Bitcoin addresses move nearly $92 million in BTC for the first time in over a decade",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/markets/2026-12-18-four-dormant-bitcoin-addresses-move-nearly-92-million-in-btc-for-the-first-time-in-over-a-decade-456093"
+]
+]
+},
+{
 "t": "2026-12-18 07:41",
 "tag": "не_проверено",
 "title": "Эфир отвоевывает второе место у USDT, поскольку биткойн опускается ниже 45 тысяч долларов",
@@ -977,31 +1001,6 @@
 [
 "Bitcoin Magazine",
 "https://bitcoinmagazine.com/videos/bloomberg-analyst-who-called-bitcoins-50-crash-the-stock-market-is-next"
-]
-]
-},
-{
-"t": "2026-12-15 07:53",
-"tag": "не_проверено",
-"title": "Регулятор США начинает лицензирование стейблкоинов в соответствии с новыми федеральными правилами",
-"en": "US regulator kicks off stablecoin licensing under new federal rules",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/us-regulator-occ-genius-act-stablecoin-licensing-new-rules?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-14 14:31",
-"tag": "проверено_Kairos",
-"title": "Strive купила 99 BTC по $50 327, запас — 44 310 BTC",
-"note": "Bitcoin Magazine со ссылкой на 8-K Strive от 14.12: 99 BTC (~$5M), всего 44 310 BTC; сам документ SEC я не открывал.",
-"en": "Strive (ASST) Buys 99 Bitcoin at $50,327, Lifting Holdings to 44,310 BTC",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/news/strive-asst-buys-99-bitcoin-at-50327"
 ]
 ]
 }
