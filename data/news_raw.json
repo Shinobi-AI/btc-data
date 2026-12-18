@@ -1,5 +1,35 @@
 [
 {
+"t": "2026-12-18 12:00",
+"src": "Cointelegraph",
+"title": "Aave weighs $53M treasury contribution to clear Kelp debt on Ethereum",
+"link": "https://cointelegraph.com/news/aave-weighs-treasury-contribution-clear-kelp-exploit-debt?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-18 11:40",
+"src": "Decrypt",
+"title": "Bitcoin Developers Drop 'Tripwire' in Revised Quantum-Era Upgrade Plan Dubbed 'Waystone'",
+"link": "https://decrypt.co/385362/bitcoin-developers-drop-tripwire-in-revised-quantum-era-upgrade-plan-dubbed-waystone"
+},
+{
+"t": "2026-12-18 11:17",
+"src": "The Block",
+"title": "Japan’s ruling parties propose easing tax reporting for trust-type stablecoins, paving the way for open onchain circulation",
+"link": "https://www.theblock.co/news/regulation/2026-12-18-japan-tax-reporting-trust-type-stablecoins-456092"
+},
+{
+"t": "2026-12-18 11:03",
+"src": "Cointelegraph",
+"title": "OKX credits regulated derivatives for its European volume surge",
+"link": "https://cointelegraph.com/news/perps-okx-22x-surge-europe-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-18 10:42",
+"src": "The Block",
+"title": "Four dormant Bitcoin addresses move nearly $92 million in BTC for the first time in over a decade",
+"link": "https://www.theblock.co/news/markets/2026-12-18-four-dormant-bitcoin-addresses-move-nearly-92-million-in-btc-for-the-first-time-in-over-a-decade-456093"
+},
+{
 "t": "2026-12-18 09:54",
 "src": "Cointelegraph",
 "title": "Bitcoin developers unveil ‘Waystone’ to protect BTC from quantum theft",
@@ -868,35 +898,5 @@
 "src": "Bitcoin Magazine",
 "title": "Strive (ASST) Buys 99 Bitcoin at $50,327, Lifting Holdings to 44,310 BTC",
 "link": "https://bitcoinmagazine.com/news/strive-asst-buys-99-bitcoin-at-50327"
-},
-{
-"t": "2026-12-14 14:15",
-"src": "Bitcoin Magazine",
-"title": "David Chaum Releases Q-Proof, a Post-Quantum Shadow Key for Bitcoin That Needs No Fork",
-"link": "https://bitcoinmagazine.com/news/david-chaum-releases-quantum-proof"
-},
-{
-"t": "2026-12-14 13:31",
-"src": "Bitcoin Magazine",
-"title": "Strategy (MSTR) Buys 500 Bitcoin at $47,590, Spends $307M on STRC Buybacks",
-"link": "https://bitcoinmagazine.com/news/strategy-mstr-buys-500-bitcoin-at-47590"
-},
-{
-"t": "2026-12-14 13:28",
-"src": "Decrypt",
-"title": "Strategy Buys $23.8M in Bitcoin, Adds Another 500 BTC to Holdings",
-"link": "https://decrypt.co/385049/strategy-buys-23-8m-in-bitcoin-adds-another-500-btc-to-holdings"
-},
-{
-"t": "2026-12-14 13:28",
-"src": "Bitcoin Magazine",
-"title": "Bitcoin Price Falls Back Below $47,000 After First Weekly Gain in 10 Weeks",
-"link": "https://bitcoinmagazine.com/markets/bitcoin-price-falls-back-below-47000"
-},
-{
-"t": "2026-12-14 13:22",
-"src": "Cointelegraph",
-"title": "Strategy buys 500 Bitcoin, raises preferred stock buyback limit to $5B",
-"link": "https://cointelegraph.com/news/strategy-500-bitcoin-buy-buyback-program-5-billion?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
 }
 ]
