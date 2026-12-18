@@ -1,5 +1,18 @@
 [
 {
+"t": "2026-12-18 15:45",
+"tag": "проверено_Kairos",
+"title": "Block (Cash App) обвинена в нарушении закона о банковской тайне, сделка на $964 млн",
+"note": "Форма 8-K Block в SEC: соглашение с Минюстом США от 14.12 об отсрочке обвинения на три года, всего около $964 млн, к уплате около $764 млн; эта сумма уже учтена в отчётности на 30.09, про продажу BTC в документе речи не было.",
+"en": "Block (XYZ) Charged With Bank Secrecy Act Violation, Agrees to $964 Million Cash App Deal",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/block-xyz-charged-with-bank-secrecy"
+]
+]
+},
+{
 "t": "2026-12-18 20:41",
 "tag": "не_проверено",
 "title": "Тайлер Эванс: Институциональный капитал появится только после обновления Биткойна",
@@ -977,18 +990,6 @@
 [
 "Cointelegraph",
 "https://cointelegraph.com/news/crypto-hackers-shatter-theft-records-with-96b-haul-in-2026-certik?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-15 12:43",
-"tag": "не_проверено",
-"title": "Биткоин упал до 44 000 $ на фоне распродажи акций и налоговой оптимизации в конце года",
-"en": "Bitcoin slides to $44,000 amid equities selloff and year-end tax-loss harvesting",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/markets/2026-12-15-bitcoin-slides-44000-etf-outflows-455411"
 ]
 ]
 }
