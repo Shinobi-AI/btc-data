@@ -1,5 +1,53 @@
 [
 {
+"t": "2026-12-18 19:36",
+"src": "Decrypt",
+"title": "13 Years Ago, a Bitcoin Meme Was Born: Who Is Still HODLing?",
+"link": "https://decrypt.co/385392/13-years-ago-bitcoin-meme-born-who-still-hodling"
+},
+{
+"t": "2026-12-18 18:06",
+"src": "The Block",
+"title": "‘Serial liar’: Witkoff and Justin Sun continue to clash over World Liberty’s USD1 stablecoin",
+"link": "https://www.theblock.co/news/business/2026-12-18-justin-sun-usd1-not-safe-witkoff-world-liberty-stablecoin-456171"
+},
+{
+"t": "2026-12-18 17:52",
+"src": "Decrypt",
+"title": "Coinbase Drops Identity Verification Provider After Customer Data Breach",
+"link": "https://decrypt.co/385389/coinbase-drops-identity-verification-provider-customer-data-breach"
+},
+{
+"t": "2026-12-18 17:40",
+"src": "Cointelegraph",
+"title": "Bitcoin reclaims $45K as Japan raises interest rates to 31-year high",
+"link": "https://cointelegraph.com/markets/bitcoin-reclaims-45k-japan-raises-interest-rates-31-year-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-18 17:08",
+"src": "Decrypt",
+"title": "Bitcoin Whale Moves $23 Million in BTC After 15 Years of Dormancy",
+"link": "https://decrypt.co/385375/bitcoin-whale-moves-23-million-btc-15-years-dormancy"
+},
+{
+"t": "2026-12-18 16:55",
+"src": "Bitcoin Magazine",
+"title": "UTXO Management Says Dropping the Tripwire Makes Waystone Bullish for Bitcoin",
+"link": "https://bitcoinmagazine.com/news/utxo-management-says-dropping-the-tripwire"
+},
+{
+"t": "2026-12-18 16:53",
+"src": "The Block",
+"title": "Ethereum developers dump 20 Hegota proposals to prioritize post-quantum security",
+"link": "https://www.theblock.co/news/ecosystems/2026-12-18-ethereum-developers-dump-20-hegota-proposals-prioritize-post-quantum-security-456159"
+},
+{
+"t": "2026-12-18 16:30",
+"src": "Bitcoin Magazine",
+"title": "Bitcoin Developers Publish Waystone Proposal to Upgrade Bitcoin’s Cryptography, Dropping Tripwire",
+"link": "https://bitcoinmagazine.com/news/bitcoin-developers-publish-waystone"
+},
+{
 "t": "2026-12-18 15:45",
 "src": "Bitcoin Magazine",
 "title": "Block (XYZ) Charged With Bank Secrecy Act Violation, Agrees to $964 Million Cash App Deal",
@@ -850,53 +898,5 @@
 "src": "Decrypt",
 "title": "Stablecoin Issuers Have Five Weeks to Beat the GENIUS Act Deadline as OCC Opens Its Doors",
 "link": "https://decrypt.co/385114/stablecoin-issuers-five-weeks-genius-act-deadline-occ-opens-doors"
-},
-{
-"t": "2026-12-14 21:51",
-"src": "Cointelegraph",
-"title": "US regulator kicks off stablecoin licensing under new federal rules",
-"link": "https://cointelegraph.com/news/us-regulator-occ-genius-act-stablecoin-licensing-new-rules?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-14 21:30",
-"src": "Bitcoin Magazine",
-"title": "Bitcoin: Crashing Upward",
-"link": "https://bitcoinmagazine.com/videos/bitcoin-crashing-upward"
-},
-{
-"t": "2026-12-14 20:50",
-"src": "Bitcoin Magazine",
-"title": "Peter Schiff Debates Bitcoin’s Post-Quantum Future",
-"link": "https://bitcoinmagazine.com/videos/peter-schiff-debates-bitcoins-post-quantum-future"
-},
-{
-"t": "2026-12-14 20:32",
-"src": "The Block",
-"title": "OCC opens stablecoin license window ahead of GENIUS Act, setting up holiday crunch for issuers",
-"link": "https://www.theblock.co/news/regulation/2026-12-14-occ-opens-stablecoin-license-window-ahead-genius-act-holiday-crunch-issuers-455353"
-},
-{
-"t": "2026-12-14 17:46",
-"src": "Decrypt",
-"title": "Bitcoin Wallet Maker Trezor Says More Customer Data Has Been Exposed",
-"link": "https://decrypt.co/385076/bitcoin-wallet-trezor-more-customer-data-exposed-breach"
-},
-{
-"t": "2026-12-14 17:40",
-"src": "The Block",
-"title": "Jack Mallers pushes back against freezing Satoshi’s bitcoin: ‘We do not confiscate people’s property’",
-"link": "https://www.theblock.co/news/ecosystems/2026-12-14-jack-mallers-pushes-back-against-freezing-satoshi-bitcoin-we-do-not-confiscate-peoples-property-455324"
-},
-{
-"t": "2026-12-14 17:27",
-"src": "Cointelegraph",
-"title": "Bitcoin slips below $47K as US stocks rise ahead of Trump-Xi talks",
-"link": "https://cointelegraph.com/markets/bitcoin-hovers-47k-crypto-markets-fall-despite-wall-street-gains?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-14 17:27",
-"src": "Cointelegraph",
-"title": "Bitcoin slips below $47K as US stocks rise ahead of Trump-Xi talks",
-"link": "https://cointelegraph.com/news/bitcoin-hovers-47k-crypto-markets-fall-despite-wall-street-gains?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
 }
 ]
