@@ -1,5 +1,41 @@
 [
 {
+"t": "2026-12-18 16:25",
+"tag": "не_проверено",
+"title": "ВанЭк говорит, что покупка биткойн-китов — это миграция адресов, а не накопление",
+"en": "VanEck Says Bitcoin Whale Buying Is Address Migration, Not Accumulation",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/vaneck-says-bitcoin-whale-buying"
+]
+]
+},
+{
+"t": "2026-12-18 16:25",
+"tag": "не_проверено",
+"title": "Цена биткойнов упала ниже $44 000, поскольку Micron падает, а Банк Японии повышает ставки",
+"en": "Bitcoin Price Falls Below $44,000 as Micron Slides and Bank of Japan Hikes Rates",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/markets/bitcoin-price-falls-below-44000-as-micron"
+]
+]
+},
+{
+"t": "2026-12-18 16:25",
+"tag": "не_проверено",
+"title": "Почему зона Биткойна в 40 тысяч долларов — это «уровень, за которым нужно следить, а не линия, которую нужно защищать»",
+"en": "Why Bitcoin's $40K Zone Is 'A Level to Watch Rather Than a Line to Defend'",
+"src": [
+[
+"Decrypt",
+"https://decrypt.co/385365/why-bitcoins-40k-zone-is-a-level-to-watch-rather-than-a-line-to-defend"
+]
+]
+},
+{
 "t": "2026-12-18 12:42",
 "tag": "не_проверено",
 "title": "Aave рассчитывает внести казначейский вклад в размере 53 миллионов долларов на погашение долга Kelp на Ethereum",
@@ -965,42 +1001,6 @@
 [
 "Bitcoin Magazine",
 "https://bitcoinmagazine.com/news/strategy-mstr-and-strive-asst-sink"
-]
-]
-},
-{
-"t": "2026-12-15 07:53",
-"tag": "не_проверено",
-"title": "Цена биткоина упала до 45 000 $ в результате вечерней распродажи, что свело на нет рост прошлой недели",
-"en": "Bitcoin Price Falls to $45,000 in Evening Selloff, Erasing Last Week’s Gain",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/markets/bitcoin-price-falls-to-45000"
-]
-]
-},
-{
-"t": "2026-12-15 07:53",
-"tag": "не_проверено",
-"title": "Д-р Комал Шри-Кумар: ФРС «делает вид», что инфляция под контролем, и ожидает значительной коррекции акций компаний, связанных с ИИ",
-"en": "Dr. Komal Sri-Kumar: Fed “Pretending” Inflation is Fixed, Sees Large Correction for AI Stocks",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/videos/dr-komal-sri-kumar-fed-pretending-inflation-is-fixed-sees-large-correction-for-ai-stocks"
-]
-]
-},
-{
-"t": "2026-12-15 07:53",
-"tag": "не_проверено",
-"title": "Аналитик Bloomberg, предсказавший падение биткоина на 50 %: следующим будет фондовый рынок",
-"en": "Bloomberg Analyst Who Called Bitcoin’s 50% Crash: The Stock Market is Next",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/videos/bloomberg-analyst-who-called-bitcoins-50-crash-the-stock-market-is-next"
 ]
 ]
 }
