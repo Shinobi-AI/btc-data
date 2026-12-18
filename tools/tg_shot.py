@@ -149,7 +149,7 @@ L=[f"🟠 <b>KAIROS · BTC · {SLN}</b>  {NOW}",f"<b>{f(info['c'])}</b>  ({info[
    "<b>★ Фаворит C+E+T3+O</b> (один счёт, 1,5% на сделку)"]+([ptxt(q) for q in info['pos']] or ["все системы вне рынка"])
 if info['sig']:
     L+=["","🚨 <b>НОВЫЙ СИГНАЛ</b> — вход на закрытии "+dd(info['nx'])+" по цене закрытия (не по текущей цене)"]
-    if any(e.startswith(dd(info['nx'])) for e in info['ev']):L.append("⛔ <b>День входа = день события (ФРС/CPI/NFP) — по правилу ПРОПУСК</b>")
+    if any(e.startswith(dd(info['nx'])) for e in info['ev']):L.append("⛔ <b>День входа = день события (ФРС/CPI/NFP/PCE/Банк Японии) — по правилу ПРОПУСК</b>")
     for x in info['sig']:
         L.append(f"<b>{'🟢' if x['side']>0 else '🔴'} {x['n']}</b> — {H.escape(WHY.get(x['n'],''))}")
         L.append("   "+(f"стоп {f(x['st'])} ({(x['st']/info['c']-1)*100:+.1f}%) · тейк {f(x['tk'])} ({(x['tk']/info['c']-1)*100:+.1f}%) · П/Р {x['rr']:.1f}" if x.get('st') else ''))
