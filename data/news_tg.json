@@ -1,5 +1,17 @@
 [
 {
+"t": "2026-12-18 07:41",
+"tag": "не_проверено",
+"title": "Эфир отвоевывает второе место у USDT, поскольку биткойн опускается ниже 45 тысяч долларов",
+"en": "Ether reclaims No. 2 spot from USDT as Bitcoin slips below $45K",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/markets/ether-reclaims-usdt-largest-bitcoin-below?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
 "t": "2026-12-18 05:12",
 "tag": "не_проверено",
 "title": "Разработчики биткойнов публикуют пересмотренное предложение по квантовому обновлению Waystone после сопротивления сообщества",
@@ -990,19 +1002,6 @@
 [
 "Bitcoin Magazine",
 "https://bitcoinmagazine.com/news/strive-asst-buys-99-bitcoin-at-50327"
-]
-]
-},
-{
-"t": "2026-12-14 13:22",
-"tag": "проверено_Kairos",
-"title": "Strategy купила 500 BTC и подняла лимит выкупа привилегированных акций до $5 млрд",
-"note": "Форма 8-K от 14.12 и пресс-релиз Strategy: 500 BTC за $23,8M по $47 590 (7–13.12), выкуп STRC на $307,2M, лимит программы +$1 млрд до $5 млрд; всего 853 500 BTC по средней $75 392.",
-"en": "Strategy buys 500 Bitcoin, raises preferred stock buyback limit to $5B",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/strategy-500-bitcoin-buy-buyback-program-5-billion"
 ]
 ]
 }
