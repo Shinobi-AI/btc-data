@@ -1,5 +1,17 @@
 [
 {
+"t": "2026-12-18 03:34",
+"tag": "не_проверено",
+"title": "«Больше не просто криптовалютная компания»: генеральный директор Coinbase Брайан Армстронг объявляет агентское финансирование новым направлением стратегии",
+"en": "‘No longer just a crypto company’: Coinbase CEO Brian Armstrong declares agentic finance as new strategy focus",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/business/2026-12-17-coinbase-ceo-brian-armstrong-declares-agentic-finance-456043"
+]
+]
+},
+{
 "t": "2026-12-17 23:44",
 "tag": "не_проверено",
 "title": "Дэниел Холбрук: почему капитал проблемной недвижимости может перетекать в биткойн",
@@ -991,18 +1003,6 @@
 [
 "The Block",
 "https://www.theblock.co/news/business/2026-12-14-crypto-exchange-kraken-onchain-borrow-usdc-loans-bitcoin-455241"
-]
-]
-},
-{
-"t": "2026-12-14 20:47",
-"tag": "не_проверено",
-"title": "Дэвид Чаум выпускает Q-Proof — постквантовый теневой ключ для биткоина, который не требует хардфорка",
-"en": "David Chaum Releases Q-Proof, a Post-Quantum Shadow Key for Bitcoin That Needs No Fork",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/news/david-chaum-releases-quantum-proof"
 ]
 ]
 }
