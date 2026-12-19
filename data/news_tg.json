@@ -1,5 +1,30 @@
 [
 {
+"t": "2026-12-18 22:05",
+"tag": "проверено_Kairos",
+"title": "Binance остановила операции с KuCoin после санкций ЕС",
+"note": "Санкции ЕС приняты 17.12, запрет операций с KuCoin действует с 18.12 (по TRM Labs), Binance ввела ограничения 18.12, на завершение отношений дано время до 07.01 (по FinanceFeeds); сами документы ЕС и Binance открыть не удалось.",
+"en": "Binance restricts KuCoin transactions following EU sanctions",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/binance-restricts-kucoin-transactions-following-eu-sanctions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
+"t": "2026-12-19 22:42",
+"tag": "не_проверено",
+"title": "Проверенные протоколы DeFi Panoptic и EVAA потеряли более 1,5 миллиона долларов в результате отдельных эксплойтов",
+"en": "Audited DeFi protocols Panoptic and EVAA lose over $1.5 million in separate exploits",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/defi/2026-12-19-audited-defi-protocols-panoptic-and-evaa-lose-over-1-5-million-in-separate-exploits-456225"
+]
+]
+},
+{
 "t": "2026-12-19 19:36",
 "tag": "не_проверено",
 "title": "Хакер Gala Games заработал 4,5 миллиона долларов в результате эксплойта, который исследователь связывает с недавней атакой Fusionist",
@@ -963,38 +988,6 @@
 [
 "The Block",
 "https://www.theblock.co/news/defi/2026-12-15-redstone-securitize-test-post-quantum-signatures-for-data-from-blackrocks-buidl-and-other-tokenized-funds-on-ethereum-455426"
-]
-]
-},
-{
-"t": "2026-12-15 19:42",
-"tag": "подтверждено_СМИ",
-"title": "Ledger обнаружил, что ошибка случайности в ключе Taproot биткоина затрагивает восемь приложений",
-"en": "Ledger Traces Bitcoin Taproot Key Flaw to Randomness Bug, Affecting Eight Apps",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/news/ledger-traces-bitcoin-taproot-flaw"
-],
-[
-"Decrypt",
-"https://decrypt.co/385155/ledger-traces-bitcoin-taproot-key-flaw-to-randomness-bug-affecting-eight-apps"
-],
-[
-"The Block",
-"https://www.theblock.co/news/business/2026-12-15-ledger-details-randomness-flaw-affecting-some-bitcoin-taproot-users-and-multiple-wallet-apps-in-postmortem-455465"
-]
-]
-},
-{
-"t": "2026-12-15 19:42",
-"tag": "не_проверено",
-"title": "SEC только что открыла WisdomTree возможность разместить акции ETF напрямую в блокчейне",
-"en": "The SEC Just Cleared the Way for WisdomTree to Put ETF Shares Directly Onchain",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/385204/sec-clears-wisdomtree-etf-shares-onchain"
 ]
 ]
 }
