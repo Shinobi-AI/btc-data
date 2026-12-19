@@ -1,5 +1,58 @@
 [
 {
+"t": "2026-12-17 19:19",
+"tag": "проверено_Kairos",
+"title": "Биткоин поднялся выше $46 000, акции Strategy и Strive выросли на 10%",
+"note": "Максимум дня 46 447 (Bitstamp, наша база) после минимума 42 456 в среду; рост MSTR на 9,8% и ASST на 10,0% — по данным Bitcoin Magazine, сами котировки я не сверял.",
+"en": "Bitcoin Price Soars Above $46,000 as Strategy (MSTR) and Strive (ASST) Jump 10%",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/markets/bitcoin-price-soars-above-46000"
+]
+]
+},
+{
+"t": "2026-12-19 00:04",
+"tag": "подтверждено_СМИ",
+"title": "Сотрудники SEC выпустили письмо об отказе от действий, позволяющее Equiniti и Bullish конвертировать акции в токены",
+"en": "SEC staff issues no-action letter letting Equiniti, Bullish convert shares to tokens",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/sec-staff-grants-relief-bullish-equiniti-stock-tokenization?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+],
+[
+"The Block",
+"https://www.theblock.co/news/regulation/2026-12-18-sec-staff-issues-no-action-letter-letting-equiniti-bullish-convert-shares-tokens-456203"
+]
+]
+},
+{
+"t": "2026-12-19 00:04",
+"tag": "не_проверено",
+"title": "Техас вводит новые тарифы на электросети для майнеров биткойнов и центров обработки данных искусственного интеллекта",
+"en": "Texas adopts new power grid fees for Bitcoin miners, AI data centers",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/texas-adopts-new-power-grid-fees-bitcoin-miners-ai-data-centers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
+"t": "2026-12-19 00:04",
+"tag": "не_проверено",
+"title": "Северокорейские хакеры выдавали себя за криптофирму «CITA Lab», чтобы атаковать сотрудников DevOps: ФБР",
+"en": "North Korean Hackers Posed as Crypto Firm 'CITA Lab' to Target DevOps Staff: FBI",
+"src": [
+[
+"Decrypt",
+"https://decrypt.co/385371/north-korean-hackers-posed-as-crypto-firm-cita-lab-to-target-devops-staff-fbi"
+]
+]
+},
+{
 "t": "2026-12-18 15:45",
 "tag": "проверено_Kairos",
 "title": "Block (Cash App) обвинена в нарушении закона о банковской тайне, сделка на $964 млн",
@@ -942,54 +995,6 @@
 [
 "The Block",
 "https://www.theblock.co/news/regulation/2026-12-15-sec-no-action-letter-opens-door-wisdomtrees-tokenized-500-company-etf-455657"
-]
-]
-},
-{
-"t": "2026-12-15 19:42",
-"tag": "не_проверено",
-"title": "В отчете Накамото и UTXO объясняется предлагаемое квантовое обновление Биткойна, основанное на SHRINCS",
-"en": "Nakamoto and UTXO Report Explains Bitcoin’s Proposed Quantum Upgrade Built on SHRINCS",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/news/nakamoto-and-utxo-report-explains-bitcoins"
-]
-]
-},
-{
-"t": "2026-12-15 16:46",
-"tag": "не_проверено",
-"title": "Питер Шифф обсуждает постквантовое будущее Биткойна",
-"en": "Peter Schiff Debates Bitcoin’s Post-Quantum Future",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/videos/peter-schiff-debates-bitcoins-post-quantum-future"
-]
-]
-},
-{
-"t": "2026-12-15 12:43",
-"tag": "не_проверено",
-"title": "Биткоин упал до 44 000 $ на фоне сильного доллара и недели центральных банков",
-"en": "Bitcoin Dips to $44K as Strong Dollar and Central Bank Week Weigh on Crypto",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/385126/bitcoin-dips-to-44k-as-strong-dollar-and-central-bank-week-weigh-on-crypto"
-]
-]
-},
-{
-"t": "2026-12-15 12:43",
-"tag": "не_проверено",
-"title": "Хакеры, специализирующиеся на криптовалютах, побили рекорды по кражам, украв в 2026 году 9,6 млрд $: CertiK",
-"en": "Crypto hackers shatter theft records with $9.6B haul in 2026: CertiK",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/crypto-hackers-shatter-theft-records-with-96b-haul-in-2026-certik?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
 ]
 ]
 }
