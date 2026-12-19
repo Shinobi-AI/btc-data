@@ -1,5 +1,17 @@
 [
 {
+"t": "2026-12-19 12:15",
+"tag": "не_проверено",
+"title": "Квантовый план «Waystone» для биткоина отказывается от Tripwire, со старых биткоин-кошельков переведено $92 млн и многое другое",
+"en": "Bitcoin’s ‘Waystone’ quantum plan drops Tripwire, old BTC wallets move $92 million, and more",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/newsletters/the-daily/2026-12-19-bitcoin-waystone-quantum-plan-drops-tripwireold-btc-wallets-move-92-million-more-crypto-news-456197"
+]
+]
+},
+{
 "t": "2026-12-17 19:19",
 "tag": "проверено_Kairos",
 "title": "Биткоин поднялся выше $46 000, акции Strategy и Strive выросли на 10%",
@@ -983,18 +995,6 @@
 [
 "Cointelegraph",
 "https://cointelegraph.com/markets/us-producer-prices-fall-inflation-pressures-persist-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-15 19:42",
-"tag": "не_проверено",
-"title": "Письмо SEC об отказе от действий открывает двери для токенизированного ETF WisdomTree на 500 компаний",
-"en": "SEC no-action letter opens the door for WisdomTree’s tokenized 500-company ETF",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/regulation/2026-12-15-sec-no-action-letter-opens-door-wisdomtrees-tokenized-500-company-etf-455657"
 ]
 ]
 }
