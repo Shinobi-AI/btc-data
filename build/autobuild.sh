@@ -7,6 +7,7 @@ python3 paper.py                  # все счета и реплей (вход 
 python3 macro_compass.py          # макро-компас: ветер и пометки (фон, на сигналы не влияет)
 python3 prints.py || echo '⚠ отпечатки дельты не посчитаны'   # 17.12: наблюдение, на сигналы не влияет
 python3 confluence.py || echo "⚠ совокупность факторов не посчитана"   # 17.12: наблюдение, на сигналы не влияет
+python3 hyp.py || echo "⚠ гипотезы не обновлены"   # 19.12: таблица «в работе», сработавшие разборы → дневник
 python3 updater.py validate data.json
 python3 check_invariants.py        # 14.12: ключевые решения закона на месте (защита от правки старой копии)
 (cd .. && python3 tools/research/exit_audit.py >/dev/null) || { echo '✘ аудит входов/стопов/сроков: есть замечания (tools/research/exit_audit.py)'; exit 1; }   # 15.12
