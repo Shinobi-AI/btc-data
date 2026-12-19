@@ -1,0 +1,25 @@
+name: tg-note
+# 19.12.2026: ручной разбор в группу — только по прямой просьбе Shinobi_Di («кинь в тг»).
+# Текст лежит в notes/tg_note.html (HTML Телеграма). Одна отправка = один запуск, без повторов.
+on:
+  workflow_dispatch:
+    inputs:
+      file: {description: 'файл с текстом', default: 'notes/tg_note.html'}
+permissions:
+  contents: read
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: отправить
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
+          FILE: ${{ inputs.file }}
+        run: |
+          test -f "$FILE"
+          r=$(curl -s -X POST "https://api.telegram.org/bot${TG_TOKEN}/sendMessage" \
+            --form-string "chat_id=${TG_CHAT}" --form-string "parse_mode=HTML" \
+            --form-string "disable_web_page_preview=true" --form-string "text=$(cat "$FILE")")
+          echo "$r" | grep -q '"ok":true' && echo "отправлено" || { echo "ошибка: $(echo "$r" | head -c 300)"; exit 1; }
