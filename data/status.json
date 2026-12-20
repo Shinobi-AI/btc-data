@@ -1,5 +1,5 @@
 {
- "run_utc": "2026-12-20 16:00",
+ "run_utc": "2026-12-20 17:00",
  "sources": {
   "btc_daily": {
    "ok": true,
@@ -13,35 +13,35 @@
    "rows": 810,
    "last": "2026-12-20T16",
    "src": "Bitstamp BTC/USD",
-   "sec": 1.3
+   "sec": 1.5
   },
   "binance_4h": {
    "ok": true,
    "rows": 1017,
    "last": "2026-12-20T12",
    "src": "Binance спот BTCUSDT 4Ч (data-api.binance.vision)",
-   "sec": 1.2
+   "sec": 0.8
   },
   "funding": {
    "ok": true,
    "rows": 328,
    "last": "2026-12-20T16",
    "src": "OKX BTC-USDT-SWAP",
-   "sec": 1.8
+   "sec": 1.5
   },
   "open_interest": {
    "ok": true,
-   "rows": 194,
-   "last": "2026-12-19",
+   "rows": 195,
+   "last": "2026-12-20",
    "src": "OKX rubik (все контракты BTC)",
-   "sec": 0.2
+   "sec": 0.1
   },
   "long_short": {
    "ok": true,
-   "rows": 194,
-   "last": "2026-12-19",
+   "rows": 195,
+   "last": "2026-12-20",
    "src": "OKX rubik",
-   "sec": 0.2
+   "sec": 0.1
   },
   "fred": {
    "ok": true,
@@ -62,28 +62,28 @@
     "M2SL": "2026-10-01"
    },
    "src": "FRED (St. Louis Fed)",
-   "sec": 15.0
+   "sec": 9.6
   },
   "stablecoins": {
    "ok": true,
    "rows": 3309,
    "last": "2026-12-20",
    "src": "DefiLlama",
-   "sec": 0.6
+   "sec": 0.1
   },
   "etf_flows": {
    "ok": true,
    "rows": 754,
    "last": "2026-12-18",
    "src": "Farside Investors",
-   "sec": 0.7
+   "sec": 1.0
   },
   "delta": {
    "ok": true,
    "rows": 3412,
    "last": "2026-12-19",
    "src": "Binance data.binance.vision (BTCUSDT спот и USDT-фьючерс)",
-   "sec": 11.6
+   "sec": 9.6
   },
   "coinmetrics": {
    "ok": true,
@@ -110,14 +110,14 @@
     "FeeTotUSD",
     "TxTfrValAdjUSD"
    ],
-   "sec": 52.3
+   "sec": 54.9
   },
   "hashrate": {
    "ok": true,
    "rows": 6561,
    "last": "2026-12-20",
    "src": "mempool.space",
-   "sec": 1.4
+   "sec": 1.0
   },
   "fred_first": {
    "ok": true,
@@ -142,14 +142,14 @@
    "funding_rows": 2526,
    "funding_last": "2026-11-30",
    "src": "Binance data.binance.vision (metrics, fundingRate)",
-   "sec": 54.2
+   "sec": 40.4
   },
   "coinbase": {
    "ok": true,
    "rows": 4172,
    "last": "2026-12-20",
    "src": "Coinbase Exchange API",
-   "sec": 6.1
+   "sec": 7.2
   }
  }
 }
