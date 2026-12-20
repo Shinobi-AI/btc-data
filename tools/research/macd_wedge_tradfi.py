@@ -18,6 +18,8 @@ Yahoo с period1 — 429; работает Yahoo query2 с range. Поэтому
 import os,sys,json,time,random,urllib.request,csv,io,lzma,struct,calendar,math
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0,os.path.dirname(__file__))
+sys.stdout.reconfigure(line_buffering=True)   # лог виден, даже если шаг оборвётся
+START=time.time()
 from macd_wedge import events,ROOT
 UA={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'}
 MARKETS=[('DXY','DX-Y.NYB','dx.f'),('S&P 500','^GSPC','^spx'),('Nasdaq 100','^NDX','^ndx'),('Dow','^DJI','^dji'),
@@ -25,9 +27,11 @@ MARKETS=[('DXY','DX-Y.NYB','dx.f'),('S&P 500','^GSPC','^spx'),('Nasdaq 100','^ND
 P1=int(time.mktime((1990,1,1,0,0,0,0,0,0)))
 
 def get(url):
-    for k in range(4):
-        try:return urllib.request.urlopen(urllib.request.Request(url,headers=UA),timeout=40).read()
-        except Exception as e:print('  повтор',url[:70],e);time.sleep(4+k*4)
+    for k in range(2):
+        if time.time()-START>1500:print('  бюджет времени исчерпан, пропуск',url[:70]);return None
+        t=time.time()
+        try:return urllib.request.urlopen(urllib.request.Request(url,headers=UA),timeout=15).read()
+        except Exception as e:print('  повтор',url[:70],e,f'{time.time()-t:.0f}с');time.sleep(5)
     return None
 
 def yahoo(sym,interval='1d',rng='max'):
