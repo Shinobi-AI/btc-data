@@ -1,5 +1,17 @@
 [
 {
+"t": "2026-12-20 12:41",
+"tag": "не_проверено",
+"title": "Microsoft ускоряет разработку постквантового шифрования: Reuters",
+"en": "Microsoft accelerates post-quantum encryption development: Reuters",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/microsoft-speeds-up-post-quantum-encryption-overhaul-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
 "t": "2026-12-18 22:05",
 "tag": "проверено_Kairos",
 "title": "Binance остановила операции с KuCoin после санкций ЕС",
@@ -976,18 +988,6 @@
 [
 "Decrypt",
 "https://decrypt.co/385147/morning-minute-will-clavicular-save-bitcoin"
-]
-]
-},
-{
-"t": "2026-12-15 20:42",
-"tag": "не_проверено",
-"title": "RedStone, Securitize тестирует постквантовые подписи для данных из BUIDL BlackRock и других токенизированных фондов на Ethereum",
-"en": "RedStone, Securitize test post-quantum signatures for data from BlackRock’s BUIDL and other tokenized funds on Ethereum",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/defi/2026-12-15-redstone-securitize-test-post-quantum-signatures-for-data-from-blackrocks-buidl-and-other-tokenized-funds-on-ethereum-455426"
 ]
 ]
 }
