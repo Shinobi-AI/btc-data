@@ -1,5 +1,23 @@
 [
 {
+"t": "2026-12-20 11:53",
+"src": "Cointelegraph",
+"title": "Microsoft accelerates post-quantum encryption development: Reuters",
+"link": "https://cointelegraph.com/news/microsoft-speeds-up-post-quantum-encryption-overhaul-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-20 09:05",
+"src": "Cointelegraph",
+"title": "Ethereum wallets should be quantum-safe without moving funds in 2027",
+"link": "https://cointelegraph.com/news/ethereum-wallets-should-be-quantum-safe-without-moving-funds-in-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-20 07:43",
+"src": "Cointelegraph",
+"title": "Korean crypto investors feeling quantum anxiety as they near retirement: Report",
+"link": "https://cointelegraph.com/news/korean-investors-feeling-quantum-anxiety-as-they-near-retirement-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
 "t": "2026-12-19 23:08",
 "src": "The Block",
 "title": "Canton Network activates post-quantum signatures 11 days after fast-tracking rollout",
@@ -880,23 +898,5 @@
 "src": "The Block",
 "title": "Chainlink brings real-time NYSE stock and ETF data to 70+ blockchains",
 "link": "https://www.theblock.co/news/markets/2026-12-15-chainlink-nyse-market-data-datalink-70-blockchains-455390"
-},
-{
-"t": "2026-12-15 13:00",
-"src": "The Block",
-"title": "Swiss bank Swissquote signs USDC transfer with NIST post-quantum algorithm",
-"link": "https://www.theblock.co/news/business/2026-12-15-swissquote-taurus-post-quantum-usdc-transaction-circle-arc-455362"
-},
-{
-"t": "2026-12-15 12:49",
-"src": "Bitcoin Magazine",
-"title": "Bitcoin Price Drops to $43,629 Overnight as Spot Bitcoin ETFs Shed $289 Million Monday",
-"link": "https://bitcoinmagazine.com/news/bitcoin-price-drops-to-43629-overnight"
-},
-{
-"t": "2026-12-15 11:50",
-"src": "Decrypt",
-"title": "Vitalik Buterin Says Ethereum Should Move to 160-Bit Security as AI Threat Looms",
-"link": "https://decrypt.co/385131/vitalik-buterin-says-ethereum-should-move-to-160-bit-security-as-ai-threat-looms"
 }
 ]
