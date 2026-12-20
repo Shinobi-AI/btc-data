@@ -15,7 +15,12 @@ def datauri(fp):
 def scrolls(h):
     """каждый раздел ## — отдельный свиток; всё до первого раздела (заголовок, обложка) — вне свитков"""
     parts=h.split('<h3 class="bk2"');head=parts[0]
-    return head+''.join('<div class="scroll"><div class="sc-top"></div><div class="sc-body"><h3 class="bk2"'+p+'</div><div class="sc-bot"></div></div>' for p in parts[1:])
+    out=head
+    for p in parts[1:]:
+        ch=re.match(r'[^>]*>Глава (\d+)\.',p)          # главы — свёрнутые свитки, пролог и оглавление открыты
+        cls='scroll bkch closed' if ch else 'scroll'
+        out+=f'<div class="{cls}"><div class="sc-top"></div><div class="sc-body"><h3 class="bk2"'+p+'</div><div class="sc-bot"></div></div>'
+    return out
 def md(text):
     out=[];L=text.split('\n');i=0
     while i<len(L):
@@ -44,7 +49,7 @@ def md(text):
                 h='<div class="bktoc">'
                 for n,t,st in rows[1:]:
                     ok=st=='готова';cl={'готова':'ok','пишется':'wip'}.get(st,'off')
-                    a=f' onclick="var e=document.getElementById(\'ch-{n}\');if(e)e.scrollIntoView({{behavior:\'smooth\'}});return false" href="#"' if ok else ''
+                    a=f' onclick="bkOpen(\'ch-{n}\');return false" href="#"' if ok else ''
                     tag='a' if ok else 'div'
                     h+=f'<{tag} class="bkrow {"" if ok else "bkoff"}"{a}><span class="bkn">{inline(n)}</span><span class="bkname">{inline(t)}</span><span class="bkst {cl}">{inline(st)}</span></{tag}>'
                 out.append(h+'</div>');continue
