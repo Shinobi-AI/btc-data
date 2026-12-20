@@ -1,5 +1,17 @@
 [
 {
+"t": "2026-12-20 18:06",
+"tag": "не_проверено",
+"title": "Сенат утверждает, что члены комиссии SEC и CFTC являются криптовалютами, а надзор за рынками прогнозов вырисовывается",
+"en": "Senate confirms SEC and CFTC commissioners as crypto, prediction markets oversight looms",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/regulation/2026-12-20-senate-confirms-sec-cftc-commissioners-crypto-prediction-markets-oversight-looms-451179"
+]
+]
+},
+{
 "t": "2026-12-20 12:41",
 "tag": "не_проверено",
 "title": "Microsoft ускоряет разработку постквантового шифрования: Reuters",
@@ -976,18 +988,6 @@
 [
 "The Block",
 "https://www.theblock.co/news/markets/2026-12-15-share-bitcoin-supply-held-at-loss-11-year-high-btc-erases-first-weekly-gain-since-october-455632"
-]
-]
-},
-{
-"t": "2026-12-15 20:42",
-"tag": "не_проверено",
-"title": "Утренняя минута: спасет ли ключица биткойн?",
-"en": "Morning Minute: Will Clavicular Save Bitcoin?",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/385147/morning-minute-will-clavicular-save-bitcoin"
 ]
 ]
 }
