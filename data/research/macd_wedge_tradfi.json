@@ -1,0 +1,32 @@
+{
+ "rule": "macd_wedge.py без правок",
+ "markets": {
+  "DXY": {
+   "error": "нет данных"
+  },
+  "S&P 500": {
+   "error": "нет данных"
+  },
+  "Nasdaq 100": {
+   "error": "нет данных"
+  },
+  "Dow": {
+   "error": "нет данных"
+  },
+  "Золото": {
+   "error": "нет данных"
+  },
+  "EURUSD": {
+   "error": "нет данных"
+  },
+  "USDJPY": {
+   "error": "нет данных"
+  },
+  "GBPUSD": {
+   "error": "нет данных"
+  }
+ },
+ "verdict_dxy_daily": "нет данных",
+ "verdict_pooled_daily": "не подтверждено",
+ "h4": {}
+}
