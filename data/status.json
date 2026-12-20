@@ -1,40 +1,40 @@
 {
- "run_utc": "2026-12-20 14:00",
+ "run_utc": "2026-12-20 14:30",
  "sources": {
   "btc_daily": {
    "ok": true,
    "rows": 4406,
    "last": "2026-12-20",
    "src": "Bitstamp BTC/USD",
-   "sec": 1.1
+   "sec": 0.7
   },
   "btc_4h": {
    "ok": true,
    "rows": 809,
    "last": "2026-12-20T12",
    "src": "Bitstamp BTC/USD",
-   "sec": 1.5
+   "sec": 1.2
   },
   "binance_4h": {
    "ok": true,
    "rows": 1016,
    "last": "2026-12-20T08",
    "src": "Binance спот BTCUSDT 4Ч (data-api.binance.vision)",
-   "sec": 0.9
+   "sec": 1.1
   },
   "funding": {
    "ok": true,
    "rows": 327,
    "last": "2026-12-20T08",
    "src": "OKX BTC-USDT-SWAP",
-   "sec": 1.7
+   "sec": 2.2
   },
   "open_interest": {
    "ok": true,
    "rows": 194,
    "last": "2026-12-19",
    "src": "OKX rubik (все контракты BTC)",
-   "sec": 0.3
+   "sec": 0.2
   },
   "long_short": {
    "ok": true,
@@ -62,7 +62,7 @@
     "M2SL": "2026-10-01"
    },
    "src": "FRED (St. Louis Fed)",
-   "sec": 21.3
+   "sec": 10.4
   },
   "stablecoins": {
    "ok": true,
@@ -76,14 +76,14 @@
    "rows": 754,
    "last": "2026-12-18",
    "src": "Farside Investors",
-   "sec": 1.0
+   "sec": 0.7
   },
   "delta": {
    "ok": true,
    "rows": 3412,
    "last": "2026-12-19",
    "src": "Binance data.binance.vision (BTCUSDT спот и USDT-фьючерс)",
-   "sec": 11.5
+   "sec": 9.2
   },
   "coinmetrics": {
    "ok": true,
@@ -110,14 +110,14 @@
     "FeeTotUSD",
     "TxTfrValAdjUSD"
    ],
-   "sec": 55.1
+   "sec": 52.0
   },
   "hashrate": {
    "ok": true,
    "rows": 6561,
    "last": "2026-12-20",
    "src": "mempool.space",
-   "sec": 0.9
+   "sec": 3.4
   },
   "fred_first": {
    "ok": true,
@@ -132,7 +132,7 @@
     }
    },
    "src": "ALFRED (FRED, первые публикации)",
-   "sec": 1.0
+   "sec": 1.2
   },
   "binance_lev": {
    "ok": true,
@@ -142,14 +142,14 @@
    "funding_rows": 2526,
    "funding_last": "2026-11-30",
    "src": "Binance data.binance.vision (metrics, fundingRate)",
-   "sec": 55.4
+   "sec": 49.0
   },
   "coinbase": {
    "ok": true,
    "rows": 4172,
    "last": "2026-12-20",
    "src": "Coinbase Exchange API",
-   "sec": 7.6
+   "sec": 5.9
   }
  }
 }
