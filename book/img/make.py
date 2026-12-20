@@ -38,50 +38,63 @@ def cover():
 <text x='{W/2}' y='800' text-anchor='middle' fill='#6e6e73' font-size='14' letter-spacing='3'>КНИГА ПИШЕТСЯ · 2026</text>
 </svg>"""
     open(os.path.join(D,'cover.svg'),'w').write(s)
-# ---------- цикл системы (2×2, читается на телефоне) ----------
+# Палитра пергамента (книга на свитках, 20.12): чернила, приглушённые цвета, без тёмного фона
+INK,MUT,GRID='#3b2414','#7a6248','#cdb894';GR,RD,BL,GD='#2f6b3a','#8b1a12','#2c4f7c','#9a5f0e'
 def cycle():
-    N=[('Кунг-фу','читает структуру MACD','#4c7dff',20,20),('Кюдо','вход по дельта-объёмам','#20b26c',210,20),
-       ('Катана','ведёт открытую позицию','#f7a600',210,160),('Zanshin','наблюдение без действия','#a1a1a6',20,160)]
+    N=[('Кунг-фу','читает структуру MACD',BL,20,20),('Кюдо','вход по дельта-объёмам',GR,210,20),
+       ('Катана','ведёт открытую позицию',RD,210,160),('Zanshin','наблюдение без действия',MUT,20,160)]
     W,H,bw,bh=400,292,170,92
-    s=[f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {W} {H}' role='img' aria-label='Цикл системы' {F}>",
-       "<defs><marker id='cyA' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='#8e8e93'/></marker></defs>"]
+    s=[f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {W} {H}' role='img' aria-label='Цикл системы' font-family='Georgia,Times New Roman,serif'>",
+       f"<defs><marker id='cyA' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='{MUT}'/></marker></defs>"]
     for t,a,c,x,y in N:
-        s.append(f"<rect x='{x}' y='{y}' width='{bw}' height='{bh}' rx='14' fill='#1c1c1e' stroke='{c}' stroke-width='2'/>")
-        s.append(f"<text x='{x+bw/2}' y='{y+38}' text-anchor='middle' fill='{c}' font-size='21' font-weight='800'>{t}</text>")
-        w=a.split(' ');l1=' '.join(w[:2]);l2=' '.join(w[2:])
-        s.append(f"<text x='{x+bw/2}' y='{y+62}' text-anchor='middle' fill='#d6d9de' font-size='14'>{l1}</text>")
-        s.append(f"<text x='{x+bw/2}' y='{y+80}' text-anchor='middle' fill='#d6d9de' font-size='14'>{l2}</text>")
-    A="stroke='#8e8e93' stroke-width='2' marker-end='url(#cyA)'"
-    s.append(f"<line x1='192' y1='66' x2='207' y2='66' {A}/>")
-    s.append(f"<line x1='295' y1='114' x2='295' y2='157' {A}/>")
-    s.append(f"<line x1='208' y1='206' x2='193' y2='206' {A}/>")
-    s.append(f"<line x1='105' y1='158' x2='105' y2='115' {A} stroke-dasharray='5 4'/>")
-    s.append(f"<text x='{W/2}' y='{H-4}' text-anchor='middle' fill='#8e8e93' font-size='13'>структура снова видна — цикл повторяется</text>")
-    s.append("</svg>");open(os.path.join(D,'cycle.svg'),'w').write(''.join(s))
-# ---------- манёвр Катаны (узкий, для телефона) ----------
+        s.append(f"<rect x='{x}' y='{y}' width='{bw}' height='{bh}' rx='12' fill='#fff6e0' fill-opacity='.45' stroke='{c}' stroke-width='2'/>")
+        s.append(f"<text x='{x+bw/2}' y='{y+38}' text-anchor='middle' fill='{c}' font-size='22' font-weight='700'>{t}</text>")
+        w=a.split(' ');s.append(f"<text x='{x+bw/2}' y='{y+62}' text-anchor='middle' fill='{INK}' font-size='14'>{' '.join(w[:2])}</text>")
+        s.append(f"<text x='{x+bw/2}' y='{y+80}' text-anchor='middle' fill='{INK}' font-size='14'>{' '.join(w[2:])}</text>")
+    A=f"stroke='{MUT}' stroke-width='2' marker-end='url(#cyA)'"
+    s+= [f"<line x1='192' y1='66' x2='207' y2='66' {A}/>",f"<line x1='295' y1='114' x2='295' y2='157' {A}/>",
+         f"<line x1='208' y1='206' x2='193' y2='206' {A}/>",f"<line x1='105' y1='158' x2='105' y2='115' {A} stroke-dasharray='5 4'/>",
+         f"<text x='{W/2}' y='{H-6}' text-anchor='middle' fill='{MUT}' font-size='13' font-style='italic'>структура снова видна — цикл повторяется</text></svg>"]
+    open(os.path.join(D,'cycle.svg'),'w').write(''.join(s))
 def katana():
     W,H=480,410;X0,X1=46,466
     Y=lambda p:110+(100-p)*34
     sx=lambda x:X0+(x-70)*(X1-X0)/620
     path=[(70,100),(140,99.2),(190,99.6),(250,97.4),(300,96.2),(335,95.0),(370,95.6),(410,94.0),(450,95.1),(500,96.4),(545,96.0),(600,97.9),(650,99.4),(690,100.3)]
     pts=' '.join(f'{sx(x):.1f},{Y(p):.1f}' for x,p in path)
-    s=[f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {W} {H}' role='img' aria-label='Манёвр Катаны на примере' {F}>",
-       f"<rect width='{W}' height='{H}' rx='14' fill='#141416'/>"]
+    s=[f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {W} {H}' role='img' aria-label='Манёвр Катаны на примере' font-family='Georgia,Times New Roman,serif'>"]
     for p in (100,98,96,94,92):
-        s.append(f"<text x='{X0-8}' y='{Y(p)+5:.1f}' text-anchor='end' fill='#6e6e73' font-size='13'>{p}</text><line x1='{X0}' y1='{Y(p):.1f}' x2='{X1}' y2='{Y(p):.1f}' stroke='#222226'/>")
-    s.append(f"<line x1='{X0}' y1='{Y(100)}' x2='{X1}' y2='{Y(100)}' stroke='#8e8e93' stroke-width='1.5' stroke-dasharray='7 5'/>")
-    s.append(f"<text x='300' y='{Y(100)-9}' text-anchor='middle' fill='#8e8e93' font-size='15'>средняя до — 100</text>")
+        s.append(f"<text x='{X0-8}' y='{Y(p)+5:.1f}' text-anchor='end' fill='{MUT}' font-size='13'>{p}</text><line x1='{X0}' y1='{Y(p):.1f}' x2='{X1}' y2='{Y(p):.1f}' stroke='{GRID}' stroke-width='.8'/>")
+    s.append(f"<line x1='{X0}' y1='{Y(100)}' x2='{X1}' y2='{Y(100)}' stroke='{MUT}' stroke-width='1.5' stroke-dasharray='7 5'/>")
+    s.append(f"<text x='300' y='{Y(100)-9}' text-anchor='middle' fill='{MUT}' font-size='15'>средняя до — 100</text>")
     m=sx(335)
-    s.append(f"<line x1='{m:.1f}' y1='{Y(96.67):.1f}' x2='{X1}' y2='{Y(96.67):.1f}' stroke='#f7a600' stroke-width='2.2' stroke-dasharray='7 5'/>")
-    s.append(f"<text x='{X1}' y='{Y(96.67)-9:.1f}' text-anchor='end' fill='#f7a600' font-size='15' font-weight='700'>средняя после — 96,67</text>")
-    s.append(f"<line x1='{X0}' y1='{Y(92)}' x2='{X1}' y2='{Y(92)}' stroke='#ef454a' stroke-width='2.2'/>")
-    s.append(f"<text x='{X1}' y='{Y(92)-9}' text-anchor='end' fill='#ef454a' font-size='15' font-weight='700'>стоп 92 — не двигается</text>")
-    s.append(f"<polyline points='{pts}' fill='none' stroke='#eaecef' stroke-width='2.6' stroke-linejoin='round'/>")
-    s.append(f"<circle cx='{X0}' cy='{Y(100)}' r='7' fill='#20b26c'/><text x='{X0-4}' y='{Y(100)-18}' fill='#20b26c' font-size='15' font-weight='700'>вход: 1 объём по 100</text>")
-    s.append(f"<circle cx='{m:.1f}' cy='{Y(95)}' r='9' fill='#f7a600'/><text x='{m-14:.1f}' y='{Y(95)+6}' text-anchor='end' fill='#f7a600' font-size='15' font-weight='700'>⚔ манёвр по 95</text>")
-    s.append(f"<text x='{m-14:.1f}' y='{Y(95)+26}' text-anchor='end' fill='#d6d9de' font-size='14'>+2 объёма, сразу закрыть</text>")
+    s.append(f"<line x1='{m:.1f}' y1='{Y(96.67):.1f}' x2='{X1}' y2='{Y(96.67):.1f}' stroke='{GD}' stroke-width='2.2' stroke-dasharray='7 5'/>")
+    s.append(f"<text x='{X1}' y='{Y(96.67)-9:.1f}' text-anchor='end' fill='{GD}' font-size='15' font-weight='700'>средняя после — 96,67</text>")
+    s.append(f"<line x1='{X0}' y1='{Y(92)}' x2='{X1}' y2='{Y(92)}' stroke='{RD}' stroke-width='2.2'/>")
+    s.append(f"<text x='{X1}' y='{Y(92)-9}' text-anchor='end' fill='{RD}' font-size='15' font-weight='700'>стоп 92 — не двигается</text>")
+    s.append(f"<polyline points='{pts}' fill='none' stroke='{INK}' stroke-width='2.6' stroke-linejoin='round'/>")
+    s.append(f"<circle cx='{X0}' cy='{Y(100)}' r='7' fill='{GR}'/><text x='{X0-4}' y='{Y(100)-18}' fill='{GR}' font-size='15' font-weight='700'>вход: 1 объём по 100</text>")
+    s.append(f"<circle cx='{m:.1f}' cy='{Y(95)}' r='9' fill='{GD}'/><text x='{m-14:.1f}' y='{Y(95)+6}' text-anchor='end' fill='{GD}' font-size='15' font-weight='700'>⚔ манёвр по 95</text>")
+    s.append(f"<text x='{m-14:.1f}' y='{Y(95)+26}' text-anchor='end' fill='{INK}' font-size='14'>+2 объёма, сразу закрыть</text>")
     d=sx(410)
-    s.append(f"<circle cx='{d:.1f}' cy='{Y(94)}' r='7' fill='#4c7dff'/><text x='{d+12:.1f}' y='{Y(94)+30}' fill='#7fa2ff' font-size='14'>добор по 94</text>")
-    s.append(f"<circle cx='{X1}' cy='{Y(100.3):.1f}' r='7' fill='#20b26c'/><text x='{X1-4}' y='{Y(100.3)+30:.1f}' text-anchor='end' fill='#20b26c' font-size='14' font-weight='700'>к 100: +3 вместо 0</text>")
+    s.append(f"<circle cx='{d:.1f}' cy='{Y(94)}' r='7' fill='{BL}'/><text x='{d+12:.1f}' y='{Y(94)+30}' fill='{BL}' font-size='14'>добор по 94</text>")
+    s.append(f"<circle cx='{X1}' cy='{Y(100.3):.1f}' r='7' fill='{GR}'/><text x='{X1-4}' y='{Y(100.3)+30:.1f}' text-anchor='end' fill='{GR}' font-size='14' font-weight='700'>к 100: +3 вместо 0</text>")
     s.append("</svg>");open(os.path.join(D,'katana.svg'),'w').write(''.join(s))
-cover();cycle();katana();print('ok',os.listdir(D))
+def averaging():
+    """Шпаргалка усреднения (по картинке Shinobi_Di): 100 — первый вход, 0 — цена добавки; лонг: средняя = 100/(1+v), шорт — зеркально"""
+    W,H=480,400;X0,X1,Y0,Y1=58,462,30,330
+    px=lambda v:X0+v/10*(X1-X0);py=lambda p:Y1-p/100*(Y1-Y0)
+    s=[f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {W} {H}' role='img' aria-label='Шпаргалка усреднения' font-family='Georgia,Times New Roman,serif'>"]
+    for v in range(0,11):s.append(f"<line x1='{px(v):.1f}' y1='{Y0}' x2='{px(v):.1f}' y2='{Y1}' stroke='{GRID}' stroke-width='.7'/><text x='{px(v):.1f}' y='{Y1+18}' text-anchor='middle' fill='{MUT}' font-size='12'>×{v}</text>")
+    for p in range(0,101,25):s.append(f"<line x1='{X0}' y1='{py(p):.1f}' x2='{X1}' y2='{py(p):.1f}' stroke='{GRID}' stroke-width='.7'/><text x='{X0-8}' y='{py(p)+4:.1f}' text-anchor='end' fill='{MUT}' font-size='12'>{p}</text>")
+    L=' '.join(f'{px(v):.1f},{py(100/(1+v)):.1f}' for v in [i/20 for i in range(201)])
+    S=' '.join(f'{px(v):.1f},{py(100*v/(1+v)):.1f}' for v in [i/20 for i in range(201)])
+    s.append(f"<polyline points='{L}' fill='none' stroke='{GR}' stroke-width='3'/><polyline points='{S}' fill='none' stroke='{RD}' stroke-width='3'/>")
+    for v,lab in ((1,'½ пути'),(2,'⅔'),(3,'¾'),(9,'90%')):
+        s.append(f"<circle cx='{px(v):.1f}' cy='{py(100/(1+v)):.1f}' r='4.5' fill='{GR}'/><text x='{px(v)+7:.1f}' y='{py(100/(1+v))+17:.1f}' fill='{GR}' font-size='13' font-weight='700'>{lab}</text>")
+    s.append(f"<text x='{px(5.3):.1f}' y='{py(25):.1f}' fill='{GR}' font-size='14' font-weight='700'>лонг: средняя идёт вниз</text>")
+    s.append(f"<text x='{px(5.3):.1f}' y='{py(94):.1f}' fill='{RD}' font-size='14' font-weight='700'>шорт: средняя идёт вверх</text>")
+    s.append(f"<text x='{(X0+X1)/2}' y='{H-12}' text-anchor='middle' fill='{INK}' font-size='13'>добавленный объём (во сколько раз больше начального)</text>")
+    s.append(f"<text x='14' y='{(Y0+Y1)/2}' text-anchor='middle' fill='{INK}' font-size='13' transform='rotate(-90 14 {(Y0+Y1)/2})'>средняя: 100 — вход, 0 — цена добавки</text>")
+    s.append("</svg>");open(os.path.join(D,'averaging.svg'),'w').write(''.join(s))
+cover();cycle();katana();averaging();print('ok',os.listdir(D))

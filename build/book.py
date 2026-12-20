@@ -8,18 +8,27 @@ def inline(s):
     s=re.sub(r'\*\*(.+?)\*\*',r'<b>\1</b>',s)
     s=re.sub(r'(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])',r'<i>\1</i>',s)
     return s
+def datauri(fp):
+    import base64
+    mt={'jpg':'image/jpeg','webp':'image/webp','png':'image/png'}[fp.rsplit('.',1)[1]]
+    return f'data:{mt};base64,'+base64.b64encode(open(fp,'rb').read()).decode()
+def scrolls(h):
+    """каждый раздел ## — отдельный свиток; всё до первого раздела (заголовок, обложка) — вне свитков"""
+    parts=h.split('<h3 class="bk2"');head=parts[0]
+    return head+''.join('<div class="scroll"><div class="sc-top"></div><div class="sc-body"><h3 class="bk2"'+p+'</div><div class="sc-bot"></div></div>' for p in parts[1:])
 def md(text):
     out=[];L=text.split('\n');i=0
     while i<len(L):
         l=L[i].rstrip()
         if not l:i+=1;continue
-        im=re.match(r'^!\[(.*?)\]\((book/img/[\w.-]+\.svg)\)$',l)
+        im=re.match(r'^!\[(.*?)\]\((book/img/[\w.-]+\.(svg|jpg|webp))\)$',l)
         if im:
             fp=os.path.join(os.path.dirname(__file__),'..',im.group(2))
-            svg=open(fp,encoding='utf-8').read()
-            cls='bkf bkcover' if im.group(2).endswith('cover.svg') else 'bkf'
-            cap=f'<figcaption>{inline(im.group(1))}</figcaption>' if im.group(1) and 'cover' not in im.group(2) else ''
-            out.append(f'<figure class="{cls}">{svg}{cap}</figure>');i+=1;continue
+            if im.group(3)=='svg':body=open(fp,encoding='utf-8').read()
+            else:body=f'<img alt="{html.escape(im.group(1))}" src="{datauri(fp)}">'
+            cover='cover.' in im.group(2)
+            cap=f'<figcaption>{inline(im.group(1))}</figcaption>' if im.group(1) and not cover else ''
+            out.append(f'<figure class="{"bkf bkcover" if cover else "bkf"}">{body}{cap}</figure>');i+=1;continue
         m=re.match(r'^(#{1,3}) (.*)',l)
         if m:
             n=len(m.group(1));t=inline(m.group(2));g=re.match(r'Глава (\d+)\.',m.group(2))
@@ -57,6 +66,8 @@ def md(text):
 if __name__=='__main__':
     txt=open(SRC,encoding='utf-8').read()
     D=json.load(open('data.json'))
-    D['book']={'html':md(txt),'chars':len(txt),'src':'book/kodeks.md','built':time.strftime('%Y-%m-%d %H:%M UTC',time.gmtime())}
+    IMG=os.path.join(os.path.dirname(__file__),'..','book','img')
+    sc={k:datauri(os.path.join(IMG,f'sc_{k}.webp')) for k in ('top','mid','bot')}
+    D['book']={'html':scrolls(md(txt)),'sc':sc,'chars':len(txt),'src':'book/kodeks.md','built':time.strftime('%Y-%m-%d %H:%M UTC',time.gmtime())}
     json.dump(D,open('data.json','w'),ensure_ascii=False,separators=(',',':'))
     print('книга:',len(txt),'знаков,',txt.count('\n## Глава'),'глав(а)')
