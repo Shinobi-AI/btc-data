@@ -1,5 +1,5 @@
 {
- "run_utc": "2026-12-20 03:01",
+ "run_utc": "2026-12-20 04:00",
  "sources": {
   "btc_daily": {
    "ok": true,
@@ -10,15 +10,15 @@
   },
   "btc_4h": {
    "ok": true,
-   "rows": 806,
-   "last": "2026-12-20T00",
+   "rows": 807,
+   "last": "2026-12-20T04",
    "src": "Bitstamp BTC/USD",
-   "sec": 2.0
+   "sec": 1.8
   },
   "binance_4h": {
    "ok": true,
-   "rows": 1013,
-   "last": "2026-12-19T20",
+   "rows": 1014,
+   "last": "2026-12-20T00",
    "src": "Binance спот BTCUSDT 4Ч (data-api.binance.vision)",
    "sec": 0.8
   },
@@ -27,21 +27,21 @@
    "rows": 326,
    "last": "2026-12-20T00",
    "src": "OKX BTC-USDT-SWAP",
-   "sec": 1.5
+   "sec": 1.6
   },
   "open_interest": {
    "ok": true,
    "rows": 194,
    "last": "2026-12-19",
    "src": "OKX rubik (все контракты BTC)",
-   "sec": 0.1
+   "sec": 0.2
   },
   "long_short": {
    "ok": true,
    "rows": 194,
    "last": "2026-12-19",
    "src": "OKX rubik",
-   "sec": 0.1
+   "sec": 0.2
   },
   "fred": {
    "ok": true,
@@ -62,14 +62,14 @@
     "M2SL": "2026-10-01"
    },
    "src": "FRED (St. Louis Fed)",
-   "sec": 10.1
+   "sec": 8.7
   },
   "stablecoins": {
    "ok": true,
    "rows": 3309,
    "last": "2026-12-20",
    "src": "DefiLlama",
-   "sec": 0.1
+   "sec": 0.2
   },
   "etf_flows": {
    "ok": true,
@@ -95,9 +95,9 @@
     "CapRealUSD": "нет: HTTP Error 403: Forbidden",
     "CapMVRVCur": 5466,
     "SplyCur": 5466,
-    "HashRate": 5466,
+    "HashRate": 5467,
     "RevUSD": "нет: HTTP Error 403: Forbidden",
-    "IssTotUSD": 5466,
+    "IssTotUSD": 5467,
     "FeeTotUSD": "нет: HTTP Error 403: Forbidden",
     "AdrActCnt": 5467,
     "TxTfrValAdjUSD": "нет: HTTP Error 403: Forbidden"
@@ -110,14 +110,14 @@
     "FeeTotUSD",
     "TxTfrValAdjUSD"
    ],
-   "sec": 54.5
+   "sec": 54.4
   },
   "hashrate": {
    "ok": true,
    "rows": 6561,
    "last": "2026-12-20",
    "src": "mempool.space",
-   "sec": 2.6
+   "sec": 0.8
   },
   "fred_first": {
    "ok": true,
@@ -132,7 +132,7 @@
     }
    },
    "src": "ALFRED (FRED, первые публикации)",
-   "sec": 1.2
+   "sec": 1.0
   },
   "binance_lev": {
    "ok": true,
@@ -142,14 +142,14 @@
    "funding_rows": 2526,
    "funding_last": "2026-11-30",
    "src": "Binance data.binance.vision (metrics, fundingRate)",
-   "sec": 41.5
+   "sec": 44.7
   },
   "coinbase": {
    "ok": true,
    "rows": 4172,
    "last": "2026-12-20",
    "src": "Coinbase Exchange API",
-   "sec": 7.1
+   "sec": 7.3
   }
  }
 }
