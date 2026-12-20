@@ -73,6 +73,10 @@ if __name__=='__main__':
     D=json.load(open('data.json'))
     IMG=os.path.join(os.path.dirname(__file__),'..','book','img')
     sc={k:datauri(os.path.join(IMG,f'sc_{k}.webp')) for k in ('top','mid','bot')}
-    D['book']={'html':scrolls(md(txt)),'sc':sc,'chars':len(txt),'src':'book/kodeks.md','built':time.strftime('%Y-%m-%d %H:%M UTC',time.gmtime())}
+    toc=[]
+    for l in txt.split('\n'):
+        m=re.match(r'^\| (\d+) \| (.+?) \| (.+?) \|$',l)
+        if m:toc.append([int(m.group(1)),m.group(2),m.group(3)])
+    D['book']={'html':scrolls(md(txt)),'sc':sc,'toc':toc,'ready':sum(1 for t in toc if t[2]=='готова'),'chars':len(txt),'src':'book/kodeks.md','built':time.strftime('%Y-%m-%d %H:%M UTC',time.gmtime())}
     json.dump(D,open('data.json','w'),ensure_ascii=False,separators=(',',':'))
     print('книга:',len(txt),'знаков,',txt.count('\n## Глава'),'глав(а)')
