@@ -19,6 +19,9 @@ if os.environ.get('SHOW_CHAT', '') == '1':   # служебно: прислат�
     print('номер чата отправлен в чат'); sys.exit(0)
 from playwright.async_api import async_playwright
 async def snap(pg, sels, path):
+    # 20.12 (51): нижнее меню телефона (fixed) и шторку на снимок не берём — иначе закроют низ графика
+    try: await pg.add_style_tag(content='#bnav,#moreSheet,#cdTag{display:none!important}body{padding-bottom:0!important}')
+    except Exception: pass
     # снимок области элемента через страницу (screenshot элемента ждёт «стабильности» и на живом графике может висеть)
     for sel in sels:
         el = await pg.query_selector(sel)
