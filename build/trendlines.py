@@ -10,6 +10,8 @@ def ms(s):
     return int(dt.datetime.strptime(s,f).replace(tzinfo=dt.timezone.utc).timestamp()*1000)
 def load(path,tcol):
     R=[r for r in csv.DictReader(open(path)) if r.get(tcol)]
+    now=dt.datetime.now(dt.timezone.utc).timestamp()*1000
+    while R and ms(R[-1][tcol])+(14400000 if 'T' in R[-1][tcol] else 86400000)>now:R.pop()   # незакрытую свечу не берём
     return [r[tcol] for r in R],[float(r['high']) for r in R],[float(r['low']) for r in R],[float(r['close']) for r in R]
 def calc(T,H,L,C,K,BUF,MAXAGE):
     N=len(C)
