@@ -10,6 +10,7 @@ python3 confluence.py || echo "⚠ совокупность факторов н�
 python3 trendlines.py || echo "⚠ авто-наклонные не посчитаны"   # 20.12: наблюдение, на сигналы не влияет
 python3 ranges.py || echo "⚠ блоки не посчитаны"   # 20.12: наблюдение, на сигналы не влияет
 python3 hyp.py || echo "⚠ гипотезы не обновлены"   # 19.12: таблица «в работе», сработавшие разборы → дневник
+python3 book.py || echo "⚠ книга не собрана"   # 20.12: вкладка «Книга» (book/kodeks.md), на сигналы не влияет
 python3 updater.py validate data.json
 python3 check_invariants.py        # 14.12: ключевые решения закона на месте (защита от правки старой копии)
 (cd .. && python3 tools/research/exit_audit.py >/dev/null) || { echo '✘ аудит входов/стопов/сроков: есть замечания (tools/research/exit_audit.py)'; exit 1; }   # 15.12
