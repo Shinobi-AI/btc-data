@@ -39,10 +39,14 @@ need(all(((D.get('replay') or {}).get(k) or {}).get('ci') for k in ('PF','CEc','
 need((D.get('conf') or {}).get('now') is not None and '${confBlock()}' in H and 'Совокупность' in open('../tools/tg_shot.py',encoding='utf-8').read(),'совокупность факторов: D.conf, блок 🧩 в журнале Kairos, строка в боте')
 # 19.12 (42): таблица гипотез и разборов в работе
 need(isinstance((D.get('hyp') or {}).get('items'),list) and '${hypBlock()}' in H,'гипотезы и разборы: D.hyp и блок 🧪 во вкладке Kairos')
+# 20.12 (57): замок З6 — при изолированной марже ×5 (формула Bybit) ликвидация каждой сделки реплея и живого счёта дальше её стопа
+def _liq(d,e,L=5,mmr=0.005):return e*(1-1/L)/(1-mmr) if d>0 else e*(1+1/L)/(1+mmr)
+_trs=(((D.get('replay') or {}).get('PF') or {}).get('trades') or [])+((D.get('paper_pf') or {}).get('trades') or [])
+need(len(_trs)>0 and all((t['stp']>_liq(t['dir'],t['e'])) if t['dir']>0 else (t['stp']<_liq(t['dir'],t['e'])) for t in _trs if t.get('stp') and t.get('e')) and 'Hedge Mode' in open('../docs/README_KAIROS.md',encoding='utf-8').read(),'З6: при ×5 изолированной ликвидация дальше стопа у всех сделок; настройка счёта описана')
 # 16.12 (22): календарь событий не должен кончаться (иначе правило событий молча выключается) — предупреждение, сборку не останавливает
 import datetime as _dt3
 _lim=(_dt3.date.today()+_dt3.timedelta(days=21)).isoformat();_ev=sorted(e['d'] for e in D.get('cal',[]) if (e.get('imp') or 0)>=3)
 if not _ev or _ev[-1]<_lim:print('⚠ ПРЕДУПРЕЖДЕНИЕ: календарь ФРС/CPI/NFP заканчивается',_ev[-1] if _ev else '—','— внести новые даты (federalreserve.gov, bls.gov)')
 if bad:
   print('ИНВАРИАНТЫ НАРУШЕНЫ:');[print(' ✘',b) for b in bad];sys.exit(1)
-print('инварианты: все',22,'на месте')
+print('инварианты: все',23,'на месте')

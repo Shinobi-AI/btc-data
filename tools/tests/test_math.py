@@ -163,6 +163,15 @@ def test_live_entry_is_next_candle():
     assert t.get('sd'),t
     assert (dt.date.fromisoformat(t['d'])-dt.date.fromisoformat(t['sd'])).days==1,t
 
+def test_liq_bybit_isolated():
+  # 20.12 (57): ликвидация изолированной позиции — формула Bybit (UTA, с 02.09.2025); пример из справки Bybit:
+  # лонг 1 BTC по 40 000, ×50, MMR 0,5% → (40 000 − 800) ÷ (1 − 0,005) = 39 396,98
+  H=open(os.path.join(ROOT,'build','btc_cycle_map.html'),encoding='utf-8').read()
+  assert 'function liqPrice(side,E,L){return side>0?E*(1-1/L)/(1-MMR):E*(1+1/L)/(1+MMR);}' in H
+  liq=lambda d,E,L,m=0.005:E*(1-1/L)/(1-m) if d>0 else E*(1+1/L)/(1+m)
+  assert abs(liq(1,40000,50)-39396.98)<0.01
+  assert abs(liq(1,46500,5)/46500-1+0.196)<0.001 and abs(liq(-1,46500,5)/46500-1-0.194)<0.001
+
 if __name__=='__main__':
   bad=0;T=[(k,v) for k,v in sorted(globals().items()) if k.startswith('test_') and callable(v)]
   for k,f in T:
