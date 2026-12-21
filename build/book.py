@@ -13,13 +13,15 @@ def datauri(fp):
     mt={'jpg':'image/jpeg','webp':'image/webp','png':'image/png'}[fp.rsplit('.',1)[1]]
     return f'data:{mt};base64,'+base64.b64encode(open(fp,'rb').read()).decode()
 def scrolls(h):
-    """каждый раздел ## — отдельный свиток; всё до первого раздела (заголовок, обложка) — вне свитков"""
+    """каждый раздел ## — отдельный свёрнутый свиток (21.12: пролог и оглавление тоже сворачиваются);
+    обложка — свой открытый свиток; разделители частей [часть] стоят между свитками"""
     parts=h.split('<h3 class="bk2"');head=parts[0]
+    cv=re.search(r'<figure class="bkf bkcover">.*?</figure>',head,re.S)
+    if cv:head=head.replace(cv.group(0),'<div class="scroll sccover"><div class="sc-top"></div><div class="sc-body">'+cv.group(0)+'</div><div class="sc-bot"></div></div>')
     out=head
     for p in parts[1:]:
-        ch=re.match(r'[^>]*>Глава (\d+)\.',p)          # главы — свёрнутые свитки, пролог и оглавление открыты
-        cls='scroll bkch closed' if ch else 'scroll'
-        out+=f'<div class="{cls}"><div class="sc-top"></div><div class="sc-body"><h3 class="bk2"'+p+'</div><div class="sc-bot"></div></div>'
+        inner,sep,tail=p.partition('<div class="bkpartsep">')
+        out+='<div class="scroll bkch closed"><div class="sc-top"></div><div class="sc-body"><h3 class="bk2"'+inner+'</div><div class="sc-bot"></div></div>'+sep+tail
     return out
 def md(text):
     out=[];L=text.split('\n');i=0
@@ -34,6 +36,8 @@ def md(text):
             cover='cover.' in im.group(2)
             cap=f'<figcaption>{inline(im.group(1))}</figcaption>' if im.group(1) and not cover else ''
             out.append(f'<figure class="{"bkf bkcover" if cover else "bkf"}">{body}{cap}</figure>');i+=1;continue
+        pm=re.match(r'^\[часть\] (.+)$',l)
+        if pm:out.append(f'<div class="bkpartsep"><span>{inline(pm.group(1))}</span></div>');i+=1;continue
         m=re.match(r'^(#{1,3}) (.*)',l)
         if m:
             n=len(m.group(1));t=inline(m.group(2));g=re.match(r'Глава (\d+)\.',m.group(2))
@@ -48,6 +52,7 @@ def md(text):
             if rows[0]==['№','Глава','Статус']:          # оглавление: готовые главы — ссылки, остальные — неактивные
                 h='<div class="bktoc">'
                 for n,t,st in rows[1:]:
+                    if not n:h+=f'<div class="bkpart">{inline(t)}</div>';continue
                     ok=st=='готова';cl={'готова':'ok','пишется':'wip'}.get(st,'off')
                     a=f' onclick="bkOpen(\'ch-{n}\');return false" href="#"' if ok else ''
                     tag='a' if ok else 'div'
@@ -79,4 +84,4 @@ if __name__=='__main__':
         if m:toc.append([int(m.group(1)),m.group(2),m.group(3)])
     D['book']={'html':scrolls(md(txt)),'sc':sc,'toc':toc,'ready':sum(1 for t in toc if t[2]=='готова'),'chars':len(txt),'src':'book/kodeks.md','built':time.strftime('%Y-%m-%d %H:%M UTC',time.gmtime())}
     json.dump(D,open('data.json','w'),ensure_ascii=False,separators=(',',':'))
-    print('книга:',len(txt),'знаков,',txt.count('\n## Глава'),'глав(а)')
+    print('книга:',len(txt),'знаков,',txt.count('\n## Глава'),'глав(а), частей',txt.count('\n[часть] '))
