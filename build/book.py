@@ -87,7 +87,8 @@ def trades_html(D):
            ('Результат',f"<span class='{cl}'>{sg}{money(pn)}</span> ({pf(pn/b0*100,2)} счёта)"),
            ('Баланс',money(t.get('bal') or 0))]
         note=notes.get(t['id'])
-        res="<span class='up'>✓ победа</span>" if pn>0 else "<span class='dn'>✗ поражение</span>"
+        # 21.12: Shinobi_Di: «поражения не было — спасла броня и искусное владение собой»; стоп — это броня, а не поражение
+        res="<span class='up'>✓ победа</span>" if pn>0 else ("<span class='dn'>🛡 броня выдержала</span>" if t.get('how')=='стоп' else "<span class='dn'>⏳ отход по сроку</span>")
         out.append(f"<div class='bktr'><div class='bktr-h'>Поединок №{k} · {res} · <b>{NM.get(t.get('src'),t.get('src',''))}★ {side}</b> · <span class='{cl}'>{'+' if pn>0 else '−' if pn<0 else ''}{money(pn)}</span></div>"
                    +f"<figure class='bkf bktr-f'>{trade_svg(t,rows)}<figcaption>★ день сигнала · ● вход · ■ выход. График рисует сборка сама.</figcaption></figure>"
                    +"<div class='bktr-g'>"+''.join(f"<span>{a}</span><b>{v}</b>" for a,v in g)+"</div>"
