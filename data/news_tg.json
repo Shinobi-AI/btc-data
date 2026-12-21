@@ -1,5 +1,29 @@
 [
 {
+"t": "2026-12-21 06:43",
+"tag": "не_проверено",
+"title": "Майкл Сэйлор не видит смысла принуждать держателей биткойнов мигрировать",
+"en": "Michael Saylor sees ‘no case’ for forcing Bitcoin holders to migrate",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/michael-saylor-sees-no-case-for-forcing-bitcoin-holders-to-migrate?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
+"t": "2026-12-21 06:43",
+"tag": "не_проверено",
+"title": "Генеральный директор Microsoft предупреждает, что ИИ рискует склонить чашу весов в пользу хакеров",
+"en": "Microsoft CEO warns AI risks tipping the scales in favor of hackers",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/microsoft-ceo-warns-ai-risks-tipping-the-scales-in-favor-of-hackers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
 "t": "2026-12-20 21:05",
 "tag": "не_проверено",
 "title": "Дайджест Ходлера 2026: апокалипсис ИИ, цикл биткойнов оправдан, Трамп превосходит все",
@@ -964,30 +988,6 @@
 [
 "Bitcoin Magazine",
 "https://bitcoinmagazine.com/news/bitcoin-price-drops-to-43629-overnight"
-]
-]
-},
-{
-"t": "2026-12-15 20:42",
-"tag": "не_проверено",
-"title": "ANT, NVDA, BTC, ETH, NEAR: самые продаваемые преступники при расшифровке",
-"en": "ANT, NVDA, BTC, ETH, NEAR: Most Traded Perps on Decrypt",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/385175/ant-nvda-btc-eth-near-most-traded-perps-on-decrypt"
-]
-]
-},
-{
-"t": "2026-12-15 20:42",
-"tag": "не_проверено",
-"title": "Биткойн сейчас упал на 64% от своего пика: что будет дальше?",
-"en": "Bitcoin Is Now Down 64% From Its Peak: What Happens Next?",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/385159/bitcoin-price-down-64-percent-from-peak-what-happens-next"
 ]
 ]
 }
