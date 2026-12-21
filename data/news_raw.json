@@ -1,5 +1,11 @@
 [
 {
+"t": "2026-12-21 06:59",
+"src": "The Block",
+"title": "South Korea’s Kakao Pay partners with Coinbase on won stablecoin push",
+"link": "https://www.theblock.co/news/business/2026-12-21-kakao-pay-coinbase-won-stablecoin-456255"
+},
+{
 "t": "2026-12-21 03:52",
 "src": "Cointelegraph",
 "title": "Michael Saylor sees ‘no case’ for forcing Bitcoin holders to migrate",
@@ -892,11 +898,5 @@
 "src": "The Block",
 "title": "Bank of England keeps £40 billion cap in final UK stablecoin framework",
 "link": "https://www.theblock.co/news/regulation/2026-12-15-bank-england-keeps-40-billion-cap-final-uk-stablecoin-framework-455499"
-},
-{
-"t": "2026-12-15 14:05",
-"src": "Bitcoin Magazine",
-"title": "Ledger Traces Bitcoin Taproot Flaw to Random-Number Bug in Its Operating System",
-"link": "https://bitcoinmagazine.com/news/ledger-traces-bitcoin-taproot-flaw"
 }
 ]
