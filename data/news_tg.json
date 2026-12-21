@@ -1,5 +1,53 @@
 [
 {
+"t": "2026-12-21 19:56",
+"tag": "не_проверено",
+"title": "Фонды BlackRock и VanEck занимают первое место в оценке рисков токена Solana",
+"en": "BlackRock, VanEck funds rank highest in Solana token risk assessment",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/blackrock-vaneck-funds-rank-highest-solana-token-risk-assessment?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
+"t": "2026-12-21 19:56",
+"tag": "не_проверено",
+"title": "BitGo (BTGO) публикует пост-квантовую дорожную карту, нацеленную на 100% охват хранящихся биткойнов",
+"en": "BitGo (BTGO) Publishes Post-Quantum Roadmap, Targets 100% Coverage of Custodied Bitcoin",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/bitgo-btgo-publishes-post-quantum-roadmap"
+]
+]
+},
+{
+"t": "2026-12-21 19:56",
+"tag": "не_проверено",
+"title": "Биткоин упал до $45 тыс., поскольку Иран обещает прорвать военно-морскую блокаду США",
+"en": "Bitcoin falls toward $45K as Iran vows to break US naval blockade",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/bitcoin-falls-toward-45k-as-iran-vows-to-break-us-naval-blockade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
+"t": "2026-12-21 19:56",
+"tag": "не_проверено",
+"title": "Гонконг требует от криптоброкеров ужесточить меры безопасности или прекратить вывод средств после серии взломов",
+"en": "Hong Kong tells crypto brokers to tighten security or halt withdrawals following string of hacks",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/regulation/2026-12-21-hong-kong-crypto-brokers-tighten-security-halt-withdrawals-following-string-hacks-456325"
+]
+]
+},
+{
 "t": "2026-12-21 16:31",
 "tag": "подтверждено_СМИ",
 "title": "Компания Strategy покупает 1500 BTC, увеличив свои резервы биткоинов до 855 000, а Strive добавляет еще 40 BTC.",
@@ -950,54 +998,6 @@
 [
 "Decrypt",
 "https://decrypt.co/385190/saylos-strategy-admits-overissued-strc-fuel-bitcoin-buying"
-]
-]
-},
-{
-"t": "2026-12-16 12:41",
-"tag": "не_проверено",
-"title": "Curve Finance интегрирует Chainlink в Block Oracle для работы вместе с LayerZero",
-"en": "Curve Finance integrates Chainlink into Block Oracle to work alongside LayerZero",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/defi/2026-12-16-curve-finance-chainlink-layerzero-455755"
-]
-]
-},
-{
-"t": "2026-12-16 12:41",
-"tag": "не_проверено",
-"title": "Биткойн может упасть до $40 000 или упасть до $30 000, говорит генеральный директор CryptoQuant",
-"en": "Bitcoin could bottom at $40K or sink to $30K, CryptoQuant CEO says",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/markets/bitcoin-could-bottom-40k-sink-30k-cryptoquant-ceo?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-16 07:41",
-"tag": "не_проверено",
-"title": "Потери биткойнов указывают на худший медвежий рынок с 2015 года, сенаторы тщательно изучают устав банка WLFI и многое другое",
-"en": "Bitcoin losses point to worst bear market since 2015, senators scrutinize WLFI’s bank charter, and more",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/newsletters/the-daily/2026-12-16-bitcoin-worst-bear-market-since-2015-senators-scrutinize-wlfis-bank-charter-more-crypto-news-455704"
-]
-]
-},
-{
-"t": "2026-12-16 07:41",
-"tag": "не_проверено",
-"title": "Chainlink передает в режиме реального времени данные об акциях NYSE и ETF в более чем 70 блокчейнов.",
-"en": "Chainlink brings real-time NYSE stock and ETF data to 70+ blockchains",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/markets/2026-12-15-chainlink-nyse-market-data-datalink-70-blockchains-455390"
 ]
 ]
 }
