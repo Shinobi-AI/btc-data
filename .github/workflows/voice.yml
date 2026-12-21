@@ -1,0 +1,66 @@
+# 21.12.2026: ОЗВУЧКА КНИГИ голосом Kairos (Shinobi_Di выбрал пробу №4: клон «живого рассказчика»).
+# Qwen3-TTS (Apache 2.0) на процессорах GitHub, бесплатно. Голос = book/voice/ref.wav (сгенерирован моделью, не чужой голос).
+# Сам решает, какие главы озвучить: хэш текста главы ≠ хэш в book/voice/index.json. Поменяли главу — переозвучит только её.
+# Ручной запуск: force = all или ключи файлов через запятую (prolog, ch-1, …) — переозвучить принудительно.
+name: voice
+on:
+  workflow_dispatch:
+    inputs:
+      force: {description: 'all или главы через запятую (prolog, ch-1 …)', default: ''}
+  push:
+    branches: [main]
+    paths: ['book/kodeks.md', 'book/trades.json', 'build/voice_text.py', 'book/voice/ref.wav']
+  schedule:
+    - cron: '17 3 * * *'      # раз в сутки: ловит новые сделки в главе 12
+permissions:
+  contents: write
+concurrency:
+  group: voice
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+      any: ${{ steps.p.outputs.any }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - id: p
+        run: cd build && python voice_plan.py "${{ inputs.force }}"
+  say:
+    needs: plan
+    if: needs.plan.outputs.any == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts soundfile num2words
+      - run: cd build && python voice_say.py ${{ matrix.f }} ${{ matrix.p }} ${{ matrix.a }} ${{ matrix.b }}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'vpart-${{ matrix.f }}-${{ matrix.p }}', path: /tmp/vparts/, retention-days: 3}
+  merge:
+    needs: [plan, say]
+    if: always() && needs.plan.outputs.any == 'yes'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy soundfile
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/vparts, pattern: 'vpart-*', merge-multiple: true}
+      - run: cd build && python voice_merge.py
+        env: {VOICE_FORCE: '${{ inputs.force }}'}
+      - name: голос в репозиторий
+        run: |
+          git config user.name "kairos-bot"; git config user.email "kairos-bot@users.noreply.github.com"
+          git add book/voice/ && (git diff --cached --quiet || git commit -qm "голос Kairos: озвучены главы")
+          for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep 7; done

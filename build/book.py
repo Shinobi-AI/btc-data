@@ -182,6 +182,12 @@ if __name__=='__main__':
     for l in txt.split('\n'):
         m=re.match(r'^\| (\d+) \| (.+?) \| (.+?) \|$',l)
         if m:toc.append([int(m.group(1)),m.group(2),m.group(3)])
-    D['book']={'html':scrolls(md(txt).replace('<!--TRADES-->',trades_html(D))),'sc':sc,'snd':snd,'toc':toc,'ready':sum(1 for t in toc if t[2]=='готова'),'chars':len(txt),'src':'book/kodeks.md','built':time.strftime('%Y-%m-%d %H:%M UTC',time.gmtime())}
+    body=md(txt).replace('<!--TRADES-->',trades_html(D))
+    # 21.12: голос Kairos — файл главы подключаем, только если он озвучен по этому же тексту (хэш совпал); иначе страница читает голосом телефона
+    import voice_text
+    try:VX=json.load(open(os.path.join(os.path.dirname(__file__),'..','book','voice','index.json'),encoding='utf-8'))
+    except Exception:VX={}
+    voice={c['key']:{k:VX[c['key']][k] for k in ('f','d','tl')} for c in voice_text.chapters(body) if VX.get(c['key'],{}).get('h')==c['hash']}
+    D['book']={'html':scrolls(body),'voice':voice,'sc':sc,'snd':snd,'toc':toc,'ready':sum(1 for t in toc if t[2]=='готова'),'chars':len(txt),'src':'book/kodeks.md','built':time.strftime('%Y-%m-%d %H:%M UTC',time.gmtime())}
     json.dump(D,open('data.json','w'),ensure_ascii=False,separators=(',',':'))
-    print('книга:',len(txt),'знаков,',txt.count('\n## Глава'),'глав(а), частей',txt.count('\n[часть] '))
+    print('книга:',len(txt),'знаков,',txt.count('\n## Глава'),'глав(а), частей',txt.count('\n[часть] '),'· голос Kairos:',len(voice),'глав')
