@@ -1,7 +1,7 @@
 # 21.12.2026: проверка голоса Kairos «на слух»: распознаём каждый абзац mp3 (faster-whisper, MIT) и сверяем с текстом.
 # Похожесть < 0,75 — абзац в список подозрительных (пропуск, бормотание, лишние слова). Итог — data/research/voice_check.json.
 import json, os, re, subprocess, sys, difflib
-subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'faster-whisper', 'num2words'], check=True)
+subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'faster-whisper', 'av<15', 'num2words'], check=True)
 sys.path.insert(0, 'build')
 from faster_whisper import WhisperModel, decode_audio
 from num2words import num2words
