@@ -1,23 +1,59 @@
 {
- "updated": "20.12 21:44",
+ "updated": "21.12 22:05",
  "items": [
   {
-   "t": "2026-12-20 14:53",
-   "src": "The Block",
-   "link": "https://www.theblock.co/news/regulation/2026-12-20-senate-confirms-sec-cftc-commissioners-crypto-prediction-markets-oversight-looms-451179",
-   "title": "Senate confirms SEC and CFTC commissioners as crypto, prediction markets oversight looms",
-   "title_ru": "Сенат утвердил новых членов SEC и CFTC — впереди надзор за криптой и рынками прогнозов",
-   "verdict": "частично",
-   "note": "По CoinMarketCap и Blockchain Reporter со ссылкой на congress.gov, Сенат 07.12 одним пакетом (S.Res.979, 51 против 43) утвердил Левина и Джонсон в SEC, Аноника и Роуленда в CFTC; CoinDesk называл то голосование процедурным, саму статью The Block и сайт Сената я не открыл, так что это скорее старая новость, а не событие 20.12."
+   "t": "2026-12-21 17:42",
+   "src": "Cointelegraph",
+   "link": "https://cointelegraph.com/news/bitcoin-falls-toward-45k-as-iran-vows-to-break-us-naval-blockade",
+   "title": "Bitcoin falls toward $45K as Iran vows to break US naval blockade",
+   "title_ru": "Биткоин падает к $45 000 — Иран пообещал прорвать морскую блокаду США",
+   "verdict": "правда",
+   "note": "Заместитель главкома КСИР Мостафа Изади заявил, что операция по прорыву блокады готовится и пройдёт «в подходящее время» (IranWire со ссылкой на Fars, 21.12); Brent $90,35 и падение BTC до ~$45 054 — по Cointelegraph/TradingView, минимум 4Ч по нашей базе Binance 44 673."
   },
   {
-   "t": "2026-12-20 11:53",
-   "src": "Cointelegraph",
-   "link": "https://cointelegraph.com/news/microsoft-speeds-up-post-quantum-encryption-overhaul-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "title": "Microsoft accelerates post-quantum encryption development: Reuters",
-   "title_ru": "Microsoft ускоряет переход на постквантовое шифрование (Reuters)",
+   "t": "2026-12-21 16:30",
+   "src": "The Block",
+   "link": "https://www.theblock.co/news/regulation/2026-12-21-hong-kong-crypto-brokers-tighten-security-halt-withdrawals-following-string-hacks-456325",
+   "title": "Hong Kong tells crypto brokers to tighten security or halt withdrawals following string of hacks",
+   "title_ru": "Гонконг велел криптоброкерам усилить защиту или остановить вывод после серии взломов",
+   "verdict": "частично",
+   "note": "Циркуляр SFC 26EC88 от 21.12 описывают The Block и Unchained (вывод — только если фирма может остановить несанкционированную операцию, иначе прекратить услугу; фирмы и суммы не названы); сам текст на сайте SFC открыть не удалось."
+  },
+  {
+   "t": "2026-12-21 14:29",
+   "src": "Bitcoin Magazine",
+   "link": "https://bitcoinmagazine.com/news/strategy-mstr-buys-1500-bitcoin-at-45551",
+   "title": "Strategy (MSTR) Buys 1,500 Bitcoin at $45,551, Tripling Last Week’s Purchase",
+   "title_ru": "Strategy купила 1 500 BTC по $45 551 — втрое больше, чем неделей ранее",
    "verdict": "правда",
-   "note": "Reuters 18.12: после предупреждения АНБ Microsoft перенесла срок перевода ключевых продуктов на гибридное шифрование на конец 2027 года (было 2029) и вступила в альянс PQC Linux Foundation; биткоин в заметке не упоминается."
+   "note": "Форма 8-K в SEC от 21.12: 1 500 BTC за $68,3 млн (14–20.12), всего 855 000 BTC по средней $75 340; из $629,5 млн от продажи акций MSTR $328,3 млн ушло на выкуп привилегированных STRC и $232,9 млн — в кэш, на биткоин лишь ~11%."
+  },
+  {
+   "t": "2026-12-21 13:35",
+   "src": "Decrypt",
+   "link": "https://decrypt.co/385562/morning-minute-are-satoshis-bitcoin-preparing-to-move",
+   "title": "Morning Minute: Are Satoshi’s Bitcoin Preparing to Move?",
+   "title_ru": "Готовятся ли сдвинуться биткоины Сатоши?",
+   "verdict": "не подтверждено",
+   "note": "Основание заголовка — пост Адама Бэка 20.12 «думаю, он их сдвинет»; ни одной транзакции с адресов, приписываемых Сатоши, Decrypt не приводит, и я таких сообщений не нашёл."
+  },
+  {
+   "t": "2026-12-21 10:32",
+   "src": "Cointelegraph",
+   "link": "https://cointelegraph.com/news/us-senate-confirms-sec-cftc-commissioners-crypto-regulations",
+   "title": "US Senate confirms four new SEC, CFTC commissioners",
+   "title_ru": "Сенат США утвердил четырёх новых членов SEC и CFTC",
+   "verdict": "правда",
+   "note": "Протокол голосования Сената №331: 20.12 в 00:46 пакет по S.Res.979 утверждён 50 против 47 — в SEC Левин и Джонсон, в CFTC Аноник и Роуленд; на цену BTC напрямую не влияет."
+  },
+  {
+   "t": "2026-12-21 10:08",
+   "src": "Cointelegraph",
+   "link": "https://cointelegraph.com/markets/bitcoin-slips-46k-900m-weekly-etf-outflows",
+   "title": "Bitcoin slips below $46k after $900M in weekly ETF outflows",
+   "title_ru": "Биткоин ниже $46 000 после оттока $900 млн из ETF за неделю",
+   "verdict": "правда",
+   "note": "По Farside (наша база) 14–18.12 нетто −$902,4 млн, в пятницу 18.12 +$12,6 млн; данных за 21.12 на момент проверки ещё нет; экспирация опционов Deribit 25.12 на ~$9,5 млрд — по Cointelegraph."
   },
   {
    "t": "2026-12-20 19:24",
@@ -27,6 +63,24 @@
    "title_ru": "Биткоин ненадолго поднялся выше $47 000, ликвидировано свыше $279 млн",
    "verdict": "частично",
    "note": "Скачок до 47 442 и провал до 45 900 в одной 4Ч свече 12:00–16:00 UTC подтверждает наша база Binance; $279 млн ликвидаций за сутки (из них $182 млн лонгов) — данные CoinGlass в пересказе The Crypto Basic, другой трекер даёт $97 млн; причину рывка ни один источник не назвал."
+  },
+  {
+   "t": "2026-12-20 14:53",
+   "src": "The Block",
+   "link": "https://www.theblock.co/news/regulation/2026-12-20-senate-confirms-sec-cftc-commissioners-crypto-prediction-markets-oversight-looms-451179",
+   "title": "Senate confirms SEC and CFTC commissioners as crypto, prediction markets oversight looms",
+   "title_ru": "Сенат утвердил новых членов SEC и CFTC — впереди надзор за криптой и рынками прогнозов",
+   "verdict": "правда",
+   "note": "Поправка 21.12: протокол Сената №331 — пакет по S.Res.979 утверждён 20.12 в 00:46, 50 против 47 (Левин и Джонсон в SEC, Аноник и Роуленд в CFTC); прежняя версия про голосование 07.12 была моей ошибкой."
+  },
+  {
+   "t": "2026-12-20 11:53",
+   "src": "Cointelegraph",
+   "link": "https://cointelegraph.com/news/microsoft-speeds-up-post-quantum-encryption-overhaul-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "title": "Microsoft accelerates post-quantum encryption development: Reuters",
+   "title_ru": "Microsoft ускоряет переход на постквантовое шифрование (Reuters)",
+   "verdict": "правда",
+   "note": "Reuters 18.12: после предупреждения АНБ Microsoft перенесла срок перевода ключевых продуктов на гибридное шифрование на конец 2027 года (было 2029) и вступила в альянс PQC Linux Foundation; биткоин в заметке не упоминается."
   },
   {
    "t": "2026-12-19 18:32",
@@ -306,73 +360,19 @@
    "title_ru": "Strategy купила 500 BTC и подняла лимит выкупа привилегированных акций до $5 млрд",
    "verdict": "правда",
    "note": "Форма 8-K от 14.12 и пресс-релиз Strategy: 500 BTC за $23,8M по $47 590 (7–13.12), выкуп STRC на $307,2M, лимит программы +$1 млрд до $5 млрд; всего 853 500 BTC по средней $75 392."
-  },
-  {
-   "t": "2026-12-14 07:36",
-   "src": "Cointelegraph",
-   "link": "https://cointelegraph.com/markets/bitcoin-etfs-first-weekly-inflows-seven-weeks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "title": "Bitcoin ETFs draw $571M in first weekly inflows in seven weeks",
-   "title_ru": "Спотовые BTC-ETF: +$571M за неделю — первый недельный приток за семь недель",
-   "verdict": "правда",
-   "note": "По данным Farside в нашей базе: 07–11.12 сумма +$571,3M (214,0 / 418,2 / 177,1 / −40,8 / −197,2), но последние два дня недели — оттоки."
-  },
-  {
-   "t": "2026-12-14 04:34",
-   "src": "The Block",
-   "link": "https://www.theblock.co/news/markets/2026-12-13-bitcoin-og-moves-186-million-btc-455073",
-   "title": "Bitcoin OG wallet moves $186 million worth of BTC after six years of dormancy",
-   "title_ru": "Кошелёк, спавший 6 лет, перевёл 3 901 BTC (~$186M)",
-   "verdict": "правда",
-   "note": "Lookonchain по данным Arkham: 3 901 BTC (получены в мае 2020) переведены 13.12 на новый адрес; переводов на биржу не зафиксировано."
-  },
-  {
-   "t": "2026-12-14 02:25",
-   "src": "Cointelegraph",
-   "link": "https://cointelegraph.com/news/bitcoin-holders-moved-30b-out-of-quantum-vulnerable-addresses-in-a-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "title": "Bitcoin holders moved $30B out of quantum-vulnerable addresses in a week",
-   "title_ru": "За неделю с «квантово-уязвимых» адресов выведено более $30 млрд в BTC",
-   "verdict": "правда",
-   "note": "Блог Chainalysis от 11.12: >$30 млрд за неделю, >610 тыс. транзакций, доля BTC на уязвимых адресах снизилась с 35,9% до 33%; это миграция, а не продажи."
-  },
-  {
-   "t": "2026-12-13 17:01",
-   "src": "The Block",
-   "link": "https://www.theblock.co/news/regulation/2026-12-13-sanctioned-russian-firm-a7-swapped-moscow-cash-for-tethers-usdt-in-10-billion-scheme-ft-455059",
-   "title": "Sanctioned Russian firm A7 swapped Moscow cash for Tether’s USDT in $10 billion scheme: FT",
-   "title_ru": "FT: подсанкционная российская A7 обменяла наличные из Москвы на USDT в схеме на $10 млрд",
-   "verdict": "правда",
-   "note": "Расследование FT по утёкшим файлам A7: $10,4 млрд в USDT за 6 месяцев 2025 г. через 169 кошельков; Tether заморозила 6 из них и заявила FT, что сотрудничает с правоохранителями."
-  },
-  {
-   "t": "2026-12-13 07:07",
-   "src": "Cointelegraph",
-   "link": "https://cointelegraph.com/news/hylo-offers-10-bounty-to-recover-funds-after-986m-solana-exploit",
-   "title": "Hylo offers 10% bounty to recover funds after $9.86M Solana exploit",
-   "title_ru": "Hylo предлагает хакеру 10% вознаграждения за возврат средств после взлома на $9,86 млн в Solana",
-   "verdict": "правда",
-   "note": "Сожжено 9,86 млн hyUSD, но, по данным самой Hylo, чистая добыча хакера ~$5,19 млн; протокол предложил 10% за возврат 90% в течение 48 часов. На BTC не влияет."
-  },
-  {
-   "t": "2026-12-12 21:12",
-   "src": "The Block",
-   "link": "https://www.theblock.co/news/ecosystems/2026-12-12-bitcoin-cryptographer-says-moving-to-new-signature-cryptography-has-to-be-bitcoins-top-priority-455046",
-   "title": "Bitcoin cryptographer says moving to new signature cryptography ‘has to be Bitcoin’s top priority’",
-   "title_ru": "Криптограф Bitcoin: переход на новую криптографию подписей должен стать главным приоритетом сети",
-   "verdict": "правда",
-   "note": "Тим Руффинг (соавтор BIP-340, сопровождающий библиотеки подписей) написал это 12.12 на форуме Delving Bitcoin после заявления Anthropic и OpenAI о слабостях в криптографии; применимо ли это к BTC — компании не уточняли."
   }
  ],
  "digest": {
-  "id": "2026-12-20",
-  "when": "20.12 21:44",
+  "id": "2026-12-21",
+  "when": "21.12 22:05",
   "lines": [
-   "День (вс): тонкий рынок, без новости-причины. Около 16:00 BTC рывком дошёл до $47,4K и за час провалился до $45,9K, к вечеру ~$46,8K (правда по нашей базе Binance). Ликвидации за сутки ~$279M, в основном лонги (частично: CoinGlass в пересказе, другой трекер даёт $97M). Неделя закрывается ниже открытия ~$47,6K.",
-   "Новости: Microsoft ускорила переход на постквантовое шифрование, срок теперь конец 2027 (правда, Reuters 18.12). Это ещё один камень в квантовую тему, но прямого удара по BTC в ней нет. «Сенат утвердил SEC/CFTC» — частично: утверждение пакетом прошло ещё 07.12, свежего события 20.12 не нашёл. Намёк Сэйлора на покупку перед Рождеством есть только в пересказах, сам пост не видел.",
-   "Дельта 4Ч за день +$25M, но без напора: рывок 12–16 UTC закрылся почти в ноль (−$2M), то есть ни покупатель, ни продавец его не держал. Нового отпечатка нет. Последний — покупатель со средней ~$45 759 (оценка зоны набора), цель 47 271 взята 19.12 (+1,97R). Цена ~$46,8K — на ~2,3% выше его средней, участник в плюсе. Пока цена держится над $45,8–45,9K, отскок не сломан; это наблюдение, не сигнал.",
-   "🧩 Совокупность: ветер встречный (вниз), ETF за 5 дней −$902M (вниз), отпечаток — покупатель (вверх, уже отработан). Вразнобой, ★-сделок в работе нет. Наблюдение, не фильтр.",
-   "Счёт фаворита (C+E+T3+O): 984,12 из 1000, открытых и ожидающих позиций нет — фону не с чем совпадать или спорить.",
-   "Ближайшие дни, моя оценка: выше — $47,4–47,6K (максимумы и открытие недели), потом $48,0K. Ниже — $45,9K, $45,4K (поддержка 4Ч), $43,8K. Понедельник: свежие потоки ETF. PCE 23.12 — 22–23.12 новых входов нет; протокол ФРС 30.12, NFP 08.01, CPI 13.01 (накануне и в день — входов нет).",
-   "Вывод: воскресный рывок вверх выкупили обратно без участия покупателя в дельте, фон по ветру и ETF всё ещё против — ждём понедельничных потоков, перед PCE без сигнала системы не входим."
+   "День: BTC сполз с ~$46,4K до $44,7K (минимум 4Ч 44 673), закрытие 4Ч в 20:00 UTC — 44 815. Фон: КСИР пообещал прорвать морскую блокаду США (правда: IranWire/Fars), отток из ETF за прошлую неделю −$902M (правда, Farside), за 21.12 данных ещё нет. Strategy купила 1 500 BTC по $45 551 (правда, 8-K) — но из $629M от продажи акций на биткоин ушло лишь $68M, это не тот покупатель, что держит цену.",
+   "Ещё: Сенат утвердил 4 члена SEC/CFTC 20.12 в 00:46, 50–47 (правда, senate.gov; вчера я ошибочно писал про 07.12 — исправлено). Гонконг (SFC) потребовал от брокеров защиты вывода или остановки вывода — частично, текст циркуляра не открыл. «Монеты Сатоши двигаются» — не подтверждено, транзакций нет, только пост Адама Бэка.",
+   "Дельта 4Ч за день −$48M: продавец давил весь день (08–16 UTC −$57M), последняя свеча +$14M — первая попытка выкупа у $44,7K, но отпечатка нет. Последний отпечаток — покупатель со средней ~$45 759 (оценка зоны набора), отработан 19.12 (+1,97R). Цена ~$44,8K — на ~2% НИЖЕ его средней, участник в минусе. Отскок не исключаю, но в дельте покупателя пока не видно.",
+   "🧩 Совокупность: ветер встречный (вниз), ETF за 5 дней −$902M (вниз), отпечаток — покупатель (вверх, но цена ушла под его среднюю). Два из трёх смотрят вниз, вразнобой. ★-сделок в работе нет. Наблюдение, не фильтр.",
+   "Счёт фаворита (C+E+T3+O): 984,12, открытых и ожидающих позиций нет — фону не с чем спорить. Пробита поддержка 4Ч (21.12 08:00), цена у нижней границы блока 4Ч $44,8K. Ниже — $43,8K (минимум 18.12) и $43,0K (низ блока 1Д); выше — $45,8K (средняя покупателя), $47,0–47,2K.",
+   "События: PCE за ноябрь 23.12 14:30 — завтра (22.12, накануне) и 23.12 новых входов нет. 25.12 экспирация опционов Deribit ~$9,5B (по Cointelegraph), рынок закладывает повышение ставки ФРС 27.01 (по CME FedWatch в пересказе, не проверял сам). Далее протокол ФРС 30.12, NFP 08.01, CPI 13.01.",
+   "Вывод: продавец в дельте и отток ETF ведут вниз, цена под средней последнего покупателя, а впереди окно запрета перед PCE — новых входов нет, ждём реакции у $43,8–44,7K."
   ]
  }
 }
