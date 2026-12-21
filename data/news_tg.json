@@ -1,5 +1,29 @@
 [
 {
+"t": "2026-12-21 12:42",
+"tag": "не_проверено",
+"title": "Биткойн упал ниже $46 тыс. после $900 млн еженедельного оттока из ETF",
+"en": "Bitcoin slips below $46k after $900M in weekly ETF outflows",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/markets/bitcoin-slips-46k-900m-weekly-etf-outflows?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
+"t": "2026-12-21 12:42",
+"tag": "не_проверено",
+"title": "Ариэль Дешапель: Биткойн стоит особняком, поскольку банки сталкиваются с хакерской атакой ИИ",
+"en": "Ariel Deschapell: Bitcoin Stands Apart as Banks Face AI Hacking Onslaught",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/videos/ariel-deschapell-bitcoin-stands-apart-as-banks-face-ai-hacking-onslaught"
+]
+]
+},
+{
 "t": "2026-12-21 06:43",
 "tag": "не_проверено",
 "title": "Майкл Сэйлор не видит смысла принуждать держателей биткойнов мигрировать",
@@ -962,32 +986,6 @@
 [
 "Bitcoin Magazine",
 "https://bitcoinmagazine.com/news/bloombergs-mike-mcglone-calls-stock-slide"
-]
-]
-},
-{
-"t": "2026-12-15 14:01",
-"tag": "проверено_Kairos",
-"title": "CertiK: потери от взломов в 2026 году — рекордные $9,6 млрд",
-"note": "Отчёт CertiK Hack3D в пересказе Decrypt и Cointelegraph: $9,62 млрд с 01.01 по 14.12, из них $6,39 млрд — октябрьский взлом Binance; сам отчёт я не открывал, это итог года, а не новый взлом.",
-"en": "Crypto Hack Losses Hit Record $9.6B in 2026 as Binance Heist Dominates: CertiK",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/385134/crypto-hack-losses-hit-record-9-6b-in-2026-as-binance-heist-dominates-certik"
-]
-]
-},
-{
-"t": "2026-12-15 12:49",
-"tag": "проверено_Kairos",
-"title": "BTC ночью падал до $43 629, спотовые ETF за понедельник потеряли $289M",
-"note": "Минимум 43 632 (Bitstamp) и отток −$289,0M за 14.12 (IBIT −153,9, FBTC −115,4) совпадают с нашей базой; источник по ETF — Farside.",
-"en": "Bitcoin Price Drops to $43,629 Overnight as Spot Bitcoin ETFs Shed $289 Million Monday",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/news/bitcoin-price-drops-to-43629-overnight"
 ]
 ]
 }
