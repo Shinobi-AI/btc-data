@@ -61,6 +61,31 @@ def trade_svg(t,rows):
         top,bot=(' '.join(txt.split(' ')[:-2]) if len(txt.split(' '))>2 else txt.split(' ')[0]),' '.join(txt.split(' ')[-2:]) if len(txt.split(' '))>2 else txt.split(' ',1)[1]
         g.append(f"<rect x='{W-Rm+3}' y='{y-13:.1f}' width='{Rm-7}' height='27' rx='4' fill='{c}'/><text x='{W-Rm/2:.1f}' y='{y-2:.1f}' font-size='10.5' text-anchor='middle' fill='#f3e6cc'>{top}</text><text x='{W-Rm/2:.1f}' y='{y+10:.1f}' font-size='11.5' font-weight='700' text-anchor='middle' fill='#f3e6cc'>{bot}</text>")
     g.append('</svg>');return ''.join(g)
+def equity_svg(P):
+    """21.12: кривая баланса живого счёта с 01.12 — рисуется сама при каждой сборке (пергаментный стиль книги)"""
+    E=P.get('eq') or []
+    if len(E)<2:return ''
+    W,H,L,Rm,T,B=360,170,26,76,16,24;b0=P.get('bal0') or 1000
+    vals=[v for _,v in E]+[b0];lo,hi=min(vals),max(vals);pad=max(8,(hi-lo)*0.25);lo-=pad;hi+=pad;n=len(E)
+    X=lambda i:L+(W-L-Rm)*i/(n-1);Y=lambda v:T+(hi-v)/(hi-lo)*(H-T-B)
+    g=[f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {W} {H}' role='img' aria-label='Баланс живого счёта' font-family='Georgia,serif'>",
+       f"<rect width='{W}' height='{H}' rx='10' fill='#f3e6cc' fill-opacity='.55' stroke='#a8835a' stroke-opacity='.6'/>",
+       f"<line x1='{L}' x2='{W-Rm}' y1='{Y(b0):.1f}' y2='{Y(b0):.1f}' stroke='#7a6248' stroke-dasharray='4 4' stroke-opacity='.7'/>",
+       f"<polyline points='{' '.join(f'{X(i):.1f},{Y(v):.1f}' for i,(d,v) in enumerate(E))}' fill='none' stroke='#3b2414' stroke-width='2.2'/>"]
+    di={d:i for i,(d,v) in enumerate(E)}
+    for t in P.get('trades') or []:
+        if t.get('xd') in di:
+            i=di[t['xd']];c='#2f6b3a' if (t.get('pnl') or 0)>0 else '#8b1e1e'
+            g.append(f"<rect x='{X(i)-5:.1f}' y='{Y(E[i][1])-5:.1f}' width='10' height='10' fill='{c}' stroke='#f3e6cc' stroke-width='1.5'/>")
+    for i in range(0,n,max(1,n//5)):g.append(f"<text x='{X(i):.1f}' y='{H-7}' font-size='10.5' text-anchor='middle' fill='#7a6248'>{ddmm(E[i][0])}</text>")
+    last=E[-1][1];cl='#2f6b3a' if last>=b0 else '#8b1e1e'
+    ya,yb=Y(b0),Y(last)
+    if abs(ya-yb)<30:
+        if yb>=ya:yb=ya+30
+        else:yb=ya-30
+    for y,c,top,bot in ((ya,'#7a6248','старт',money(b0)),(yb,cl,'баланс',money(last))):
+        g.append(f"<rect x='{W-Rm+3}' y='{y-13:.1f}' width='{Rm-7}' height='27' rx='4' fill='{c}'/><text x='{W-Rm/2:.1f}' y='{y-2:.1f}' font-size='10.5' text-anchor='middle' fill='#f3e6cc'>{top}</text><text x='{W-Rm/2:.1f}' y='{y+10:.1f}' font-size='11.5' font-weight='700' text-anchor='middle' fill='#f3e6cc'>{bot}</text>")
+    g.append('</svg>');return f"<figure class='bkf'>{''.join(g)}<figcaption>Баланс живого счёта с 1 декабря. ■ — закрытая сделка. Рисуется сам при каждой сборке.</figcaption></figure>"
 def trades_html(D):
     """карточки закрытых сделок живого счёта Kairos (data.json → paper_pf.trades) + мои заметки из book/trades.json"""
     import csv
@@ -73,6 +98,7 @@ def trades_html(D):
     # 21.12: ранги за успешные поединки (Shinobi_Di: «ранги после успешных сделок присваиваем»); пороги 3/6/9 — решение Kairos, можно поменять
     W=sum(1 for t in TT if (t.get('pnl') or 0)>0)
     RK=[(9,'Кэнсэй'),(6,'Самурай'),(3,'Ронин'),(0,'Асигару')];rk=next(n for m,n in RK if W>=m);nx=[(m,n) for m,n in reversed(RK) if m>W]
+    out.append(equity_svg(P))
     out.append(f"<div class='bkrank'><span>Ранг Kairos</span><b>{rk}</b><i>успешных поединков {W} · всего {len(TT)} из 15"+(f" · до ранга «{nx[0][1]}» — {nx[0][0]-W}" if nx else '')+"</i></div>")
     for k,t in enumerate(TT,1):
         side='LONG' if t['dir']>0 else 'SHORT';pn=t.get('pnl') or 0;b0=t.get('be') or P.get('bal0') or 1000

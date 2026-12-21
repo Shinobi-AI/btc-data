@@ -331,6 +331,82 @@ def ch11():
     save('ch11_risk.svg', svg(W, H, 'Лестница риска', b))
 
 
+# ---------- 8б. Двадцать идей: что подтвердилось ----------
+def ch8b():
+    import re
+    rows = []
+    for l in open(os.path.join(ROOT, 'docs', 'HYPOTHESES.md'), encoding='utf-8'):
+        m = re.match(r'^\| *(\d+) *\|', l)
+        if m:
+            c = [x.strip() for x in l.strip().strip('|').split('|')]
+            res = c[5].lower()
+            k = 'ok' if res.startswith('**подтверждено') else 'mid' if ('частично' in res or 'интересно' in res or res.startswith('btc через')) else 'no'
+            rows.append((int(c[0]), k, c[2]))
+    W, H = 360, 290; b = []
+    col = {'ok': GR, 'mid': GD, 'no': RD}
+    cs, gap, x0, y0 = 54, 10, 22, 44
+    for j, (n, k, t) in enumerate(rows[:20]):
+        x = x0 + (j % 5) * (cs + gap); y = y0 + (j // 5) * (cs - 14 + gap)
+        b.append(f"<rect x='{x}' y='{y}' width='{cs}' height='{cs-14}' rx='6' fill='{col[k]}' fill-opacity='{.9 if k!='no' else .75}'/>" + T(x + cs / 2, y + (cs - 14) / 2 + 5, str(n), 14, PAPER, 'middle', '700'))
+    nk = {k: sum(1 for r in rows if r[1] == k) for k in col}
+    b.append(T(W / 2, 26, f'Реестр: {len(rows)} идей, правило записано до проверки', 13, INK, 'middle', '700'))
+    for lx, k, lab in ((22, 'ok', f"подтверждено — {nk['ok']}"), (165, 'mid', f"частично — {nk['mid']}"), (270, 'no', f"нет — {nk['no']}")):
+        b.append(f"<rect x='{lx}' y='{H-28}' width='12' height='12' rx='3' fill='{col[k]}'/>" + T(lx + 17, H - 18, lab, 11.5, INK))
+    save('ch8b_ideas.svg', svg(W, H, 'Двадцать проверенных идей', b))
+
+
+# ---------- 10б. Клин: что показали проверки ----------
+def ch10b():
+    data = [('v1 · 8 монет, 1Ч', 130, 0.76, 1.41, 'хуже случайного'),
+            ('v2 · 9 монет, 4Ч', 28, 4.95, 1.21, 'пограничный'),
+            ('v2 × попутный ветер', 10, 14.1, 2.79, 'интересно, не доказано')]
+    W, H, L = 360, 250, 14; b = []
+    b.append(T(W / 2, 24, 'Рост через 7 дней после сигнала: клин и база', 13, INK, 'middle', '700'))
+    mx = 15.0; bw = 300 / mx
+    for i, (lab, n, v, base, verdict) in enumerate(data):
+        y = 48 + i * 64
+        b.append(T(L + 6, y, f"{lab} · сигналов {n}", 12.5, INK))
+        b.append(f"<rect x='{L+6}' y='{y+6}' width='{max(2,v*bw):.1f}' height='14' rx='3' fill='{GR}'/>" + T(L + 12 + v * bw, y + 18, f"+{v:.2f}".rstrip('0').rstrip('.').replace('.', ',') + '%', 12, GR, 'start', '700'))
+        b.append(f"<rect x='{L+6}' y='{y+23}' width='{max(2,base*bw):.1f}' height='10' rx='3' fill='{MUT}' fill-opacity='.6'/>" + T(L + 12 + base * bw, y + 32, f"база +{base:.2f}".rstrip('0').rstrip('.').replace('.', ',') + '%', 11, MUT))
+        b.append(T(W - 14, y, verdict, 11.5, RD if i == 0 else GD, 'end', '700'))
+    b.append(T(W / 2, H - 14, 'после поправки на 20 проверок не доказан ни один вариант', 11.5, MUT, 'middle', extra="font-style='italic'"))
+    save('ch10b_results.svg', svg(W, H, 'Клин MACD: результаты проверок', b))
+
+
+# ---------- 6б. Поток денег в ETF и сигналы C ----------
+def ch6b():
+    E = [r for r in J['etf'] if r[0] >= '2026-08-01']
+    if not E: return
+    def ema(v, n):
+        out, k = [], 2 / (n + 1)
+        for x in v: out.append(x if not out else out[-1] + k * (x - out[-1]))
+        return out
+    allv = [r[1] for r in J['etf']]; f_all, s_all = ema(allv, 10), ema(allv, 30); off = len(J['etf']) - len(E)
+    fa, sa = f_all[off:], s_all[off:]
+    W, H, L, Rm, Tp, B = 360, 250, 8, 46, 50, 24; n = len(E)
+    lo = min(min(r[1] for r in E), min(fa + sa)); hi = max(max(r[1] for r in E), max(fa + sa)); pad = (hi - lo) * 0.06; lo -= pad; hi += pad
+    cw = (W - L - Rm) / n; X = lambda i: L + cw * (i + 0.5); Y = lambda v: Tp + (hi - v) / (hi - lo) * (H - Tp - B)
+    b = [f"<line x1='{L}' x2='{W-Rm}' y1='{Y(0):.1f}' y2='{Y(0):.1f}' stroke='{MUT}' stroke-opacity='.5'/>"]
+    for v in (-500, 500, 1000):
+        if lo < v < hi: b.append(f"<line x1='{L}' x2='{W-Rm}' y1='{Y(v):.1f}' y2='{Y(v):.1f}' stroke='{MUT}' stroke-opacity='.15'/>" + T(W - Rm + 4, Y(v) + 4, f"{v:+d}".replace('-', '−'), 10.5, MUT))
+    for i, (d, v) in enumerate(E):
+        c = GR if v >= 0 else RD; y1, y2 = sorted((Y(0), Y(v)))
+        b.append(f"<rect x='{X(i)-cw*0.35:.1f}' y='{y1:.1f}' width='{cw*0.7:.1f}' height='{max(0.8,y2-y1):.1f}' fill='{c}' fill-opacity='.55'/>")
+    b.append(f"<polyline points='{' '.join(f'{X(i):.1f},{Y(v):.1f}' for i, v in enumerate(sa))}' fill='none' stroke='{INK}' stroke-width='2.6'/>")
+    b.append(f"<polyline points='{' '.join(f'{X(i):.1f},{Y(v):.1f}' for i, v in enumerate(fa))}' fill='none' stroke='#7a2f7a' stroke-width='1.6'/>")
+    di = {d: i for i, (d, v) in enumerate(E)}
+    for t in J['replay']['C']['trades']:
+        if t['sd'] in di and t['dir'] > 0:
+            i = di[t['sd']]; b.append(T(X(i), Tp - 8, '★', 15, GD, 'middle') + f"<line x1='{X(i):.1f}' x2='{X(i):.1f}' y1='{Tp-2}' y2='{H-B}' stroke='{GD}' stroke-opacity='.5' stroke-dasharray='3 3'/>")
+    months = {}
+    for i, (d, v) in enumerate(E):
+        months.setdefault(d[:7], i)
+    RU = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек']
+    for m, i in months.items(): b.append(T(X(i), H - 7, RU[int(m[5:]) - 1], 10.5, MUT, 'start'))
+    b.append(T(L + 4, 20, 'млн $ в день · тонкая — быстрая средняя, толстая — медленная', 11, MUT))
+    save('ch6b_etf.svg', svg(W, H, 'Поток денег в биржевые фонды ETF и сигналы C★', b))
+
+
 if __name__ == '__main__':
-    ch1(); ch3(); ch4(); ch5(); f = ch6(); ch7(); ch8(); ch9(); ch10(); ch11()
+    ch1(); ch3(); ch4(); ch5(); f = ch6(); ch7(); ch8(); ch9(); ch10(); ch11(); ch8b(); ch10b(); ch6b()
     print('картинки глав готовы; дно/вершины сейчас', f)
