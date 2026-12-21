@@ -70,6 +70,10 @@ def trades_html(D):
     try:notes=json.load(open(os.path.join(os.path.dirname(__file__),'..','book','trades.json'),encoding='utf-8'))
     except Exception:notes={}
     NM={'C':'C','E':'E','T3':'T3','O':'O'};out=[]
+    # 21.12: ранги за успешные поединки (Shinobi_Di: «ранги после успешных сделок присваиваем»); пороги 3/6/9 — решение Kairos, можно поменять
+    W=sum(1 for t in TT if (t.get('pnl') or 0)>0)
+    RK=[(9,'Кэнсэй'),(6,'Самурай'),(3,'Ронин'),(0,'Асигару')];rk=next(n for m,n in RK if W>=m);nx=[(m,n) for m,n in reversed(RK) if m>W]
+    out.append(f"<div class='bkrank'><span>Ранг Kairos</span><b>{rk}</b><i>успешных поединков {W} · всего {len(TT)} из 15"+(f" · до ранга «{nx[0][1]}» — {nx[0][0]-W}" if nx else '')+"</i></div>")
     for k,t in enumerate(TT,1):
         side='LONG' if t['dir']>0 else 'SHORT';pn=t.get('pnl') or 0;b0=t.get('be') or P.get('bal0') or 1000
         cl='up' if pn>0 else 'dn' if pn<0 else ''
@@ -83,7 +87,8 @@ def trades_html(D):
            ('Результат',f"<span class='{cl}'>{sg}{money(pn)}</span> ({pf(pn/b0*100,2)} счёта)"),
            ('Баланс',money(t.get('bal') or 0))]
         note=notes.get(t['id'])
-        out.append(f"<div class='bktr'><div class='bktr-h'>Сделка №{k} · <b>{NM.get(t.get('src'),t.get('src',''))}★ {side}</b> · <span class='{cl}'>{'+' if pn>0 else '−' if pn<0 else ''}{money(pn)}</span></div>"
+        res="<span class='up'>✓ победа</span>" if pn>0 else "<span class='dn'>✗ поражение</span>"
+        out.append(f"<div class='bktr'><div class='bktr-h'>Поединок №{k} · {res} · <b>{NM.get(t.get('src'),t.get('src',''))}★ {side}</b> · <span class='{cl}'>{'+' if pn>0 else '−' if pn<0 else ''}{money(pn)}</span></div>"
                    +f"<figure class='bkf bktr-f'>{trade_svg(t,rows)}<figcaption>★ день сигнала · ● вход · ■ выход. График рисует сборка сама.</figcaption></figure>"
                    +"<div class='bktr-g'>"+''.join(f"<span>{a}</span><b>{v}</b>" for a,v in g)+"</div>"
                    +(f"<p class='bktr-k'><i>Kairos: {inline(note)}</i></p>" if note else '')+f"<div class='bktr-id'>{html.escape(t['id'])} · правила {html.escape(t.get('rv',''))}</div></div>")
