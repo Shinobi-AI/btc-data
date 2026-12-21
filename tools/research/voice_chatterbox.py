@@ -1,6 +1,6 @@
 # 21.12.2026: проба голоса — Chatterbox Multilingual (MIT), русский, встроенный голос. Для сравнения с Qwen3-TTS.
 import os, subprocess, sys, time
-subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'chatterbox-tts'], check=True)
+subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'chatterbox-tts', 'setuptools<81'], check=True)
 import torch, torchaudio as ta
 from chatterbox.mtl_tts import ChatterboxMultilingualTTS
 OUT = 'data/research/voice2'; os.makedirs(OUT, exist_ok=True)
