@@ -1,5 +1,35 @@
 [
 {
+"t": "2026-12-21 12:14",
+"src": "Cointelegraph",
+"title": "Coinbase, Kakao Pay partner on Korean won stablecoin business",
+"link": "https://cointelegraph.com/news/coinbase-kakao-pay-korean-won-stablecoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-21 10:37",
+"src": "Decrypt",
+"title": "Coinbase CEO Brian Armstrong Says Most Crypto Tokens Were 'Noise and Speculation'",
+"link": "https://decrypt.co/385557/coinbase-ceo-brian-armstrong-says-most-crypto-tokens-were-noise-and-speculation"
+},
+{
+"t": "2026-12-21 10:32",
+"src": "Cointelegraph",
+"title": "US Senate confirms four new SEC, CFTC commissioners",
+"link": "https://cointelegraph.com/news/us-senate-confirms-sec-cftc-commissioners-crypto-regulations?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-21 10:08",
+"src": "Cointelegraph",
+"title": "Bitcoin slips below $46k after $900M in weekly ETF outflows",
+"link": "https://cointelegraph.com/markets/bitcoin-slips-46k-900m-weekly-etf-outflows?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-21 09:00",
+"src": "Cointelegraph",
+"title": "Bitget secures MiCA license in Austria, eyes European expansion",
+"link": "https://cointelegraph.com/news/bitget-mica-austria-european-expansion?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
 "t": "2026-12-21 06:59",
 "src": "The Block",
 "title": "South Korea’s Kakao Pay partners with Coinbase on won stablecoin push",
@@ -28,6 +58,12 @@
 "src": "The Block",
 "title": "Bitcoin developers clash over Hashstone quantum upgrade as Waystone co-author warns of ‘systemic risk’",
 "link": "https://www.theblock.co/news/ecosystems/2026-12-20-bitcoin-developers-clash-over-hashstone-quantum-upgrade-as-waystone-co-author-warns-of-systemic-risk-456236"
+},
+{
+"t": "2026-12-20 16:00",
+"src": "Bitcoin Magazine",
+"title": "Ariel Deschapell: Bitcoin Stands Apart as Banks Face AI Hacking Onslaught",
+"link": "https://bitcoinmagazine.com/videos/ariel-deschapell-bitcoin-stands-apart-as-banks-face-ai-hacking-onslaught"
 },
 {
 "t": "2026-12-20 14:53",
@@ -862,41 +898,5 @@
 "src": "The Block",
 "title": "Coinbase fast-tracks post-quantum vault upgrade, cryptography chief says it’s ‘all hands on deck’",
 "link": "https://www.theblock.co/news/ecosystems/2026-12-15-coinbase-fast-tracks-post-quantum-vault-upgrade-cryptography-chief-says-all-hands-on-deck-455628"
-},
-{
-"t": "2026-12-15 16:30",
-"src": "Bitcoin Magazine",
-"title": "Strategy (MSTR) Admits It Over-Issued STRC Preferred Stock as Buybacks Top $2.6 Billion",
-"link": "https://bitcoinmagazine.com/news/strategy-mstr-admits-it-over-issued-strc"
-},
-{
-"t": "2026-12-15 16:05",
-"src": "The Block",
-"title": "Share of bitcoin supply held at a loss hits 11-year high as BTC erases first weekly gain since October",
-"link": "https://www.theblock.co/news/markets/2026-12-15-share-bitcoin-supply-held-at-loss-11-year-high-btc-erases-first-weekly-gain-since-october-455632"
-},
-{
-"t": "2026-12-15 16:00",
-"src": "The Block",
-"title": "Coinbase brings stock perps to the US with 57 listings, including JPMorgan, Visa and Tesla",
-"link": "https://www.theblock.co/news/business/2026-12-15-coinbase-stock-perps-the-us-57-listings-jpmorgan-visa-tesla-455631"
-},
-{
-"t": "2026-12-15 15:54",
-"src": "Decrypt",
-"title": "Ledger Traces Bitcoin Taproot Key Flaw to Randomness Bug, Affecting Eight Apps",
-"link": "https://decrypt.co/385155/ledger-traces-bitcoin-taproot-key-flaw-to-randomness-bug-affecting-eight-apps"
-},
-{
-"t": "2026-12-15 15:46",
-"src": "Bitcoin Magazine",
-"title": "Bloomberg’s McGlone Calls Bitcoin a ‘Complete Stock Puppet,’ Warns $10,000 Is Next",
-"link": "https://bitcoinmagazine.com/news/bloombergs-mike-mcglone-calls-stock-slide"
-},
-{
-"t": "2026-12-15 15:10",
-"src": "The Block",
-"title": "Bank of England keeps £40 billion cap in final UK stablecoin framework",
-"link": "https://www.theblock.co/news/regulation/2026-12-15-bank-england-keeps-40-billion-cap-final-uk-stablecoin-framework-455499"
 }
 ]
