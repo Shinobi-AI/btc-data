@@ -1,5 +1,11 @@
 [
 {
+"t": "2026-12-21 21:00",
+"src": "Bitcoin Magazine",
+"title": "Coinbase CTO Responds to Bitcoin AI & Quantum Threats | Rob Witoff",
+"link": "https://bitcoinmagazine.com/videos/coinbase-cto-responds-to-bitcoin-ai-quantum-threats-rob-witoff"
+},
+{
 "t": "2026-12-21 19:25",
 "src": "Cointelegraph",
 "title": "BlackRock, VanEck funds rank highest in Solana token risk assessment",
@@ -10,6 +16,12 @@
 "src": "Bitcoin Magazine",
 "title": "BitGo (BTGO) Publishes Post-Quantum Roadmap, Targets 100% Coverage of Custodied Bitcoin",
 "link": "https://bitcoinmagazine.com/news/bitgo-btgo-publishes-post-quantum-roadmap"
+},
+{
+"t": "2026-12-21 17:42",
+"src": "Cointelegraph",
+"title": "Bitcoin falls toward $45K as Iran vows to break US naval blockade",
+"link": "https://cointelegraph.com/markets/bitcoin-falls-toward-45k-as-iran-vows-to-break-us-naval-blockade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
 },
 {
 "t": "2026-12-21 17:42",
@@ -886,17 +898,5 @@
 "src": "Cointelegraph",
 "title": "Rushing to quantum-safe wallets isn’t worth the risk, Ethereum dev says",
 "link": "https://cointelegraph.com/news/rushing-to-quantum-safe-wallets-isnt-worth-the-risk-ethereum-dev-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-16 01:25",
-"src": "The Block",
-"title": "The quantum sell-off and what’s next for crypto liquid funds",
-"link": "https://www.theblock.co/newsletters/the-funding/2026-12-15-quantum-sell-off-whats-next-for-crypto-liquid-funds-455072"
-},
-{
-"t": "2026-12-15 23:00",
-"src": "Bitcoin Magazine",
-"title": "Yale Cryptographer Reveals New Method to Make Your Bitcoin Quantum-Safe",
-"link": "https://bitcoinmagazine.com/videos/yale-cryptographer-reveals-new-method-to-make-your-bitcoin-quantum-safe"
 }
 ]
