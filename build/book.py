@@ -23,6 +23,71 @@ def scrolls(h):
         inner,sep,tail=p.partition('<div class="bkpartsep">')
         out+='<div class="scroll bkch closed"><div class="sc-top"></div><div class="sc-body"><h3 class="bk2"'+inner+'</div><div class="sc-bot"></div></div>'+sep+tail
     return out
+def money(v):return '$'+f"{abs(v):,.2f}".replace(',',' ').replace('.',',').replace(',00','')
+def ddmm(d):return d[8:10]+'.'+d[5:7]
+def trade_svg(t,rows):
+    """21.12: график сделки рисуется сборкой сам (дневные свечи, ★ день сигнала, ● вход, ■ выход, пунктир стопа) — без скриншотов и чужих картинок"""
+    ix={r['date']:i for i,r in enumerate(rows)}
+    if t['d'] not in ix:return ''
+    a=max(0,ix.get(t['sd'],ix[t['d']])-5);xe=ix.get(t.get('xd') or '',len(rows)-1);b=min(len(rows)-1,xe+3)
+    R=rows[a:b+1];W,H,L,Rm,T,B=360,230,6,74,14,22
+    stp=t.get('stp') or t['e'];x=t.get('x') or t['e']
+    hi=max(max(r['high'] for r in R),t['e'],stp);lo=min(min(r['low'] for r in R),stp,x)
+    pad=(hi-lo)*0.07;hi+=pad;lo-=pad
+    n=len(R);cw=(W-L-Rm)/n
+    X=lambda i:L+cw*(i+0.5);Y=lambda p:T+(hi-p)/(hi-lo)*(H-T-B)
+    M=lambda v:f"{v:,.0f}".replace(',',' ')
+    g=[f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {W} {H}' role='img' aria-label='График сделки {html.escape(t['id'])}' font-family='Georgia,serif'>",
+       f"<rect width='{W}' height='{H}' rx='10' fill='#f3e6cc' fill-opacity='.55' stroke='#a8835a' stroke-opacity='.6'/>"]
+    for i,r in enumerate(R):
+        up=r['close']>=r['open'];c='#2f6b3a' if up else '#8b1e1e';xx=X(i)
+        g.append(f"<line x1='{xx:.1f}' x2='{xx:.1f}' y1='{Y(r['high']):.1f}' y2='{Y(r['low']):.1f}' stroke='{c}' stroke-width='1.3'/>")
+        y1,y2=sorted((Y(r['open']),Y(r['close'])));g.append(f"<rect x='{xx-cw*0.33:.1f}' y='{y1:.1f}' width='{cw*0.66:.1f}' height='{max(1.4,y2-y1):.1f}' fill='{c}'/>")
+        if i%3==0:g.append(f"<text x='{xx:.1f}' y='{H-7}' font-size='12' text-anchor='middle' fill='#7a6248'>{ddmm(r['date'])}</text>")
+    i0=ix[t['d']]-a;ie=(ix[t['xd']]-a) if t.get('xd') in ix else n-1
+    g.append(f"<line x1='{X(i0):.1f}' x2='{W-Rm:.1f}' y1='{Y(t['e']):.1f}' y2='{Y(t['e']):.1f}' stroke='#2f6b3a' stroke-dasharray='2 3' stroke-width='1.2'/>")
+    if t.get('stp'):g.append(f"<line x1='{X(i0):.1f}' x2='{W-Rm:.1f}' y1='{Y(stp):.1f}' y2='{Y(stp):.1f}' stroke='#8b1e1e' stroke-dasharray='6 4' stroke-width='1.5'/>")
+    if t.get('sd') in ix:
+        si=ix[t['sd']]-a;g.append(f"<text x='{X(si):.1f}' y='{Y(R[si]['high'])-6:.1f}' font-size='17' text-anchor='middle' fill='#9a5f0e'>★</text>")
+    g.append(f"<circle cx='{X(i0):.1f}' cy='{Y(t['e']):.1f}' r='6' fill='#2f6b3a' stroke='#f3e6cc' stroke-width='2'/>")
+    if t.get('x'):g.append(f"<rect x='{X(ie)-6:.1f}' y='{Y(x)-6:.1f}' width='12' height='12' fill='#8b1e1e' stroke='#f3e6cc' stroke-width='2'/>")
+    # ярлыки справа, как на бирже
+    tags=[(Y(t['e']),'#2f6b3a','вход '+M(t['e']))]
+    if t.get('stp'):tags.append((Y(stp),'#8b1e1e',('стоп = выход ' if t.get('x') and abs(x-stp)<1 else 'стоп ')+M(stp)))
+    if t.get('x') and abs(x-stp)>=1:tags.append((Y(x),'#5a2a14','выход '+M(x)))
+    tags.sort();last=-99
+    for y,c,txt in tags:
+        y=max(y,last+30);last=y;lab=txt.rsplit(' ',2) if txt.count(' ')>=2 else [txt]
+        top,bot=(' '.join(txt.split(' ')[:-2]) if len(txt.split(' '))>2 else txt.split(' ')[0]),' '.join(txt.split(' ')[-2:]) if len(txt.split(' '))>2 else txt.split(' ',1)[1]
+        g.append(f"<rect x='{W-Rm+3}' y='{y-13:.1f}' width='{Rm-7}' height='27' rx='4' fill='{c}'/><text x='{W-Rm/2:.1f}' y='{y-2:.1f}' font-size='10.5' text-anchor='middle' fill='#f3e6cc'>{top}</text><text x='{W-Rm/2:.1f}' y='{y+10:.1f}' font-size='11.5' font-weight='700' text-anchor='middle' fill='#f3e6cc'>{bot}</text>")
+    g.append('</svg>');return ''.join(g)
+def trades_html(D):
+    """карточки закрытых сделок живого счёта Kairos (data.json → paper_pf.trades) + мои заметки из book/trades.json"""
+    import csv
+    P=D.get('paper_pf') or {};TT=P.get('trades') or []
+    if not TT:return '<p><i>Закрытых сделок пока нет.</i></p>'
+    rows=[dict(date=r['date'],open=float(r['open']),high=float(r['high']),low=float(r['low']),close=float(r['close'])) for r in csv.DictReader(open(os.path.join(os.path.dirname(__file__),'..','data','btc_daily.csv'))) if r.get('close')]
+    try:notes=json.load(open(os.path.join(os.path.dirname(__file__),'..','book','trades.json'),encoding='utf-8'))
+    except Exception:notes={}
+    NM={'C':'C','E':'E','T3':'T3','O':'O'};out=[]
+    for k,t in enumerate(TT,1):
+        side='LONG' if t['dir']>0 else 'SHORT';pn=t.get('pnl') or 0;b0=t.get('be') or P.get('bal0') or 1000
+        cl='up' if pn>0 else 'dn' if pn<0 else ''
+        pct=(t['x']/t['e']-1)*100*t['dir'] if t.get('x') else 0
+        how={'стоп':'по стопу','срок':'по сроку'}.get(t.get('how'),t.get('how') or '')
+        pf=lambda v,d=1:('+' if v>0 else '−' if v<0 else '')+f"{abs(v):.{d}f}".replace('.',',')+'%'
+        sg='+' if pn>0 else '−' if pn<0 else ''
+        g=[('Сигнал',f"{ddmm(t['sd'])} · {html.escape(t.get('why',''))}"),('Вход',f"{ddmm(t['d'])} по закрытию · {money(t['e'])}"),
+           ('Стоп',f"{money(t['stp'])} ({pf((t['stp']/t['e']-1)*100)})" if t.get('stp') else '—'),
+           ('Выход',f"{ddmm(t['xd'])} {how} · {money(t['x'])} ({pf(pct)})" if t.get('x') else 'открыта'),
+           ('Результат',f"<span class='{cl}'>{sg}{money(pn)}</span> ({pf(pn/b0*100,2)} счёта)"),
+           ('Баланс',money(t.get('bal') or 0))]
+        note=notes.get(t['id'])
+        out.append(f"<div class='bktr'><div class='bktr-h'>Сделка №{k} · <b>{NM.get(t.get('src'),t.get('src',''))}★ {side}</b> · <span class='{cl}'>{'+' if pn>0 else '−' if pn<0 else ''}{money(pn)}</span></div>"
+                   +f"<figure class='bkf bktr-f'>{trade_svg(t,rows)}<figcaption>★ день сигнала · ● вход · ■ выход. График рисует сборка сама.</figcaption></figure>"
+                   +"<div class='bktr-g'>"+''.join(f"<span>{a}</span><b>{v}</b>" for a,v in g)+"</div>"
+                   +(f"<p class='bktr-k'><i>Kairos: {inline(note)}</i></p>" if note else '')+f"<div class='bktr-id'>{html.escape(t['id'])} · правила {html.escape(t.get('rv',''))}</div></div>")
+    return ''.join(out)
 def md(text):
     out=[];L=text.split('\n');i=0
     while i<len(L):
@@ -36,6 +101,7 @@ def md(text):
             cover='cover.' in im.group(2)
             cap=f'<figcaption>{inline(im.group(1))}</figcaption>' if im.group(1) and not cover else ''
             out.append(f'<figure class="{"bkf bkcover" if cover else "bkf"}">{body}{cap}</figure>');i+=1;continue
+        if l.strip()=='[сделки робота]':out.append('<!--TRADES-->');i+=1;continue
         pm=re.match(r'^\[часть\] (.+)$',l)
         if pm:out.append(f'<div class="bkpartsep"><span>{inline(pm.group(1))}</span></div>');i+=1;continue
         m=re.match(r'^(#{1,3}) (.*)',l)
@@ -53,7 +119,7 @@ def md(text):
                 h='<div class="bktoc">'
                 for n,t,st in rows[1:]:
                     if not n:h+=f'<div class="bkpart">{inline(t)}</div>';continue
-                    ok=st=='готова';cl={'готова':'ok','пишется':'wip'}.get(st,'off')
+                    ok=st in('готова','пишется');cl={'готова':'ok','пишется':'wip'}.get(st,'off')
                     a=f' onclick="bkOpen(\'ch-{n}\');return false" href="#"' if ok else ''
                     tag='a' if ok else 'div'
                     h+=f'<{tag} class="bkrow {"" if ok else "bkoff"}"{a}><span class="bkn">{inline(n)}</span><span class="bkname">{inline(t)}</span><span class="bkst {cl}">{inline(st)}</span></{tag}>'
@@ -84,6 +150,6 @@ if __name__=='__main__':
     for l in txt.split('\n'):
         m=re.match(r'^\| (\d+) \| (.+?) \| (.+?) \|$',l)
         if m:toc.append([int(m.group(1)),m.group(2),m.group(3)])
-    D['book']={'html':scrolls(md(txt)),'sc':sc,'snd':snd,'toc':toc,'ready':sum(1 for t in toc if t[2]=='готова'),'chars':len(txt),'src':'book/kodeks.md','built':time.strftime('%Y-%m-%d %H:%M UTC',time.gmtime())}
+    D['book']={'html':scrolls(md(txt).replace('<!--TRADES-->',trades_html(D))),'sc':sc,'snd':snd,'toc':toc,'ready':sum(1 for t in toc if t[2]=='готова'),'chars':len(txt),'src':'book/kodeks.md','built':time.strftime('%Y-%m-%d %H:%M UTC',time.gmtime())}
     json.dump(D,open('data.json','w'),ensure_ascii=False,separators=(',',':'))
     print('книга:',len(txt),'знаков,',txt.count('\n## Глава'),'глав(а), частей',txt.count('\n[часть] '))
