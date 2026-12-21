@@ -39,12 +39,14 @@ def cover():
 </svg>"""
     open(os.path.join(D,'cover.svg'),'w').write(s)
 # Палитра пергамента (книга на свитках, 20.12): чернила, приглушённые цвета, без тёмного фона
+# 21.12: единый стиль картинок книги — «пергаментная карточка», как график сделки в главе 12 (Shinobi_Di: «очень красиво, нужно придерживаться»)
+CARD=lambda W,H:f"<rect width='{W}' height='{H}' rx='10' fill='#f3e6cc' fill-opacity='.55' stroke='#a8835a' stroke-opacity='.6'/>"
 INK,MUT,GRID='#3b2414','#7a6248','#cdb894';GR,RD,BL,GD='#2f6b3a','#8b1a12','#2c4f7c','#9a5f0e'
 def cycle():
     N=[('Кунг-фу','читает структуру MACD',BL,20,20),('Кюдо','вход по дельта-объёмам',GR,210,20),
        ('Катана','ведёт открытую позицию',RD,210,160),('Zanshin','наблюдение без действия',MUT,20,160)]
     W,H,bw,bh=400,292,170,92
-    s=[f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {W} {H}' role='img' aria-label='Цикл системы' font-family='Georgia,Times New Roman,serif'>",
+    s=[f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {W} {H}' role='img' aria-label='Цикл системы' font-family='Georgia,Times New Roman,serif'>"+CARD(W,H),
        f"<defs><marker id='cyA' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='6' markerHeight='6' orient='auto'><path d='M0,0 L10,5 L0,10 z' fill='{MUT}'/></marker></defs>"]
     for t,a,c,x,y in N:
         s.append(f"<rect x='{x}' y='{y}' width='{bw}' height='{bh}' rx='12' fill='#fff6e0' fill-opacity='.45' stroke='{c}' stroke-width='2'/>")
@@ -62,7 +64,7 @@ def katana():
     sx=lambda x:X0+(x-70)*(X1-X0)/620
     path=[(70,100),(140,99.2),(190,99.6),(250,97.4),(300,96.2),(335,95.0),(370,95.6),(410,94.0),(450,95.1),(500,96.4),(545,96.0),(600,97.9),(650,99.4),(690,100.3)]
     pts=' '.join(f'{sx(x):.1f},{Y(p):.1f}' for x,p in path)
-    s=[f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {W} {H}' role='img' aria-label='Манёвр Катаны на примере' font-family='Georgia,Times New Roman,serif'>"]
+    s=[f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {W} {H}' role='img' aria-label='Манёвр Катаны на примере' font-family='Georgia,Times New Roman,serif'>"+CARD(W,H)]
     for p in (100,98,96,94,92):
         s.append(f"<text x='{X0-8}' y='{Y(p)+5:.1f}' text-anchor='end' fill='{MUT}' font-size='13'>{p}</text><line x1='{X0}' y1='{Y(p):.1f}' x2='{X1}' y2='{Y(p):.1f}' stroke='{GRID}' stroke-width='.8'/>")
     s.append(f"<line x1='{X0}' y1='{Y(100)}' x2='{X1}' y2='{Y(100)}' stroke='{MUT}' stroke-width='1.5' stroke-dasharray='7 5'/>")
@@ -84,7 +86,7 @@ def averaging():
     """Шпаргалка усреднения (по картинке Shinobi_Di): 100 — первый вход, 0 — цена добавки; лонг: средняя = 100/(1+v), шорт — зеркально"""
     W,H=480,400;X0,X1,Y0,Y1=58,462,30,330
     px=lambda v:X0+v/10*(X1-X0);py=lambda p:Y1-p/100*(Y1-Y0)
-    s=[f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {W} {H}' role='img' aria-label='Шпаргалка усреднения' font-family='Georgia,Times New Roman,serif'>"]
+    s=[f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {W} {H}' role='img' aria-label='Шпаргалка усреднения' font-family='Georgia,Times New Roman,serif'>"+CARD(W,H)]
     for v in range(0,11):s.append(f"<line x1='{px(v):.1f}' y1='{Y0}' x2='{px(v):.1f}' y2='{Y1}' stroke='{GRID}' stroke-width='.7'/><text x='{px(v):.1f}' y='{Y1+18}' text-anchor='middle' fill='{MUT}' font-size='12'>×{v}</text>")
     for p in range(0,101,25):s.append(f"<line x1='{X0}' y1='{py(p):.1f}' x2='{X1}' y2='{py(p):.1f}' stroke='{GRID}' stroke-width='.7'/><text x='{X0-8}' y='{py(p)+4:.1f}' text-anchor='end' fill='{MUT}' font-size='12'>{p}</text>")
     L=' '.join(f'{px(v):.1f},{py(100/(1+v)):.1f}' for v in [i/20 for i in range(201)])
