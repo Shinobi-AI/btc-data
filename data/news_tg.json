@@ -1,5 +1,77 @@
 [
 {
+"t": "2026-12-21 16:31",
+"tag": "подтверждено_СМИ",
+"title": "Компания Strategy покупает 1500 BTC, увеличив свои резервы биткоинов до 855 000, а Strive добавляет еще 40 BTC.",
+"en": "Strategy buys 1,500 BTC, lifting bitcoin treasury holdings to 855,000 as Strive adds 40 more",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/strive-asst-buys-40-bitcoin-for-million"
+],
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/strategy-500-btc-buy-stock-sales-raise-630-million?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+],
+[
+"Decrypt",
+"https://decrypt.co/385569/an-orange-dot-for-christmas-strategy-triples-weekly-bitcoin-buy-with-68-3m-purchase"
+],
+[
+"The Block",
+"https://www.theblock.co/news/markets/2026-12-21-strategy-buys-1500-bitcoin-855000-btc-strive-bitmine-456324"
+]
+]
+},
+{
+"t": "2026-12-21 16:31",
+"tag": "не_проверено",
+"title": "Bitwise заявляет, что прогресс в области квантовых технологий повышает вероятность обновления биткоина в 2027 году до рекордных 60%",
+"en": "Bitwise Says Quantum Progress Lifts Odds of Bitcoin Upgrade in 2027 to Record 60%",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/bitwise-says-quantum-progress-lifts-odds"
+]
+]
+},
+{
+"t": "2026-12-21 16:31",
+"tag": "не_проверено",
+"title": "Цена биткоина упала ниже 45 000 $ по мере угасания ралли выходного дня",
+"en": "Bitcoin Price Falls Below $45,000 as Weekend Rally Fades",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/markets/bitcoin-price-falls-below-45000-weekend"
+]
+]
+},
+{
+"t": "2026-12-21 16:31",
+"tag": "не_проверено",
+"title": "Утренний обзор: биткоины Сатоши готовятся к движению?",
+"en": "Morning Minute: Are Satoshi’s Bitcoin Preparing to Move?",
+"src": [
+[
+"Decrypt",
+"https://decrypt.co/385562/morning-minute-are-satoshis-bitcoin-preparing-to-move"
+]
+]
+},
+{
+"t": "2026-12-21 16:31",
+"tag": "не_проверено",
+"title": "Сейлор утверждает, что для взлома биткоин-ключей потребуется 4 квадриллиона лет, и выступает против обязательных постквантовых обновлений",
+"en": "Saylor says cracking Bitcoin keys takes 4 quadrillion years, opposes mandatory post-quantum upgrades",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/ecosystems/2026-12-21-michael-saylor-cracking-bitcoin-keys-takes-4-quadrillion-years-opposes-mandatory-post-quantum-upgrades-456273"
+]
+]
+},
+{
 "t": "2026-12-21 12:42",
 "tag": "не_проверено",
 "title": "Биткойн упал ниже $46 тыс. после $900 млн еженедельного оттока из ETF",
@@ -926,66 +998,6 @@
 [
 "The Block",
 "https://www.theblock.co/news/markets/2026-12-15-chainlink-nyse-market-data-datalink-70-blockchains-455390"
-]
-]
-},
-{
-"t": "2026-12-16 03:23",
-"tag": "не_проверено",
-"title": "Криптограф из Йельского университета раскрывает новый метод сделать ваш биткойн квантовобезопасным",
-"en": "Yale Cryptographer Reveals New Method to Make Your Bitcoin Quantum-Safe",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/videos/yale-cryptographer-reveals-new-method-to-make-your-bitcoin-quantum-safe"
-]
-]
-},
-{
-"t": "2026-12-16 03:23",
-"tag": "не_проверено",
-"title": "WisdomTree обеспечивает освобождение SEC от токенизированных акций ETF",
-"en": "WisdomTree secures SEC relief for tokenized ETF shares",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/wisdomtree-gets-sec-no-action-letter-for-tokenized-etf-shares?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-16 03:23",
-"tag": "не_проверено",
-"title": "Глава Федерального резервного банка Нью-Йорка Уильямс прогнозирует дальнейшее ужесточение политики в следующем году, инфляция составит 2% в 2029 году",
-"en": "New York Fed’s Williams Sees More Tightening Next Year, 2% Inflation in 2029",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/news/new-york-feds-williams-sees-tightening"
-]
-]
-},
-{
-"t": "2026-12-16 03:23",
-"tag": "не_проверено",
-"title": "Лин Олден об угрозе биткойнов и взлома ИИ для рынков",
-"en": "Lyn Alden on Bitcoin & AI Hacking’s Threat to Markets",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/videos/lyn-alden-on-bitcoin-ai-hackings-threat-to-markets"
-]
-]
-},
-{
-"t": "2026-12-16 03:23",
-"tag": "не_проверено",
-"title": "МакГлоун из Bloomberg называет Биткойн «полноценной биржевой марионеткой» и предупреждает, что следующий шаг — $10 000",
-"en": "Bloomberg’s McGlone Calls Bitcoin a ‘Complete Stock Puppet,’ Warns $10,000 Is Next",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/news/bloombergs-mike-mcglone-calls-stock-slide"
 ]
 ]
 }
