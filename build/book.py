@@ -10,7 +10,7 @@ def inline(s):
     return s
 def datauri(fp):
     import base64
-    mt={'jpg':'image/jpeg','webp':'image/webp','png':'image/png'}[fp.rsplit('.',1)[1]]
+    mt={'jpg':'image/jpeg','webp':'image/webp','png':'image/png','mp3':'audio/mpeg'}[fp.rsplit('.',1)[1]]
     return f'data:{mt};base64,'+base64.b64encode(open(fp,'rb').read()).decode()
 def scrolls(h):
     """каждый раздел ## — отдельный свёрнутый свиток (21.12: пролог и оглавление тоже сворачиваются);
@@ -78,10 +78,12 @@ if __name__=='__main__':
     D=json.load(open('data.json'))
     IMG=os.path.join(os.path.dirname(__file__),'..','book','img')
     sc={k:datauri(os.path.join(IMG,f'sc_{k}.webp')) for k in ('top','mid','bot')}
+    SND=os.path.join(os.path.dirname(__file__),'..','book','snd')   # 21.12: звуки свитка от Shinobi_Di (open — развернуть, close — свернуть)
+    snd={f[:-4]:datauri(os.path.join(SND,f)) for f in sorted(os.listdir(SND)) if f.endswith('.mp3')} if os.path.isdir(SND) else {}
     toc=[]
     for l in txt.split('\n'):
         m=re.match(r'^\| (\d+) \| (.+?) \| (.+?) \|$',l)
         if m:toc.append([int(m.group(1)),m.group(2),m.group(3)])
-    D['book']={'html':scrolls(md(txt)),'sc':sc,'toc':toc,'ready':sum(1 for t in toc if t[2]=='готова'),'chars':len(txt),'src':'book/kodeks.md','built':time.strftime('%Y-%m-%d %H:%M UTC',time.gmtime())}
+    D['book']={'html':scrolls(md(txt)),'sc':sc,'snd':snd,'toc':toc,'ready':sum(1 for t in toc if t[2]=='готова'),'chars':len(txt),'src':'book/kodeks.md','built':time.strftime('%Y-%m-%d %H:%M UTC',time.gmtime())}
     json.dump(D,open('data.json','w'),ensure_ascii=False,separators=(',',':'))
     print('книга:',len(txt),'знаков,',txt.count('\n## Глава'),'глав(а), частей',txt.count('\n[часть] '))
