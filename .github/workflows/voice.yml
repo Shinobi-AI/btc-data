@@ -1,6 +1,7 @@
 # 21.12.2026: ОЗВУЧКА КНИГИ голосом Kairos (Shinobi_Di выбрал пробу №4: клон «живого рассказчика»).
 # Qwen3-TTS (Apache 2.0) на процессорах GitHub, бесплатно. Голос = book/voice/ref.wav (сгенерирован моделью, не чужой голос).
 # Сам решает, какие главы озвучить: хэш текста главы ≠ хэш в book/voice/index.json. Поменяли главу — переозвучит только её.
+# После склейки сам зовёт autobuild — страница подключает новый голос сразу (21.12, Shinobi_Di: «а при дополнениях или обновлениях?»).
 # Ручной запуск: force = all или ключи файлов через запятую (prolog, ch-1, …) — переозвучить принудительно.
 name: voice
 on:
@@ -14,6 +15,7 @@ on:
     - cron: '17 3 * * *'      # раз в сутки: ловит новые сделки в главе 12
 permissions:
   contents: write
+  actions: write            # чтобы сразу позвать автосборку страницы, а не ждать её часа
 concurrency:
   group: voice
   cancel-in-progress: false
@@ -64,3 +66,6 @@ jobs:
           git config user.name "kairos-bot"; git config user.email "kairos-bot@users.noreply.github.com"
           git add book/voice/ && (git diff --cached --quiet || git commit -qm "голос Kairos: озвучены главы")
           for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep 7; done
+      - name: сразу пересобрать страницу (голос подключится без ожидания часа)
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh workflow run autobuild.yml --ref main || echo "автосборка подхватит в течение часа"
