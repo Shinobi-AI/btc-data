@@ -3,7 +3,7 @@
 import json, os, re, subprocess, sys, difflib
 subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'faster-whisper', 'num2words'], check=True)
 sys.path.insert(0, 'build')
-from faster_whisper import WhisperModel
+from faster_whisper import WhisperModel, decode_audio
 from num2words import num2words
 import voice_plan, voice_text as V
 C, _ = voice_plan.plan()
@@ -16,11 +16,10 @@ rep = []; worst = []
 for c in C:
     v = IX.get(c['key'])
     if not v or v['h'] != c['hash']: continue
-    mp3 = v['f']; tl = v['tl'] + [[None, v['d']]]
+    mp3 = v['f']; tl = v['tl'] + [[None, v['d']]]; AU = decode_audio(mp3, sampling_rate=16000)   # ffmpeg на сервере нет — PyAV внутри faster-whisper
     for k in range(len(tl) - 1):
         i, a = tl[k]; b = tl[k + 1][1]
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', str(a), '-to', str(b), '-i', mp3, '-ac', '1', '-ar', '16000', '/tmp/seg.wav'], check=True)
-        segs, _ = wm.transcribe('/tmp/seg.wav', language='ru', beam_size=1, vad_filter=False)
+        segs, _ = wm.transcribe(AU[int(a * 16000):int(b * 16000)], language='ru', beam_size=1, vad_filter=False)
         heard = ' '.join(x.text for x in segs)
         want = V.say(c['items'][i], n2w)
         A = ' '.join(norm(want).split()); B = ' '.join(norm(say_digits(heard)).split())
