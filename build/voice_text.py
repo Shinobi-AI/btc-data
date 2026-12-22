@@ -65,7 +65,8 @@ LAT = [('Shinobi_Di', 'Шиноби'), ('ShinobiAI', 'Шиноби Эй-Ай'), 
        ('Realmsforge', 'Рэлмсфордж'), ('WLD', 'вэ-эл-дэ'), ('DXY', 'ди-экс-уай'), ('TradingView', 'Трейдинг Вью'),
        ('Telegram', 'Телеграм'), ('GitHub', 'ГитХаб'), ('Capital.com', 'Кэпитал ком'), ('Bitstamp', 'Битстэмп'),
        ('Binance', 'Бинанс'), ('API', 'эй-пи-ай'), ('ADA', 'ада'), ('TON', 'тон'), ('NOT', 'нот'), ('LONG', 'лонг'),
-       ('SHORT', 'шорт'), ('T3', 'тэ три'), ('AMR', 'эй-эм-ар'), ('IP', 'ай-пи')]
+       ('SHORT', 'шорт'), ('T3', 'тэ три'), ('AMR', 'эй-эм-ар'), ('IP', 'ай-пи'), ('Grok', 'Грок'),
+       ('C', 'Си'), ('E', 'Е'), ('O', 'О')]                # системы робота C, E, O — отдельными буквами (22.12)
 MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']
 ROM = {'I': 'первая', 'II': 'вторая', 'III': 'третья', 'IV': 'четвёртая', 'V': 'пятая', 'VI': 'шестая'}
 
@@ -77,9 +78,12 @@ def _plural(n, one, few, many):
 
 # 22.12: падеж числа по слову перед ним (родительный — самый частый случай в книге: «около $4» → «около четырёх долларов»)
 GEN = {'около', 'от', 'до', 'из', 'без', 'для', 'у', 'свыше', 'более', 'менее', 'больше', 'меньше', 'после', 'кроме', 'против',
-       'среди', 'выше', 'ниже', 'дороже', 'дешевле', 'вместо', 'возле'}
+       'среди', 'выше', 'ниже', 'дороже', 'дешевле', 'вместо', 'возле', 'с', 'со'}   # «с $256» — «с двухсот пятидесяти шести долларов»
 ORD = '\ue001'                                    # метка: следующее число — порядковое в родительном («17 декабря» → «семнадцатого декабря»)
+GENM = '\ue002'                                   # метка: число в родительном (вторая половина диапазона после «из 10–15»)
+ORDN = '\ue003'                                   # метка: порядковое среднего рода («с 15 по 20 декабря» → «по двадцатое»)
 def _gen_before(s, i):
+    if i and s[i - 1] == GENM: return True
     m = re.search(r'([А-Яа-яЁё]+)[\s\u00a0]*(?:минус[\s\u00a0]+|плюс[\s\u00a0]+)?$', s[max(0, i - 30):i])
     return bool(m and m.group(1).lower() in GEN)
 def _unit(n, dec, gen, nom1, nom2, nom5, gen1, gen5):
@@ -94,7 +98,8 @@ def say(t, n2w=None):
     for a, b in LAT: t = re.sub(r'(?<![A-Za-z])' + re.escape(a) + r'(?![A-Za-z])', b, t)
     t = re.sub(r'\b[Чч]асть (VI|IV|V|I{1,3})\b', lambda m: 'Часть ' + ROM[m.group(1)], t)
     t = re.sub(r'\b(\d{1,2})\.(\d{2})(?:\.(\d{4}))?(?=[\s.,;:)!?]|$)', lambda m: ORD + m.group(1) + ' ' + MON[int(m.group(2)) - 1] + (' ' + m.group(3) + ' года' if m.group(3) else '') if 1 <= int(m.group(2)) <= 12 else m.group(0), t)
-    t = re.sub(r'(?<![\d.,])(\d{1,2})(?=[\s\u00a0]+(?:' + '|'.join(MON) + r')\b)', lambda m: ORD + m.group(1), t)   # «15 декабря» в тексте
+    t = re.sub(r'\b([Сс])[\s\u00a0]+(\d{1,2})[\s\u00a0]+по[\s\u00a0]+(\d{1,2})(?=[\s\u00a0]+(?:' + '|'.join(MON) + r')\b)', lambda m: m.group(1) + ' ' + ORD + m.group(2) + ' по ' + ORDN + m.group(3), t)
+    t = re.sub(r'(?<![\d.,\ue003])(\d{1,2})(?=[\s\u00a0]+(?:' + '|'.join(MON) + r')\b)', lambda m: (ORD if not m.string[max(0, m.start() - 1):m.start()] in (ORD, ORDN) else '') + m.group(1), t)   # «15 декабря» в тексте
     t = re.sub(r'(\d+)-часов', lambda m: {'1': 'одно', '4': 'четырёх', '12': 'двенадцати'}.get(m.group(1), m.group(1) + '-') + 'часов', t)
     t = re.sub(r'(\d+)-недельн', lambda m: {'200': 'двухсот'}.get(m.group(1), m.group(1) + '-') + 'недельн', t)
     t = re.sub(r'\b4Ч, 1Д\b', 'четыре часа, один день', t)
@@ -117,11 +122,14 @@ def say(t, n2w=None):
     t = re.sub(r'\$' + num + r'\s*[–—]\s*\$?' + num + r'(\s*(?:тыс\.|млн|млрд))?(?=(\s+[А-ЯЁA-Z]))?', mrange, t)
     t = re.sub(r'([−-]\s*)?\$' + num + r'(\s*(?:тыс\.|млн|млрд))?(?=(\s+[А-ЯЁA-Z]))?', money, t)
     t = re.sub(r'(?<![\d,])(\d{4})\s*[–—]\s*(\d{4})(?!\d)', r'с \1 года по \2 год', t)
-    t = re.sub(r'(?<![\d,])(\d+)\s*[–—]\s*(\d+)', r'\1, \2', t)
+    t = re.sub(r'(?<![\d,])(\d+)\s*[–—]\s*(\d+)', lambda m: m.group(1) + ', ' + (GENM if _gen_before(m.string, m.start()) else '') + m.group(2), t)
     t = re.sub(num + r'\s*%', lambda m: m.group(0)[:-1].rstrip() + ' ' + _unit(int(m.group(1).replace(' ', '').replace('\u00a0', '')), bool(m.group(2)), _gen_before(m.string, m.start()), 'процент', 'процента', 'процентов', 'процента', 'процентов'), t)
     t = re.sub(r'−\s*(?=\d)', 'минус ', t); t = re.sub(r'\+(?=\d)', 'плюс ', t)
     t = re.sub(r'×\s*(?=\d)', 'икс ', t).replace('×', ' на ')
     t = re.sub(r'\s*\(★\)', '', t)                   # «Звезда (★)» — не читать слово дважды
+    t = re.sub(r'\bпо\s*★', 'по звезде', t); t = re.sub(r'\bк\s*★', 'к звезде', t); t = re.sub(r'\b[сС]\s*★', 'со звездой', t)
+    t = re.sub(r'\b(от|до|у|без|для|из|после|нет)\s*★', r'\1 звезды', t, flags=re.I)
+    t = re.sub(r'\)\s*/\s*', ') делить на ', t); t = re.sub(r'\s\+\s', ' плюс ', t)
     t = t.replace('★', ' звезда ').replace('→', ', ').replace('≤', ' не больше ').replace('≥', ' не меньше ').replace('№', 'номер ').replace('=', ' равно ').replace('·', ',')
     t = re.sub(r'[*_#|▼▲•✓⏳🛡🔊📒]', ' ', t)
     t = re.sub(r'[\U0001F000-\U0001FFFF\u2600-\u27BF]', ' ', t)
@@ -131,6 +139,12 @@ def say(t, n2w=None):
             s, i = m.string, m.start(); x = float(a + '.' + b) if b else int(a)
             ym = re.match(r'[\s\u00a0]+год(а|у|ом)?\b', s[m.end():m.end() + 10])
             if i and s[i - 1] == ORD: kw = dict(to='ordinal', case='genitive')
+            elif i and s[i - 1] == ORDN:
+                for k in (dict(to='ordinal', case='accusative', gender='n'), dict(to='ordinal')):
+                    try:
+                        w = n2w(x, **k)
+                        return w if 'gender' in k else re.sub(r'третий$', 'третье', re.sub(r'(ый|ой)$', 'ое', w))
+                    except Exception: continue
             elif ym and not b and 1000 <= x <= 2999: kw = dict(to='ordinal', case={'а': 'genitive', 'у': 'prepositional', 'ом': 'instrumental'}.get(ym.group(1) or '', 'nominative'))
             elif _gen_before(s, i): kw = dict(case='genitive')
             else: kw = {}
@@ -139,7 +153,8 @@ def say(t, n2w=None):
                 except Exception: continue
             return m.group(0)
         t = re.sub(r'(?<![\w.])' + num + r'(?![\w])', nw, t)
-    t = t.replace(ORD, '')
+    t = re.sub(r'\bодна тысяча\b', 'тысяча', t); t = re.sub(r'\bодной тысячи\b', 'тысячи', t)
+    for z in (ORD, GENM, ORDN): t = t.replace(z, '')
     return re.sub(r'\s+', ' ', t).strip()
 
 
