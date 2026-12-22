@@ -62,6 +62,7 @@ need("bkAudPlay(nx,ui,V,false);opn();" in H and "if(!bkSndOn()||BKQUIET)return;"
 need("eK=PP.bal!=null?PP.bal:" in H and 'тот же, что во вкладке' in H,'Зеркало: слева настоящий живой счёт ★ — тот же, что во вкладке Kairos')
 _VT=open('voice_text.py',encoding='utf-8').read()
 need("('Shinobi_Di', 'Шиноби')" in _VT and "elif _gen_before(s, i): kw = dict(case='genitive')" in _VT and "replace(/Shinobi_Di/g,'Шиноби')" in H,'голос: «Шиноби»; числа после предлогов — в родительном, даты — порядковыми')
+need('const RISK_MAX=2;' in H and 'c.riskPct>RISK_MAX){alert(' in H,'риск на сделку больше 2% — симулятор не открывает (жёстко)')
 if bad:
   print('ИНВАРИАНТЫ НАРУШЕНЫ:');[print(' ✘',b) for b in bad];sys.exit(1)
-print('инварианты: все',34,'на месте')
+print('инварианты: все',35,'на месте')
