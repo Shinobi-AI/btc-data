@@ -4,8 +4,9 @@
 import json,re,sys
 H=open('btc_cycle_map.html',encoding='utf-8').read();P=open('paper.py',encoding='utf-8').read();E=open('pf_engine.py',encoding='utf-8').read()
 D=json.load(open('data.json',encoding='utf-8'))
-bad=[]
+bad=[];CNT=[0]
 def need(ok,what):
+  CNT[0]+=1
   if not ok:bad.append(what)
 need('data-t="kai">🤖 Живой счёт Kairos' in H and 'data-t="kai">🤖 Счёт Kairos' not in H,'кнопка вкладки называется «🤖 Живой счёт Kairos»')
 need('Игор' not in H and 'Игор' not in json.dumps(D,ensure_ascii=False),'настоящее имя нигде не пишется (только Shinobi_Di)')
@@ -64,6 +65,11 @@ _VT=open('voice_text.py',encoding='utf-8').read()
 need("('Shinobi_Di', 'Шиноби')" in _VT and "elif _gen_before(s, i): kw = dict(case='genitive')" in _VT and "replace(/Shinobi_Di/g,'Шиноби')" in H,'голос: «Шиноби»; числа после предлогов — в родительном, даты — порядковыми')
 need('const RISK_MAX=2;' in H and 'c.riskPct>RISK_MAX){alert(' in H,'риск на сделку больше 2% — симулятор не открывает (жёстко)')
 need('function simMaxM()' in H and 'max=${MX}' in H and 'const MX=simClampM();' in H,'объём только в рамках стопа: ползунок маржи кончается на потере 2% до стопа')
+need('const lineHit=e=>{return null;' in H and "'⇕ '+nm+'стоп" not in H and 'тяни линии ⇕ на графике' not in H,'стоп и тейк открытой позиции нельзя тянуть на графике (замок)')
+need("if(w<0)why.push('ветер встречный')" not in H and "v='Пропуск'" in H,'Вывод сейчас: ветер компаса — фон, вход отменяет только замок (день события)')
+need('id=lvlMap' in H and 'const LVB=' in H and 'lvPaint(t)' in H,'схема «что главное» в Руководстве и метки уровня на вкладках')
+_B=open('../book/kodeks.md',encoding='utf-8').read();_m=re.search(r'<span id=ninv>(\d+)</span>',H);_k=re.search(r'(\d+) ключев',_B)
+need(_m and _k and int(_m.group(1))==CNT[0]+1==int(_k.group(1)),'число инвариантов в Руководстве и книге совпадает с проверкой ('+str(CNT[0]+1)+')')
 if bad:
   print('ИНВАРИАНТЫ НАРУШЕНЫ:');[print(' ✘',b) for b in bad];sys.exit(1)
-print('инварианты: все',36,'на месте')
+print('инварианты: все',CNT[0],'на месте')
