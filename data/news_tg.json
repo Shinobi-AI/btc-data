@@ -1,5 +1,41 @@
 [
 {
+"t": "2026-12-22 04:05",
+"tag": "не_проверено",
+"title": "Генеральный директор Coinbase Брайан Армстронг говорит, что биткоин — это то, что «действительно работает», и называет большинство криптотокенов «шумом»",
+"en": "Coinbase CEO Brian Armstrong Says Bitcoin Is What ‘Actually Works,’ Calls Most Crypto Tokens ‘Noise’",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/coinbase-ceo-brian-armstrong-says-bitcoin"
+]
+]
+},
+{
+"t": "2026-12-22 04:05",
+"tag": "не_проверено",
+"title": "Провайдер биткоин-кошельков Casa предупреждает о фишинге после утечки данных клиентов",
+"en": "Bitcoin wallet provider Casa warns of phishing after customer data breach",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/bitcoin-wallet-provider-casa-warns-of-phishing-after-customer-data-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
+"t": "2026-12-22 04:05",
+"tag": "не_проверено",
+"title": "Бывший разработчик Bitcoin Core отвечает на предупреждение Google о криптографии",
+"en": "Former Bitcoin Core Dev Responds to Google’s Cryptography Warning",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/videos/former-bitcoin-core-dev-responds-to-googles-cryptography-warning-2"
+]
+]
+},
+{
 "t": "2026-12-21 23:13",
 "tag": "не_проверено",
 "title": "Технический директор Coinbase отвечает на вопросы об угрозах для биткоина, связанных с ИИ и квантовыми вычислениями | Роб Витофф",
@@ -954,42 +990,6 @@
 [
 "The Block",
 "https://www.theblock.co/news/markets/2026-12-16-coinbase-tokenized-blackrock-ishares-etfs-base-455714"
-]
-]
-},
-{
-"t": "2026-12-16 14:42",
-"tag": "не_проверено",
-"title": "Цена биткойнов упала почти до $43 000, поскольку отток из ETF продолжается",
-"en": "Bitcoin Price Falls Near $43,000 as ETF Outflows Continue",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/markets/bitcoin-price-continues-falling-near-43000"
-]
-]
-},
-{
-"t": "2026-12-16 14:42",
-"tag": "не_проверено",
-"title": "Исследование, проведенное с помощью ИИ, заявляет о новом теоретическом прорыве в взломе криптографии, используемой в Биткойне, но метод остается непрактичным",
-"en": "AI-generated research claims new theoretical advance in breaking cryptography used by Bitcoin, but method remains impractical",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/ecosystems/2026-12-16-ai-generated-research-claims-new-theoretical-advance-in-breaking-cryptography-used-by-bitcoin-but-method-remains-impractical-455792"
-]
-]
-},
-{
-"t": "2026-12-16 14:42",
-"tag": "не_проверено",
-"title": "Статья об искусственном интеллекте утверждает, что криптографический прогресс не представляет непосредственной угрозы Биткойну",
-"en": "AI paper claims cryptographic advance, poses no immediate Bitcoin threat",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/ai-paper-cryptographic-advance-no-bitcoin-threat?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
 ]
 ]
 }
