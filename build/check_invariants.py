@@ -47,6 +47,11 @@ need(len(_trs)>0 and all((t['stp']>_liq(t['dir'],t['e'])) if t['dir']>0 else (t[
 import datetime as _dt3
 _lim=(_dt3.date.today()+_dt3.timedelta(days=21)).isoformat();_ev=sorted(e['d'] for e in D.get('cal',[]) if (e.get('imp') or 0)>=3)
 if not _ev or _ev[-1]<_lim:print('⚠ ПРЕДУПРЕЖДЕНИЕ: календарь ФРС/CPI/NFP заканчивается',_ev[-1] if _ev else '—','— внести новые даты (federalreserve.gov, bls.gov)')
+# 22.12 (93): Зеркало дисциплины в карте — движок симулятора, двойник по правилам, индекс 2.0 (эталон tools/research/mirror2.py)
+need('data-t="sim">🪞 Зеркало' in H and 'function renderMirror()' in H,'вкладка «🪞 Зеркало»: симулятор + двойник + паспорт')
+need('SLIP=0.002' in H and "if(why==='стоп')px=px*(1-p.side*SLIP)" in H,'стоп симулятора исполняется с проскальзыванием 0,2%, как у робота')
+need('Br*0.015/dist' in H and 'p.pnl=p.side*(p.x-p.e)*p.q-p.N*FEE*2+mirFundTo(p,p.xd)' in H,'двойник: риск 1,5% баланса, комиссия 0,055%×2 и фандинг')
+need('Math.max(mirPlanRate(b0,d0,plan),mirRStar())' in H and 'ex=Math.min(1,n/10)' in H,'индекс 2.0: цель не ниже темпа ★, риск и кривая — с опытом 10 сделок')
 if bad:
   print('ИНВАРИАНТЫ НАРУШЕНЫ:');[print(' ✘',b) for b in bad];sys.exit(1)
-print('инварианты: все',23,'на месте')
+print('инварианты: все',27,'на месте')
