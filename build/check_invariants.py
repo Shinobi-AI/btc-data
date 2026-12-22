@@ -60,6 +60,8 @@ need("function simEdit(id,k,v){if(k==='st'||k==='tk')return;" in H and 'Стоп
 need('⚔️ ★ KAIROS' in H,'Зеркало: слева счёт ★ Kairos, справа ты')
 need("bkAudPlay(nx,ui,V,false);opn();" in H and "if(!bkSndOn()||BKQUIET)return;" in H,'книга на айфоне: следующая глава стартует сразу, свиток открывается молча (второй звук ставит голос на паузу)')
 need("eK=PP.bal!=null?PP.bal:" in H and 'тот же, что во вкладке' in H,'Зеркало: слева настоящий живой счёт ★ — тот же, что во вкладке Kairos')
+_VT=open('voice_text.py',encoding='utf-8').read()
+need("('Shinobi_Di', 'Шиноби')" in _VT and "elif _gen_before(s, i): kw = dict(case='genitive')" in _VT and "replace(/Shinobi_Di/g,'Шиноби')" in H,'голос: «Шиноби»; числа после предлогов — в родительном, даты — порядковыми')
 if bad:
   print('ИНВАРИАНТЫ НАРУШЕНЫ:');[print(' ✘',b) for b in bad];sys.exit(1)
-print('инварианты: все',33,'на месте')
+print('инварианты: все',34,'на месте')
