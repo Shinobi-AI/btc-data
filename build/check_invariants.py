@@ -59,6 +59,7 @@ need('if(bkAuto()&&bkGoNext(sc))return;' in H and 'if(bkAuto()&&bkGoNext(BKT.sc)
 need("function simEdit(id,k,v){if(k==='st'||k==='tk')return;" in H and 'Стоп $<input' not in H and "onchange=\"simEdit(" not in H and "if(!c.st||!c.tk){alert(" in H and "if(c.liqFirst){alert(" in H,'стоп и тейк: только рекомендованные, обязательны, не переносятся; ликвидация дальше стопа')
 need('⚔️ ★ KAIROS' in H,'Зеркало: слева счёт ★ Kairos, справа ты')
 need("bkAudPlay(nx,ui,V,false);opn();" in H and "if(!bkSndOn()||BKQUIET)return;" in H,'книга на айфоне: следующая глава стартует сразу, свиток открывается молча (второй звук ставит голос на паузу)')
+need("eK=PP.bal!=null?PP.bal:" in H and 'тот же, что во вкладке' in H,'Зеркало: слева настоящий живой счёт ★ — тот же, что во вкладке Kairos')
 if bad:
   print('ИНВАРИАНТЫ НАРУШЕНЫ:');[print(' ✘',b) for b in bad];sys.exit(1)
-print('инварианты: все',32,'на месте')
+print('инварианты: все',33,'на месте')
