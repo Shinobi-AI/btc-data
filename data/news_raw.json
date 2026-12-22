@@ -1,5 +1,29 @@
 [
 {
+"t": "2026-12-22 11:40",
+"src": "Cointelegraph",
+"title": "South Korea’s top Bitcoin treasury firm plans to sell all its Bitcoin",
+"link": "https://cointelegraph.com/news/south-korea-bitmax-sell-551-5-btc?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-22 10:14",
+"src": "Cointelegraph",
+"title": "Bitcoin rebounds above $45K as Asian stocks slide on US chip bill",
+"link": "https://cointelegraph.com/markets/bitcoin-falls-45k-us-passes-ai-chip-export-curbs?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-22 09:27",
+"src": "Cointelegraph",
+"title": "Ether ETFs notch 3-day inflow streak as Bitcoin outflows resume",
+"link": "https://cointelegraph.com/markets/ether-etf-three-day-inflow-bitcoin-outflows?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-22 04:45",
+"src": "The Block",
+"title": "Strategy’s Saylor warns against rushing Bitcoin’s quantum upgrade, Ethereum OG moves $152 million, and more",
+"link": "https://www.theblock.co/newsletters/the-daily/2026-12-21-strategys-saylor-bitcoin-quantum-upgrade-ethereum-og-moves-152-million-more-crypto-news-456446"
+},
+{
 "t": "2026-12-22 00:45",
 "src": "Bitcoin Magazine",
 "title": "Coinbase CEO Brian Armstrong Says Bitcoin Is What ‘Actually Works,’ Calls Most Crypto Tokens ‘Noise’",
@@ -874,29 +898,5 @@
 "src": "The Block",
 "title": "Coinbase launches tokens tracking BlackRock’s IBIT and 10 other iShares ETFs on Base",
 "link": "https://www.theblock.co/news/markets/2026-12-16-coinbase-tokenized-blackrock-ishares-etfs-base-455714"
-},
-{
-"t": "2026-12-16 11:00",
-"src": "The Block",
-"title": "Curve Finance integrates Chainlink into Block Oracle to work alongside LayerZero",
-"link": "https://www.theblock.co/news/defi/2026-12-16-curve-finance-chainlink-layerzero-455755"
-},
-{
-"t": "2026-12-16 10:05",
-"src": "Cointelegraph",
-"title": "Strategy admits STRC overissuance, eyes cash for Bitcoin downturns",
-"link": "https://cointelegraph.com/news/strategy-strc-overissued-cash-bitcoin-downturns?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-16 08:43",
-"src": "Cointelegraph",
-"title": "Bitcoin could bottom at $40K or sink to $30K, CryptoQuant CEO says",
-"link": "https://cointelegraph.com/markets/bitcoin-could-bottom-40k-sink-30k-cryptoquant-ceo?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-16 08:07",
-"src": "Cointelegraph",
-"title": "Zcash updates Zebra, clears key hurdle for quantum-resistant payments",
-"link": "https://cointelegraph.com/news/zcash-zebra-hurdle-quantum-resistant-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
 }
 ]
