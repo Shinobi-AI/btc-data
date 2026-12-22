@@ -1,5 +1,53 @@
 [
 {
+"t": "2026-12-22 11:55",
+"tag": "не_проверено",
+"title": "Крупнейшая биткойн-казначейская фирма Южной Кореи планирует продать все свои биткойны",
+"en": "South Korea’s top Bitcoin treasury firm plans to sell all its Bitcoin",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/south-korea-bitmax-sell-551-5-btc?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
+"t": "2026-12-22 11:55",
+"tag": "не_проверено",
+"title": "Биткойн поднимается выше 45 тысяч долларов, поскольку азиатские акции падают из-за счета за чипы в США",
+"en": "Bitcoin rebounds above $45K as Asian stocks slide on US chip bill",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/markets/bitcoin-falls-45k-us-passes-ai-chip-export-curbs?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
+"t": "2026-12-22 11:55",
+"tag": "не_проверено",
+"title": "Эфирные ETF отмечают трехдневную полосу притока, поскольку отток биткойнов возобновляется",
+"en": "Ether ETFs notch 3-day inflow streak as Bitcoin outflows resume",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/markets/ether-etf-three-day-inflow-bitcoin-outflows?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
+"t": "2026-12-22 11:55",
+"tag": "не_проверено",
+"title": "Сэйлор из Strategy предостерегает от поспешного квантового обновления Биткойна, Ethereum OG перемещает 152 миллиона долларов и многое другое",
+"en": "Strategy’s Saylor warns against rushing Bitcoin’s quantum upgrade, Ethereum OG moves $152 million, and more",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/newsletters/the-daily/2026-12-21-strategys-saylor-bitcoin-quantum-upgrade-ethereum-og-moves-152-million-more-crypto-news-456446"
+]
+]
+},
+{
 "t": "2026-12-22 04:05",
 "tag": "не_проверено",
 "title": "Генеральный директор Coinbase Брайан Армстронг говорит, что биткоин — это то, что «действительно работает», и называет большинство криптотокенов «шумом»",
@@ -938,58 +986,6 @@
 [
 "The Block",
 "https://www.theblock.co/news/macro/2026-12-16-bitcoin-supply-exposed-to-quantum-risk-drops-cryptoquant-455839"
-]
-]
-},
-{
-"t": "2026-12-16 19:42",
-"tag": "не_проверено",
-"title": "Почему Биткойн является основой кибербезопасности",
-"en": "Why Bitcoin is The Cybersecurity Highground",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/videos/why-bitcoin-is-the-cybersecurity-highground"
-]
-]
-},
-{
-"t": "2026-12-16 19:42",
-"tag": "не_проверено",
-"title": "Биткойн опускается ниже $43 тыс., поскольку инвесторы выводят $780 млн из ETF",
-"en": "Bitcoin sinks below $43K as investors pull $780M from ETFs",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/markets/bitcoin-sinks-43k-investors-pull-780m-etfs?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-16 19:42",
-"tag": "не_проверено",
-"title": "Биткойн продолжает падать, поскольку рынок криптовалют охватывает крайний страх",
-"en": "Bitcoin Keeps Sliding as Extreme Fear Grips Crypto Market",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/385229/bitcoin-price-sliding-extreme-fear-crypto-market"
-]
-]
-},
-{
-"t": "2026-12-16 14:42",
-"tag": "подтверждено_СМИ",
-"title": "От акций Apple до казначейских облигаций: Coinbase добавляет ETF BlackRock в свою базовую линейку",
-"en": "From Apple Shares to Treasuries: Coinbase Adds BlackRock ETFs to Its Base Lineup",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/385223/coinbase-blackrock-etfs-base-lineup"
-],
-[
-"The Block",
-"https://www.theblock.co/news/markets/2026-12-16-coinbase-tokenized-blackrock-ishares-etfs-base-455714"
 ]
 ]
 }
