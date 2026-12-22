@@ -1,5 +1,82 @@
 [
 {
+"t": "2026-12-22 17:15",
+"tag": "проверено_Kairos",
+"title": "BTC держится у $45K, рынок ждёт PCE в среду",
+"note": "PCE за ноябрь (BEA) и финальный ВВП за 3 кв. — ср 23.12 в 8:30 Нью-Йорка (14:30 Гаага), подтверждено календарём BEA и AP.",
+"en": "Bitcoin holds near $45K as chip stocks fall, investors await US inflation data",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/bitcoin-holds-45k-chip-stocks-fall-investors-us-inflation-data"
+]
+]
+},
+{
+"t": "2026-12-22 23:38",
+"tag": "подтверждено_СМИ",
+"title": "Цена биткойнов взлетела выше $48 000, поскольку трейдеры указывают на заметки Клода Anthropic о квантовой защите",
+"en": "Bitcoin Price Soars Past $48,000 as Traders Point to Anthropic’s Claude Notes on Quantum Defenses",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/markets/bitcoin-price-soars-past-48000"
+],
+[
+"The Block",
+"https://www.theblock.co/news/ecosystems/2026-12-22-zcash-surges-25-bitcoin-edges-higher-after-anthropic-publishes-post-quantum-research-notes-456611"
+]
+]
+},
+{
+"t": "2026-12-22 23:38",
+"tag": "не_проверено",
+"title": "Nomad Exploiter признал себя виновным в отмывании 2,89 миллиона долларов, включая биткойны в упаковке",
+"en": "Nomad Exploiter Pleads Guilty to Laundering $2.89 Million, Including Wrapped Bitcoin",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/nomad-exploiter-pleads-guilty-laundering"
+]
+]
+},
+{
+"t": "2026-12-22 23:38",
+"tag": "не_проверено",
+"title": "Дхавал Джоши: Скрытый риск обесценивания ИИ может заставить ФРС принять меры",
+"en": "Dhaval Joshi: AI’s Hidden Depreciation Risk Could Force the Fed’s Hand",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/videos/dhaval-joshi-ais-hidden-depreciation-risk-could-force-the-feds-hand"
+]
+]
+},
+{
+"t": "2026-12-22 23:38",
+"tag": "не_проверено",
+"title": "Alloc Init выпускает шифрование EPOQUE Witness для пост-квантовой конфиденциальности биткойнов",
+"en": "Alloc Init Releases EPOQUE Witness Encryption for Post-Quantum Bitcoin Privacy",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/alloc-init-releases-epoque-witness"
+]
+]
+},
+{
+"t": "2026-12-22 23:38",
+"tag": "не_проверено",
+"title": "Лин Олден и Ник Картер обсуждают будущее монет Сатоши и пост-квантовую дорожную карту Биткойна",
+"en": "Lyn Alden & Nic Carter Debate the Future of Satoshi’s Coins, Bitcoin’s Post-Quantum Roadmap",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/videos/lyn-alden-nic-carter-debate-the-future-of-satoshis-coins-bitcoins-post-quantum-roadmap"
+]
+]
+},
+{
 "t": "2026-12-22 18:37",
 "tag": "не_проверено",
 "title": "KBW понизил рейтинг Coinbase (COIN) из-за «криптографической неопределенности» на фоне приближения Биткойна к 2027 году",
@@ -913,79 +990,6 @@
 [
 "Bitcoin Magazine",
 "https://bitcoinmagazine.com/videos/alex-thorn-people-will-be-shocked-at-speed-of-bitcoins-post-quantum-upgrade"
-]
-]
-},
-{
-"t": "2026-12-16 22:28",
-"tag": "не_проверено",
-"title": "Майнинг биткойнов может вернуться по мере изменения экономики искусственного интеллекта: стратег Schwab",
-"en": "Bitcoin mining could make a comeback as AI economics shift: Schwab strategist",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/interview/bitcoin-mining-comeback-ai-economics-shift-schwab-strategist?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-16 22:28",
-"tag": "не_проверено",
-"title": "Виллем Мидделькооп видит дно биткойна на уровне 35 тысяч долларов перед «невероятным движением вверх»",
-"en": "Willem Middelkoop Sees Bitcoin Bottom at $35K Before “Unbelievable Moves to the Upside”",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/videos/willem-middelkoop-sees-bitcoin-bottom-at-35k-before-unbelievable-moves-to-the-upside"
-]
-]
-},
-{
-"t": "2026-12-16 22:28",
-"tag": "не_проверено",
-"title": "Китайский исследователь использует OpenAI для атаки на криптографию Биткойна — стоит ли волноваться держателям?",
-"en": "Chinese Researcher Uses OpenAI to Attack Bitcoin's Cryptography—Should Holders Be Worried?",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/385258/chinese-researcher-uses-openai-attack-bitcoin-cryptography"
-]
-]
-},
-{
-"t": "2026-12-16 22:28",
-"tag": "не_проверено",
-"title": "Мэтт Коул: Обновление Биткойна — это событие «покупайте новости»",
-"en": "Matt Cole: Bitcoin’s Upgrade a “Buy The News” Event",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/videos/matt-cole-bitcoins-upgrade-a-buy-the-news-event"
-]
-]
-},
-{
-"t": "2026-12-15 22:02",
-"tag": "проверено_Kairos",
-"title": "За 30 дней сдвинулись рекордные 23 100 BTC, спавшие 15+ лет",
-"note": "Цифра — Galaxy Research в пересказе Cointelegraph; в отчёте Galaxy от 11.12 — 19 860 BTC одного раннего майнера, следов перевода на биржи не найдено: похоже на перенос на защищённые адреса, а не на продажу.",
-"en": "Bitcoin dormant for 15 years moves at record pace: Galaxy",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/record-23100-btc-dormant-15-years-moves-galaxy?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-16 20:42",
-"tag": "не_проверено",
-"title": "Initia получила эксплойт стоимостью 3,5 миллиона долларов в результате третьей атаки менее чем за два месяца",
-"en": "Initia hit with $3.5 million exploit in third attack in less than two months",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/ecosystems/2026-12-16-initia-hit-with-3-5-million-exploit-third-attack-in-less-two-months-455821"
 ]
 ]
 }
