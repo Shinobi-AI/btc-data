@@ -3,6 +3,11 @@
 import json, os, glob, subprocess
 import numpy as np, soundfile as sf
 import voice_plan
+import shutil
+try:
+    import imageio_ffmpeg; FF = shutil.which('ffmpeg') or imageio_ffmpeg.get_ffmpeg_exe()   # 22.12: ffmpeg без apt-get
+except Exception:
+    FF = 'ffmpeg'
 VD = os.path.join(os.path.dirname(__file__), '..', 'book', 'voice')
 C, J = voice_plan.plan(os.environ.get('VOICE_FORCE', ''))
 try: IX = json.load(open(os.path.join(VD, 'index.json'), encoding='utf-8'))
@@ -21,7 +26,7 @@ for c in C:
     a = np.concatenate([np.zeros(int(sr * LEAD), np.float32)] + pcs)
     sf.write('/tmp/ch.wav', a, sr)
     out = os.path.join(VD, c['file'] + '.mp3')
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', '/tmp/ch.wav', '-ac', '1', '-af', 'loudnorm=I=-18:TP=-1.5', '-b:a', '56k', out], check=True)
+    subprocess.run([FF, '-y', '-loglevel', 'error', '-i', '/tmp/ch.wav', '-ac', '1', '-af', 'loudnorm=I=-18:TP=-1.5', '-b:a', '56k', out], check=True)
     IX[c['key']] = {'h': c['hash'], 'f': 'book/voice/' + c['file'] + '.mp3', 'd': round(T, 1), 'tl': tl}
     print('глава', c['file'], f'{T/60:.1f} мин', os.path.getsize(out) // 1024, 'КБ')
 json.dump(IX, open(os.path.join(VD, 'index.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
