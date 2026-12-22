@@ -1,0 +1,33 @@
+name: serverless-watch
+# 22.12.2026: сторож Telegram Serverless (просьба Shinobi_Di — «чтобы мы в первых рядах»).
+# Раз в час: документация, блог Telegram, версия tgcloud в npm. Новое событие — одно сообщение в ТГ. Логика — tools/watch_serverless.py.
+on:
+  schedule:
+    - cron: '43 * * * *'
+  workflow_dispatch:
+    inputs:
+      test: {description: '1 = прислать пробное сообщение в ТГ', default: '0'}
+permissions:
+  contents: write
+concurrency:
+  group: serverless-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: проверить
+        run: python3 tools/watch_serverless.py
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
+          TEST: ${{ inputs.test || '0' }}
+      - name: сохранить состояние
+        run: |
+          git config user.name "kairos-bot"; git config user.email "kairos-bot@users.noreply.github.com"
+          git add data/watch/serverless.json 2>/dev/null || true
+          git diff --cached --quiet && { echo "без изменений"; exit 0; }
+          git commit -q -m "сторож Serverless: состояние"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 5; done
