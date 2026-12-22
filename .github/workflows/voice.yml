@@ -73,11 +73,11 @@ jobs:
           # и только если текст главы в main тот же, по которому озвучено (иначе её переозвучит следующий запуск)
           mkdir -p /tmp/vout && cp book/voice/*.mp3 /tmp/vout/
           for i in 1 2 3 4 5 6; do
-            git fetch -q origin main && git reset -q --hard origin/main
+            git fetch -q origin main && git checkout -q -B main origin/main   # 22.12: на ветку main (после checkout по sha — «не на ветке»)
             python3 build/voice_apply.py /tmp/vupd.json /tmp/vout
             git add book/voice/
             if git diff --cached --quiet; then echo "нечего записывать"; break; fi
-            git commit -qm "голос Kairos: озвучены главы" && git push -q && break
+            git commit -qm "голос Kairos: озвучены главы" && git push -q origin main && break
             sleep 7
           done
       - name: сразу пересобрать страницу (голос подключится без ожидания часа)
