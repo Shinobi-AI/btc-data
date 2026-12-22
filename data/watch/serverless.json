@@ -10,11 +10,12 @@
   "len": 82697
  },
  "blog": {
-  "posts": {}
+  "posts": {},
+  "links": 19
  },
  "npm": {
   "latest": "0.3.0"
  },
- "checked": "2026-12-22 18:51",
+ "checked": "2026-12-22 18:52",
  "errors": []
 }
