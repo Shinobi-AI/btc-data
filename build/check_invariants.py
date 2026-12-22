@@ -52,6 +52,9 @@ need('data-t="sim">🪞 Зеркало' in H and 'function renderMirror()' in H,
 need('SLIP=0.002' in H and "if(why==='стоп')px=px*(1-p.side*SLIP)" in H,'стоп симулятора исполняется с проскальзыванием 0,2%, как у робота')
 need('Br*0.015/dist' in H and 'p.pnl=p.side*(p.x-p.e)*p.q-p.N*FEE*2+mirFundTo(p,p.xd)' in H,'двойник: риск 1,5% баланса, комиссия 0,055%×2 и фандинг')
 need('Math.max(mirPlanRate(b0,d0,plan),mirRStar())' in H and 'ex=Math.min(1,n/10)' in H,'индекс 2.0: цель не ниже темпа ★, риск и кривая — с опытом 10 сделок')
+# 22.12 (94): Зеркало — два окна друг против друга; книга — главы подряд
+need('class=mirw' in H and 'class=mirg' in H,'Зеркало: два окна друг против друга со стеклом посередине')
+need('if(bkAuto()&&bkGoNext(sc))return;' in H and 'if(bkAuto()&&bkGoNext(BKT.sc))return;' in H,'книга: по концу главы звучит следующая (mp3 и голос телефона)')
 if bad:
   print('ИНВАРИАНТЫ НАРУШЕНЫ:');[print(' ✘',b) for b in bad];sys.exit(1)
-print('инварианты: все',27,'на месте')
+print('инварианты: все',29,'на месте')
