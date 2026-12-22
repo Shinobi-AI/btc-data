@@ -25,3 +25,6 @@ for c in C:
     IX[c['key']] = {'h': c['hash'], 'f': 'book/voice/' + c['file'] + '.mp3', 'd': round(T, 1), 'tl': tl}
     print('глава', c['file'], f'{T/60:.1f} мин', os.path.getsize(out) // 1024, 'КБ')
 json.dump(IX, open(os.path.join(VD, 'index.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
+# 22.12: что озвучено в этом запуске — для voice_apply.py (запись поверх свежего main)
+json.dump({c['key']: dict(IX[c['key']], file=c['file']) for c in C if c['key'] in IX and IX[c['key']].get('h') == c['hash'] and any(j['f'] == c['file'] for j in J)},
+          open('/tmp/vupd.json', 'w', encoding='utf-8'), ensure_ascii=False)

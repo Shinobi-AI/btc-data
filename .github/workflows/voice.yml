@@ -25,12 +25,15 @@ jobs:
     outputs:
       matrix: ${{ steps.p.outputs.matrix }}
       any: ${{ steps.p.outputs.any }}
+      sha: ${{ steps.p.outputs.sha }}
     steps:
+      # 22.12: план — по СВЕЖЕМУ main, а не по коммиту-запуску: иначе второй запуск не видит голос первого и озвучивает те же главы заново
       - uses: actions/checkout@v4
+        with: {ref: main}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - id: p
-        run: cd build && python voice_plan.py "${{ inputs.force }}"
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT" && cd build && python voice_plan.py "${{ inputs.force }}"
   say:
     needs: plan
     if: needs.plan.outputs.any == 'yes'
@@ -42,6 +45,7 @@ jobs:
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
+        with: {ref: '${{ needs.plan.outputs.sha }}'}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts soundfile num2words
@@ -54,6 +58,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: {ref: '${{ needs.plan.outputs.sha }}', fetch-depth: 0}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q numpy soundfile
@@ -64,8 +69,17 @@ jobs:
       - name: голос в репозиторий
         run: |
           git config user.name "kairos-bot"; git config user.email "kairos-bot@users.noreply.github.com"
-          git add book/voice/ && (git diff --cached --quiet || git commit -qm "голос Kairos: озвучены главы")
-          for i in 1 2 3 4 5 6; do git pull -q --rebase && git push -q && break; sleep 7; done
+          # 22.12: не rebase (mp3 не сливаются), а «поверх свежего main»: сброс на main и вписать только свои главы,
+          # и только если текст главы в main тот же, по которому озвучено (иначе её переозвучит следующий запуск)
+          mkdir -p /tmp/vout && cp book/voice/*.mp3 /tmp/vout/
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 build/voice_apply.py /tmp/vupd.json /tmp/vout
+            git add book/voice/
+            if git diff --cached --quiet; then echo "нечего записывать"; break; fi
+            git commit -qm "голос Kairos: озвучены главы" && git push -q && break
+            sleep 7
+          done
       - name: сразу пересобрать страницу (голос подключится без ожидания часа)
         env: {GH_TOKEN: '${{ github.token }}'}
         run: gh workflow run autobuild.yml --ref main || echo "автосборка подхватит в течение часа"
