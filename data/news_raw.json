@@ -1,5 +1,59 @@
 [
 {
+"t": "2026-12-22 17:23",
+"src": "Bitcoin Magazine",
+"title": "KBW Downgrades Coinbase (COIN) on ‘Cryptographic Uncertainty’ as Bitcoin Heads Into 2027",
+"link": "https://bitcoinmagazine.com/news/kbw-downgrades-coinbase-coin-on"
+},
+{
+"t": "2026-12-22 17:15",
+"src": "Cointelegraph",
+"title": "Bitcoin holds near $45K as chip stocks fall, investors await US inflation data",
+"link": "https://cointelegraph.com/news/bitcoin-holds-45k-chip-stocks-fall-investors-us-inflation-data?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-22 16:01",
+"src": "Decrypt",
+"title": "Swedish Prosecutors Target 'VPN-Friendly' Crypto Casino Rainbet",
+"link": "https://decrypt.co/385607/swedish-prosecutors-target-vpn-friendly-crypto-casino-rainbet"
+},
+{
+"t": "2026-12-22 16:00",
+"src": "Bitcoin Magazine",
+"title": "South Korea’s Bitmax Plans to Sell All 551.5 Bitcoin for USDT as Shares Hit Daily Limit",
+"link": "https://bitcoinmagazine.com/news/south-korean-bitmax-plans-to-sell-all"
+},
+{
+"t": "2026-12-22 15:18",
+"src": "Decrypt",
+"title": "'Leverage Has Not Left the Market' as Bitcoin Holds Near $45K",
+"link": "https://decrypt.co/385608/leverage-has-not-left-the-market-as-bitcoin-holds-near-45k"
+},
+{
+"t": "2026-12-22 14:32",
+"src": "Bitcoin Magazine",
+"title": "Bitcoin Price Holds Near $45,000 and Heads for Worst Quarter Since 2022",
+"link": "https://bitcoinmagazine.com/markets/bitcoin-price-holds-near-45000-heads"
+},
+{
+"t": "2026-12-22 14:04",
+"src": "Cointelegraph",
+"title": "USDC issuer Circle commits $300M to Arc derivatives deal with Variational",
+"link": "https://cointelegraph.com/news/circle-300-million-variational-arc-derivatives-deal?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-22 13:32",
+"src": "Cointelegraph",
+"title": "Stacks moves up post-quantum upgrade target to Q1 2027",
+"link": "https://cointelegraph.com/news/stacks-quantum-resistant-bitcoin-transactions-q1-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-22 13:00",
+"src": "Cointelegraph",
+"title": "Bitcoin’s quantum dilemma could split the network in two, Shaulov says",
+"link": "https://cointelegraph.com/magazine/bitcoin-split-freezing-coins-risk-quantum-theft-shaulov?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
 "t": "2026-12-22 12:01",
 "src": "Cointelegraph",
 "title": "Banks vs crypto: Who is more resilient to AI and quantum threats?",
@@ -844,59 +898,5 @@
 "src": "Cointelegraph",
 "title": "Bitcoin sinks below $43K as investors pull $780M from ETFs",
 "link": "https://cointelegraph.com/markets/bitcoin-sinks-43k-investors-pull-780m-etfs?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-16 16:18",
-"src": "Decrypt",
-"title": "Bitcoin Keeps Sliding as Extreme Fear Grips Crypto Market",
-"link": "https://decrypt.co/385229/bitcoin-price-sliding-extreme-fear-crypto-market"
-},
-{
-"t": "2026-12-16 16:07",
-"src": "The Block",
-"title": "Initia hit with $3.5 million exploit in third attack in less than two months",
-"link": "https://www.theblock.co/news/ecosystems/2026-12-16-initia-hit-with-3-5-million-exploit-third-attack-in-less-two-months-455821"
-},
-{
-"t": "2026-12-16 15:15",
-"src": "The Block",
-"title": "Bitcoin stalls below $44,000 as ETF outflows raise doubts over sustained demand",
-"link": "https://www.theblock.co/news/markets/2026-12-16-bitcoin-stalls-below-44000-etf-outflows-raise-doubts-over-sustained-demand-455803"
-},
-{
-"t": "2026-12-16 14:58",
-"src": "Bitcoin Magazine",
-"title": "Coinbase Launches 11 Tokens Tracking BlackRock’s IBIT and Other iShares ETFs on Base",
-"link": "https://bitcoinmagazine.com/news/coinbase-launches-11-tokens-tracking"
-},
-{
-"t": "2026-12-16 14:07",
-"src": "Bitcoin Magazine",
-"title": "Bitcoin Price Falls Near $43,000 as ETF Outflows Continue",
-"link": "https://bitcoinmagazine.com/markets/bitcoin-price-continues-falling-near-43000"
-},
-{
-"t": "2026-12-16 14:00",
-"src": "The Block",
-"title": "Securitize’s tokenized funds can now be used as DeFi collateral on Injective",
-"link": "https://www.theblock.co/news/business/2026-12-16-securitize-injective-tokenized-funds-hinc-stac-scope-455710"
-},
-{
-"t": "2026-12-16 13:55",
-"src": "The Block",
-"title": "AI-generated research claims new theoretical advance in breaking cryptography used by Bitcoin, but method remains impractical",
-"link": "https://www.theblock.co/news/ecosystems/2026-12-16-ai-generated-research-claims-new-theoretical-advance-in-breaking-cryptography-used-by-bitcoin-but-method-remains-impractical-455792"
-},
-{
-"t": "2026-12-16 13:05",
-"src": "Cointelegraph",
-"title": "AI paper claims cryptographic advance, poses no immediate Bitcoin threat",
-"link": "https://cointelegraph.com/news/ai-paper-cryptographic-advance-no-bitcoin-threat?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-16 13:01",
-"src": "Decrypt",
-"title": "From Apple Shares to Treasuries: Coinbase Adds BlackRock ETFs to Its Base Lineup",
-"link": "https://decrypt.co/385223/coinbase-blackrock-etfs-base-lineup"
 }
 ]
