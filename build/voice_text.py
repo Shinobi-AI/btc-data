@@ -66,7 +66,7 @@ LAT = [('Shinobi_Di', 'Шиноби — Ди'), ('ShinobiAI', 'Шиноби Эй
        ('Binance', 'Бинанс'), ('API', 'эй-пи-ай'), ('ADA', 'ада'), ('TON', 'тон'), ('NOT', 'нот'), ('LONG', 'лонг'),
        ('SHORT', 'шорт'), ('T3', 'тэ три'), ('AMR', 'эй-эм-ар'), ('IP', 'ай-пи')]
 MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']
-ROM = {'I': 'первая', 'II': 'вторая', 'III': 'третья', 'IV': 'четвёртая', 'V': 'пятая'}
+ROM = {'I': 'первая', 'II': 'вторая', 'III': 'третья', 'IV': 'четвёртая', 'V': 'пятая', 'VI': 'шестая'}
 
 
 def _plural(n, one, few, many):
@@ -77,10 +77,11 @@ def _plural(n, one, few, many):
 def say(t, n2w=None):
     """текст элемента → текст для голоса; n2w — функция «число словами» (num2words на сервере), без неё цифры остаются"""
     for a, b in LAT: t = re.sub(r'(?<![A-Za-z])' + re.escape(a) + r'(?![A-Za-z])', b, t)
-    t = re.sub(r'\b[Чч]асть (IV|V|I{1,3})\b', lambda m: 'Часть ' + ROM[m.group(1)], t)
+    t = re.sub(r'\b[Чч]асть (VI|IV|V|I{1,3})\b', lambda m: 'Часть ' + ROM[m.group(1)], t)
     t = re.sub(r'\b(\d{1,2})\.(\d{2})(?:\.(\d{4}))?(?=[\s.,;:)!?]|$)', lambda m: m.group(1) + ' ' + MON[int(m.group(2)) - 1] + (' ' + m.group(3) + ' года' if m.group(3) else '') if 1 <= int(m.group(2)) <= 12 else m.group(0), t)
     t = re.sub(r'(\d+)-часов', lambda m: {'1': 'одно', '4': 'четырёх', '12': 'двенадцати'}.get(m.group(1), m.group(1) + '-') + 'часов', t)
     t = re.sub(r'(\d+)-недельн', lambda m: {'200': 'двухсот'}.get(m.group(1), m.group(1) + '-') + 'недельн', t)
+    t = re.sub(r'\b4Ч, 1Д\b', 'четыре часа, один день', t)
     t = re.sub(r'\b4Ч\b', 'четыре часа', t); t = re.sub(r'\b1Д\b', 'дневной', t); t = re.sub(r'\b1Н\b', 'недельный', t); t = re.sub(r'\b1М\b', 'месячный', t)
     t = re.sub(r'(\d)R\b', r'\1 эр', t)
     num = r'(\d{1,3}(?:[ \u00a0]\d{3})+|\d+)(?:,(\d+))?'
@@ -102,6 +103,7 @@ def say(t, n2w=None):
     t = re.sub(num + r'\s*%', lambda m: m.group(0)[:-1].rstrip() + ' ' + ('процента' if m.group(2) else _plural(int(m.group(1).replace(' ', '').replace('\u00a0', '')), 'процент', 'процента', 'процентов')), t)
     t = re.sub(r'−\s*(?=\d)', 'минус ', t); t = re.sub(r'\+(?=\d)', 'плюс ', t)
     t = re.sub(r'×\s*(?=\d)', 'икс ', t).replace('×', ' на ')
+    t = re.sub(r'\s*\(★\)', '', t)                   # «Звезда (★)» — не читать слово дважды
     t = t.replace('★', ' звезда ').replace('→', ', ').replace('≤', ' не больше ').replace('≥', ' не меньше ').replace('№', 'номер ').replace('=', ' равно ').replace('·', ',')
     t = re.sub(r'[*_#|▼▲•✓⏳🛡🔊📒]', ' ', t)
     t = re.sub(r'[\U0001F000-\U0001FFFF\u2600-\u27BF]', ' ', t)

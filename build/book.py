@@ -139,7 +139,7 @@ def md(text):
         m=re.match(r'^(#{1,3}) (.*)',l)
         if m:
             n=len(m.group(1));t=inline(m.group(2));g=re.match(r'Глава (\d+)\.',m.group(2))
-            idattr=f' id="ch-{g.group(1)}"' if g else ''
+            idattr=f' id="ch-{g.group(1)}"' if g else (' id="ch-app"' if m.group(2).startswith('Приложение') else '')   # 22.12: приложение — свой якорь
             out.append(f'<h{n+1} class="bk{n}"{idattr}>{t}</h{n+1}>');i+=1;continue
         if l.startswith('|'):
             rows=[]
@@ -152,7 +152,8 @@ def md(text):
                 for n,t,st in rows[1:]:
                     if not n:h+=f'<div class="bkpart">{inline(t)}</div>';continue
                     ok=st in('готова','пишется');cl={'готова':'ok','пишется':'wip'}.get(st,'off')
-                    a=f' onclick="bkOpen(\'ch-{n}\');return false" href="#"' if ok else ''
+                    tgt='app' if n=='П' else n                  # 22.12: строка «П» ведёт в приложение
+                    a=f' onclick="bkOpen(\'ch-{tgt}\');return false" href="#"' if ok else ''
                     tag='a' if ok else 'div'
                     h+=f'<{tag} class="bkrow {"" if ok else "bkoff"}"{a}><span class="bkn">{inline(n)}</span><span class="bkname">{inline(t)}</span><span class="bkst {cl}">{inline(st)}</span></{tag}>'
                 out.append(h+'</div>');continue
