@@ -55,6 +55,9 @@ need('Math.max(mirPlanRate(b0,d0,plan),mirRStar())' in H and 'ex=Math.min(1,n/10
 # 22.12 (94): Зеркало — два окна друг против друга; книга — главы подряд
 need('class=mirw' in H and 'class=mirg' in H,'Зеркало: два окна друг против друга со стеклом посередине')
 need('if(bkAuto()&&bkGoNext(sc))return;' in H and 'if(bkAuto()&&bkGoNext(BKT.sc))return;' in H,'книга: по концу главы звучит следующая (mp3 и голос телефона)')
+# 22.12 (95): стоп и тейк жёстко — только из рекомендованных, без них нет входа, после входа не переносятся; слева в Зеркале — ★ Kairos
+need("function simEdit(id,k,v){if(k==='st'||k==='tk')return;" in H and 'Стоп $<input' not in H and "onchange=\"simEdit(" not in H and "if(!c.st||!c.tk){alert(" in H and "if(c.liqFirst){alert(" in H,'стоп и тейк: только рекомендованные, обязательны, не переносятся; ликвидация дальше стопа')
+need('⚔️ ★ KAIROS' in H,'Зеркало: слева счёт ★ Kairos, справа ты')
 if bad:
   print('ИНВАРИАНТЫ НАРУШЕНЫ:');[print(' ✘',b) for b in bad];sys.exit(1)
-print('инварианты: все',29,'на месте')
+print('инварианты: все',31,'на месте')
