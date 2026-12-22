@@ -1,5 +1,29 @@
 [
 {
+"t": "2026-12-22 00:45",
+"src": "Bitcoin Magazine",
+"title": "Coinbase CEO Brian Armstrong Says Bitcoin Is What ‘Actually Works,’ Calls Most Crypto Tokens ‘Noise’",
+"link": "https://bitcoinmagazine.com/news/coinbase-ceo-brian-armstrong-says-bitcoin"
+},
+{
+"t": "2026-12-22 00:25",
+"src": "Cointelegraph",
+"title": "Bitcoin wallet provider Casa warns of phishing after customer data breach",
+"link": "https://cointelegraph.com/news/bitcoin-wallet-provider-casa-warns-of-phishing-after-customer-data-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-21 23:46",
+"src": "Bitcoin Magazine",
+"title": "Former Bitcoin Core Dev Responds to Google’s Cryptography Warning",
+"link": "https://bitcoinmagazine.com/videos/former-bitcoin-core-dev-responds-to-googles-cryptography-warning-2"
+},
+{
+"t": "2026-12-21 22:00",
+"src": "Bitcoin Magazine",
+"title": "Former Bitcoin Core Dev Responds to Google’s Cryptography Warning",
+"link": "https://bitcoinmagazine.com/videos/former-bitcoin-core-dev-responds-to-googles-cryptography-warning"
+},
+{
 "t": "2026-12-21 21:00",
 "src": "Bitcoin Magazine",
 "title": "Coinbase CTO Responds to Bitcoin AI & Quantum Threats | Rob Witoff",
@@ -874,29 +898,5 @@
 "src": "Cointelegraph",
 "title": "Zcash updates Zebra, clears key hurdle for quantum-resistant payments",
 "link": "https://cointelegraph.com/news/zcash-zebra-hurdle-quantum-resistant-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-16 06:34",
-"src": "The Block",
-"title": "Ark Invest buys Coinbase and Circle shares as both hit fresh 52-week lows",
-"link": "https://www.theblock.co/news/business/2026-12-16-ark-buys-coinbase-circle-fresh-52-week-lows-455746"
-},
-{
-"t": "2026-12-16 05:40",
-"src": "The Block",
-"title": "Bitcoin losses point to worst bear market since 2015, senators scrutinize WLFI’s bank charter, and more",
-"link": "https://www.theblock.co/newsletters/the-daily/2026-12-16-bitcoin-worst-bear-market-since-2015-senators-scrutinize-wlfis-bank-charter-more-crypto-news-455704"
-},
-{
-"t": "2026-12-16 04:32",
-"src": "Cointelegraph",
-"title": "Crypto insurers could scrutinize post-quantum plans at next renewals",
-"link": "https://cointelegraph.com/news/crypto-insurers-could-scrutinize-post-quantum-plans-at-next-renewals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-16 01:55",
-"src": "Cointelegraph",
-"title": "Rushing to quantum-safe wallets isn’t worth the risk, Ethereum dev says",
-"link": "https://cointelegraph.com/news/rushing-to-quantum-safe-wallets-isnt-worth-the-risk-ethereum-dev-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
 }
 ]
