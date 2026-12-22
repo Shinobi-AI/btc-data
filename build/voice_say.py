@@ -15,7 +15,7 @@ kw = {'ref_audio': REF, 'ref_text': V.REF_TEXT}
 if hasattr(m, 'create_voice_clone_prompt'):
     try: kw = {'voice_clone_prompt': m.create_voice_clone_prompt(ref_audio=REF, ref_text=V.REF_TEXT)}
     except Exception as e: print('образец голоса без кэша:', e)
-n2w = lambda x: num2words(x, lang='ru')
+n2w = lambda x, **k: num2words(x, lang='ru', **k)
 sr = None; pcs = []; tl = []; T = 0.0; t0 = time.time(); chars = 0
 for i in range(a, b):
     raw = c['items'][i]; head = i == 0 or len(raw) < 60 and not raw.endswith(('.', '!', '?', '…', ':'))

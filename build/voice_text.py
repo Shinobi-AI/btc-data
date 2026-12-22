@@ -5,7 +5,8 @@
 - хэш главы = версия голоса + тексты элементов; страница включает файл голоса, только если хэш совпал,
   иначе читает голосом телефона, пока робот не переозвучит главу;
 - say(t) — как читать вслух: имена, сокращения, деньги, проценты, даты, числа словами.
-Ник произносится «Шиноби — пауза — Ди» (Shinobi_Di, 21.12)."""
+Ник произносится «Шиноби — пауза — Ди» (Shinobi_Di, 21.12); с 22.12 в озвучке — просто «Шиноби» (Shinobi_Di: «вместо Шиноби Ди говорить просто Шиноби»).
+Числа после «около, от, до, из, больше…» — в родительном падеже, даты и годы — порядковыми (22.12: Shinobi_Di — «запинается»)."""
 import re, hashlib
 from html.parser import HTMLParser
 
@@ -58,7 +59,7 @@ def chapters(html):
 
 
 # ---------- как читать вслух ----------
-LAT = [('Shinobi_Di', 'Шиноби — Ди'), ('ShinobiAI', 'Шиноби Эй-Ай'), ('Kairos', 'Кайрос'), ('MACD', 'макди'),
+LAT = [('Shinobi_Di', 'Шиноби'), ('ShinobiAI', 'Шиноби Эй-Ай'), ('Kairos', 'Кайрос'), ('MACD', 'макди'),
        ('BTCUSDT', 'биткоин к доллару'), ('USDT', 'ю-эс-ди-ти'), ('BTC', 'биткоин'), ('ETF', 'и-ти-эф'), ('Bybit', 'Байбит'),
        ('Zanshin', 'Дзансин'), ('PCE', 'пи-си-и'), ('NFP', 'эн-эф-пи'), ('CPI', 'си-пи-ай'), ('FOMC', 'эф-оу-эм-си'),
        ('Realmsforge', 'Рэлмсфордж'), ('WLD', 'вэ-эл-дэ'), ('DXY', 'ди-экс-уай'), ('TradingView', 'Трейдинг Вью'),
@@ -74,11 +75,26 @@ def _plural(n, one, few, many):
     return many if 11 <= k <= 14 else one if d == 1 else few if 2 <= d <= 4 else many
 
 
+# 22.12: падеж числа по слову перед ним (родительный — самый частый случай в книге: «около $4» → «около четырёх долларов»)
+GEN = {'около', 'от', 'до', 'из', 'без', 'для', 'у', 'свыше', 'более', 'менее', 'больше', 'меньше', 'после', 'кроме', 'против',
+       'среди', 'выше', 'ниже', 'дороже', 'дешевле', 'вместо', 'возле'}
+ORD = '\ue001'                                    # метка: следующее число — порядковое в родительном («17 декабря» → «семнадцатого декабря»)
+def _gen_before(s, i):
+    m = re.search(r'([А-Яа-яЁё]+)[\s\u00a0]*(?:минус[\s\u00a0]+|плюс[\s\u00a0]+)?$', s[max(0, i - 30):i])
+    return bool(m and m.group(1).lower() in GEN)
+def _unit(n, dec, gen, nom1, nom2, nom5, gen1, gen5):
+    if dec: return gen1                            # дробь: «1,5 доллара», «около 0,8 процента»
+    one = n % 10 == 1 and n % 100 != 11
+    if gen: return gen1 if one else gen5
+    return nom1 if one else nom2 if 2 <= n % 10 <= 4 and not 12 <= n % 100 <= 14 else nom5
+
+
 def say(t, n2w=None):
-    """текст элемента → текст для голоса; n2w — функция «число словами» (num2words на сервере), без неё цифры остаются"""
+    """текст элемента → текст для голоса; n2w — функция «число словами» (num2words на сервере, принимает case= и to=), без неё цифры остаются"""
     for a, b in LAT: t = re.sub(r'(?<![A-Za-z])' + re.escape(a) + r'(?![A-Za-z])', b, t)
     t = re.sub(r'\b[Чч]асть (VI|IV|V|I{1,3})\b', lambda m: 'Часть ' + ROM[m.group(1)], t)
-    t = re.sub(r'\b(\d{1,2})\.(\d{2})(?:\.(\d{4}))?(?=[\s.,;:)!?]|$)', lambda m: m.group(1) + ' ' + MON[int(m.group(2)) - 1] + (' ' + m.group(3) + ' года' if m.group(3) else '') if 1 <= int(m.group(2)) <= 12 else m.group(0), t)
+    t = re.sub(r'\b(\d{1,2})\.(\d{2})(?:\.(\d{4}))?(?=[\s.,;:)!?]|$)', lambda m: ORD + m.group(1) + ' ' + MON[int(m.group(2)) - 1] + (' ' + m.group(3) + ' года' if m.group(3) else '') if 1 <= int(m.group(2)) <= 12 else m.group(0), t)
+    t = re.sub(r'(?<![\d.,])(\d{1,2})(?=[\s\u00a0]+(?:' + '|'.join(MON) + r')\b)', lambda m: ORD + m.group(1), t)   # «15 декабря» в тексте
     t = re.sub(r'(\d+)-часов', lambda m: {'1': 'одно', '4': 'четырёх', '12': 'двенадцати'}.get(m.group(1), m.group(1) + '-') + 'часов', t)
     t = re.sub(r'(\d+)-недельн', lambda m: {'200': 'двухсот'}.get(m.group(1), m.group(1) + '-') + 'недельн', t)
     t = re.sub(r'\b4Ч, 1Д\b', 'четыре часа, один день', t)
@@ -87,20 +103,22 @@ def say(t, n2w=None):
     num = r'(\d{1,3}(?:[ \u00a0]\d{3})+|\d+)(?:,(\d+))?'
     def money(m):
         sign, a, b, mult = m.group(1) or '', m.group(2), m.group(3), m.group(4)
-        n = int(a.replace(' ', '').replace('\u00a0', ''))
-        w = {'тыс.': ' тысяч', 'млн': ' миллионов', 'млрд': ' миллиардов'}.get((mult or '').strip(), '')
-        if w: return f'{sign}{a}{","+b if b else ""}{w} долларов' + ('.' if m.group(5) and (mult or '').strip() == 'тыс.' else '')
-        if b and len(b) == 2 and not mult: return f'{sign}{a} {_plural(n,"доллар","доллара","долларов")} {b} {_plural(int(b),"цент","цента","центов")}'
-        return f'{sign}{a}{","+b if b else ""} ' + ('доллара' if b else _plural(n, 'доллар', 'доллара', 'долларов'))
+        n = int(a.replace(' ', '').replace('\u00a0', '')); g = _gen_before(m.string, m.start()); mu = (mult or '').strip()
+        if mu:
+            w = {'тыс.': ('тысяча', 'тысячи', 'тысяч', 'тысячи', 'тысяч'), 'млн': ('миллион', 'миллиона', 'миллионов', 'миллиона', 'миллионов'),
+                 'млрд': ('миллиард', 'миллиарда', 'миллиардов', 'миллиарда', 'миллиардов')}[mu]
+            return f'{sign}{a}{","+b if b else ""} {_unit(n, bool(b), g, *w)} долларов' + ('.' if m.group(5) and mu == 'тыс.' else '')
+        if b and len(b) == 2 and not g: return f'{sign}{a} {_plural(n,"доллар","доллара","долларов")} {b} {_plural(int(b),"цент","цента","центов")}'
+        return f'{sign}{a}{","+b if b else ""} ' + _unit(n, bool(b), g, 'доллар', 'доллара', 'долларов', 'доллара', 'долларов')
     def mrange(m):
         w = {'тыс.': ' тысяч', 'млн': ' миллионов', 'млрд': ' миллиардов'}.get((m.group(5) or '').strip(), '')
         n = int(m.group(3).replace(' ', '').replace('\u00a0', ''))
         return f"{m.group(1)}, {m.group(3)}{','+m.group(4) if m.group(4) else ''}{w} " + ('долларов' if w else _plural(n, 'доллар', 'доллара', 'долларов')) + ('.' if m.group(6) and w == ' тысяч' else '')
     t = re.sub(r'\$' + num + r'\s*[–—]\s*\$?' + num + r'(\s*(?:тыс\.|млн|млрд))?(?=(\s+[А-ЯЁA-Z]))?', mrange, t)
     t = re.sub(r'([−-]\s*)?\$' + num + r'(\s*(?:тыс\.|млн|млрд))?(?=(\s+[А-ЯЁA-Z]))?', money, t)
-    t = re.sub(r'(?<![\d,])(\d{4})\s*[–—]\s*(\d{4})(?!\d)', r'с \1 по \2', t)
+    t = re.sub(r'(?<![\d,])(\d{4})\s*[–—]\s*(\d{4})(?!\d)', r'с \1 года по \2 год', t)
     t = re.sub(r'(?<![\d,])(\d+)\s*[–—]\s*(\d+)', r'\1, \2', t)
-    t = re.sub(num + r'\s*%', lambda m: m.group(0)[:-1].rstrip() + ' ' + ('процента' if m.group(2) else _plural(int(m.group(1).replace(' ', '').replace('\u00a0', '')), 'процент', 'процента', 'процентов')), t)
+    t = re.sub(num + r'\s*%', lambda m: m.group(0)[:-1].rstrip() + ' ' + _unit(int(m.group(1).replace(' ', '').replace('\u00a0', '')), bool(m.group(2)), _gen_before(m.string, m.start()), 'процент', 'процента', 'процентов', 'процента', 'процентов'), t)
     t = re.sub(r'−\s*(?=\d)', 'минус ', t); t = re.sub(r'\+(?=\d)', 'плюс ', t)
     t = re.sub(r'×\s*(?=\d)', 'икс ', t).replace('×', ' на ')
     t = re.sub(r'\s*\(★\)', '', t)                   # «Звезда (★)» — не читать слово дважды
@@ -110,9 +128,18 @@ def say(t, n2w=None):
     if n2w:
         def nw(m):
             a, b = m.group(1).replace(' ', '').replace('\u00a0', ''), m.group(2)
-            try: return n2w(float(a + '.' + b)) if b else n2w(int(a))
-            except Exception: return m.group(0)
+            s, i = m.string, m.start(); x = float(a + '.' + b) if b else int(a)
+            ym = re.match(r'[\s\u00a0]+год(а|у|ом)?\b', s[m.end():m.end() + 10])
+            if i and s[i - 1] == ORD: kw = dict(to='ordinal', case='genitive')
+            elif ym and not b and 1000 <= x <= 2999: kw = dict(to='ordinal', case={'а': 'genitive', 'у': 'prepositional', 'ом': 'instrumental'}.get(ym.group(1) or '', 'nominative'))
+            elif _gen_before(s, i): kw = dict(case='genitive')
+            else: kw = {}
+            for k in (kw, {}):                         # num2words без падежей — как раньше, именительный
+                try: return n2w(x, **k)
+                except Exception: continue
+            return m.group(0)
         t = re.sub(r'(?<![\w.])' + num + r'(?![\w])', nw, t)
+    t = t.replace(ORD, '')
     return re.sub(r'\s+', ' ', t).strip()
 
 

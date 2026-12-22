@@ -16,7 +16,7 @@ C, _ = voice_plan.plan()
 IX = json.load(open('book/voice/index.json', encoding='utf-8'))
 wm = WhisperModel('small', device='cpu', compute_type='int8', cpu_threads=os.cpu_count() or 4)
 norm = lambda s: re.sub(r'[^а-яё ]', ' ', s.lower().replace('ё', 'е'))
-n2w = lambda x: num2words(x, lang='ru')
+n2w = lambda x, **k: num2words(x, lang='ru', **k)
 def say_digits(s): return re.sub(r'\d+', lambda m: n2w(int(m.group(0))), s)
 rep = []; worst = []
 for c in C:
