@@ -55,9 +55,11 @@ async def shots():
             await pg.evaluate("d=>{window.__DAILY=d}", DY)
         except Exception as e: print('свечи робота:', e)
         info = await pg.evaluate(JS_INFO)
-        # дневной график PRO на весь экран — свечи, сигналы ★, MACD, ETF
+        # дневной график PRO на весь экран — свечи, MACD, ETF.
+        # 22.12 (Shinobi_Di: «из сигналов лонг/шорт в публичных постах надо убрать»): стрелки ★, сделки робота и отпечатки
+        # на скрине выключены (как кнопка LONG/SHORT на карте) — направление в публичном посте не показываем
         try:
-            await pg.evaluate("(()=>{if(S.tf!=='1d'&&typeof setTf==='function')setTf('1d');})()")
+            await pg.evaluate("(()=>{try{S.div=false;const b=document.getElementById('dvb');if(b)b.className='';if(typeof draw==='function')draw();}catch(e){}if(S.tf!=='1d'&&typeof setTf==='function')setTf('1d');})()")
         except Exception as e: print('tf:', e)
         await pg.wait_for_timeout(2500)
         try: await pg.click('[data-tf="1d"]'); await pg.wait_for_timeout(3000)
@@ -137,34 +139,37 @@ try:
     from zoneinfo import ZoneInfo as _ZI;NOW=_dtz.datetime.now(_ZI('Europe/Amsterdam')).strftime('%d.%m %H:%M')
 except Exception:NOW=_dtz.datetime.utcnow().strftime('%d.%m %H:%M UTC')
 EVBY={x['n']:x for x in info.get('evs',[])}
-def etxt(x):   # событие позиции одной строкой
-    if x['how']=='вход':return f"✅ <b>{x['n']}: вход {'🟢 LONG' if x['dir']>0 else '🔴 SHORT'}</b> на закрытии {dd(x['day'])} ≈ {f(x['x'])} — стоп и размер робот запишет при сверке"
+# 22.12 (Shinobi_Di: «из сигналов лонг шорт в публичных постах надо убрать, заменить: робот увидел, принял решение, для обучения»):
+# в постах нет направления, цен входа, стопов и тейков — только журнал учебного робота: увидел сигнал, принял решение, итог.
+import re as _re
+nm=lambda n:_re.sub(r'\s*★?\s*(LONG|SHORT)\b','',str(n or '')).replace('★','').strip() or 'система'
+def etxt(x):   # событие учебной сделки одной строкой
+    if x['how']=='вход':return f"✅ <b>{nm(x['n'])}</b>: робот увидел сигнал и открыл учебную сделку на закрытии {dd(x['day'])}"
     s='+' if x['u']>=0 else '−'
-    return (f"⛔ <b>{x['n']}: выбит по стопу</b> {f(x['x'])} ({dd(x['day'])}) · {s}${abs(x['u']):.0f}" if x['how']=='стоп' else
-            f"⏱ <b>{x['n']}: закрыт по сроку</b> {f(x['x'])} ({dd(x['day'])}) · {s}${abs(x['u']):.0f}")+" — место свободно"
+    return (f"⛔ <b>{nm(x['n'])}</b>: учебная сделка закрыта по стопу ({dd(x['day'])}) · {s}${abs(x['u']):.0f} к демо-счёту" if x['how']=='стоп' else
+            f"⏱ <b>{nm(x['n'])}</b>: учебная сделка закрыта по сроку ({dd(x['day'])}) · {s}${abs(x['u']):.0f} к демо-счёту")
 def ptxt(q):
     if q.get('n') in EVBY:return etxt(EVBY[q['n']])
-    if not q.get('dir'):return f"{q['n']}: вне рынка"
-    return f"{q['n']}: {'🟢 LONG' if q['dir']>0 else '🔴 SHORT'} с {dd(q['d'])}"+(f" по {f(q['e'])}, стоп {f(q['stop'])}" if q.get('e') else ' — вход на закрытии')
+    if not q.get('dir'):return f"{nm(q['n'])}: вне рынка"
+    return f"{nm(q['n'])}: робот в учебной сделке с {dd(q['d'])}" if q.get('e') else f"{nm(q['n'])}: робот открывает учебную сделку на закрытии"
+
 SLN={'утро':'☀️ утро','обед':'🕐 обед','вечер':'🌙 вечер'}.get(SLOT,'')
 L=[f"🟠 <b>KAIROS · BTC · {SLN}</b>  {NOW}",f"<b>{f(info['c'])}</b>  ({info['ch']:+.1f}% за день)","",
-   f"<i>цена и сигналы — по закрытию {dd(info['d'])}; позиции — на {NOW} по Гааге</i>","",
-   "<b>★ Фаворит C+E+T3+O</b> (один счёт, 1,5% на сделку)"]+([ptxt(q) for q in info['pos']] or ["все системы вне рынка"])
+   f"<i>цена и решения робота — по закрытию {dd(info['d'])}; позиции — на {NOW} по Гааге</i>","",
+   "🤖 <b>Робот Kairos</b> — учебный демо-счёт (системы C+E+T3+O)"]+([ptxt(q) for q in info['pos']] or ["все системы вне рынка"])
 if info['sig']:
-    L+=["","🚨 <b>НОВЫЙ СИГНАЛ</b> — вход на закрытии "+dd(info['nx'])+" по цене закрытия (не по текущей цене)"]
-    if any(e.startswith(dd(info['nx'])) for e in info['ev']):L.append("⛔ <b>День входа = день события (ФРС/CPI/NFP/PCE/Банк Японии) — по правилу ПРОПУСК</b>")
-    for x in info['sig']:
-        L.append(f"<b>{'🟢' if x['side']>0 else '🔴'} {x['n']}</b> — {H.escape(WHY.get(x['n'],''))}")
-        L.append("   "+(f"стоп {f(x['st'])} ({(x['st']/info['c']-1)*100:+.1f}%) · тейк {f(x['tk'])} ({(x['tk']/info['c']-1)*100:+.1f}%) · П/Р {x['rr']:.1f}" if x.get('st') else ''))
+    L+=["","🤖 <b>РОБОТ ПРИНЯЛ РЕШЕНИЕ</b> — учебная сделка на демо-счёте, на закрытии "+dd(info['nx'])]
+    if any(e.startswith(dd(info['nx'])) for e in info['ev']):L.append("⛔ <b>Это день события (ФРС/CPI/NFP/PCE/Банк Японии) — по своему правилу робот пропускает</b>")
+    L.append("Система: "+', '.join(sorted({nm(x['n']) for x in info['sig']}))+". Почему так решил и чем кончилось — разбор после закрытия сделки.")
 else:
-    L+=["","Новых ★ сигналов нет — ждём."]
-if info['ev']:L+=["","⛔ <b>Без новых входов:</b> "+'; '.join(H.escape(e) for e in info['ev'])]
+    L+=["","🤖 Новых решений у робота нет — ждёт."]
+if info['ev']:L+=["","⛔ <b>Робот не входит:</b> "+'; '.join(H.escape(e) for e in info['ev'])]
 if EVONLY:  # 15.12: срочное о позиции — только событие, без сводки и графика
     _b=(info.get('bal') or 1000)+sum(x.get('u',0) for x in info.get('evs',[]))
-    L=[f"🔔 <b>KAIROS · ПОЗИЦИЯ</b>  {NOW} по Гааге",""]+[etxt(x) for x in NEWEV]+["",f"Баланс фаворита ≈ <b>{f(_b)}</b> (робот подтвердит запись при сверке)"]
+    L=[f"🔔 <b>KAIROS · УЧЕБНАЯ СДЕЛКА</b>  {NOW} по Гааге",""]+[etxt(x) for x in NEWEV]+["",f"Демо-баланс робота ≈ <b>{f(_b)}</b> (робот подтвердит запись при сверке)"]
 if ALERT:  # срочное: только сигнал (причина, стоп, тейк, события), без сводки и новостей
-    k=next(i for i,l in enumerate(L) if 'НОВЫЙ СИГНАЛ' in l)
-    L=[f"🚨 <b>KAIROS · СИГНАЛ</b>  {dd(info['d'])}.{info['d'][:4]} · {f(info['c'])}",""]+L[k:]
+    k=next(i for i,l in enumerate(L) if 'ПРИНЯЛ РЕШЕНИЕ' in l)
+    L=[f"🤖 <b>KAIROS · РЕШЕНИЕ РОБОТА</b>  {dd(info['d'])}.{info['d'][:4]} · {f(info['c'])}",""]+L[k:]
 try:
     if ALERT or EVONLY: raise StopIteration
     # 17.12: новости окна — всё, что робот положил в ленту (data/news_tg.json, она же лента сайта) после прошлого окна
@@ -190,8 +195,7 @@ try:
             for z in PN[-4:]:
                 g=z['side']=='покупатель'
                 L.append(f"{'🟢' if g else '🔴'} {z['side']} · {dd(z['t'][:10])} {z['t'][11:13]}:00 UTC · всплески {' → '.join(('+' if v>0 else '')+str(v) for _,v in z['spikes'])} $M"
-                         +(f" · ср. цена {f(z['avg'])}" if z.get('avg') else '')
-                         +(f" · вход {f(z['e'])}, стоп {f(z['stop'])}, цель {f(z['tp'])} · <b>{z['status']}</b>"+(f" ({z['r']:+.2f}R)" if z.get('r') is not None else '') if z.get('e') else ''))
+                         +(f" · ср. цена {f(z['avg'])}" if z.get('avg') else ''))   # 22.12: без входа/стопа/цели — это не сигнал
     except Exception as e:print('отпечатки:',e)
     # 17.12: 🧩 совокупность факторов (наблюдение, не фильтр) — одна строка в каждом выпуске
     try:
@@ -200,7 +204,7 @@ try:
             w={1:'▲ попутный',-1:'▼ встречный'}.get(CN.get('wind'),'нейтральный');e=CN.get('etf5')
             es='нет данных' if e is None else f"{'+' if e>0 else '−'}${abs(round(e))} млн"
             pz=CN.get('print');ps='нет' if not pz else (('▲ скрыт. покупатель' if pz['side']=='покупатель' else '▼ скрыт. продавец')+(f" · ср. ${round(pz['avg']):,}" if pz.get('avg') else ''))
-            ss=', '.join(f"{x.get('src')} {'LONG' if (x.get('dir') or 0)>0 else 'SHORT'}" for x in CN.get('stars') or []) or 'нет ★ — входа нет'
+            ss=('робот принял решение ('+', '.join(sorted({str(x.get('src')) for x in CN.get('stars')}))+')') if CN.get('stars') else 'у робота решений нет'
             cy=CN.get('cycle') or {};cs=(f" · цикл {'▲ дешевеют' if cy.get('dir',0)>0 else '▼ дорожают'} с {cy['from'][8:10]}.{cy['from'][5:7]}"+{1:', выше 0',-1:', ниже 0'}.get(CN.get('zone'),'')) if cy.get('from') else ''
             L+=["",f"🧩 <b>Совокупность</b>{cs}: ветер {w} · ETF 5 дн {es} · отпечаток 4Ч: {ps} · сигнал: {ss}"+(f" · наклонные: {CN['tl']}" if CN.get('tl') else "")+(f" · блоки: {CN['rng']}" if CN.get('rng') else "")+" <i>(наблюдение, не фильтр)</i>"]
     except Exception as e:print('совокупность:',e)
@@ -209,7 +213,7 @@ try:
         else:L+=["","🧭 Итог дня сегодня не готов — Kairos допишет его в утреннем выпуске."]
 except StopIteration: pass
 except Exception as e:print('новости:',e)
-L+=["","<i>Вход только по ★. Карта:</i> shinobi-ai.github.io/btc-data"]
+L+=["","<i>🤖 Учебный робот на демо-счёте: журнал его решений, а не рекомендация и не сигнал к сделке.</i> Карта: shinobi-ai.github.io/btc-data"]
 text='\n'.join(L)
 import subprocess
 out='{"ok":true} (без графика: срочное о позиции)' if EVONLY else subprocess.run(['curl','-s','-F',f'chat_id={chat}','-F','photo=@shot_chart.png','--form-string','reply_markup='+KB,'--form-string',f"caption=BTC · {SLN or 'сигнал'} · {NOW}",API+'sendPhoto'],capture_output=True,text=True).stdout
