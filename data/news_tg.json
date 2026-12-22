@@ -1,5 +1,41 @@
 [
 {
+"t": "2026-12-22 18:37",
+"tag": "не_проверено",
+"title": "KBW понизил рейтинг Coinbase (COIN) из-за «криптографической неопределенности» на фоне приближения Биткойна к 2027 году",
+"en": "KBW Downgrades Coinbase (COIN) on ‘Cryptographic Uncertainty’ as Bitcoin Heads Into 2027",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/kbw-downgrades-coinbase-coin-on"
+]
+]
+},
+{
+"t": "2026-12-22 18:37",
+"tag": "не_проверено",
+"title": "Цена биткойнов держится около $45 000 и приближается к худшему кварталу с 2022 года",
+"en": "Bitcoin Price Holds Near $45,000 and Heads for Worst Quarter Since 2022",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/markets/bitcoin-price-holds-near-45000-heads"
+]
+]
+},
+{
+"t": "2026-12-22 18:37",
+"tag": "не_проверено",
+"title": "Квантовая дилемма Биткойна может разделить сеть на две части, говорит Шаулов",
+"en": "Bitcoin’s quantum dilemma could split the network in two, Shaulov says",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/magazine/bitcoin-split-freezing-coins-risk-quantum-theft-shaulov?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
 "t": "2026-12-22 11:55",
 "tag": "не_проверено",
 "title": "Крупнейшая биткойн-казначейская фирма Южной Кореи планирует продать все свои биткойны",
@@ -950,42 +986,6 @@
 [
 "The Block",
 "https://www.theblock.co/news/ecosystems/2026-12-16-initia-hit-with-3-5-million-exploit-third-attack-in-less-two-months-455821"
-]
-]
-},
-{
-"t": "2026-12-16 20:42",
-"tag": "не_проверено",
-"title": "Биткойн остановился ниже $44 000, поскольку отток ETF вызывает сомнения в устойчивом спросе",
-"en": "Bitcoin stalls below $44,000 as ETF outflows raise doubts over sustained demand",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/markets/2026-12-16-bitcoin-stalls-below-44000-etf-outflows-raise-doubts-over-sustained-demand-455803"
-]
-]
-},
-{
-"t": "2026-12-16 19:42",
-"tag": "не_проверено",
-"title": "Gemini добивается увеличения долга на 50 миллионов долларов и отмечает потенциальные продажи биткойнов",
-"en": "Gemini seeks $50M debt raise, flags potential Bitcoin sales",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/gemini-50m-debt-raise-flags-potential-bitcoin-sales?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-16 19:42",
-"tag": "не_проверено",
-"title": "Предложение биткойнов, подверженное квантовому риску, сокращается на 919 000 BTC по мере движения монет: CryptoQuant",
-"en": "Bitcoin supply exposed to quantum risk drops by 919,000 BTC as coins move: CryptoQuant",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/macro/2026-12-16-bitcoin-supply-exposed-to-quantum-risk-drops-cryptoquant-455839"
 ]
 ]
 }
