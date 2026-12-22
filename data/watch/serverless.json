@@ -1,0 +1,20 @@
+{
+ "docs": {
+  "dates": {
+   "December 8, 2026": "Added tasks(background-tasks), functions that run in the background — right away or at a later time. Enqueue one from any module with tasks.enqueue. - Added schedules(schedules), which run a task on a cron expression. They are declared in the schedules block o",
+   "October 6, 2026": "Added Mini App hosting(mini-app-front-end). The build output of your Mini App's front‑end is deployed together with the bot and served at https://app .tgcloud.ai/. - Added endpoints(endpoints), the functions your Mini App calls with Telegram.WebApp.Serverless."
+  },
+  "keys": [
+   "no longer"
+  ],
+  "len": 82697
+ },
+ "blog": {
+  "posts": {}
+ },
+ "npm": {
+  "latest": "0.3.0"
+ },
+ "checked": "2026-12-22 18:51",
+ "errors": []
+}
