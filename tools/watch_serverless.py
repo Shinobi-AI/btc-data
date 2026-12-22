@@ -46,11 +46,12 @@ def docs():
 def blog():
     t = get(BLOG)
     posts = {}
+    links = re.findall(r'href="(/blog/[a-z0-9\-]+)', t)
     for m in re.finditer(r'href="(/blog/[a-z0-9\-]+)', t):
         win = t[m.start():m.start() + 900]
         if 'serverless' in win.lower():
             posts[m.group(1)] = plain(win.split('>', 1)[-1])[:160]
-    return {'posts': posts}
+    return {'posts': posts, 'links': len(set(links))}  # links = сколько постов видно вообще (0 = источник сломался)
 
 
 def npm():
