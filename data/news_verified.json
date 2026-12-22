@@ -1,6 +1,60 @@
 {
- "updated": "21.12 21:41",
+ "updated": "22.12 21:55",
  "items": [
+  {
+   "t": "2026-12-22 09:27",
+   "src": "Cointelegraph",
+   "link": "https://cointelegraph.com/markets/ether-etf-three-day-inflow-bitcoin-outflows",
+   "title": "Ether ETFs notch 3-day inflow streak as Bitcoin outflows resume",
+   "title_ru": "ETF на эфир — три дня притока, из биткоин-ETF снова отток",
+   "verdict": "правда",
+   "note": "Отток из спот-BTC ETF 21.12 −$216,7M по SoSoValue; Farside даёт −$216,6M (IBIT −102, FBTC −101); с начала декабря −$1,9 млрд."
+  },
+  {
+   "t": "2026-12-22 11:40",
+   "src": "Cointelegraph",
+   "link": "https://bitcoinmagazine.com/news/south-korean-bitmax-plans-to-sell-all",
+   "title": "South Korea’s top Bitcoin treasury firm plans to sell all its Bitcoin",
+   "title_ru": "Корейская Bitmax продаёт все 551,5 BTC за USDT",
+   "verdict": "правда",
+   "note": "Решение совета директоров 21.12 раскрыто в DART: продажа 551,5 BTC частями до ~31.12, ≈25,8M USDT; ~$26M — для рынка мелочь, но сигнал капитуляции казначейств."
+  },
+  {
+   "t": "2026-12-22 17:15",
+   "src": "Cointelegraph",
+   "link": "https://cointelegraph.com/news/bitcoin-holds-45k-chip-stocks-fall-investors-us-inflation-data",
+   "title": "Bitcoin holds near $45K as chip stocks fall, investors await US inflation data",
+   "title_ru": "BTC держится у $45K, рынок ждёт PCE в среду",
+   "verdict": "правда",
+   "note": "PCE за ноябрь (BEA) и финальный ВВП за 3 кв. — ср 23.12 в 8:30 Нью-Йорка (14:30 Гаага), подтверждено календарём BEA и AP."
+  },
+  {
+   "t": "2026-12-22 10:14",
+   "src": "Cointelegraph",
+   "link": "https://cointelegraph.com/markets/bitcoin-falls-45k-us-passes-ai-chip-export-curbs",
+   "title": "Bitcoin rebounds above $45K as Asian stocks slide on US chip bill",
+   "title_ru": "Азиатские акции упали на законе США об экспорте чипов, BTC вернулся выше $45K",
+   "verdict": "частично",
+   "note": "Сенат 20.12 принял три законопроекта по экспорту чипов (SCMP); голосование Палаты 21.12 (331–0) известно только из Cointelegraph — запись clerk.house.gov я не открыл; падение Kospi/TAIEX ~2% подтверждено."
+  },
+  {
+   "t": "2026-12-22 17:23",
+   "src": "Bitcoin Magazine",
+   "link": "https://bitcoinmagazine.com/news/kbw-downgrades-coinbase-coin-on",
+   "title": "KBW Downgrades Coinbase (COIN) on ‘Cryptographic Uncertainty’ as Bitcoin Heads Into 2027",
+   "title_ru": "KBW понизил Coinbase из-за «криптографической неопределённости»",
+   "verdict": "правда",
+   "note": "KBW (аналитик Стивен Глагола) снизил COIN до market perform, цель $104 вместо $221 — по CNBC/TheFly/Benzinga; сама записка публично не выложена."
+  },
+  {
+   "t": "2026-12-22 00:25",
+   "src": "Cointelegraph",
+   "link": "https://cointelegraph.com/news/bitcoin-wallet-provider-casa-warns-of-phishing-after-customer-data-breach",
+   "title": "Bitcoin wallet provider Casa warns of phishing after customer data breach",
+   "title_ru": "Casa предупредила о фишинге после утечки данных клиентов",
+   "verdict": "правда",
+   "note": "Casa в блоге 21.12: 13.12 утекли e-mail и данные подписок; ключи и средства не затронуты (CEO Ник Нойман)."
+  },
   {
    "t": "2026-12-21 17:42",
    "src": "Cointelegraph",
@@ -306,73 +360,18 @@
    "title_ru": "Strategy признала, что выпустила слишком много STRC; выкуп уже на $2,68 млрд",
    "verdict": "правда",
    "note": "Слова главы по связям с инвесторами Си-Джей Джайна в подкасте Bitcoin Treasuries приводят Bitcoin Magazine и Decrypt; сумма выкупа с 14.09 по 13.12 — по 8-K в пересказе Bitcoin Magazine, сам подкаст я не слушал."
-  },
-  {
-   "t": "2026-12-15 14:05",
-   "src": "Bitcoin Magazine",
-   "link": "https://bitcoinmagazine.com/news/ledger-traces-bitcoin-taproot-flaw",
-   "title": "Ledger Traces Bitcoin Taproot Flaw to Random-Number Bug in Its Operating System",
-   "title_ru": "Ledger: уязвимость Taproot вызвана ошибкой генерации случайных чисел в её ОС",
-   "verdict": "правда",
-   "note": "Технический отчёт Ledger от 15.12: под риском аккаунты bc1p, с которых отправляли BTC в приложении старше 2.6.0, — обновить и перевести средства; seed-фразы, по словам Ledger, не затронуты."
-  },
-  {
-   "t": "2026-12-15 14:01",
-   "src": "Decrypt",
-   "link": "https://decrypt.co/385134/crypto-hack-losses-hit-record-9-6b-in-2026-as-binance-heist-dominates-certik",
-   "title": "Crypto Hack Losses Hit Record $9.6B in 2026 as Binance Heist Dominates: CertiK",
-   "title_ru": "CertiK: потери от взломов в 2026 году — рекордные $9,6 млрд",
-   "verdict": "правда",
-   "note": "Отчёт CertiK Hack3D в пересказе Decrypt и Cointelegraph: $9,62 млрд с 01.01 по 14.12, из них $6,39 млрд — октябрьский взлом Binance; сам отчёт я не открывал, это итог года, а не новый взлом."
-  },
-  {
-   "t": "2026-12-15 12:49",
-   "src": "Bitcoin Magazine",
-   "link": "https://bitcoinmagazine.com/news/bitcoin-price-drops-to-43629-overnight",
-   "title": "Bitcoin Price Drops to $43,629 Overnight as Spot Bitcoin ETFs Shed $289 Million Monday",
-   "title_ru": "BTC ночью падал до $43 629, спотовые ETF за понедельник потеряли $289M",
-   "verdict": "правда",
-   "note": "Минимум 43 632 (Bitstamp) и отток −$289,0M за 14.12 (IBIT −153,9, FBTC −115,4) совпадают с нашей базой; источник по ETF — Farside."
-  },
-  {
-   "t": "2026-12-14 17:01",
-   "src": "The Block",
-   "link": "https://www.theblock.co/news/regulation/2026-12-14-minneapolis-fed-neel-kashkari-no-use-case-crypto-ai-bubble-455323",
-   "title": "Fed’s Kashkari says crypto has ‘no actual use case’ while touting AI",
-   "title_ru": "Кашкари (ФРС Миннеаполиса): у крипты «нет реального применения», ИИ — не пузырь",
-   "verdict": "правда",
-   "note": "The Block: слова из интервью CBS Face the Nation на выходных; оценка, не решение ФРС — на ставку не влияет."
-  },
-  {
-   "t": "2026-12-14 14:31",
-   "src": "Bitcoin Magazine",
-   "link": "https://bitcoinmagazine.com/news/strive-asst-buys-99-bitcoin-at-50327",
-   "title": "Strive (ASST) Buys 99 Bitcoin at $50,327, Lifting Holdings to 44,310 BTC",
-   "title_ru": "Strive купила 99 BTC по $50 327, запас — 44 310 BTC",
-   "verdict": "правда",
-   "note": "Bitcoin Magazine со ссылкой на 8-K Strive от 14.12: 99 BTC (~$5M), всего 44 310 BTC; сам документ SEC я не открывал."
-  },
-  {
-   "t": "2026-12-14 13:22",
-   "src": "Cointelegraph",
-   "link": "https://cointelegraph.com/news/strategy-500-bitcoin-buy-buyback-program-5-billion",
-   "title": "Strategy buys 500 Bitcoin, raises preferred stock buyback limit to $5B",
-   "title_ru": "Strategy купила 500 BTC и подняла лимит выкупа привилегированных акций до $5 млрд",
-   "verdict": "правда",
-   "note": "Форма 8-K от 14.12 и пресс-релиз Strategy: 500 BTC за $23,8M по $47 590 (7–13.12), выкуп STRC на $307,2M, лимит программы +$1 млрд до $5 млрд; всего 853 500 BTC по средней $75 392."
   }
  ],
  "digest": {
-  "id": "2026-12-21",
-  "when": "21.12 21:41",
+  "id": "2026-12-22",
+  "when": "22.12 21:55",
   "lines": [
-   "День: BTC сполз с ~$46,4K до $44,7K (минимум 4Ч 44 673), закрытие 4Ч в 20:00 UTC — 44 815. Фон: КСИР пообещал прорвать морскую блокаду США (правда: IranWire/Fars), отток из ETF за прошлую неделю −$902M (правда, Farside), за 21.12 данных ещё нет. Strategy купила 1 500 BTC по $45 551 (правда, 8-K) — но из $629M от продажи акций на биткоин ушло лишь $68M, это не тот покупатель, что держит цену.",
-   "Ещё: Сенат утвердил 4 члена SEC/CFTC 20.12 в 00:46, 50–47 (правда, senate.gov; вчера я ошибочно писал про 07.12 — исправлено). Гонконг (SFC) потребовал от брокеров защиты вывода или остановки вывода — частично, текст циркуляра не открыл. «Монеты Сатоши двигаются» — не подтверждено, транзакций нет, только пост Адама Бэка.",
-   "Дельта 4Ч за день −$48M: продавец давил весь день (08–16 UTC −$57M), последняя свеча +$14M — первая попытка выкупа у $44,7K, но отпечатка нет. Последний отпечаток — покупатель со средней ~$45 759 (оценка зоны набора), отработан 19.12 (+1,97R). Цена ~$44,8K — на ~2% НИЖЕ его средней, участник в минусе. Отскок не исключаю, но в дельте покупателя пока не видно.",
-   "🧩 Совокупность: ветер встречный (вниз), ETF за 5 дней −$902M (вниз), отпечаток — покупатель (вверх, но цена ушла под его среднюю). Два из трёх смотрят вниз, вразнобой. ★-сделок в работе нет. Наблюдение, не фильтр.",
-   "Счёт фаворита (C+E+T3+O): 984,12, открытых и ожидающих позиций нет — фону не с чем спорить. Пробита поддержка 4Ч (21.12 08:00), цена у нижней границы блока 4Ч $44,8K. Ниже — $43,8K (минимум 18.12) и $43,0K (низ блока 1Д); выше — $45,8K (средняя покупателя), $47,0–47,2K.",
-   "События: PCE за ноябрь 23.12 14:30 — завтра (22.12, накануне) и 23.12 новых входов нет. 25.12 экспирация опционов Deribit ~$9,5B (по Cointelegraph), рынок закладывает повышение ставки ФРС 27.01 (по CME FedWatch в пересказе, не проверял сам). Далее протокол ФРС 30.12, NFP 08.01, CPI 13.01.",
-   "Вывод: продавец в дельте и отток ETF ведут вниз, цена под средней последнего покупателя, а впереди окно запрета перед PCE — новых входов нет, ждём реакции у $43,8–44,7K."
+   "День: BTC в коридоре $44,6K–45,9K, закрытие 4Ч (16 UTC) — 45 443; квартал идёт к −46% от $83,5K на 01.10 — худший с 2022 (правда, данные Coinbase). Отток из ETF 21.12 −$217M (правда, SoSoValue/Farside). Корейская Bitmax продаёт все 551,5 BTC (правда, DART) — ~$26M, давление мелкое, но это ещё одно казначейство на выход. KBW понизил Coinbase, цель $104 (правда). Закон о чипах ударил по Азии (частично: голосование Палаты не проверил).",
+   "Дельта 4Ч за 22.12 (00–16 UTC) ≈ −$86M: все пять свечей красные по дельте, а цена выросла с 45 050 до 45 440. Это моя интерпретация: агрессивного продавца кто-то принимает лимитами — пассивный покупатель держит $45K. Нового отпечатка нет; последний — покупатель со средней ~$45 759 (оценка зоны набора), цена ~0,7% ниже — участник в небольшом минусе. Отскок не исключаю, но рыночным покупкам в дельте его пока не видно.",
+   "🧩 Совокупность: ветер встречный (вниз), ETF за 5 дней −$826M (вниз), отпечаток — покупатель (вверх, цена чуть под его средней). Два из трёх вниз — вразнобой. ★-сделок нет. Наблюдение, не фильтр.",
+   "Счёт фаворита (C+E+T3+O): 984,12, открытых и ожидающих позиций нет — фону не с чем спорить.",
+   "События: ср 23.12 в 14:30 Гааги — PCE за ноябрь (прогноз ~3,7% г/г после 3,8%) и финальный ВВП 3 кв.; чт 24.12 — заявки на пособия, рынок США закрыт с 19:00 Гааги, 25.12 выходной. Сегодня канун, завтра день события — новых входов нет до закрытия свечи после PCE.",
+   "Вывод: фон медвежий (ETF, казначейства продают, квартал −46%), но $45K держат лимитами — до PCE завтра не входим, ждём, куда пойдёт дельта после цифры."
   ]
  }
 }
