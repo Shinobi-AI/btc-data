@@ -68,6 +68,8 @@ need('function simMaxM()' in H and 'max=${MX}' in H and 'const MX=simClampM();' 
 need('const lineHit=e=>{return null;' in H and "'⇕ '+nm+'стоп" not in H and 'тяни линии ⇕ на графике' not in H,'стоп и тейк открытой позиции нельзя тянуть на графике (замок)')
 need("if(w<0)why.push('ветер встречный')" not in H and "v='Пропуск'" in H,'Вывод сейчас: ветер компаса — фон, вход отменяет только замок (день события)')
 need('id=lvlMap' in H and 'const LVB=' in H and 'lvPaint(t)' in H,'схема «что главное» в Руководстве и метки уровня на вкладках')
+_TV=open('../tools/tg_voice.py',encoding='utf-8').read();_TY=open('../.github/workflows/tg.yml',encoding='utf-8').read()
+need("os.environ.get('VOICE_PREP','')=='1' and SLOT and not ALERT and not EVONLY" in open('../tools/tg_shot.py',encoding='utf-8').read() and 'sendVoice' in _TV and 'if voice:' in _TV and 'python tools/tg_voice.py say' in _TY and "if: always() && needs.shot.outputs.voice == 'yes'" in _TY,'голосовое Kairos к плановым выпускам: срочные без голоса, голос не вышел — выпуск уходит без него')
 _B=open('../book/kodeks.md',encoding='utf-8').read();_m=re.search(r'<span id=ninv>(\d+)</span>',H);_k=re.search(r'(\d+) ключев',_B)
 need(_m and _k and int(_m.group(1))==CNT[0]+1==int(_k.group(1)),'число инвариантов в Руководстве и книге совпадает с проверкой ('+str(CNT[0]+1)+')')
 if bad:

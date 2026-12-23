@@ -122,6 +122,13 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: inputs.voice_test == '1'
         with: {name: tgv-proba, path: .tgv/out/, retention-days: 3}
+      - name: проба — файл в ветку tg-proba (послушать на телефоне)
+        if: inputs.voice_test == '1'
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          cd .tgv/out && rm -rf .git && git init -q -b tg-proba && git add -A
+          git -c user.name=kairos-bot -c user.email=kairos-bot@users.noreply.github.com commit -qm "проба голоса $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" tg-proba
       - name: сохранить «уже отправлено» в ветку tg-state
         if: inputs.voice_test != '1'
         env: {GH_TOKEN: '${{ github.token }}'}
