@@ -1,5 +1,11 @@
 [
 {
+"t": "2026-12-23 19:31",
+"src": "The Block",
+"title": "SEC, CFTC face mounting political headwinds as they reshape crypto, prediction markets regulation",
+"link": "https://www.theblock.co/news/regulation/2026-12-23-sec-cftc-face-mounting-political-headwinds-as-they-reshape-crypto-prediction-markets-regulation-456028"
+},
+{
 "t": "2026-12-23 18:08",
 "src": "Cointelegraph",
 "title": "Zelenskyy signs law regulating Ukraine’s crypto market, taxing profits",
@@ -892,11 +898,5 @@
 "src": "Decrypt",
 "title": "Morning Minute: AI Takes Aim at Bitcoin’s Cryptography",
 "link": "https://decrypt.co/385273/morning-minute-ai-bitcoin-cryptography"
-},
-{
-"t": "2026-12-17 14:58",
-"src": "Bitcoin Magazine",
-"title": "SEC Staff Says Permissionless Onchain Lending Pools for Bitcoin Fall Outside Securities Laws",
-"link": "https://bitcoinmagazine.com/news/sec-staff-says-permissionless-lending"
 }
 ]
