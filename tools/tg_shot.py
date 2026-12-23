@@ -105,11 +105,12 @@ FORCE=os.environ.get('FORCE','')=='1'
 # 17.12.2026 (Shinobi_Di: «три раза в день новости и итог, итог в третьем вечернем, к сообщениям скрин и кнопку; спам исключить»):
 # плановые посты — ТОЛЬКО в три окна по Гааге: утро 08:30, обед 13:00, вечер 21:40 (итог дня Kairos пишет в 21:38; ждём его до 23:00).
 # Каждое окно — один раз за день (.tgd/slots, хранится в ветке tg-state). Ночью плановых постов нет. Срочные (новый ★, стоп/срок/вход)
-# — как раньше, сразу и по одному разу. Предохранитель: не больше 10 сообщений бота за сутки (3 выпуска × 2 + срочные).
+# — как раньше, сразу и по одному разу. Предохранитель: не больше 13 сообщений бота за сутки (3 выпуска × 3: график, текст, голосовое + срочные).
 import datetime as _dts
 from zoneinfo import ZoneInfo as _ZIs
 _NH=_dts.datetime.now(_ZIs('Europe/Amsterdam'));_hm=_NH.strftime('%H:%M');TODAY=_NH.strftime('%Y-%m-%d')
 SLOT='утро' if '08:30'<=_hm<'13:00' else 'обед' if '13:00'<=_hm<'21:40' else 'вечер' if _hm>='21:40' else None
+if os.environ.get('VOICE_TEST','')=='1' and os.environ.get('TEST_SLOT'):SLOT=os.environ['TEST_SLOT']   # 23.12: проба голосового в любое время (в чат ничего не уходит)
 SLF='.tgd/slots';SLS=set(open(SLF).read().split('\n')) if os.path.exists(SLF) else set()
 try:DG=json.load(open('data/news_verified.json')).get('digest') or {}
 except Exception:DG={}
@@ -119,7 +120,7 @@ CNF='.tgd/count';CNT=dict(x.split('=') for x in open(CNF).read().split() if '=' 
 NSENT=int(CNT.get(TODAY,0))
 DONE=(SLOT is None or f'{TODAY}:{SLOT}' in SLS or WAIT)
 print('окно:',SLOT or 'ночь — плановых постов нет','| уже было:',f'{TODAY}:{SLOT}' in SLS,'| ждём итог дня:',WAIT,'| сообщений сегодня:',NSENT)
-if NSENT>=10 and not FORCE:print('ПРЕДОХРАНИТЕЛЬ: 10 сообщений за сутки — больше не шлю');sys.exit(0)
+if NSENT>=13 and not FORCE:print('ПРЕДОХРАНИТЕЛЬ: 13 сообщений за сутки — больше не шлю');sys.exit(0)
 if DONE and not NEW and not NEWEV and not FORCE:
     print('окно', SLOT, 'уже отправлено или не время, новых сигналов и событий нет — пропускаю'); sys.exit(0)
 ALERT=DONE and NEW and not FORCE
@@ -215,6 +216,21 @@ except StopIteration: pass
 except Exception as e:print('новости:',e)
 L+=["","<i>🤖 Учебный робот на демо-счёте: журнал его решений, а не рекомендация и не сигнал к сделке.</i> Карта: shinobi-ai.github.io/btc-data"]
 text='\n'.join(L)
+# 23.12 (Shinobi_Di: «давай голосовой, это не надо никуда переходить… пусть приходит на 10 минут позже, но зато придёт вместе»):
+# ПЛАНОВЫЙ выпуск с голосом — здесь только готовим .tgv/ (текст, график, текст для голоса, итоговая отметка «уже отправлено»)
+# и ничего не шлём; голос Kairos считают задачи say в tg.yml, а график + текст + голосовое отправляет задача send (tools/tg_voice.py).
+# Срочные (новый ★, стоп/срок/вход) — сразу, без голоса.
+if os.environ.get('VOICE_PREP','')=='1' and SLOT and not ALERT and not EVONLY and os.environ.get('PHOTO_ONLY','')!='1':
+    import tg_voice,shutil
+    _cut=(_NH-_dts.timedelta(days=7)).strftime('%Y-%m-%d');CNT2=dict(CNT);CNT2[TODAY]=str(NSENT+3)
+    _st={'day':info['d'],'slots':'\n'.join(sorted(x for x in SLS|{f'{TODAY}:{SLOT}'} if x[:10]>=_cut)),
+         'slot_t':_dts.datetime.utcnow().strftime('%Y-%m-%d %H:%M'),'count':' '.join(f'{k}={v}' for k,v in CNT2.items() if k>=_cut),
+         'sigs':'\n'.join(SENT|{info['d']+':'+x['n'] for x in info['sig']}),'evs':'\n'.join(EVS|{EVK(x) for x in EVALL})}
+    _it=tg_voice.speech(L,SLOT,NOW,info);_ch=tg_voice.chunks(_it)
+    os.makedirs('.tgv',exist_ok=True);shutil.copy('shot_chart.png','.tgv/shot_chart.png')
+    json.dump({'text':text,'kb':KB,'caption':f"BTC · {SLN} · {NOW}",'slot':SLOT,'today':TODAY,'state':_st,'items':_it,'chunks':_ch},open('.tgv/rel.json','w'),ensure_ascii=False)
+    with open(os.environ.get('GITHUB_OUTPUT','/dev/null'),'a') as _g:_g.write(f"voice=yes\nchunks={json.dumps(list(range(len(_ch))))}\n")
+    print('выпуск с голосом подготовлен:',SLOT,'| кусков голоса:',len(_ch),'| знаков:',sum(map(len,_it)));sys.exit(0)
 import subprocess
 out='{"ok":true} (без графика: срочное о позиции)' if EVONLY else subprocess.run(['curl','-s','-F',f'chat_id={chat}','-F','photo=@shot_chart.png','--form-string','reply_markup='+KB,'--form-string',f"caption=BTC · {SLN or 'сигнал'} · {NOW}",API+'sendPhoto'],capture_output=True,text=True).stdout
 print('график', 'ok' if '"ok":true' in out else out[:300])

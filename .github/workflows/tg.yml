@@ -11,6 +11,8 @@ on:
       mark_only: {description: 'только отметить как отправленное', default: '0'}
       photo_only: {description: 'только скрин с кнопкой', default: '0'}
       show_chat: {description: 'прислать номер чата в чат', default: '0'}
+      voice: {description: 'голосовое к плановому выпуску (1/0)', default: '1'}
+      voice_test: {description: 'ПРОБА голоса: собрать выпуск утра с голосом, в чат НЕ слать, файл — в артефакт', default: '0'}
 permissions:
   contents: write   # без записи кэш «уже отправлено» не сохранялся → дневной пост дублировался (11.12.2026)
 concurrency:
@@ -20,6 +22,9 @@ jobs:
   shot:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    outputs:
+      voice: ${{ steps.ts.outputs.voice }}
+      chunks: ${{ steps.ts.outputs.chunks }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache/restore@v4
@@ -36,10 +41,11 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: mkdir -p .tgd .tg
-      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: pip install playwright num2words && python -m playwright install --with-deps chromium
       - run: python tools/tests/test_math.py   # 16.12 (аудит DeepSeek №2): движок и индикаторы на известных примерах, вместе с браузерной частью
       - run: python tools/tests/test_alerts.py   # 15.12 (аудит-PDF P0): мигание сигнала, повтор после перезапуска, ночной стоп — провал = не отправляем
-      - run: python tools/tg_shot.py
+      - id: ts
+        run: python tools/tg_shot.py
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT: ${{ secrets.TG_CHAT }}
@@ -47,11 +53,77 @@ jobs:
           MARK_ONLY: ${{ inputs.mark_only || '0' }}
           PHOTO_ONLY: ${{ inputs.photo_only || '0' }}
           SHOW_CHAT: ${{ inputs.show_chat || '0' }}
+          # 23.12: плановый выпуск — только подготовка в .tgv/, отправка вместе с голосовым в задаче send
+          VOICE_PREP: ${{ (inputs.voice || '1') == '1' && '1' || '0' }}
+          VOICE_TEST: ${{ inputs.voice_test || '0' }}
+          TEST_SLOT: ${{ inputs.voice_test == '1' && 'утро' || '' }}
+      - uses: actions/upload-artifact@v4
+        if: steps.ts.outputs.voice == 'yes'
+        with: {name: tgv, path: .tgv/, retention-days: 3, include-hidden-files: true}
       - uses: actions/cache/save@v4
         if: always()
         with: {path: .tgd, key: 'tg-day-${{ github.run_id }}'}
       - name: сохранить «уже отправлено» в ветку tg-state
         if: always()
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          [ -d .tgd ] && [ -n "$(ls -A .tgd)" ] || exit 0
+          cd .tgd && rm -rf .git && git init -q -b tg-state && git add -A
+          git -c user.name=kairos-bot -c user.email=kairos-bot@users.noreply.github.com commit -qm "tg state $(date -u +%FT%TZ)"
+          for i in 1 2 3; do git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" tg-state && break; sleep 3; done
+  # 23.12 (Shinobi_Di: «давай голосовой… пусть приходит на 10 минут позже, но зато придёт вместе»): голос Kairos к плановому выпуску.
+  # Куски озвучиваются параллельно (≈190 знаков на задачу, ~5 минут), тот же клон голоса, что у книги (book/voice/ref.wav).
+  say:
+    needs: shot
+    if: needs.shot.outputs.voice == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        k: ${{ fromJSON(needs.shot.outputs.chunks) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts soundfile num2words
+      - uses: actions/download-artifact@v4
+        with: {name: tgv, path: .tgv}
+      - run: python tools/tg_voice.py say ${{ matrix.k }}
+      - uses: actions/upload-artifact@v4
+        with: {name: 'tgvp-${{ matrix.k }}', path: /tmp/tgvparts/, retention-days: 2}
+  # график + текст + голосовое одним заходом; голос не вышел — выпуск уходит без него. Потом отметка «уже отправлено».
+  send:
+    needs: [shot, say]
+    if: always() && needs.shot.outputs.voice == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: состояние «уже отправлено» из ветки tg-state
+        run: |
+          mkdir -p .tgd
+          if git fetch -q --depth=1 origin tg-state 2>/dev/null; then rm -rf .tgd && mkdir -p .tgd && git archive FETCH_HEAD | tar -x -C .tgd; fi
+          ls .tgd
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q numpy soundfile imageio-ffmpeg
+      - uses: actions/download-artifact@v4
+        with: {name: tgv, path: .tgv}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {path: /tmp/tgvparts, pattern: 'tgvp-*', merge-multiple: true}
+      - run: python tools/tg_voice.py send
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
+          VOICE_TEST: ${{ inputs.voice_test || '0' }}
+      - uses: actions/upload-artifact@v4
+        if: inputs.voice_test == '1'
+        with: {name: tgv-proba, path: .tgv/out/, retention-days: 3}
+      - name: сохранить «уже отправлено» в ветку tg-state
+        if: inputs.voice_test != '1'
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           [ -d .tgd ] && [ -n "$(ls -A .tgd)" ] || exit 0
