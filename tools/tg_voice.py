@@ -44,7 +44,7 @@ def speech(L, slot, now, info):
     """выпуск (строки L из tg_shot.py) → куски текста для голоса, по порядку"""
     out = [f"Kairos. {({'утро': 'Утренний', 'обед': 'Дневной', 'вечер': 'Вечерний'}).get(slot, 'Новый')} выпуск, {now[:5]}."]
     ch = f"{info['ch']:+.1f}".replace('.', ',').replace('-', '−')
-    out.append(f"Биткоин ${format(int(round(info['c'])), ',').replace(',', ' ')}, за день {ch}%.")
+    out.append(f"Биткоин — ${format(int(round(info['c'])), ',').replace(',', ' ')}, за день {ch}%.")
     evening = any('Итог дня</b>' in x for x in L)
     i, n = 2, len(L)
     while i < n:
