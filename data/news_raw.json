@@ -1,5 +1,29 @@
 [
 {
+"t": "2026-12-23 10:43",
+"src": "Decrypt",
+"title": "Zcash, Bitcoin Surge As Anthropic Highlights Post-Quantum Cryptography Efforts",
+"link": "https://decrypt.co/385624/zcash-bitcoin-surge-as-anthropic-highlights-post-quantum-cryptography-efforts"
+},
+{
+"t": "2026-12-23 09:38",
+"src": "Cointelegraph",
+"title": "Bitcoin pares gains after rallying to $49K on Anthropic quantum review",
+"link": "https://cointelegraph.com/markets/bitcoin-pares-rallying-49k-anthropic-quantum-review?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-23 09:32",
+"src": "Bitcoin Magazine",
+"title": "New Illinois Bitcoin Tax: 324 Merchants Now Accepting Bitcoin",
+"link": "https://bitcoinmagazine.com/culture/illinois-bitcoin-tax-vagabond"
+},
+{
+"t": "2026-12-23 09:00",
+"src": "Cointelegraph",
+"title": "China takes another swing at Bitcoin mining, this time targets rig production",
+"link": "https://cointelegraph.com/news/china-hardware-sales-crypto-mining-ban?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
 "t": "2026-12-23 07:31",
 "src": "The Block",
 "title": "‘No-fail mission’: US lawmakers press financial and crypto firms on quantum readiness",
@@ -874,29 +898,5 @@
 "src": "The Block",
 "title": "Zcash launches quantum-resistant transparent addresses ahead of planned upgrade for shielded transactions",
 "link": "https://www.theblock.co/news/ecosystems/2026-12-17-zcash-launches-quantum-resistant-transparent-addresses-ahead-of-planned-upgrade-for-shielded-transactions-455903"
-},
-{
-"t": "2026-12-17 09:26",
-"src": "Cointelegraph",
-"title": "Zcash activates quantum-resistant payments in latest network upgrade",
-"link": "https://cointelegraph.com/news/zcash-introduces-quantum-resistant-payments-nu8-mainnet-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-17 08:17",
-"src": "Cointelegraph",
-"title": "Bitcoin reclaims $45K as tech stocks rally on US-China chip optimism",
-"link": "https://cointelegraph.com/markets/bitcoin-45k-tech-stocks-rally-us-china-chips?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-17 07:16",
-"src": "The Block",
-"title": "Solana’s Anatoly Yakovenko says Q1 target for post-quantum finality ‘pretty easy’",
-"link": "https://www.theblock.co/news/defi/2026-12-17-solana-anatoly-yakovenko-q1-post-quantum-finality-pretty-easy-455887"
-},
-{
-"t": "2026-12-17 04:35",
-"src": "The Block",
-"title": "BTC holders are reducing their quantum exposure, AI research claims impractical way to break Bitcoin’s cryptography, and more",
-"link": "https://www.theblock.co/newsletters/the-daily/2026-12-16-btc-holders-reducing-quantum-exposure-ai-research-impractical-break-bitcoin-cryptography-more-crypto-news-455864"
 }
 ]
