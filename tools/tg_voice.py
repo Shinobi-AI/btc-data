@@ -74,7 +74,7 @@ def speech(L, slot, now, info):
         if 'Совокупность</b>' in raw:
             if evening: continue                                       # вечером то же самое скажет итог дня
             w = re.search(r'ветер (▲ попутный|▼ встречный|нейтральный)', c + raw); e = re.search(r'ETF 5 дн (нет данных|[+−]\$[\d ]+ млн)', raw)
-            bits = ([f"ветер {w.group(1).strip('▲▼ ')}"] if w else []) + ([f"приток в ETF за пять дней {e.group(1)}"] if e and e.group(1) != 'нет данных' else [])
+            bits = ([f"ветер {w.group(1).strip('▲▼ ')}"] if w else []) + ([f"поток в ETF за пять дней {e.group(1)}"] if e and e.group(1) != 'нет данных' else [])
             if bits: out.append(spoken('Фон: ' + ', '.join(bits) + '. Это наблюдение, не сигнал'))
             continue
         if 'Итог дня</b>' in raw:
