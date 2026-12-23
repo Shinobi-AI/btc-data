@@ -1,5 +1,41 @@
 [
 {
+"t": "2026-12-23 18:32",
+"tag": "не_проверено",
+"title": "Биткойн торгуется около $47 тыс., поскольку инфляция в США подогревает ожидания повышения ставок",
+"en": "Bitcoin trades near $47K as US inflation fuels rate hike expectations",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/markets/bitcoin-holds-gains-us-core-us-inflation-rises?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
+"t": "2026-12-23 18:32",
+"tag": "не_проверено",
+"title": "Вакуум внимания Биткойна",
+"en": "Bitcoin’s Attention Vacuum",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/newsletters/data-and-insights/2026-12-23-data-insights-predicting-2026-bitcoins-attention-vacuum-456563"
+]
+]
+},
+{
+"t": "2026-12-23 18:32",
+"tag": "не_проверено",
+"title": "Стратег Morgan Stanley говорит, что Биткойн «несколько отстает» в квантовой подготовке, но ИИ и квантовые риски не делают цифровые активы недействительными",
+"en": "Morgan Stanley Strategist Says Bitcoin Is ‘Somewhat Behind’ on Quantum Prep, but AI and Quantum Risks Don’t Invalidate Digital Assets",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/morgan-stanley-strategist-says-bitcoin"
+]
+]
+},
+{
 "t": "2026-12-23 11:43",
 "tag": "не_проверено",
 "title": "Биткойн сокращает прибыль после роста до 49 тысяч долларов по результатам квантового обзора Anthropic",
@@ -950,42 +986,6 @@
 [
 "Cointelegraph",
 "https://cointelegraph.com/markets/bitcoin-45k-tech-stocks-rally-us-china-chips?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-17 15:57",
-"tag": "не_проверено",
-"title": "Число заявок на пособие по безработице в США упало до 181 000, поскольку жилищное строительство начало падать, биткойн превысил 46 000 долларов",
-"en": "US Jobless Claims Fall to 181,000 as Housing Starts Slide, Bitcoin Tops $46,000",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/news/us-jobless-claims-fall-to-181000"
-]
-]
-},
-{
-"t": "2026-12-17 15:57",
-"tag": "не_проверено",
-"title": "Утренняя минута: ИИ нацеливается на криптографию Биткойна",
-"en": "Morning Minute: AI Takes Aim at Bitcoin’s Cryptography",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/385273/morning-minute-ai-bitcoin-cryptography"
-]
-]
-},
-{
-"t": "2026-12-17 15:57",
-"tag": "не_проверено",
-"title": "CleanSpark (CLSK) продает 7442 биткойна за 372 миллиона долларов для финансирования техасских центров обработки данных",
-"en": "CleanSpark (CLSK) Sells 7,442 Bitcoin for $372 Million to Fund Texas Data Centers",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/news/cleanspark-clsk-sells-7442-bitcoin"
 ]
 ]
 }
