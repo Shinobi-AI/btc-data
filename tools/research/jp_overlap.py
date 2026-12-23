@@ -3,7 +3,7 @@
 import asyncio, sys, json
 from playwright.async_api import async_playwright
 URL = sys.argv[1] if len(sys.argv) > 1 else 'file:///home/claude/btc-data/index.html'
-JS = r"""()=>{const H=[...document.querySelectorAll('.card,.sig')].filter(e=>e.offsetParent&&!e.parentElement.closest('.card,.sig'));
+JS = r"""()=>{const H=[...document.querySelectorAll('.card,.sig')].filter(e=>e.offsetParent&&!e.parentElement.closest('.card,.sig')).concat([...document.querySelectorAll('#heroWrap,#lvlMap')].filter(e=>e.offsetParent));
  const bad=[],own=[];
  for(const h of H){const r=h.getBoundingClientRect();if(r.width<40||r.height<30)continue;
   const Z=[[r.left-4,r.top-4,r.right+4,r.top-2],[r.left-4,r.bottom+2,r.right+4,r.bottom+4],[r.left-4,r.top-4,r.left-2,r.bottom+4],[r.right+2,r.top-4,r.right+4,r.bottom+4],
