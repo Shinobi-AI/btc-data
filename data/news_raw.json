@@ -1,5 +1,11 @@
 [
 {
+"t": "2026-12-23 12:30",
+"src": "Cointelegraph",
+"title": "Ethereum devs back PQ Orbit for post-quantum consensus upgrade",
+"link": "https://cointelegraph.com/news/ethereum-devs-pq-orbit-post-quantum-consensus-upgrade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
 "t": "2026-12-23 10:43",
 "src": "Decrypt",
 "title": "Zcash, Bitcoin Surge As Anthropic Highlights Post-Quantum Cryptography Efforts",
@@ -892,11 +898,5 @@
 "src": "Cointelegraph",
 "title": "Solana co-founder eyes quantum-resistant block finality in Q1 2027",
 "link": "https://cointelegraph.com/news/solana-founder-q1-2027-quantum-resistant-consensus-finality?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-17 11:08",
-"src": "The Block",
-"title": "Zcash launches quantum-resistant transparent addresses ahead of planned upgrade for shielded transactions",
-"link": "https://www.theblock.co/news/ecosystems/2026-12-17-zcash-launches-quantum-resistant-transparent-addresses-ahead-of-planned-upgrade-for-shielded-transactions-455903"
 }
 ]
