@@ -1,5 +1,17 @@
 [
 {
+"t": "2026-12-23 07:31",
+"src": "The Block",
+"title": "‘No-fail mission’: US lawmakers press financial and crypto firms on quantum readiness",
+"link": "https://www.theblock.co/news/regulation/2026-12-23-us-lawmakers-press-financial-firms-quantum-readiness-456632"
+},
+{
+"t": "2026-12-23 06:00",
+"src": "The Block",
+"title": "Zcash, bitcoin jump after Anthropic publishes cryptography research, Circle bets $300 million on Variational, and more",
+"link": "https://www.theblock.co/newsletters/the-daily/2026-12-23-zcash-bitcoin-jump-anthropic-cryptography-research-circle-300-million-variational-more-crypto-news-456621"
+},
+{
 "t": "2026-12-23 04:07",
 "src": "Cointelegraph",
 "title": "Governments take services offline as AI hackers threaten Christmas",
@@ -886,17 +898,5 @@
 "src": "The Block",
 "title": "BTC holders are reducing their quantum exposure, AI research claims impractical way to break Bitcoin’s cryptography, and more",
 "link": "https://www.theblock.co/newsletters/the-daily/2026-12-16-btc-holders-reducing-quantum-exposure-ai-research-impractical-break-bitcoin-cryptography-more-crypto-news-455864"
-},
-{
-"t": "2026-12-17 00:44",
-"src": "Cointelegraph",
-"title": "SEC staff says certain DeFi lending activities don’t require registration",
-"link": "https://cointelegraph.com/news/sec-staff-says-certain-defi-lending-activities-dont-require-registration?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-16 22:35",
-"src": "The Block",
-"title": "SEC clarifies certain lending pools fall outside securities registration requirements",
-"link": "https://www.theblock.co/news/regulation/2026-12-16-sec-clarifies-certain-lending-pools-fall-outside-securities-registration-requirements-455866"
 }
 ]
