@@ -1,6 +1,60 @@
 {
- "updated": "22.12 21:41",
+ "updated": "23.12 21:40",
  "items": [
+  {
+   "t": "2026-12-23 16:46",
+   "src": "Bitcoin Magazine",
+   "link": "https://bitcoinmagazine.com/markets/bitcoin-price-surrenders-part-of-tuesdays-rally-past-48000-after-hot-november-pce-report",
+   "title": "Bitcoin Price Surrenders Part of Tuesday’s Rally Past $48,000 After Hot November PCE Report",
+   "title_ru": "BTC отдал часть роста выше $48K после горячего PCE за ноябрь",
+   "verdict": "правда",
+   "note": "По данным BEA (через BM/CNBC): PCE 3,8% г/г, базовый 3,4% — выше прогнозов 3,7%/3,3%; ВВП 3 кв. 4,3% без изменений; BTC упал до ~$46,1K."
+  },
+  {
+   "t": "2026-12-22 21:02",
+   "src": "Bitcoin Magazine",
+   "link": "https://bitcoinmagazine.com/news/anthropics-claude-publishes-notes",
+   "title": "Anthropic’s Claude Publishes Notes Reviewing Bitcoin’s Proposed Quantum Cryptography Upgrade",
+   "title_ru": "Claude от Anthropic опубликовал разбор предложенного квантово-устойчивого апгрейда биткоина",
+   "verdict": "правда",
+   "note": "Заметки лежат в репозитории anthropics/crypto-notes на GitHub (разбор предложения Пуансо и соавторов от 07.12); BTC на этом фоне дошёл до ~$49,5K, Zcash +19–25%."
+  },
+  {
+   "t": "2026-12-23 09:00",
+   "src": "Cointelegraph",
+   "link": "https://cointelegraph.com/news/china-hardware-sales-crypto-mining-ban",
+   "title": "China takes another swing at Bitcoin mining, this time targets rig production",
+   "title_ru": "Китай снова бьёт по майнингу — теперь по производству оборудования",
+   "verdict": "правда",
+   "note": "NDRC 22.12 опубликовала ПРОЕКТ расширенного определения майнинга (включая производство и продажу машин), обсуждение до 21.01.2027 — это не окончательный запрет."
+  },
+  {
+   "t": "2026-12-22 20:24",
+   "src": "Cointelegraph",
+   "link": "https://cointelegraph.com/news/occ-weighs-easing-stablecoin-requirements-genius-act-rollout",
+   "title": "OCC weighs easing stablecoin rules ahead of GENIUS Act rollout",
+   "title_ru": "OCC может смягчить требования к эмитентам стейблкоинов перед запуском GENIUS Act",
+   "verdict": "правда",
+   "note": "Бюллетень OCC 2026-67 от 22.12: запросы на смягчение операционного буфера (12 мес. расходов) рассмотрят индивидуально; новой нормы нет; GENIUS Act вступает в силу 18.01.2027."
+  },
+  {
+   "t": "2026-12-23 07:31",
+   "src": "The Block",
+   "link": "https://www.theblock.co/news/regulation/2026-12-23-us-lawmakers-press-financial-firms-quantum-readiness-456632",
+   "title": "‘No-fail mission’: US lawmakers press financial and crypto firms on quantum readiness",
+   "title_ru": "«Миссия без права на провал»: конгрессмены США торопят банки и крипту с постквантовой защитой",
+   "verdict": "правда",
+   "note": "Письмо 22.12 от Хилла, Уотерс, Кроуфорда и Хаймса (комитеты по финуслугам и разведке Палаты) 48 отраслевым организациям; PDF на financialservices.house.gov."
+  },
+  {
+   "t": "2026-12-23 18:08",
+   "src": "Cointelegraph",
+   "link": "https://cointelegraph.com/news/zelenskyy-signs-ukraines-crypto-regulation-taxation-bill-law",
+   "title": "Zelenskyy signs law regulating Ukraine’s crypto market, taxing profits",
+   "title_ru": "Зеленский подписал закон о криптовалютном рынке Украины и налоге на прибыль",
+   "verdict": "правда",
+   "note": "Подписание подтвердила Рада (Telegram); основные нормы с 01.07.2027, налог 18% + 5% военный сбор с прибыли; на цену BTC влияние минимальное."
+  },
   {
    "t": "2026-12-22 09:27",
    "src": "Cointelegraph",
@@ -306,72 +360,18 @@
    "title_ru": "BTC упал ниже $43K, из ETF вывели около $780M",
    "verdict": "частично",
    "note": "Оттоки верны: −$250,8M за 15.12 и −$777,8M за четыре дня (Farside). Неверно «самая низкая цена с февраля 2024»: 5.12 на Bitstamp было 40 782, сегодня минимум 42 456."
-  },
-  {
-   "t": "2026-12-16 13:55",
-   "src": "The Block",
-   "link": "https://www.theblock.co/news/ecosystems/2026-12-16-ai-generated-research-claims-new-theoretical-advance-in-breaking-cryptography-used-by-bitcoin-but-method-remains-impractical-455792",
-   "title": "AI-generated research claims new theoretical advance in breaking cryptography used by Bitcoin, but method remains impractical",
-   "title_ru": "ИИ-статья о новом методе против криптографии биткоина: на практике неприменим",
-   "verdict": "частично",
-   "note": "Препринт Кайи Чжана (Университет Цинхуа) на GitHub есть, но он в основном создан ИИ, полностью людьми не проверен и о практической скорости ничего не заявляет; взлома биткоина нет."
-  },
-  {
-   "t": "2026-12-15 22:02",
-   "src": "Cointelegraph",
-   "link": "https://cointelegraph.com/news/record-23100-btc-dormant-15-years-moves-galaxy?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "title": "Bitcoin dormant for 15 years moves at record pace: Galaxy",
-   "title_ru": "За 30 дней сдвинулись рекордные 23 100 BTC, спавшие 15+ лет",
-   "verdict": "правда",
-   "note": "Цифра — Galaxy Research в пересказе Cointelegraph; в отчёте Galaxy от 11.12 — 19 860 BTC одного раннего майнера, следов перевода на биржи не найдено: похоже на перенос на защищённые адреса, а не на продажу."
-  },
-  {
-   "t": "2026-12-15 20:58",
-   "src": "Bitcoin Magazine",
-   "link": "https://bitcoinmagazine.com/news/new-york-feds-williams-sees-tightening",
-   "title": "New York Fed’s Williams Sees More Tightening Next Year, 2% Inflation in 2029",
-   "title_ru": "Уильямс (ФРС Нью-Йорка): в 2027 году, вероятно, нужно ещё повышать ставку",
-   "verdict": "правда",
-   "note": "Текст речи от 15.12 на newyorkfed.org: «некоторое дальнейшее ужесточение, вероятно, будет уместно в следующем году», инфляция 2% — только в 2029 году; это мнение, а не решение ФРС."
-  },
-  {
-   "t": "2026-12-15 18:46",
-   "src": "Decrypt",
-   "link": "https://decrypt.co/385204/sec-clears-wisdomtree-etf-shares-onchain",
-   "title": "The SEC Just Cleared the Way for WisdomTree to Put ETF Shares Directly Onchain",
-   "title_ru": "SEC разрешила WisdomTree выпускать акции ETF в виде токенов",
-   "verdict": "частично",
-   "note": "Письмо сотрудников SEC от 15.12 подтверждено на sec.gov: они не будут рекомендовать меры против такой схемы; это не одобрение продукта и не правило, к цене BTC прямо не относится."
-  },
-  {
-   "t": "2026-12-15 18:03",
-   "src": "Cointelegraph",
-   "link": "https://cointelegraph.com/markets/us-producer-prices-fall-inflation-pressures-persist-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "title": "US producer prices fall less than expected as Bitcoin slides to $44K",
-   "title_ru": "Цены производителей США (PPI) за ноябрь: −0,1% за месяц, BTC около $45K",
-   "verdict": "правда",
-   "note": "Отчёт BLS от 15.12: −0,1% за месяц и +5,7% за год, но без еды, энергии и торговых услуг +0,4% за месяц, услуги +0,5%; прогноз −0,2% — по опросу Reuters в пересказе Cointelegraph."
-  },
-  {
-   "t": "2026-12-15 16:30",
-   "src": "Bitcoin Magazine",
-   "link": "https://bitcoinmagazine.com/news/strategy-mstr-admits-it-over-issued-strc",
-   "title": "Strategy (MSTR) Admits It Over-Issued STRC Preferred Stock as Buybacks Top $2.6 Billion",
-   "title_ru": "Strategy признала, что выпустила слишком много STRC; выкуп уже на $2,68 млрд",
-   "verdict": "правда",
-   "note": "Слова главы по связям с инвесторами Си-Джей Джайна в подкасте Bitcoin Treasuries приводят Bitcoin Magazine и Decrypt; сумма выкупа с 14.09 по 13.12 — по 8-K в пересказе Bitcoin Magazine, сам подкаст я не слушал."
   }
  ],
  "digest": {
-  "id": "2026-12-22",
-  "when": "22.12 21:41",
+  "id": "2026-12-23",
+  "when": "23.12 21:40",
   "lines": [
-   "День: BTC в коридоре $44,6K–45,9K, закрытие 4Ч (16 UTC) — 45 443; квартал идёт к −46% от $83,5K на 01.10 — худший с 2022 (правда, данные Coinbase). Отток из ETF 21.12 −$217M (правда, SoSoValue/Farside). Корейская Bitmax продаёт все 551,5 BTC (правда, DART) — ~$26M, давление мелкое, но это ещё одно казначейство на выход. KBW понизил Coinbase, цель $104 (правда). Закон о чипах ударил по Азии (частично: голосование Палаты не проверил).",
-   "Дельта 4Ч за 22.12 (00–16 UTC) ≈ −$86M: все пять свечей красные по дельте, а цена выросла с 45 050 до 45 440. Это моя интерпретация: агрессивного продавца кто-то принимает лимитами — пассивный покупатель держит $45K. Нового отпечатка нет; последний — покупатель со средней ~$45 759 (оценка зоны набора), цена ~0,7% ниже — участник в небольшом минусе. Отскок не исключаю, но рыночным покупкам в дельте его пока не видно.",
-   "🧩 Совокупность: ветер встречный (вниз), ETF за 5 дней −$826M (вниз), отпечаток — покупатель (вверх, цена чуть под его средней). Два из трёх вниз — вразнобой. ★-сделок нет. Наблюдение, не фильтр.",
+   "День: BTC взлетел 22.12 вечером до ~$49,5K на заметках Claude (Anthropic) о квантовом апгрейде биткоина (правда, GitHub anthropics/crypto-notes), а 23.12 отдал часть после горячего PCE за ноябрь: 3,8% г/г, базовый 3,4% против прогноза 3,7%/3,3% (правда, BEA) — минимум ~$46,1K, закрытие 4Ч (16 UTC) 47 087. Китай: NDRC выложила проект запрета на производство майнинг-оборудования (правда, но это проект, обсуждение до 21.01). OCC готов смягчать буфер стейблкоинов точечно, конгрессмены торопят отрасль с постквантовой защитой (правда). ETF 22.12 −$77M (Farside).",
+   "Дельта 4Ч: свеча 22.12 20:00 — +$127M, рост шёл на рыночных покупках, это не пустой вынос. Но все пять свечей 23.12 красные по дельте, в сумме ≈ −$100M, а цена держит $46,1K–47,5K — продавец давит рынком, кто-то принимает лимитами (моя интерпретация). Нового отпечатка нет; последний — покупатель со средней ~$45 759 (оценка зоны набора, сделка закрыта по цели 2R 19.12), цена ~2,9% выше — участник в плюсе.",
+   "🧩 Совокупность: ветер встречный (вниз), ETF за 5 дней −$652M (вниз), последний отпечаток — покупатель (вверх). Два из трёх вниз — вразнобой. ★-сделок нет. Наблюдение, не фильтр.",
    "Счёт фаворита (C+E+T3+O): 984,12, открытых и ожидающих позиций нет — фону не с чем спорить.",
-   "События: ср 23.12 в 14:30 Гааги — PCE за ноябрь (прогноз ~3,7% г/г после 3,8%) и финальный ВВП 3 кв.; чт 24.12 — заявки на пособия, рынок США закрыт с 19:00 Гааги, 25.12 выходной. Сегодня канун, завтра день события — новых входов нет до закрытия свечи после PCE.",
-   "Вывод: фон медвежий (ETF, казначейства продают, квартал −46%), но $45K держат лимитами — до PCE завтра не входим, ждём, куда пойдёт дельта после цифры."
+   "Ближайшие дни: горячий PCE поддерживает ожидания ужесточения ФРС — это давит на риск. 24.12 заявки на пособия и короткий день в США, 25.12 рынки закрыты; тонкая праздничная ликвидность усиливает выносы в обе стороны. NFP за декабрь — в начале января (дату по BLS не проверял). Сегодня был день PCE — новые входы только после закрытия свечи; завтра пауза до закрытия праздничной сессии.",
+   "Вывод: квантовый хайп дал рывок, горячий PCE его обрезал — фон умеренно медвежий (ветер и ETF вниз), но на 4Ч $46K выкупают лимитами, так что отскок не исключён; ждём, чья дельта победит у $46K–47,5K."
   ]
  }
 }
