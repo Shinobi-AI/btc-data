@@ -1,5 +1,53 @@
 [
 {
+"t": "2026-12-23 18:08",
+"src": "Cointelegraph",
+"title": "Zelenskyy signs law regulating Ukraine’s crypto market, taxing profits",
+"link": "https://cointelegraph.com/news/zelenskyy-signs-ukraines-crypto-regulation-taxation-bill-law?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-23 17:40",
+"src": "Cointelegraph",
+"title": "Bitcoin trades near $47K as US inflation fuels rate hike expectations",
+"link": "https://cointelegraph.com/markets/bitcoin-holds-gains-us-core-us-inflation-rises?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-23 17:27",
+"src": "The Block",
+"title": "Bitcoin’s Attention Vacuum",
+"link": "https://www.theblock.co/newsletters/data-and-insights/2026-12-23-data-insights-predicting-2026-bitcoins-attention-vacuum-456563"
+},
+{
+"t": "2026-12-23 17:15",
+"src": "Bitcoin Magazine",
+"title": "Morgan Stanley Strategist Says Bitcoin Is ‘Somewhat Behind’ on Quantum Prep, but AI and Quantum Risks Don’t Invalidate Digital Assets",
+"link": "https://bitcoinmagazine.com/news/morgan-stanley-strategist-says-bitcoin"
+},
+{
+"t": "2026-12-23 17:14",
+"src": "Cointelegraph",
+"title": "OCC weighs easing stablecoin rules ahead of GENIUS Act rollout",
+"link": "https://cointelegraph.com/news/occ-weighs-easing-stablecoin-requirements-genius-act-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-23 16:46",
+"src": "Bitcoin Magazine",
+"title": "Bitcoin Price Surrenders Part of Tuesday’s Rally Past $48,000 After Hot November PCE Report",
+"link": "https://bitcoinmagazine.com/markets/bitcoin-price-surrenders-part-of-tuesdays-rally-past-48000-after-hot-november-pce-report"
+},
+{
+"t": "2026-12-23 16:38",
+"src": "Bitcoin Magazine",
+"title": "House Leaders Urge Financial Institutions to Transition to Post-Quantum Cryptography ‘Immediately’",
+"link": "https://bitcoinmagazine.com/news/house-leaders-urge-financial-institutions"
+},
+{
+"t": "2026-12-23 15:59",
+"src": "Bitcoin Magazine",
+"title": "Lyn Alden and Nic Carter Discuss Freezing Satoshi’s Bitcoin Amid Quantum Threat",
+"link": "https://bitcoinmagazine.com/news/lyn-alden-and-nic-carter-discuss-bitcoin"
+},
+{
 "t": "2026-12-23 12:30",
 "src": "Cointelegraph",
 "title": "Ethereum devs back PQ Orbit for post-quantum consensus upgrade",
@@ -850,53 +898,5 @@
 "src": "Bitcoin Magazine",
 "title": "SEC Staff Says Permissionless Onchain Lending Pools for Bitcoin Fall Outside Securities Laws",
 "link": "https://bitcoinmagazine.com/news/sec-staff-says-permissionless-lending"
-},
-{
-"t": "2026-12-17 14:00",
-"src": "The Block",
-"title": "Avalanche unveils Quill to bring post-quantum security to multisig wallets",
-"link": "https://www.theblock.co/news/ecosystems/2026-12-17-avalanche-unveils-quill-bring-post-quantum-security-multisig-wallets-455835"
-},
-{
-"t": "2026-12-17 14:00",
-"src": "Cointelegraph",
-"title": "Crypto theft hits record $10B in 2026 as AI reshapes security threats: Chainalysis",
-"link": "https://cointelegraph.com/news/crypto-theft-hits-record-10b-2026-ai-security-threats-chainalysis?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-17 14:00",
-"src": "Bitcoin Magazine",
-"title": "Bitcoin Price Rebounds to $45,800 From Wednesday’s $42,450 Low as Chip Stocks Rally",
-"link": "https://bitcoinmagazine.com/markets/bitcoin-price-rebounds-to-45800-from"
-},
-{
-"t": "2026-12-17 13:53",
-"src": "Bitcoin Magazine",
-"title": "CleanSpark (CLSK) Sells 7,442 Bitcoin for $372 Million to Fund Texas Data Centers",
-"link": "https://bitcoinmagazine.com/news/cleanspark-clsk-sells-7442-bitcoin"
-},
-{
-"t": "2026-12-17 13:30",
-"src": "Bitcoin Magazine",
-"title": "Onramp Says Bitcoin’s 68% Drop Came From Weak Support Around It, Not Bitcoin Itself",
-"link": "https://bitcoinmagazine.com/news/onramp-says-bitcoins-68-drop"
-},
-{
-"t": "2026-12-17 13:13",
-"src": "Cointelegraph",
-"title": "Crypto ETFs face uncertain 2027 recovery after billions in US outflows",
-"link": "https://cointelegraph.com/news/crypto-etfs-recovery-uncertain-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-17 12:30",
-"src": "Cointelegraph",
-"title": "Fireblocks claims its security tool prevented $500M in potential crypto theft",
-"link": "https://cointelegraph.com/news/fireblocks-api-system-prevented-500m-crypto-theft?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-17 11:39",
-"src": "Cointelegraph",
-"title": "Solana co-founder eyes quantum-resistant block finality in Q1 2027",
-"link": "https://cointelegraph.com/news/solana-founder-q1-2027-quantum-resistant-consensus-finality?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
 }
 ]
