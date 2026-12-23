@@ -54,6 +54,8 @@ async def shots():
             DY=[{'t':int(_dt.datetime.fromisoformat(r[0]).replace(tzinfo=_dt.timezone.utc).timestamp()*1000),'h':float(r[2]),'l':float(r[3]),'c':float(r[4])} for r in _rows]
             await pg.evaluate("d=>{window.__DAILY=d}", DY)
         except Exception as e: print('свечи робота:', e)
+        try: await pg.wait_for_function("()=>{try{return !!(S.lp&&S.lp.p)}catch(e){return false}}", timeout=25000)   # 23.12: дождаться живой цены
+        except Exception: print('живая цена не пришла — в выпуске будет только закрытие дня')
         info = await pg.evaluate(JS_INFO)
         # дневной график PRO на весь экран — свечи, MACD, ETF.
         # 22.12 (Shinobi_Di: «из сигналов лонг/шорт в публичных постах надо убрать»): стрелки ★, сделки робота и отпечатки
@@ -88,7 +90,8 @@ JS_INFO = r"""(()=>{const L=DATA.day[DATA.day.length-1],P=DATA.day[DATA.day.leng
      биржа недоступна с сервера GitHub — из data/btc_daily.csv робота (window.__DAILY). */
   let evs=[],ent=[];try{const DY=window.__DAILY||[];if(!S.daily||!S.daily.length)S.daily=DY;else{const last=S.daily[S.daily.length-1].t;S.daily=S.daily.concat(DY.filter(r=>r.t>last));}
     if(DATA.paper_pf){kaiSimPF(DATA.paper_pf);evs=(S.kaiHit||[]).map(x=>({n:x.n,how:x.how,x:Math.round(x.x),u:Math.round(x.u*100)/100,day:x.dk,dir:x.o.dir,d:x.o.d,e:x.o.e}));ent=(S.kaiEnt||[]).map(x=>({n:x.n,dir:x.dir,d:x.d,day:x.day,x:Math.round(x.x)}));}}catch(e){}
-  return {evs,ent,bal:(DATA.paper_pf||{}).bal,d,c:Math.round(L[3]),ch:(L[3]/P[3]-1)*100,pos:(DATA.paper_pf?[...(DATA.paper_pf.open_all||[]),...(DATA.paper_pf.pending||[])].map(o=>({n:o.src,dir:o.dir,e:o.e,stop:o.stop,d:o.d})):[pos(DATA.paper_c,'C'),pos(DATA.paper_e,'E')]),sig,ev,nx};})()"""
+  let lp=null;try{if(S.lp&&S.lp.p&&Date.now()-S.lp.t<10*60e3)lp=Math.round(S.lp.p)}catch(e){}  /* 23.12: живая цена страницы — медиана бирж, не старше 10 минут */
+  return {lp,evs,ent,bal:(DATA.paper_pf||{}).bal,d,c:Math.round(L[3]),ch:(L[3]/P[3]-1)*100,pos:(DATA.paper_pf?[...(DATA.paper_pf.open_all||[]),...(DATA.paper_pf.pending||[])].map(o=>({n:o.src,dir:o.dir,e:o.e,stop:o.stop,d:o.d})):[pos(DATA.paper_c,'C'),pos(DATA.paper_e,'E')]),sig,ev,nx};})()"""
 info = asyncio.run(shots())
 DF='.tgd/day'
 # сигнал шлём В МОМЕНТ ПОЯВЛЕНИЯ: если дневной пост уже ушёл, а позже (данные ETF пришли позже) появился новый ★ —
@@ -155,8 +158,12 @@ def ptxt(q):
     return f"{nm(q['n'])}: робот в учебной сделке с {dd(q['d'])}" if q.get('e') else f"{nm(q['n'])}: робот открывает учебную сделку на закрытии"
 
 SLN={'утро':'☀️ утро','обед':'🕐 обед','вечер':'🌙 вечер'}.get(SLOT,'')
-L=[f"🟠 <b>KAIROS · BTC · {SLN}</b>  {NOW}",f"<b>{f(info['c'])}</b>  ({info['ch']:+.1f}% за день)","",
-   f"<i>цена и решения робота — по закрытию {dd(info['d'])}; позиции — на {NOW} по Гааге</i>","",
+# 23.12 (Shinobi_Di: «в сообщении цена и живая цена различаются на момент выхода новостей»): первой строкой — живая цена
+# (та же, что на карте), ниже — закрытие дня, по которому решает робот. Нет живой цены — как раньше, только закрытие.
+_PX=([f"<b>{f(info['lp'])}</b> — цена сейчас, {NOW[-5:]} по Гааге","",
+      f"<i>закрытие дня {dd(info['d'])}: {f(info['c'])} ({info['ch']:+.1f}%) — по нему решения робота; позиции — на {NOW}</i>"] if info.get('lp') else
+     [f"<b>{f(info['c'])}</b>  ({info['ch']:+.1f}% за день)","",f"<i>цена и решения робота — по закрытию {dd(info['d'])}; позиции — на {NOW} по Гааге</i>"])
+L=[f"🟠 <b>KAIROS · BTC · {SLN}</b>  {NOW}"]+_PX+["",
    "🤖 <b>Робот Kairos</b> — учебный демо-счёт (системы C+E+T3+O)"]+([ptxt(q) for q in info['pos']] or ["все системы вне рынка"])
 if info['sig']:
     L+=["","🤖 <b>РОБОТ ПРИНЯЛ РЕШЕНИЕ</b> — учебная сделка на демо-счёте, на закрытии "+dd(info['nx'])]

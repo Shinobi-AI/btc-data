@@ -44,12 +44,16 @@ def speech(L, slot, now, info):
     """выпуск (строки L из tg_shot.py) → куски текста для голоса, по порядку"""
     out = [f"Kairos. {({'утро': 'Утренний', 'обед': 'Дневной', 'вечер': 'Вечерний'}).get(slot, 'Новый')} выпуск, {now[:5]}."]
     ch = f"{info['ch']:+.1f}".replace('.', ',').replace('-', '−')
-    out.append(f"Биткоин — ${format(int(round(info['c'])), ',').replace(',', ' ')}, за день {ch}%.")
+    usd = lambda x: '$' + format(int(round(x)), ',').replace(',', ' ')
+    if info.get('lp'):   # 23.12: сначала живая цена, потом закрытие дня, по которому решает робот
+        out.append(f"Биткоин сейчас — {usd(info['lp'])}.")
+        out.append(f"Закрытие дня {info['d'][8:10]}.{info['d'][5:7]} — {usd(info['c'])}, за день {ch}%.")
+    else: out.append(f"Биткоин — {usd(info['c'])}, за день {ch}%.")
     evening = any('Итог дня</b>' in x for x in L)
     i, n = 2, len(L)
     while i < n:
         raw = L[i]; c = clean(raw); i += 1
-        if not c or raw.startswith('<i>цена и решения') or raw.startswith('<i>✅ проверено'): continue
+        if not c or raw.startswith('<i>цена и решения') or raw.startswith('<i>закрытие дня') or 'цена сейчас' in raw or raw.startswith('<i>✅ проверено'): continue
         if 'Робот Kairos</b>' in raw:
             pos = []
             while i < n and L[i]: pos.append(clean(L[i])); i += 1
