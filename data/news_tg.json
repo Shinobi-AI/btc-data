@@ -1,5 +1,29 @@
 [
 {
+"t": "2026-12-23 04:22",
+"tag": "не_проверено",
+"title": "Правительства отключают услуги, поскольку хакеры с искусственным интеллектом угрожают Рождеству",
+"en": "Governments take services offline as AI hackers threaten Christmas",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/governments-take-services-offline-as-ai-hackers-threaten-christmas?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
+"t": "2026-12-23 04:22",
+"tag": "не_проверено",
+"title": "Макропрогноз Биткоина на 2027 год Мэтта Кросби: новый исторический максимум на горизонте",
+"en": "Matt Crosby’s Bitcoin 2027 Macro Outlook: New All-Time High on the Horizon",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/videos/matt-crosbys-bitcoin-2027-macro-outlook-new-all-time-high-on-the-horizon"
+]
+]
+},
+{
 "t": "2026-12-22 17:15",
 "tag": "проверено_Kairos",
 "title": "BTC держится у $45K, рынок ждёт PCE в среду",
@@ -962,34 +986,6 @@
 [
 "Bitcoin Magazine",
 "https://bitcoinmagazine.com/news/ai-built-paper-claims-new-method-bitcoin"
-]
-]
-},
-{
-"t": "2026-12-17 02:40",
-"tag": "подтверждено_СМИ",
-"title": "Сотрудники SEC говорят, что некоторые виды кредитования DeFi не требуют регистрации",
-"en": "SEC staff says certain DeFi lending activities don’t require registration",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/sec-staff-says-certain-defi-lending-activities-dont-require-registration?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-],
-[
-"The Block",
-"https://www.theblock.co/news/regulation/2026-12-16-sec-clarifies-certain-lending-pools-fall-outside-securities-registration-requirements-455866"
-]
-]
-},
-{
-"t": "2026-12-17 02:40",
-"tag": "не_проверено",
-"title": "Алекс Торн: «Люди будут шокированы» скоростью постквантового обновления Биткойна",
-"en": "Alex Thorn: “People Will Be Shocked” at Speed of Bitcoin’s Post-Quantum Upgrade",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/videos/alex-thorn-people-will-be-shocked-at-speed-of-bitcoins-post-quantum-upgrade"
 ]
 ]
 }
