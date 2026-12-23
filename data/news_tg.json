@@ -1,5 +1,93 @@
 [
 {
+"t": "2026-12-23 16:46",
+"tag": "проверено_Kairos",
+"title": "BTC отдал часть роста выше $48K после горячего PCE за ноябрь",
+"note": "По данным BEA (через BM/CNBC): PCE 3,8% г/г, базовый 3,4% — выше прогнозов 3,7%/3,3%; ВВП 3 кв. 4,3% без изменений; BTC упал до ~$46,1K.",
+"en": "Bitcoin Price Surrenders Part of Tuesday’s Rally Past $48,000 After Hot November PCE Report",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/markets/bitcoin-price-surrenders-part-of-tuesdays-rally-past-48000-after-hot-november-pce-report"
+]
+]
+},
+{
+"t": "2026-12-22 20:24",
+"tag": "проверено_Kairos",
+"title": "OCC может смягчить требования к эмитентам стейблкоинов перед запуском GENIUS Act",
+"note": "Бюллетень OCC 2026-67 от 22.12: запросы на смягчение операционного буфера (12 мес. расходов) рассмотрят индивидуально; новой нормы нет; GENIUS Act вступает в силу 18.01.2027.",
+"en": "OCC weighs easing stablecoin rules ahead of GENIUS Act rollout",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/occ-weighs-easing-stablecoin-requirements-genius-act-rollout"
+]
+]
+},
+{
+"t": "2026-12-23 07:31",
+"tag": "проверено_Kairos",
+"title": "«Миссия без права на провал»: конгрессмены США торопят банки и крипту с постквантовой защитой",
+"note": "Письмо 22.12 от Хилла, Уотерс, Кроуфорда и Хаймса (комитеты по финуслугам и разведке Палаты) 48 отраслевым организациям; PDF на financialservices.house.gov.",
+"en": "‘No-fail mission’: US lawmakers press financial and crypto firms on quantum readiness",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/regulation/2026-12-23-us-lawmakers-press-financial-firms-quantum-readiness-456632"
+]
+]
+},
+{
+"t": "2026-12-23 18:08",
+"tag": "проверено_Kairos",
+"title": "Зеленский подписал закон о криптовалютном рынке Украины и налоге на прибыль",
+"note": "Подписание подтвердила Рада (Telegram); основные нормы с 01.07.2027, налог 18% + 5% военный сбор с прибыли; на цену BTC влияние минимальное.",
+"en": "Zelenskyy signs law regulating Ukraine’s crypto market, taxing profits",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/zelenskyy-signs-ukraines-crypto-regulation-taxation-bill-law"
+]
+]
+},
+{
+"t": "2026-12-23 23:37",
+"tag": "не_проверено",
+"title": "USDT от Tether запускается в сети Биткойн | Виктор Игнатюк, UTEXO",
+"en": "Tether’s USDT Launches on the Bitcoin Network | Viktor Ihnatiuk, UTEXO",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/videos/tethers-usdt-launches-on-the-bitcoin-network-viktor-ihnatiuk-utexo"
+]
+]
+},
+{
+"t": "2026-12-23 23:37",
+"tag": "не_проверено",
+"title": "Blue Macellari Т. Роу Прайса: поворот ФРС и квантовое обновление Prime Bitcoin для восстановления в 2027 году",
+"en": "T. Rowe Price’s Blue Macellari: Fed Pivot & Quantum Upgrade Prime Bitcoin for a 2027 Rebound",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/videos/t-rowe-prices-blue-macellari-fed-pivot-quantum-upgrade-prime-bitcoin-for-a-2027-rebound"
+]
+]
+},
+{
+"t": "2026-12-23 23:37",
+"tag": "не_проверено",
+"title": "2026 год в биткойне: война и угрозы криптографии пугают инвесторов",
+"en": "The Year in Bitcoin 2026: War and Cryptography Threats Scare Investors",
+"src": [
+[
+"Decrypt",
+"https://decrypt.co/385031/the-year-in-bitcoin-2026-war-and-cryptography-threats-scare-investors"
+]
+]
+},
+{
 "t": "2026-12-23 18:32",
 "tag": "не_проверено",
 "title": "Биткойн торгуется около $47 тыс., поскольку инфляция в США подогревает ожидания повышения ставок",
@@ -897,95 +985,6 @@
 [
 "The Block",
 "https://www.theblock.co/news/markets/2026-12-17-bitcoin-rebounds-above-45000-24-hour-liquidations-top-500-million-455966"
-]
-]
-},
-{
-"t": "2026-12-13 07:07",
-"tag": "проверено_Kairos",
-"title": "Hylo предлагает хакеру 10% вознаграждения за возврат средств после взлома на $9,86 млн в Solana",
-"note": "Сожжено 9,86 млн hyUSD, но, по данным самой Hylo, чистая добыча хакера ~$5,19 млн; протокол предложил 10% за возврат 90% в течение 48 часов. На BTC не влияет.",
-"en": "Hylo offers 10% bounty to recover funds after $9.86M Solana exploit",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/hylo-offers-10-bounty-to-recover-funds-after-986m-solana-exploit"
-]
-]
-},
-{
-"t": "2026-12-17 19:42",
-"tag": "не_проверено",
-"title": "Сольный майнер биткоина добыл блок с вознаграждением 3,1379 BTC, когда самые маленькие майнинг-установки биткоина преодолели большие трудности",
-"en": "Solo Bitcoin Miner Wins 3.1379 BTC Block as Bitcoin’s Smallest Rigs Beat Long Odds",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/news/solo-bitcoin-miner-wins-3-1379-btc-block"
-]
-]
-},
-{
-"t": "2026-12-17 19:42",
-"tag": "не_проверено",
-"title": "SEC только что одобрила DeFi-кредитование, не приняв никаких правил",
-"en": "The SEC Just Blessed DeFi Lending—Without Writing a Rule",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/385310/sec-just-blessed-defi-lending-without-writing-rule"
-]
-]
-},
-{
-"t": "2026-12-17 19:42",
-"tag": "не_проверено",
-"title": "«Экзистенциальный кризис» биткоина — это возможность для покупки | Фрэнк Корва",
-"en": "Bitcoin’s “Existential Crisis” is A Buying Opportunity | Frank Corva",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/videos/bitcoins-existential-crisis-is-a-buying-opportunity-frank-corva"
-]
-]
-},
-{
-"t": "2026-12-17 19:42",
-"tag": "не_проверено",
-"title": "Биткоин отскакивает, но индекс страха остается низким: формируется ли «двойное дно»?",
-"en": "Bitcoin Bounces But Fear Index Stays Low: Is a Double Bottom Forming?",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/385303/bitcoin-bounces-fear-index-double-bottom-forming"
-]
-]
-},
-{
-"t": "2026-12-17 19:42",
-"tag": "не_проверено",
-"title": "Криптолобби пересматривает свою стратегию в Вашингтоне после победы демократов на выборах в Конгресс",
-"en": "Crypto lobby resets Washington strategy as Democrats take Congress",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/crypto-advocacy-groups-seek-to-depoliticize-industry-after-us-midterms?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-17 15:57",
-"tag": "подтверждено_СМИ",
-"title": "Цена биткойнов подскочила до $45 800 с минимума среды в $42 450 на фоне ралли акций чипов",
-"en": "Bitcoin Price Rebounds to $45,800 From Wednesday’s $42,450 Low as Chip Stocks Rally",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/markets/bitcoin-price-rebounds-to-45800-from"
-],
-[
-"Cointelegraph",
-"https://cointelegraph.com/markets/bitcoin-45k-tech-stocks-rally-us-china-chips?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
 ]
 ]
 }
