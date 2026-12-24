@@ -1,5 +1,41 @@
 [
 {
+"t": "2026-12-24 18:11",
+"tag": "не_проверено",
+"title": "Butter Network призывает пользователей отозвать одобрения токенов, поскольку убытки от эксплойта превысили 3 млн $",
+"en": "Butter Network urges users to revoke token approvals as exploit losses top $3 million",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/butter-network-urges-users-to-revoke-token-approvals-as-exploit-losses-top-3-million?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
+"t": "2026-12-24 18:11",
+"tag": "не_проверено",
+"title": "XRP и SOL будут доминировать в потоках ETF на альткоины в 2026 году, а ZEC и HYPE станут новыми претендентами",
+"en": "XRP and SOL dominate altcoin ETF flows in 2026 as ZEC, HYPE emerge as new contenders",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/markets/2026-12-24-xrp-sol-dominate-altcoin-etf-flows-2026-zec-hype-emerge-new-contenders-448117"
+]
+]
+},
+{
+"t": "2026-12-24 18:11",
+"tag": "не_проверено",
+"title": "Биткоин приближается к 50 000 $, поскольку глобальная напряженность ослабевает, но рождественский рост сопряжен с рисками",
+"en": "Bitcoin nears $50K as global tensions ease, but Christmas rally faces risks",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/markets/bitcoin-nears-50k-as-global-tensions-ease-but-christmas-rally-faces-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
 "t": "2026-12-24 11:53",
 "tag": "не_проверено",
 "title": "Министерство финансов США завершает разработку правил государственного надзора за стейблкоинами",
@@ -948,43 +984,6 @@
 [
 "Cointelegraph",
 "https://cointelegraph.com/magazine/north-korean-hackers-record-8b-haul-ai-ipos-could-hit-crypto-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-17 23:44",
-"tag": "не_проверено",
-"title": "Джо Консорти: ФРС рискует совершить серьезную политическую ошибку – Биткойн станет «самой быстрой лошадью» в 2027 году",
-"en": "Joe Consorti: Fed Risks Massive Policy Error – Bitcoin to be the “Fastest Horse” in 2027",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/videos/joe-consorti-fed-risks-massive-policy-error-bitcoin-to-be-the-fastest-horse-in-2027"
-]
-]
-},
-{
-"t": "2026-12-17 23:44",
-"tag": "не_проверено",
-"title": "JPMorgan говорит, что позиционирование биткойнов становится «чрезвычайно медвежьим» на фоне квантовых опасений",
-"en": "JPMorgan says bitcoin positioning turns ‘extremely bearish’ amid quantum fears",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/markets/2026-12-17-jpmorgan-says-bitcoin-positioning-turns-extremely-bearish-amid-quantum-fears-456018"
-]
-]
-},
-{
-"t": "2026-12-17 16:55",
-"tag": "проверено_Kairos",
-"title": "ЕЦБ повысил ставку, Банк Англии оставил 4%",
-"note": "Релиз ЕЦБ от 17.12: все три ставки +0,25 п.п., депозитная 2,75% с 23.12, прогноз инфляции на 2027 год 3,1%; Банк Англии на своём сайте подтвердил ставку 4%.",
-"en": "European Central Bank Raises Rates and Bank of England Holds at 4%, Adding to Pressure on Bitcoin",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/news/ecb-raises-rates-and-bank-of-england"
 ]
 ]
 }
