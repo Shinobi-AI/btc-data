@@ -15,13 +15,26 @@ def bud(cx,cy,s,ang):
     return f"<ellipse cx='{cx}' cy='{cy}' rx='{2.2*s:.1f}' ry='{3.4*s:.1f}' transform='rotate({ang} {cx} {cy})' fill='#e999ae'/>"
 B=[]
 # тории (мёдзин): чёрный верх касаги, красная касаги с поднятыми концами, симаки, табличка гаку, нуки, столбы
+# 24.12 (137): столбы рисуются ПЕРВЫМИ и уходят под симаки (верх y=24), балки лежат на них — столб больше не налезает на свод (Shinobi_Di)
+B.append("<rect x='76' y='24' width='10' height='46' class='k3'/><rect x='314' y='24' width='10' height='46' class='k3'/>")
+B.append("<rect x='76' y='24' width='2.5' height='46' class='k4'/><rect x='314' y='24' width='2.5' height='46' class='k4'/>")
 B.append("<path d='M2 7 Q200 19 398 7 L396 11.5 Q200 23 4 11.5Z' class='k0'/>")
 B.append("<path d='M6 11 Q200 23 394 11 L389 19 Q200 30 11 19Z' class='k1'/>")
 B.append("<path d='M34 22 Q200 30 366 22 L366 27 Q200 34 34 27Z' class='k2'/>")
-B.append("<rect x='76' y='26' width='10' height='40' class='k3'/><rect x='314' y='26' width='10' height='40' class='k3'/>")
-B.append("<rect x='76' y='26' width='2.5' height='40' class='k4'/><rect x='314' y='26' width='2.5' height='40' class='k4'/>")
-B.append("<rect x='50' y='51' width='300' height='5.5' class='k2'/>")
-B.append("<rect x='104' y='28' width='192' height='21' rx='1.5' fill='#15110d' stroke='#c9a45c' stroke-width='.9'/><rect x='106.5' y='30.5' width='187' height='16' fill='none' stroke='#c9a45c' stroke-opacity='.35' stroke-width='.6'/>")
+B.append("<rect x='50' y='56' width='300' height='5.5' class='k2'/>")
+# 24.12 (137): табличка-вывеска висит на двух цепях под симаки (Shinobi_Di: «повесить на цепи, будто это вывеска»); не касается ни симаки, ни нуки
+def chain(x,y0,y1):
+    o=[];y=y0;k=0
+    while y<y1-0.6:
+        o.append(f"<ellipse cx='{x}' cy='{y+0.75:.2f}' rx='1.05' ry='1.35' fill='none' stroke='#d8b66c' stroke-width='.6'/>" if k%2==0 else f"<rect x='{x-0.25}' y='{y+0.15:.2f}' width='0.6' height='1.7' rx='.3' fill='#d8b66c'/>")
+        y+=1.45;k+=1
+    return ''.join(o)
+for cx in (128,272):
+    ys=27+14*((cx-34)/332)*(1-(cx-34)/332)
+    B.append(f"<rect x='{cx-1.4}' y='{ys-0.8:.2f}' width='2.8' height='1.4' rx='.5' fill='#8a6a3c'/>")
+    B.append(chain(cx,ys+0.4,37.3))
+    B.append(f"<circle cx='{cx}' cy='37.6' r='1.1' fill='none' stroke='#d8b66c' stroke-width='.5'/>")
+B.append("<rect x='104' y='38.4' width='192' height='15.2' rx='1.5' fill='#15110d' stroke='#c9a45c' stroke-width='.9'/><rect x='106.5' y='40.4' width='187' height='11.2' fill='none' stroke='#c9a45c' stroke-opacity='.35' stroke-width='.6'/>")
 # ветка сакуры в правом верхнем углу: заходит с края, ложится на конец касаги
 br="M402 -2 C388 4 374 6 360 9 C350 11 342 15 334 22"
 B.append(f"<path d='{br}' fill='none' stroke='#3a2620' stroke-width='2.4' stroke-linecap='round'/>")
@@ -32,8 +45,8 @@ B.append(bud(368,13,.55,25)); B.append(bud(348,8,.5,-40)); B.append(bud(392,1,.4
 # маленькая веточка в левом углу — отклик, сдержанно
 B.append("<path d='M-2 2 C8 4 16 3 24 0' fill='none' stroke='#3a2620' stroke-width='1.6' stroke-linecap='round'/>")
 B.append(flower(18,4,.42,15,.9)); B.append(bud(8,3.5,.42,70))
-svg=("<svg viewBox='0 -7 400 73' xmlns='http://www.w3.org/2000/svg' role='img' aria-hidden='true'>"+''.join(B)+
-     "<text x='200' y='43' text-anchor='middle' font-family=\"Georgia,'Noto Serif','Times New Roman',serif\" font-size='12.5' letter-spacing='2.4' fill='#eadcc2' font-weight='700'>@T@</text></svg>")
+svg=("<svg viewBox='0 -7 400 78' xmlns='http://www.w3.org/2000/svg' role='img' aria-hidden='true'>"+''.join(B)+
+     "<text x='200' y='50.3' text-anchor='middle' font-family=\"Georgia,'Noto Serif','Times New Roman',serif\" font-size='12.5' letter-spacing='2.4' fill='#eadcc2' font-weight='700'>@T@</text></svg>")
 open('/tmp/torii.svg','w').write(svg.replace('@T@','КАРТА ЦИКЛА <tspan fill=\'#c9a45c\' font-size=\'11\' letter-spacing=\'1\'>地図</tspan>'))
 open('/tmp/torii_tpl.txt','w').write(svg)
 print(len(svg))
