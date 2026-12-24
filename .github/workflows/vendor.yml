@@ -21,4 +21,4 @@ jobs:
         run: |
           git config user.name "btc-robot"; git config user.email "robot@users.noreply.github.com"
           git add vendor && git commit -m "vendor: Lightweight Charts v5" || exit 0
-          git pull --rebase -q && git push
+          for i in 1 2 3 4 5; do if git pull --rebase -q; then git push && exit 0; else git rebase --abort 2>/dev/null || true; fi; echo "пуш не прошёл (гонка с другим роботом), повтор $i"; sleep $((i*4)); done; exit 1  # 24.12 (146): повтор при гонке пушей
