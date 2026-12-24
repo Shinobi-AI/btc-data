@@ -1,5 +1,29 @@
 [
 {
+"t": "2026-12-24 04:29",
+"tag": "не_проверено",
+"title": "Evernode закроется и перезапустится после взлома, предостерегает от покупки EVR",
+"en": "Evernode to shut down and relaunch after hack, warns against buying EVR",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/evernode-to-shut-down-and-relaunch-after-hack-warns-against-buying-evr?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
+"t": "2026-12-24 04:29",
+"tag": "не_проверено",
+"title": "Аллен Хелм: прогноз Bitcoin Treasury Company на 2027 год | МСТР, АССТ, МТПЛФ",
+"en": "Allen Helm: Bitcoin Treasury Company 2027 Outlook | MSTR, ASST, MTPLF",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/videos/allen-helm-bitcoin-treasury-company-2027-outlook-mstr-asst-mtplf"
+]
+]
+},
+{
 "t": "2026-12-23 16:46",
 "tag": "проверено_Kairos",
 "title": "BTC отдал часть роста выше $48K после горячего PCE за ноябрь",
@@ -961,30 +985,6 @@
 [
 "The Block",
 "https://www.theblock.co/news/markets/2026-12-17-eigen-labs-proposes-ending-token-inflation-scaling-back-crypto-operations-focus-on-ai-455974"
-]
-]
-},
-{
-"t": "2026-12-17 19:44",
-"tag": "не_проверено",
-"title": "Ethereum Foundation обнаружил «гораздо более разрушительную атаку» на криптографию Биткоина",
-"en": "Ethereum Foundation Found a 'Much More Devastating Attack' on Bitcoin's Cryptography",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/385298/ethereum-foundation-much-more-devastating-attack-cryptography-bitcoin"
-]
-]
-},
-{
-"t": "2026-12-17 19:44",
-"tag": "не_проверено",
-"title": "Биткоин снова поднялся выше $45 000, а объем ликвидаций за 24 часа превысил $500 млн",
-"en": "Bitcoin rebounds back above $45,000 as 24-hour liquidations top $500 million",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/markets/2026-12-17-bitcoin-rebounds-above-45000-24-hour-liquidations-top-500-million-455966"
 ]
 ]
 }
