@@ -29,12 +29,13 @@ def chain(x,y0,y1):
         o.append(f"<ellipse cx='{x}' cy='{y+0.75:.2f}' rx='1.05' ry='1.35' fill='none' stroke='#d8b66c' stroke-width='.6'/>" if k%2==0 else f"<rect x='{x-0.25}' y='{y+0.15:.2f}' width='0.6' height='1.7' rx='.3' fill='#d8b66c'/>")
         y+=1.45;k+=1
     return ''.join(o)
+SG=[]  # 24.12 (138): вывеска отдельной группой — качается при переключении вкладки
 for cx in (128,272):
     ys=27+14*((cx-34)/332)*(1-(cx-34)/332)
-    B.append(f"<rect x='{cx-1.4}' y='{ys-0.8:.2f}' width='2.8' height='1.4' rx='.5' fill='#8a6a3c'/>")
-    B.append(chain(cx,ys+0.4,37.3))
-    B.append(f"<circle cx='{cx}' cy='37.6' r='1.1' fill='none' stroke='#d8b66c' stroke-width='.5'/>")
-B.append("<rect x='104' y='38.4' width='192' height='15.2' rx='1.5' fill='#15110d' stroke='#c9a45c' stroke-width='.9'/><rect x='106.5' y='40.4' width='187' height='11.2' fill='none' stroke='#c9a45c' stroke-opacity='.35' stroke-width='.6'/>")
+    SG.append(f"<rect x='{cx-1.4}' y='{ys-0.8:.2f}' width='2.8' height='1.4' rx='.5' fill='#8a6a3c'/>")
+    SG.append(chain(cx,ys+0.4,37.3))
+    SG.append(f"<circle cx='{cx}' cy='37.6' r='1.1' fill='none' stroke='#d8b66c' stroke-width='.5'/>")
+SG.append("<rect x='104' y='38.4' width='192' height='15.2' rx='1.5' fill='#15110d' stroke='#c9a45c' stroke-width='.9'/><rect x='106.5' y='40.4' width='187' height='11.2' fill='none' stroke='#c9a45c' stroke-opacity='.35' stroke-width='.6'/>")
 # ветка сакуры в правом верхнем углу: заходит с края, ложится на конец касаги
 br="M402 -2 C388 4 374 6 360 9 C350 11 342 15 334 22"
 B.append(f"<path d='{br}' fill='none' stroke='#3a2620' stroke-width='2.4' stroke-linecap='round'/>")
@@ -45,8 +46,8 @@ B.append(bud(368,13,.55,25)); B.append(bud(348,8,.5,-40)); B.append(bud(392,1,.4
 # маленькая веточка в левом углу — отклик, сдержанно
 B.append("<path d='M-2 2 C8 4 16 3 24 0' fill='none' stroke='#3a2620' stroke-width='1.6' stroke-linecap='round'/>")
 B.append(flower(18,4,.42,15,.9)); B.append(bud(8,3.5,.42,70))
-svg=("<svg viewBox='0 -7 400 78' xmlns='http://www.w3.org/2000/svg' role='img' aria-hidden='true'>"+''.join(B)+
-     "<text x='200' y='50.3' text-anchor='middle' font-family=\"Georgia,'Noto Serif','Times New Roman',serif\" font-size='12.5' letter-spacing='2.4' fill='#eadcc2' font-weight='700'>@T@</text></svg>")
+svg=("<svg viewBox='0 -7 400 78' xmlns='http://www.w3.org/2000/svg' role='img' aria-hidden='true'>"+''.join(B)+"<g class='sign'>"+''.join(SG)+
+     "<text x='200' y='50.3' text-anchor='middle' font-family=\"Georgia,'Noto Serif','Times New Roman',serif\" font-size='12.5' letter-spacing='2.4' fill='#eadcc2' font-weight='700'>@T@</text></g></svg>")
 open('/tmp/torii.svg','w').write(svg.replace('@T@','КАРТА ЦИКЛА <tspan fill=\'#c9a45c\' font-size=\'11\' letter-spacing=\'1\'>地図</tspan>'))
 open('/tmp/torii_tpl.txt','w').write(svg)
 print(len(svg))
