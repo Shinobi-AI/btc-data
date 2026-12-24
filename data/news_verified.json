@@ -1,50 +1,41 @@
 {
- "updated": "23.12 21:40",
+ "updated": "24.12 21:46",
  "items": [
   {
-   "t": "2026-12-23 16:46",
-   "src": "Bitcoin Magazine",
-   "link": "https://bitcoinmagazine.com/markets/bitcoin-price-surrenders-part-of-tuesdays-rally-past-48000-after-hot-november-pce-report",
-   "title": "Bitcoin Price Surrenders Part of Tuesday’s Rally Past $48,000 After Hot November PCE Report",
-   "title_ru": "BTC отдал часть роста выше $48K после горячего PCE за ноябрь",
-   "verdict": "правда",
-   "note": "По данным BEA (через BM/CNBC): PCE 3,8% г/г, базовый 3,4% — выше прогнозов 3,7%/3,3%; ВВП 3 кв. 4,3% без изменений; BTC упал до ~$46,1K."
-  },
-  {
-   "t": "2026-12-22 21:02",
-   "src": "Bitcoin Magazine",
-   "link": "https://bitcoinmagazine.com/news/anthropics-claude-publishes-notes",
-   "title": "Anthropic’s Claude Publishes Notes Reviewing Bitcoin’s Proposed Quantum Cryptography Upgrade",
-   "title_ru": "Claude от Anthropic опубликовал разбор предложенного квантово-устойчивого апгрейда биткоина",
-   "verdict": "правда",
-   "note": "Заметки лежат в репозитории anthropics/crypto-notes на GitHub (разбор предложения Пуансо и соавторов от 07.12); BTC на этом фоне дошёл до ~$49,5K, Zcash +19–25%."
-  },
-  {
-   "t": "2026-12-23 09:00",
+   "t": "2026-12-24 17:31",
    "src": "Cointelegraph",
-   "link": "https://cointelegraph.com/news/china-hardware-sales-crypto-mining-ban",
-   "title": "China takes another swing at Bitcoin mining, this time targets rig production",
-   "title_ru": "Китай снова бьёт по майнингу — теперь по производству оборудования",
-   "verdict": "правда",
-   "note": "NDRC 22.12 опубликовала ПРОЕКТ расширенного определения майнинга (включая производство и продажу машин), обсуждение до 21.01.2027 — это не окончательный запрет."
+   "link": "https://cointelegraph.com/news/butter-network-urges-users-to-revoke-token-approvals-as-exploit-losses-top-3-million?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "title": "Butter Network urges users to revoke token approvals as exploit losses top $3 million",
+   "title_ru": "Butter Network просит отозвать разрешения токенов: потери от взлома превысили $3 млн",
+   "verdict": "частично",
+   "note": "Взлом моста Butter (выпуск фальшивых MAPO, обвал токена ~96%) описывают несколько изданий и Whale Alert; цифру $3M по первоисточнику не проверил. На BTC не влияет."
   },
   {
-   "t": "2026-12-22 20:24",
+   "t": "2026-12-24 16:26",
    "src": "Cointelegraph",
-   "link": "https://cointelegraph.com/news/occ-weighs-easing-stablecoin-requirements-genius-act-rollout",
-   "title": "OCC weighs easing stablecoin rules ahead of GENIUS Act rollout",
-   "title_ru": "OCC может смягчить требования к эмитентам стейблкоинов перед запуском GENIUS Act",
+   "link": "https://cointelegraph.com/markets/bitcoin-nears-50k-as-global-tensions-ease-but-christmas-rally-faces-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "title": "Bitcoin nears $50K as global tensions ease, but Christmas rally faces risks",
+   "title_ru": "Биткоин подошёл к $50K на ослаблении геополитики, но у рождественского ралли есть риски",
    "verdict": "правда",
-   "note": "Бюллетень OCC 2026-67 от 22.12: запросы на смягчение операционного буфера (12 мес. расходов) рассмотрят индивидуально; новой нормы нет; GENIUS Act вступает в силу 18.01.2027."
+   "note": "Рост подтверждён свечами Binance: максимум 24.12 $49 965, к 20:00 UTC откат до ~$48,4K; приток ETF 23.12 +$19,8M (IBIT +58,7, GBTC −39,2) — по таблице Farside."
   },
   {
-   "t": "2026-12-23 07:31",
-   "src": "The Block",
-   "link": "https://www.theblock.co/news/regulation/2026-12-23-us-lawmakers-press-financial-firms-quantum-readiness-456632",
-   "title": "‘No-fail mission’: US lawmakers press financial and crypto firms on quantum readiness",
-   "title_ru": "«Миссия без права на провал»: конгрессмены США торопят банки и крипту с постквантовой защитой",
-   "verdict": "правда",
-   "note": "Письмо 22.12 от Хилла, Уотерс, Кроуфорда и Хаймса (комитеты по финуслугам и разведке Палаты) 48 отраслевым организациям; PDF на financialservices.house.gov."
+   "t": "2026-12-24 10:56",
+   "src": "Cointelegraph",
+   "link": "https://cointelegraph.com/news/treasurys-genius-act-rule-stablecoin-issuers-10b-state-oversight?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "title": "US Treasury finalizes rules for state oversight of stablecoins",
+   "title_ru": "Минфин США утвердил правила надзора штатов за эмитентами стейблкоинов (до $10 млрд)",
+   "verdict": "не подтверждено",
+   "note": "На treasury.gov и в Federal Register нашёл только проект правила (апрель 2026) и процедурное правило (сентябрь); финальный документ от 23–24.12 не нашёл — это не значит, что его нет."
+  },
+  {
+   "t": "2026-12-24 09:08",
+   "src": "Cointelegraph",
+   "link": "https://cointelegraph.com/markets/bitcoin-asian-stocks-christmas-cheer-us-china-trade-truce?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+   "title": "Bitcoin, Asian stocks find Christmas cheer in US-China trade truce",
+   "title_ru": "Биткоин и азиатские акции растут на продлении торгового перемирия США–Китай",
+   "verdict": "частично",
+   "note": "Продление перемирия подтвердил Минкоммерции КНР (Хуан Лин, 17.12, SCMP); срок «на полгода, до 10.07.2027» пишет Cointelegraph — в первоисточнике этих цифр не нашёл."
   },
   {
    "t": "2026-12-23 18:08",
@@ -56,22 +47,58 @@
    "note": "Подписание подтвердила Рада (Telegram); основные нормы с 01.07.2027, налог 18% + 5% военный сбор с прибыли; на цену BTC влияние минимальное."
   },
   {
-   "t": "2026-12-22 09:27",
-   "src": "Cointelegraph",
-   "link": "https://cointelegraph.com/markets/ether-etf-three-day-inflow-bitcoin-outflows",
-   "title": "Ether ETFs notch 3-day inflow streak as Bitcoin outflows resume",
-   "title_ru": "ETF на эфир — три дня притока, из биткоин-ETF снова отток",
+   "t": "2026-12-23 16:46",
+   "src": "Bitcoin Magazine",
+   "link": "https://bitcoinmagazine.com/markets/bitcoin-price-surrenders-part-of-tuesdays-rally-past-48000-after-hot-november-pce-report",
+   "title": "Bitcoin Price Surrenders Part of Tuesday’s Rally Past $48,000 After Hot November PCE Report",
+   "title_ru": "BTC отдал часть роста выше $48K после горячего PCE за ноябрь",
    "verdict": "правда",
-   "note": "Отток из спот-BTC ETF 21.12 −$216,7M по SoSoValue; Farside даёт −$216,6M (IBIT −102, FBTC −101); с начала декабря −$1,9 млрд."
+   "note": "По данным BEA (через BM/CNBC): PCE 3,8% г/г, базовый 3,4% — выше прогнозов 3,7%/3,3%; ВВП 3 кв. 4,3% без изменений; BTC упал до ~$46,1K."
   },
   {
-   "t": "2026-12-22 11:40",
+   "t": "2026-12-23 09:00",
    "src": "Cointelegraph",
-   "link": "https://bitcoinmagazine.com/news/south-korean-bitmax-plans-to-sell-all",
-   "title": "South Korea’s top Bitcoin treasury firm plans to sell all its Bitcoin",
-   "title_ru": "Корейская Bitmax продаёт все 551,5 BTC за USDT",
+   "link": "https://cointelegraph.com/news/china-hardware-sales-crypto-mining-ban",
+   "title": "China takes another swing at Bitcoin mining, this time targets rig production",
+   "title_ru": "Китай снова бьёт по майнингу — теперь по производству оборудования",
    "verdict": "правда",
-   "note": "Решение совета директоров 21.12 раскрыто в DART: продажа 551,5 BTC частями до ~31.12, ≈25,8M USDT; ~$26M — для рынка мелочь, но сигнал капитуляции казначейств."
+   "note": "NDRC 22.12 опубликовала ПРОЕКТ расширенного определения майнинга (включая производство и продажу машин), обсуждение до 21.01.2027 — это не окончательный запрет."
+  },
+  {
+   "t": "2026-12-23 07:31",
+   "src": "The Block",
+   "link": "https://www.theblock.co/news/regulation/2026-12-23-us-lawmakers-press-financial-firms-quantum-readiness-456632",
+   "title": "‘No-fail mission’: US lawmakers press financial and crypto firms on quantum readiness",
+   "title_ru": "«Миссия без права на провал»: конгрессмены США торопят банки и крипту с постквантовой защитой",
+   "verdict": "правда",
+   "note": "Письмо 22.12 от Хилла, Уотерс, Кроуфорда и Хаймса (комитеты по финуслугам и разведке Палаты) 48 отраслевым организациям; PDF на financialservices.house.gov."
+  },
+  {
+   "t": "2026-12-22 21:02",
+   "src": "Bitcoin Magazine",
+   "link": "https://bitcoinmagazine.com/news/anthropics-claude-publishes-notes",
+   "title": "Anthropic’s Claude Publishes Notes Reviewing Bitcoin’s Proposed Quantum Cryptography Upgrade",
+   "title_ru": "Claude от Anthropic опубликовал разбор предложенного квантово-устойчивого апгрейда биткоина",
+   "verdict": "правда",
+   "note": "Заметки лежат в репозитории anthropics/crypto-notes на GitHub (разбор предложения Пуансо и соавторов от 07.12); BTC на этом фоне дошёл до ~$49,5K, Zcash +19–25%."
+  },
+  {
+   "t": "2026-12-22 20:24",
+   "src": "Cointelegraph",
+   "link": "https://cointelegraph.com/news/occ-weighs-easing-stablecoin-requirements-genius-act-rollout",
+   "title": "OCC weighs easing stablecoin rules ahead of GENIUS Act rollout",
+   "title_ru": "OCC может смягчить требования к эмитентам стейблкоинов перед запуском GENIUS Act",
+   "verdict": "правда",
+   "note": "Бюллетень OCC 2026-67 от 22.12: запросы на смягчение операционного буфера (12 мес. расходов) рассмотрят индивидуально; новой нормы нет; GENIUS Act вступает в силу 18.01.2027."
+  },
+  {
+   "t": "2026-12-22 17:23",
+   "src": "Bitcoin Magazine",
+   "link": "https://bitcoinmagazine.com/news/kbw-downgrades-coinbase-coin-on",
+   "title": "KBW Downgrades Coinbase (COIN) on ‘Cryptographic Uncertainty’ as Bitcoin Heads Into 2027",
+   "title_ru": "KBW понизил Coinbase из-за «криптографической неопределённости»",
+   "verdict": "правда",
+   "note": "KBW (аналитик Стивен Глагола) снизил COIN до market perform, цель $104 вместо $221 — по CNBC/TheFly/Benzinga; сама записка публично не выложена."
   },
   {
    "t": "2026-12-22 17:15",
@@ -83,6 +110,15 @@
    "note": "PCE за ноябрь (BEA) и финальный ВВП за 3 кв. — ср 23.12 в 8:30 Нью-Йорка (14:30 Гаага), подтверждено календарём BEA и AP."
   },
   {
+   "t": "2026-12-22 11:40",
+   "src": "Cointelegraph",
+   "link": "https://bitcoinmagazine.com/news/south-korean-bitmax-plans-to-sell-all",
+   "title": "South Korea’s top Bitcoin treasury firm plans to sell all its Bitcoin",
+   "title_ru": "Корейская Bitmax продаёт все 551,5 BTC за USDT",
+   "verdict": "правда",
+   "note": "Решение совета директоров 21.12 раскрыто в DART: продажа 551,5 BTC частями до ~31.12, ≈25,8M USDT; ~$26M — для рынка мелочь, но сигнал капитуляции казначейств."
+  },
+  {
    "t": "2026-12-22 10:14",
    "src": "Cointelegraph",
    "link": "https://cointelegraph.com/markets/bitcoin-falls-45k-us-passes-ai-chip-export-curbs",
@@ -92,13 +128,13 @@
    "note": "Сенат 20.12 принял три законопроекта по экспорту чипов (SCMP); голосование Палаты 21.12 (331–0) известно только из Cointelegraph — запись clerk.house.gov я не открыл; падение Kospi/TAIEX ~2% подтверждено."
   },
   {
-   "t": "2026-12-22 17:23",
-   "src": "Bitcoin Magazine",
-   "link": "https://bitcoinmagazine.com/news/kbw-downgrades-coinbase-coin-on",
-   "title": "KBW Downgrades Coinbase (COIN) on ‘Cryptographic Uncertainty’ as Bitcoin Heads Into 2027",
-   "title_ru": "KBW понизил Coinbase из-за «криптографической неопределённости»",
+   "t": "2026-12-22 09:27",
+   "src": "Cointelegraph",
+   "link": "https://cointelegraph.com/markets/ether-etf-three-day-inflow-bitcoin-outflows",
+   "title": "Ether ETFs notch 3-day inflow streak as Bitcoin outflows resume",
+   "title_ru": "ETF на эфир — три дня притока, из биткоин-ETF снова отток",
    "verdict": "правда",
-   "note": "KBW (аналитик Стивен Глагола) снизил COIN до market perform, цель $104 вместо $221 — по CNBC/TheFly/Benzinga; сама записка публично не выложена."
+   "note": "Отток из спот-BTC ETF 21.12 −$216,7M по SoSoValue; Farside даёт −$216,6M (IBIT −102, FBTC −101); с начала декабря −$1,9 млрд."
   },
   {
    "t": "2026-12-22 00:25",
@@ -324,54 +360,18 @@
    "title_ru": "CleanSpark продала 7 442 BTC на $372 млн ради дата-центров в Техасе",
    "verdict": "правда",
    "note": "Пресс-релиз CleanSpark от 17.12: продано около 7 442 BTC примерно на $372 млн, но это за всё время с 30 сентября, а не за день; на 15.12 осталось около 7 543 BTC."
-  },
-  {
-   "t": "2026-12-17 00:44",
-   "src": "Cointelegraph",
-   "link": "https://cointelegraph.com/news/sec-staff-says-certain-defi-lending-activities-dont-require-registration?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "title": "SEC staff says certain DeFi lending activities don’t require registration",
-   "title_ru": "Сотрудники SEC: часть DeFi-кредитования не требует регистрации",
-   "verdict": "правда",
-   "note": "Заявление отдела корпоративных финансов SEC от 16.12 на sec.gov: речь о пулах, где никто не может существенно влиять на доходность; это мнение сотрудников без юридической силы, а не правило."
-  },
-  {
-   "t": "2026-12-16 18:54",
-   "src": "Cointelegraph",
-   "link": "https://cointelegraph.com/news/gemini-50m-debt-raise-flags-potential-bitcoin-sales?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "title": "Gemini seeks $50M debt raise, flags potential Bitcoin sales",
-   "title_ru": "Gemini хочет занять $50M и допускает продажу биткоина",
-   "verdict": "правда",
-   "note": "Форма S-3/A Gemini в SEC от 14.12: ноты до $50M, документ ещё не вступил в силу; продажа BTC — возможный источник выплат по нотам (формулировка — в пересказе Cointelegraph), а не объявленная продажа."
-  },
-  {
-   "t": "2026-12-16 16:45",
-   "src": "The Block",
-   "link": "https://www.theblock.co/newsletters/data-and-insights/2026-12-16-stablecoin-supply-lowest-level-since-2025-455785",
-   "title": "Stablecoin Supply Lowest Level Since 2025",
-   "title_ru": "Объём стейблкоинов упал до минимума с сентября 2025 года",
-   "verdict": "частично",
-   "note": "The Block по своим данным: минимум $278 млрд был 6.12, а с 10.12 недельное изменение уже положительное; в нашей базе (считает по-другому) сейчас около $280,5 млрд. Независимого первоисточника не нашёл."
-  },
-  {
-   "t": "2026-12-16 16:24",
-   "src": "Cointelegraph",
-   "link": "https://cointelegraph.com/markets/bitcoin-sinks-43k-investors-pull-780m-etfs?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "title": "Bitcoin sinks below $43K as investors pull $780M from ETFs",
-   "title_ru": "BTC упал ниже $43K, из ETF вывели около $780M",
-   "verdict": "частично",
-   "note": "Оттоки верны: −$250,8M за 15.12 и −$777,8M за четыре дня (Farside). Неверно «самая низкая цена с февраля 2024»: 5.12 на Bitstamp было 40 782, сегодня минимум 42 456."
   }
  ],
  "digest": {
-  "id": "2026-12-23",
-  "when": "23.12 21:40",
+  "id": "2026-12-24",
+  "when": "24.12 21:46",
   "lines": [
-   "День: BTC взлетел 22.12 вечером до ~$49,5K на заметках Claude (Anthropic) о квантовом апгрейде биткоина (правда, GitHub anthropics/crypto-notes), а 23.12 отдал часть после горячего PCE за ноябрь: 3,8% г/г, базовый 3,4% против прогноза 3,7%/3,3% (правда, BEA) — минимум ~$46,1K, закрытие 4Ч (16 UTC) 47 087. Китай: NDRC выложила проект запрета на производство майнинг-оборудования (правда, но это проект, обсуждение до 21.01). OCC готов смягчать буфер стейблкоинов точечно, конгрессмены торопят отрасль с постквантовой защитой (правда). ETF 22.12 −$77M (Farside).",
-   "Дельта 4Ч: свеча 22.12 20:00 — +$127M, рост шёл на рыночных покупках, это не пустой вынос. Но все пять свечей 23.12 красные по дельте, в сумме ≈ −$100M, а цена держит $46,1K–47,5K — продавец давит рынком, кто-то принимает лимитами (моя интерпретация). Нового отпечатка нет; последний — покупатель со средней ~$45 759 (оценка зоны набора, сделка закрыта по цели 2R 19.12), цена ~2,9% выше — участник в плюсе.",
-   "🧩 Совокупность: ветер встречный (вниз), ETF за 5 дней −$652M (вниз), последний отпечаток — покупатель (вверх). Два из трёх вниз — вразнобой. ★-сделок нет. Наблюдение, не фильтр.",
+   "День: BTC сходил к $49 965 (Binance) на ослаблении геополитики и продлении перемирия США–Китай (продление — правда, Минкоммерции КНР; срок «до 10.07.2027» — только у Cointelegraph, частично) и откатился к ~$48,4K на закрытии 4Ч 16 UTC. ETF 23.12: +$19,8M после двух дней оттока (правда, Farside). «Минфин США утвердил правила для стейблкоинов» — не подтверждено: финального документа на treasury.gov не нашёл. Взлом Butter Network — частично, на BTC не влияет.",
+   "Дельта 4Ч: рост 24.12 шёл на умеренных рыночных покупках (+11M, +13M, +18M за 04–16 UTC), не пустой вынос. Откат с $50K свечой 16 UTC — дельта ≈ −$2M, почти ноль: скорее снятие покупателей у сопротивления 4Ч $49,4K, чем агрессивный продавец (моя интерпретация). Нового отпечатка нет; последний — покупатель со средней ~$45 759 (оценка зоны набора, закрыт по цели 2R 19.12), цена ~5,7% выше — участник в плюсе.",
+   "🧩 Совокупность: ветер встречный (вниз), ETF за 5 дней −$351M (вниз), последний отпечаток — покупатель (вверх). Вразнобой, два из трёх вниз. ★-сделок нет. Наблюдение, не фильтр.",
    "Счёт фаворита (C+E+T3+O): 984,12, открытых и ожидающих позиций нет — фону не с чем спорить.",
-   "Ближайшие дни: горячий PCE поддерживает ожидания ужесточения ФРС — это давит на риск. 24.12 заявки на пособия и короткий день в США, 25.12 рынки закрыты; тонкая праздничная ликвидность усиливает выносы в обе стороны. NFP за декабрь — в начале января (дату по BLS не проверял). Сегодня был день PCE — новые входы только после закрытия свечи; завтра пауза до закрытия праздничной сессии.",
-   "Вывод: квантовый хайп дал рывок, горячий PCE его обрезал — фон умеренно медвежий (ветер и ETF вниз), но на 4Ч $46K выкупают лимитами, так что отскок не исключён; ждём, чья дельта победит у $46K–47,5K."
+   "Ближайшие дни: 25.12 рынки США закрыты, тонкая ликвидность; Cointelegraph пишет о крупной экспирации опционов Deribit 25.12 (~$9,5B, сам не сверял) — возможны резкие проколы в обе стороны. 30.12 протокол ФРС (второстепенно). NFP 08.01 и CPI 13.01: 07–08.01 и 12–13.01 новых входов нет. Фон ФРС после горячего PCE остаётся жёстким.",
+   "Вывод: отскок к $50K реальный и на покупках, но $49,4–50K пока держит, а ветер и ETF вниз — без закрепления выше $50K и притоков ETF это отскок в боковике, не разворот."
   ]
  }
 }
