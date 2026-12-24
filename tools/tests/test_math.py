@@ -193,7 +193,10 @@ def test_mirror_page_equals_reference():
       tr:TW.tw.hist.concat(TW.tw.open).sort((a,b)=>a.te-b.te).map(p=>[p.date,p.how||null,p.xd||null,p.pnl==null?null:Math.round(p.pnl*1e4)/1e4,Math.round(p.q*1e3)])};})()"""%json.dumps(dict(ent=ent,b0=b0,d0=W[0],T=T,E=E,fl=fl,J=J,td=td,rf=rf)))
   pt=sorted([[t['d'],t['how'],t['xd'],round(t['pnl'],4),round(t['q']*1e3)] for t in tr])   # у эталона — порядок выходов, у страницы — входов
   op=[t for t in R['tr'] if t[1] is None]
-  assert sorted(t for t in R['tr'] if t[1] is not None)==pt,(R['tr'][:3],pt[:3])   # sorted: два входа в один день (24.12.2026) шли в разном порядке
+  # 24.12: сравниваем как наборы — две сделки с одной датой входа страница держит в порядке входа, эталон — по дате выхода
+  # (с 24.12 окно теста дало такую пару: 19.12 стоп 21.12 и 19.12 стоп 22.12 — сделки те же, порядок разный)
+  A=sorted(t for t in R['tr'] if t[1] is not None)
+  assert A==pt,[(a,b) for a,b in zip(A,pt) if a!=b][:3]
   assert all(t[0]>=M2.add(T,-14) for t in op),op   # открытые — только моложе 14 дней (их учёт в капитале сверяет проверка E ниже)
   assert all(near(R['E'][d],E[d],0.011) for d in E),[(d,R['E'][d],E[d]) for d in E if not near(R['E'][d],E[d],0.011)][:3]
   assert R['di']=={k:py[k] for k in R['di']},(R['di'],py)
