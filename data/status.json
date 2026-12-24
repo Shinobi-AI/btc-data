@@ -1,26 +1,26 @@
 {
- "run_utc": "2026-12-24 19:39",
+ "run_utc": "2026-12-24 20:00",
  "sources": {
   "btc_daily": {
    "ok": true,
    "rows": 4410,
    "last": "2026-12-24",
    "src": "Bitstamp BTC/USD",
-   "sec": 1.0
+   "sec": 0.8
   },
   "btc_4h": {
    "ok": true,
-   "rows": 834,
-   "last": "2026-12-24T16",
+   "rows": 835,
+   "last": "2026-12-24T20",
    "src": "Bitstamp BTC/USD",
-   "sec": 1.0
+   "sec": 2.0
   },
   "binance_4h": {
    "ok": true,
-   "rows": 1041,
-   "last": "2026-12-24T12",
+   "rows": 1042,
+   "last": "2026-12-24T16",
    "src": "Binance спот BTCUSDT 4Ч (data-api.binance.vision)",
-   "sec": 1.4
+   "sec": 0.8
   },
   "funding": {
    "ok": true,
@@ -62,28 +62,28 @@
     "M2SL": "2026-11-01"
    },
    "src": "FRED (St. Louis Fed)",
-   "sec": 9.1
+   "sec": 31.3
   },
   "stablecoins": {
    "ok": true,
    "rows": 3313,
    "last": "2026-12-24",
    "src": "DefiLlama",
-   "sec": 0.7
+   "sec": 1.0
   },
   "etf_flows": {
    "ok": true,
    "rows": 758,
    "last": "2026-12-24",
    "src": "Farside Investors",
-   "sec": 1.2
+   "sec": 1.6
   },
   "delta": {
    "ok": true,
    "rows": 3416,
    "last": "2026-12-23",
    "src": "Binance data.binance.vision (BTCUSDT спот и USDT-фьючерс)",
-   "sec": 12.2
+   "sec": 10.3
   },
   "coinmetrics": {
    "ok": true,
@@ -110,14 +110,14 @@
     "FeeTotUSD",
     "TxTfrValAdjUSD"
    ],
-   "sec": 53.2
+   "sec": 55.6
   },
   "hashrate": {
    "ok": true,
    "rows": 6565,
    "last": "2026-12-24",
    "src": "mempool.space",
-   "sec": 1.0
+   "sec": 0.9
   },
   "fred_first": {
    "ok": true,
@@ -132,7 +132,7 @@
     }
    },
    "src": "ALFRED (FRED, первые публикации)",
-   "sec": 2.3
+   "sec": 2.0
   },
   "binance_lev": {
    "ok": true,
@@ -142,14 +142,14 @@
    "funding_rows": 2526,
    "funding_last": "2026-11-30",
    "src": "Binance data.binance.vision (metrics, fundingRate)",
-   "sec": 54.8
+   "sec": 41.8
   },
   "coinbase": {
    "ok": true,
    "rows": 4176,
    "last": "2026-12-24",
    "src": "Coinbase Exchange API",
-   "sec": 6.6
+   "sec": 8.2
   }
  }
 }
