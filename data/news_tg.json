@@ -1,5 +1,41 @@
 [
 {
+"t": "2026-12-24 11:53",
+"tag": "не_проверено",
+"title": "Министерство финансов США завершает разработку правил государственного надзора за стейблкоинами",
+"en": "US Treasury finalizes rules for state oversight of stablecoins",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/treasurys-genius-act-rule-stablecoin-issuers-10b-state-oversight?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
+"t": "2026-12-24 11:53",
+"tag": "не_проверено",
+"title": "Биткоин и азиатские акции радуются рождественскому перемирию между США и Китаем",
+"en": "Bitcoin, Asian stocks find Christmas cheer in US-China trade truce",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/markets/bitcoin-asian-stocks-christmas-cheer-us-china-trade-truce?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
+"t": "2026-12-24 11:53",
+"tag": "не_проверено",
+"title": "Ondo Finance и дочерняя компания Mizuho изучают возможности токенизации японских ETF",
+"en": "Ondo Finance and Mizuho affiliate to explore tokenization of Japanese ETFs",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/business/2026-12-24-ondo-finance-mizuho-mou-456681"
+]
+]
+},
+{
 "t": "2026-12-24 04:29",
 "tag": "не_проверено",
 "title": "Evernode закроется и перезапустится после взлома, предостерегает от покупки EVR",
@@ -949,42 +985,6 @@
 [
 "Bitcoin Magazine",
 "https://bitcoinmagazine.com/news/ecb-raises-rates-and-bank-of-england"
-]
-]
-},
-{
-"t": "2026-12-17 20:17",
-"tag": "не_проверено",
-"title": "Бразильский Mercado Bitcoin возобновляет вывод криптовалют через шесть недель после взлома",
-"en": "Brazil’s Mercado Bitcoin Reopens Crypto Withdrawals Six Weeks After Hack",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/385319/brazil-mercado-bitcoin-reopens-crypto-withdrawals-six-weeks-after-hack"
-]
-]
-},
-{
-"t": "2026-12-17 19:44",
-"tag": "не_проверено",
-"title": "Биткоин упал на 32%. Токенизированные активы выросли на 65%",
-"en": "Bitcoin Fell 32%. Tokenized Assets Grew 65%",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/newsletters/tokenization-briefing/2026-12-17-bitcoin-fell-32-tokenized-assets-grew-65-455688"
-]
-]
-},
-{
-"t": "2026-12-17 19:44",
-"tag": "не_проверено",
-"title": "Eigen Labs предлагает прекратить инфляцию токенов и сократить объем операций с криптовалютами, чтобы сосредоточиться на ИИ",
-"en": "Eigen Labs proposes ending token inflation and scaling back crypto operations to focus on AI",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/markets/2026-12-17-eigen-labs-proposes-ending-token-inflation-scaling-back-crypto-operations-focus-on-ai-455974"
 ]
 ]
 }
