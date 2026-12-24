@@ -34,7 +34,7 @@ def chain(x,y0,y1):
 for cx in (128,272):
     ys=27+14*((cx-34)/332)*(1-(cx-34)/332)
     FX.append(f"<rect x='{cx-1.6}' y='{ys-0.9:.2f}' width='3.2' height='1.3' rx='.5' fill='#6e5430'/><circle cx='{cx}' cy='{ys+0.75:.2f}' r='1.05' fill='none' stroke='#e2c27c' stroke-width='.7'/>")
-    CH.append(chain(cx,ys+1.6,36.6))
+    CH.append(f"<g class='chn c{'L' if cx<200 else 'R'}'>"+chain(cx,ys+1.6,36.6)+"</g>")  # 24.12 (142): каждая цепь качается вокруг своего верхнего кольца
     SG.append(f"<circle cx='{cx}' cy='37.4' r='1.05' fill='none' stroke='#e2c27c' stroke-width='.7'/><rect x='{cx-1.5}' y='37.9' width='3' height='1.2' rx='.4' fill='#6e5430'/>")
 SG.insert(0,"<rect x='104' y='38.4' width='192' height='15.2' rx='1.5' fill='#15110d' stroke='#c9a45c' stroke-width='.9'/><rect x='106.5' y='40.4' width='187' height='11.2' fill='none' stroke='#c9a45c' stroke-opacity='.35' stroke-width='.6'/>")
 # ветка сакуры в правом верхнем углу: заходит с края, ложится на конец касаги
@@ -48,12 +48,11 @@ B.append(flower(361,23.5,.62,10)); B.append(flower(341,3.5,.55,-20)); B.append(f
 B.append(bud(368,13,.55,25)); B.append(bud(348,8,.5,-40)); B.append(bud(392,1,.45,60))
 B.append("</g>")
 # маленькая веточка в левом углу — отклик, сдержанно
-B.append("<g class='sak sakL'>")
-B.append("<rect x='-2' y='-7' width='32' height='16' fill='transparent'/>")
+B.append("<g>")  # 24.12 (142): левая веточка не кликабельна (Shinobi_Di: сыплется только справа)
 B.append("<path d='M-2 2 C8 4 16 3 24 0' fill='none' stroke='#3a2620' stroke-width='1.6' stroke-linecap='round'/>")
 B.append(flower(18,4,.42,15,.9)); B.append(bud(8,3.5,.42,70))
 B.append("</g>")
-svg=("<svg viewBox='0 -7 400 78' xmlns='http://www.w3.org/2000/svg' role='img' aria-hidden='true'>"+''.join(B)+''.join(FX)+"<g class='chn'>"+''.join(CH)+"</g><g class='sign'>"+''.join(SG)+
+svg=("<svg viewBox='0 -7 400 78' xmlns='http://www.w3.org/2000/svg' role='img' aria-hidden='true'>"+''.join(B)+''.join(FX)+''.join(CH)+"<g class='sign'>"+''.join(SG)+
      "<text x='200' y='50.3' text-anchor='middle' font-family=\"Georgia,'Noto Serif','Times New Roman',serif\" font-size='12.5' letter-spacing='2.4' fill='#eadcc2' font-weight='700'>@T@</text></g></svg>")
 open('/tmp/torii.svg','w').write(svg.replace('@T@','КАРТА ЦИКЛА <tspan fill=\'#c9a45c\' font-size=\'11\' letter-spacing=\'1\'>地図</tspan>'))
 open('/tmp/torii_tpl.txt','w').write(svg)
