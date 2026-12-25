@@ -1,5 +1,29 @@
 [
 {
+"t": "2026-12-25 10:56",
+"tag": "не_проверено",
+"title": "Биткоин впервые за 2 недели достиг отметки в 50 000 $, поскольку «рождественское ралли» продолжается",
+"en": "Bitcoin taps $50K for first time in 2 weeks as Santa rally holds",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/markets/bitcoin-taps-50k-first-time-two-weeks-btc-price-santa-rally-holds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
+"t": "2026-12-25 10:56",
+"tag": "не_проверено",
+"title": "В канун Рождества в биткоин-ETF пришло $ 282 млн, что позволило обратить вспять недельный отток средств",
+"en": "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/bitcoin-etfs-281m-christmas-reverse-weekly-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+]
+},
+{
 "t": "2026-12-24 23:09",
 "tag": "не_проверено",
 "title": "Как поговорить о биткойнах со своими родственниками во время праздников",
@@ -960,30 +984,6 @@
 [
 "Cointelegraph",
 "https://cointelegraph.com/markets/ether-reclaims-usdt-largest-bitcoin-below?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-18 05:12",
-"tag": "не_проверено",
-"title": "Разработчики биткойнов публикуют пересмотренное предложение по квантовому обновлению Waystone после сопротивления сообщества",
-"en": "Bitcoin developers publish revised ‘Waystone’ quantum upgrade proposal following community pushback",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/ecosystems/2026-12-17-bitcoin-developers-revise-post-quantum-upgrade-proposal-456053"
-]
-]
-},
-{
-"t": "2026-12-18 03:34",
-"tag": "не_проверено",
-"title": "«Больше не просто криптовалютная компания»: генеральный директор Coinbase Брайан Армстронг объявляет агентское финансирование новым направлением стратегии",
-"en": "‘No longer just a crypto company’: Coinbase CEO Brian Armstrong declares agentic finance as new strategy focus",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/business/2026-12-17-coinbase-ceo-brian-armstrong-declares-agentic-finance-456043"
 ]
 ]
 }
