@@ -51,7 +51,7 @@ def line(tf,nm):
         if not x:continue
         if x['brk'] and x['bars_since']<=(18 if tf=='4h' else 5):
             t=x['brk'][2];parts.append(('▲ пробой сопротивления' if up else '▼ пробой поддержки')+f" {nm} {t[8:10]}.{t[5:7]}"+(f" {t[11:13]}:00" if 'T' in t else ''))
-        elif not x['brk']:
+        elif not x['brk'] and abs(x['dist'])<=0.15:   # 25.12 (168): дальше 15% от цены — устаревшая линия, в сводку не идёт
             parts.append(('под сопротивлением' if up else 'над поддержкой')+f" {nm} ${x['now']/1000:.1f}K ({x['dist']*100:+.1f}%)")
     return parts
 D.setdefault('conf',{}).setdefault('now',{})['tl']=' · '.join(line('4h','4Ч')+line('1d','1Д')) or 'наклонных нет'
