@@ -192,7 +192,10 @@ try:
             s0=(n.get('src') or [['','']])[0]
             L.append(f"{TAG.get(n.get('tag'),'•')} {H.escape(n.get('title',''))} — <a href=\"{H.escape(s0[1] if len(s0)>1 else '')}\">{H.escape(s0[0])}</a>")
         L.append("<i>✅ проверено Kairos · ☑️ совпадает в 2+ изданиях · ⚪ пока один источник</i>")
-    else:L+=["","📰 Новых новостей с прошлого выпуска нет."]
+    else:   # 26.12.2026: вместо голого «нет» — с какого времени ленты молчат и какой источник похож на заглохший (tools/news_note.py)
+        try:
+            from news_note import quiet as _nq;L+=[""]+_nq(_last)
+        except Exception as _e:print('новости, пояснение:',_e);L+=["","📰 Новых новостей с прошлого выпуска нет."]
     # 17.12: отпечатки дельты (наблюдение, не сигнал) — новые с прошлого выпуска и те, что ещё идут
     try:
         PR=(json.load(open('build/data.json')).get('prints') or {}).get('items',[])

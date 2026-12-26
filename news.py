@@ -17,12 +17,12 @@ UA = {'User-Agent': 'Mozilla/5.0 (btc-data news; personal research)'}
 path = 'data/news_raw.json'
 old = json.load(open(path)) if os.path.exists(path) else []
 seen = {x['link'] for x in old}
-new, status = [], {}
+new, status, detail = [], {}, {}
 for src, url in FEEDS.items():
     try:
         req = urllib.request.Request(url, headers=UA)
         xml = urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'replace')
-        n = 0
+        n = tot = 0; fr = ''
         for it in re.findall(r'<item[\s>](.*?)</item>', xml, re.S):
             g = lambda t: (re.search(rf'<{t}[^>]*>(.*?)</{t}>', it, re.S) or [None, ''])[1]
             title = html.unescape(re.sub(r'<!\[CDATA\[|\]\]>|<[^>]+>', '', g('title'))).strip()
@@ -30,12 +30,17 @@ for src, url in FEEDS.items():
             pub = g('pubDate').strip()
             try: t = parsedate_to_datetime(pub).astimezone(dt.timezone.utc).strftime('%Y-%m-%d %H:%M')
             except Exception: t = ''
+            tot += 1; fr = max(fr, t)
             if not title or not link or link in seen or not KEY.search(title): continue
             seen.add(link); new.append({'t': t, 'src': src, 'title': title, 'link': link}); n += 1
-        status[src] = f'ok +{n}'
+        # 26.12.2026 (Shinobi_Di: «нам нужен результат — чтобы люди новости читали»): в статусе ещё — сколько статей отдала
+        # лента и когда вышла самая свежая (UTC). «ok +0 · в ленте 30 · свежая 26.12 14:10» — просто тихо; «в ленте 0» или
+        # застрявшая дата — лента молчит (блок, кэш). detail — то же числами, его читает выпуск (tools/news_note.py).
+        status[src] = f'ok +{n} · в ленте {tot}' + (f' · свежая {fr[8:10]}.{fr[5:7]} {fr[11:]}' if fr else '')
+        detail[src] = {'new': n, 'items': tot, 'fresh': fr}
     except Exception as e:
-        status[src] = f'ошибка: {type(e).__name__}'
+        status[src] = f'ошибка: {type(e).__name__}'; detail[src] = {'err': type(e).__name__}
 allv = sorted(new + old, key=lambda x: x['t'], reverse=True)[:150]
 json.dump(allv, open(path, 'w'), ensure_ascii=False, indent=0)
-json.dump({'run_utc': dt.datetime.utcnow().strftime('%Y-%m-%d %H:%M'), 'feeds': status, 'new': len(new)}, open('data/news_status.json', 'w'), ensure_ascii=False)
+json.dump({'run_utc': dt.datetime.utcnow().strftime('%Y-%m-%d %H:%M'), 'feeds': status, 'detail': detail, 'new': len(new)}, open('data/news_status.json', 'w'), ensure_ascii=False)
 print(status, 'новых', len(new))

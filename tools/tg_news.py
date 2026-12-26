@@ -18,7 +18,10 @@ items = json.load(open('data/news_verified.json')).get('items', [])
 # (совпадают ключевые слова и числа в заголовках за последние 8 часов). Это не сверка с первоисточником — так и подписано.
 import re, datetime as dt
 STOP=set('with from that this will after amid into over says said than have been more what when your their about could would which while where just also only bitcoin btc crypto price prices market markets'.split())
-REL=re.compile(r'bitcoin|btc|etf|blackrock|ibit|fed|fomc|powell|cpi|inflation|jobs|nfp|payroll|strategy|saylor|microstrategy|sec |treasury|liquidat|hack|exploit|tariff|rate', re.I)
+# 26.12.2026 (Shinobi_Di: «нам нужен результат — чтобы люди новости читали»): фильтр выпуска был уже фильтра сборщика (news.py KEY) —
+# заголовки про доллар, стейблкоины, китов, Binance/Coinbase, обвал и ралли сборщик брал, а сюда они не проходили. Теперь здесь
+# всё, что берёт сборщик, плюс свои слова (jobs, nfp, payroll, tariff). Меняешь KEY в news.py — дополни и эту строку.
+REL=re.compile(r'bitcoin|btc|etf|blackrock|ibit|microstrategy|strategy|saylor|fed|fomc|powell|cpi|inflation|rate|treasury|dollar|sec|regulat|hack|exploit|quantum|stablecoin|tether|usdc|liquidat|crash|rally|whale|binance|coinbase|metaplanet|jobs|nfp|payroll|tariff', re.I)
 def toks(t): return {w for w in re.findall(r"[a-z]{4,}|\d+(?:\.\d+)?[kmb%]?", t.lower()) if w not in STOP}
 raw=json.load(open('data/news_raw.json'))
 now=dt.datetime.utcnow(); fresh=[r for r in raw if r.get('t') and (now-dt.datetime.strptime(r['t'],'%Y-%m-%d %H:%M')).total_seconds()<24*3600 and REL.search(r['title'])]
