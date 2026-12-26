@@ -4437,7 +4437,7 @@ html[data-gn="zoom"]::view-transition-new(root){animation:gzIn .38s cubic-bezier
  /* 26.12 (191): параметры волн. Движение: складки мягче и крупнее (190, понравились). После разворота: одна глубокая мягкая волна
     пробегает снизу вверх по всему натянутому листу и затухает; свет главный, сдвиг строк маленький. После сворачивания — ничего */
  const RP=window.__RP=Object.assign({mS:14,mL:.16,sS:5,sL:.32,sT:2.2,sTau:1.3,sRise:.15},window.__RP||{});
- let Q=2;window.__bkQ=()=>Q;   /* качество: 2 — всё, 1 — без изгиба строк, 0 — только рулон. Если телефон не тянет (медиана 10 кадров > 38 мс), понижаем до конца визита */
+ let Q=2;window.__bkQ=()=>Q;   /* качество: 2 — всё, 1 — без изгиба строк, 0 — только рулон. Если телефон не тянет (медиана кадров 6–16 > 48 мс, первые тяжёлые кадры старта не считаем), понижаем до конца визита */
  function setF(f,W,x1,y1,x2,y2,S,LS,sw){const a=f.querySelector('.m1'),c=f.querySelector('.m2'),e=f.querySelector('.m3'),m=f.querySelector('.dm');
    if(sw){e.setAttribute('x',sw[0].toFixed(1));e.setAttribute('y',sw[1].toFixed(1));e.setAttribute('width',sw[2].toFixed(0));e.setAttribute('height',sw[3].toFixed(0))}
    else{a.setAttribute('x',x1.toFixed(1));a.setAttribute('y',y1.toFixed(1));a.setAttribute('width',W);a.setAttribute('height','420');c.setAttribute('x',x2.toFixed(1));c.setAttribute('y',y2.toFixed(1));c.setAttribute('width',W);c.setAttribute('height','380')}
@@ -4451,7 +4451,7 @@ html[data-gn="zoom"]::view-transition-new(root){animation:gzIn .38s cubic-bezier
    let bf=null,ph2=0;if(df){bf=DF.lm;band.style.filter=RP.noBand?'':'url(#scDFlm)';band.classList.add('on')}   /* у бумаги — свет и тень от той же карты высоты */
    const rel=()=>{used.forEach((f,e)=>{e.style.filter='';DF.free[f.__k].push(f)});used.clear()};
    const end=bot.__end=()=>{bot.__end=null;if(!df)return;band.classList.remove('on');band.style.filter='';rel()};
-   (function f(now){if(bot.__tk!==tk)return;if(df&&fr.length<12){fr.push(now-lastT);lastT=now;if(fr.length===12){const m=fr.slice(2).sort((a,b)=>a-b)[5];if(m>38&&Q>0){Q--;qq=Q;rel();blk.length=0;if(Q<1){band.classList.remove('on');band.style.filter=''}}}}
+   (function f(now){if(bot.__tk!==tk)return;if(df&&fr.length<16){fr.push(now-lastT);lastT=now;if(fr.length===16){const m=fr.slice(5).sort((a,b)=>a-b)[5];if(m>48&&Q>0){Q--;qq=Q;rel();blk.length=0;if(Q<1){band.classList.remove('on');band.style.filter=''}}}}
      const t=Math.min(1,(now-T0)/D),dy=(h1-h0)*ez(t),hv=h0+dy,tau=Math.max(0,(now-T0-D)/1000);if(t<1||!bot.__dr){bot.__ph=ph0+dy;draw(bot,bot.__ph);bot.__dr=t>=1}
      if(df&&qq>0){const set=t>=1&&SET>0,tm=Math.min((now-T0)/1000,D/1000);let S,LS,sw=null,BH,bt;
        const dx1=Math.sin(tm*.7)*5,dx2=-Math.sin(tm*.6)*6,ty1=-tm*55*dir,ty2=-tm*35*dir;
