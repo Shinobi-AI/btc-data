@@ -23,7 +23,7 @@ if hasattr(m, 'create_voice_clone_prompt'):
 n2w = lambda x, **k: num2words(x, lang='ru', **k)
 os.makedirs('/tmp/promo', exist_ok=True); t0 = time.time()
 for i in range(a, min(b, len(L) - 1) + 1):
-    txt = V.say(L[i], n2w); pcs = []; sr = 24000
+    txt = V.say(L[i], n2w).replace('Шиноби', 'Шинòби'); pcs = []; sr = 24000   # 26.12: ударение в промо — проба 7, выбрал Shinobi_Di
     for s in [x for x in re.split(r'(?<=[.?!…])\s+', txt) if x.strip()]:
         wavs, sr = m.generate_voice_clone(text=s, language='Russian', **kw)
         pcs.append(np.asarray(wavs[0], dtype=np.float32)); pcs.append(np.zeros(int(sr * 0.22), np.float32))
