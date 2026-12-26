@@ -176,7 +176,7 @@ if __name__=='__main__':
     txt=open(SRC,encoding='utf-8').read()
     D=json.load(open('data.json'))
     IMG=os.path.join(os.path.dirname(__file__),'..','book','img')
-    sc={k:datauri(os.path.join(IMG,f'sc_{k}.webp')) for k in ('top','mid','bot','seal','capl','capr')}
+    sc={k:datauri(os.path.join(IMG,f'sc_{k}.webp')) for k in ('top','mid','bot','seal','roll')}   # 26.12 (190): roll — развёртка верхнего рулона; capl/capr больше не нужны
     sc.update({k:datauri(os.path.join(IMG,f'sc_{k}.png')) for k in ('dm1','dm2','dm3')})   # 26.12 (188): карты складок для изгиба бумаги
     SND=os.path.join(os.path.dirname(__file__),'..','book','snd')   # 21.12: звуки свитка от Shinobi_Di (open — развернуть, close — свернуть)
     snd={f[:-4]:datauri(os.path.join(SND,f)) for f in sorted(os.listdir(SND)) if f.endswith('.mp3')} if os.path.isdir(SND) else {}
