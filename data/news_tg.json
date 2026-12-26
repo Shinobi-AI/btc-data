@@ -1,5 +1,31 @@
 [
 {
+"t": "2026-12-26 19:38",
+"tag": "не_проверено",
+"title": "Северокорейские хакеры взломали компьютеры двух руководителей Binance, после чего отдельная группа украла 6,3 миллиарда долларов: WSJ",
+"en": "North Korean hackers breached two Binance executives’ computers before separate group stole $6.3 billion: WSJ",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/regulation/2026-12-26-north-korean-hackers-breached-two-binance-executives-computers-before-separate-group-stole-6-3-billion-wsj-457856"
+]
+],
+"add": "2026-12-26 19:38"
+},
+{
+"t": "2026-12-26 19:38",
+"tag": "не_проверено",
+"title": "Coinbase теряет 86 миллионов долларов, что больше, чем операционная прибыль в прошлом квартале, из-за взлома на Рождество: данные ончейна",
+"en": "Coinbase loses $86 million, more than last quarter’s operating income, to Christmas Day hack: onchain data",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/business/2026-12-26-coinbase-loses-86-million-more-than-last-quarters-operating-income-to-christmas-day-hack-onchain-data-457852"
+]
+],
+"add": "2026-12-26 19:38"
+},
+{
 "t": "2026-12-25 19:42",
 "tag": "не_проверено",
 "title": "12 крупнейших историй криптовалют 2026 года: от медвежьего рынка биткойнов до продаж BTC Strategy, токенизированных акций и взлома Binance на 6,3 миллиарда долларов",
@@ -960,30 +986,6 @@
 [
 "Decrypt",
 "https://decrypt.co/385392/13-years-ago-bitcoin-meme-born-who-still-hodling"
-]
-]
-},
-{
-"t": "2026-12-18 19:42",
-"tag": "не_проверено",
-"title": "Биткойн возвращает 45 тысяч долларов, поскольку Япония повышает процентные ставки до 31-летнего максимума",
-"en": "Bitcoin reclaims $45K as Japan raises interest rates to 31-year high",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/markets/bitcoin-reclaims-45k-japan-raises-interest-rates-31-year-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-18 19:42",
-"tag": "не_проверено",
-"title": "Данные клиентов Ledger снова раскрыты, на этот раз через обзоры производителей биткойн-кошельков",
-"en": "Ledger Customer Data Exposed Again, This Time Through Bitcoin Wallet Maker’s Reviews Vendor",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/385337/ledger-customer-data-exposed-bitcoin-wallet-yotpo-breach"
 ]
 ]
 }
