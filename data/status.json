@@ -1,31 +1,31 @@
 {
- "run_utc": "2026-12-25 23:01",
+ "run_utc": "2026-12-26 00:00",
  "sources": {
   "btc_daily": {
    "ok": true,
-   "rows": 4411,
-   "last": "2026-12-25",
+   "rows": 4412,
+   "last": "2026-12-26",
    "src": "Bitstamp BTC/USD",
-   "sec": 1.5
+   "sec": 1.1
   },
   "btc_4h": {
    "ok": true,
-   "rows": 841,
-   "last": "2026-12-25T20",
+   "rows": 842,
+   "last": "2026-12-26T00",
    "src": "Bitstamp BTC/USD",
-   "sec": 1.2
+   "sec": 1.5
   },
   "binance_4h": {
    "ok": true,
-   "rows": 1048,
-   "last": "2026-12-25T16",
+   "rows": 1049,
+   "last": "2026-12-25T20",
    "src": "Binance спот BTCUSDT 4Ч (data-api.binance.vision)",
    "sec": 0.8
   },
   "funding": {
    "ok": true,
-   "rows": 343,
-   "last": "2026-12-25T16",
+   "rows": 344,
+   "last": "2026-12-26T00",
    "src": "OKX BTC-USDT-SWAP",
    "sec": 1.5
   },
@@ -41,7 +41,7 @@
    "rows": 200,
    "last": "2026-12-25",
    "src": "OKX rubik",
-   "sec": 0.1
+   "sec": 0.2
   },
   "fred": {
    "ok": true,
@@ -69,7 +69,7 @@
    "rows": 3314,
    "last": "2026-12-25",
    "src": "DefiLlama",
-   "sec": 0.3
+   "sec": 0.1
   },
   "etf_flows": {
    "ok": true,
@@ -83,7 +83,7 @@
    "rows": 3417,
    "last": "2026-12-24",
    "src": "Binance data.binance.vision (BTCUSDT спот и USDT-фьючерс)",
-   "sec": 12.7
+   "sec": 10.9
   },
   "coinmetrics": {
    "ok": true,
@@ -110,14 +110,14 @@
     "FeeTotUSD",
     "TxTfrValAdjUSD"
    ],
-   "sec": 54.5
+   "sec": 54.8
   },
   "hashrate": {
    "ok": true,
    "rows": 6566,
    "last": "2026-12-25",
    "src": "mempool.space",
-   "sec": 0.8
+   "sec": 0.7
   },
   "fred_first": {
    "ok": true,
@@ -132,24 +132,24 @@
     }
    },
    "src": "ALFRED (FRED, первые публикации)",
-   "sec": 1.6
+   "sec": 1.2
   },
   "binance_lev": {
    "ok": true,
    "rows": 1738,
    "last": "2026-12-24",
-   "new": 3,
+   "new": 2,
    "funding_rows": 2526,
    "funding_last": "2026-11-30",
    "src": "Binance data.binance.vision (metrics, fundingRate)",
-   "sec": 40.6
+   "sec": 34.8
   },
   "coinbase": {
    "ok": true,
-   "rows": 4177,
-   "last": "2026-12-25",
+   "rows": 4178,
+   "last": "2026-12-26",
    "src": "Coinbase Exchange API",
-   "sec": 7.0
+   "sec": 7.2
   }
  }
 }
