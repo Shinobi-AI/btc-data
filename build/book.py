@@ -21,7 +21,7 @@ def scrolls(h):
     out=head
     for p in parts[1:]:
         inner,sep,tail=p.partition('<div class="bkpartsep">')
-        out+='<div class="scroll bkch closed"><div class="sc-top"></div><div class="sc-body"><h3 class="bk2"'+inner+'</div><div class="sc-bot"></div></div>'+sep+tail
+        out+='<div class="scroll bkch closed shut"><div class="sc-top"></div><div class="sc-body"><h3 class="bk2"'+inner+'</div><div class="sc-bot"></div></div>'+sep+tail
     return out
 def money(v):return '$'+f"{abs(v):,.2f}".replace(',',' ').replace('.',',').replace(',00','')
 def ddmm(d):return d[8:10]+'.'+d[5:7]
