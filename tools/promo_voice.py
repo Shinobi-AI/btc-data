@@ -10,7 +10,9 @@ from num2words import num2words
 from qwen_tts import Qwen3TTSModel
 import voice_text as V
 a, b = int(sys.argv[1]), int(sys.argv[2])
-L = [l.strip() for l in open(os.path.join(HERE, '..', 'notes', 'promo.txt'), encoding='utf-8') if l.strip()]
+SRC = sys.argv[3] if len(sys.argv) > 3 else 'notes/promo.txt'          # 26.12: пробы ударения — notes/promo_var.txt
+PFX = sys.argv[4] if len(sys.argv) > 4 else 'line'
+L = [l.strip() for l in open(os.path.join(HERE, '..', SRC), encoding='utf-8') if l.strip()]
 torch.set_num_threads(os.cpu_count() or 4); torch.manual_seed(13)
 REF = os.path.join(HERE, '..', 'book', 'voice', 'ref.wav')
 m = Qwen3TTSModel.from_pretrained('Qwen/Qwen3-TTS-12Hz-1.7B-Base', device_map='cpu', dtype=torch.float32)
@@ -26,5 +28,5 @@ for i in range(a, min(b, len(L) - 1) + 1):
         wavs, sr = m.generate_voice_clone(text=s, language='Russian', **kw)
         pcs.append(np.asarray(wavs[0], dtype=np.float32)); pcs.append(np.zeros(int(sr * 0.22), np.float32))
     w = np.concatenate(pcs[:-1]) if pcs else np.zeros(1, np.float32)
-    sf.write(f'/tmp/promo/line_{i:02d}.wav', w, sr)
+    sf.write(f'/tmp/promo/{PFX}_{i:02d}.wav', w, sr)
     print(f'строка {i}: {len(txt)} зн → {len(w)/sr:.1f} с звука, счёт {time.time()-t0:.0f} с', flush=True)

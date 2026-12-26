@@ -12,12 +12,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [{a: 0, b: 2}, {a: 3, b: 5}, {a: 6, b: 8}, {a: 9, b: 11}, {a: 12, b: 13}]
+        part: [{a: 0, b: 2}, {a: 3, b: 5}, {a: 6, b: 8}, {a: 9, b: 11}, {a: 12, b: 13}, {a: 0, b: 1, f: notes/promo_var.txt, p: var}, {a: 2, b: 3, f: notes/promo_var.txt, p: var}]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts soundfile num2words
-      - run: python tools/promo_voice.py ${{ matrix.part.a }} ${{ matrix.part.b }}
+      - run: python tools/promo_voice.py ${{ matrix.part.a }} ${{ matrix.part.b }} ${{ matrix.part.f || 'notes/promo.txt' }} ${{ matrix.part.p || 'line' }}
       - uses: actions/upload-artifact@v4
-        with: {name: 'promo-${{ matrix.part.a }}', path: /tmp/promo/, retention-days: 3}
+        with: {name: "promo-${{ matrix.part.p || 'line' }}-${{ matrix.part.a }}", path: /tmp/promo/, retention-days: 3}

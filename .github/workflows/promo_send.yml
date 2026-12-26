@@ -17,8 +17,8 @@ jobs:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT: ${{ secrets.TG_CHAT }}
         run: |
-          CAP=$(printf 'Карта цикла BTC — промо.\nСможешь торговать дисциплинированнее робота? Зеркало: ты против Kairos, правила одни для обоих.\n\nshinobi-ai.github.io/btc-data\nНе финансовый совет.')
+          CAP=$(printf 'Карта цикла BTC — промо.\nСможешь торговать дисциплинированнее робота? Зеркало: ты против Kairos на демо-счёте, правила одни для обоих.\n\nshinobi-ai.github.io/btc-data\nОбучающий контент, деньги виртуальные. Не финансовый совет.')
           R=$(curl -s -F "video=@promo_karta_cikla_9x16.mp4" --form-string "chat_id=$TG_CHAT" --form-string "caption=$CAP" \
                --form-string "supports_streaming=true" --form-string "width=1080" --form-string "height=1920" --form-string "duration=90" \
                "https://api.telegram.org/bot${TG_TOKEN}/sendVideo")
-          echo "$R" | python3 -c "import sys,json;r=json.load(sys.stdin);print('ok' if r.get('ok') else 'ошибка: '+str(r.get('description')));sys.exit(0 if r.get('ok') else 1)"
+          echo "$R" | python3 -c "import sys,json;r=json.load(sys.stdin);print(('ok message_id='+str(r['result']['message_id'])) if r.get('ok') else 'ошибка: '+str(r.get('description')));sys.exit(0 if r.get('ok') else 1)"
