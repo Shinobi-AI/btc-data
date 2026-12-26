@@ -4518,7 +4518,7 @@ html[data-gn="zoom"]::view-transition-new(root){animation:gzIn .38s cubic-bezier
    /* canvas-путь: снимок видимой части листа, волны рисуются в нём */
    let CV=null,FL=null;const k2=Math.min(2,window.devicePixelRatio||1),wm=!calm&&WK&&Q>0?wmaps():null;
    if(wm){const br=b.getBoundingClientRect(),vt=dir>0?Math.max(0,Math.round(-br.top)):0,vh=Math.max(0,Math.round(Math.min(H,(dir>0?innerHeight-br.top:innerHeight))-vt));
-     if(vh>40){CV={vt,vh,W,cv:document.createElement('canvas'),on:0};const c=CV.cv;c.className='scFx scWv';c.width=Math.round(W*k2);c.height=Math.round(vh*k2);c.style.cssText='position:absolute;left:0;top:'+vt+'px;width:'+W+'px;height:'+vh+'px;pointer-events:none;z-index:3;opacity:0;transition:opacity .12s';b.appendChild(c);
+     if(vh>40){CV={vt,vh,W,cv:document.createElement('canvas'),on:0};const c=CV.cv;c.className='scFx scWv';c.width=Math.round(W*k2);c.height=Math.round(vh*k2);c.style.cssText='position:absolute;left:0;top:'+vt+'px;width:'+W+'px;height:'+vh+'px;pointer-events:none;z-index:30;opacity:0;transition:opacity .12s';b.appendChild(c);
        shot(b,vt,vh,W,k2,f=>{if(bot.__tk!==tk||!f){if(c.parentNode)c.remove();CV=null;return}FL=f})}}
    const end=bot.__end=()=>{bot.__end=null;if(CV&&CV.cv.parentNode){const c=CV.cv;c.style.opacity='0';setTimeout(()=>c.remove(),140)}CV=null;if(!df)return;band.classList.remove('on');band.style.filter='';rel()};
    (function f(now){if(bot.__tk!==tk)return;if(df&&fr.length<16){fr.push(now-lastT);lastT=now;if(fr.length===16){const m=fr.slice(5).sort((a,b)=>a-b)[5];if(m>48&&Q>0){Q--;qq=Q;rel();blk.length=0;if(Q<1){band.classList.remove('on');band.style.filter=''}}}}
