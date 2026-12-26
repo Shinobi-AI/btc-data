@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [{a: 0, b: 1, f: notes/promo_var.txt, p: var}, {a: 2, b: 3, f: notes/promo_var.txt, p: var}, {a: 4, b: 5, f: notes/promo_var.txt, p: var}]
+        part: [{a: 0, b: 1, f: notes/promo_var.txt, p: var}, {a: 2, b: 3, f: notes/promo_var.txt, p: var}, {a: 4, b: 5, f: notes/promo_var.txt, p: var}, {a: 6, b: 7, f: notes/promo_var.txt, p: var}]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
