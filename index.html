@@ -364,6 +364,8 @@
   22.12 (91): робот голоса, исправление гонки: второй запуск (от коммита без голоса первого) озвучил те же главы заново, и при записи mp3 не слились (конфликт), голос главы 7 потерялся. Теперь план берёт СВЕЖИЙ main и передаёт свой коммит куску и склейке; запись: сброс на свежий main и build/voice_apply.py вписывает только свои главы и только если текст главы в main тот же (хэш), без rebase. Проверено: та же глава — «уже есть», изменённая — «пропуск».
   26.12 (196): на айфоне текст в снимке был вдвое мельче (ролик Shinobi_Di 11:39): Safari не применяет viewBox к HTML внутри
     foreignObject. Масштаб теперь — transform="scale(k) translate(0,−vt)" у самого foreignObject, как в пробе fxtest2.
+    Не помогло (Shinobi_Di 11:45: «текст всё равно маленький»). Добавлены 4 способа масштаба (SM: 0 transform у foreignObject,
+    1 CSS transform обёртки, 2 CSS zoom, 3 снимок 1× и растяжение) и панель ?snaptest — сравнить их с настоящим текстом на айфоне.
   26.12 (195): ВОЛНЫ СНИМКОМ ЛИСТА — РАБОТАЕТ И НА АЙФОНЕ (проба fxtest2 на iPhone Shinobi_Di: 61 кадр/с; Shinobi_Di:
     «понравилась последняя версия с волнами — её и поставить»). При развороте видимая часть листа рисуется в canvas: текст —
     снимком через SVG foreignObject (стили книги + *{margin:0;padding:0;box-sizing} + шрифт #bookBox, иначе другие переносы),
@@ -4477,6 +4479,14 @@ html[data-gn="zoom"]::view-transition-new(root){animation:gzIn .38s cubic-bezier
  function bookCss(){if(CSSB)return CSSB;let s='';for(const sh of document.styleSheets){let r;try{r=sh.cssRules}catch(e){continue}if(!r)continue;for(const x of r){const t=x.cssText;if(t&&(/bookBox|sc-body|\.bk/.test(t)||/^(:root|\*)\s*\{/.test(t))&&t.length<200000)s+=t+'\n'}}
    return CSSB=s+'#bookBox .sc-body{background:none!important;max-height:none!important;overflow:visible!important;margin:0!important}#bookBox .sc-body>.scFx,#bookBox .sc-body>canvas{display:none!important}#bookBox .sc-body:after{display:none!important}#bookBox .scroll{margin:0!important;max-width:none!important}'}
  function bodyFont(){const c=getComputedStyle(document.getElementById('bookBox')||document.body);return ['font-family','font-size','letter-spacing','line-height','color','font-variant-numeric','-webkit-font-smoothing','text-rendering'].map(p=>{const v=c.getPropertyValue(p);return v?p+':'+v.replace(/"/g,"'")+';':''}).join('')}
+ if(/[?&]snaptest/.test(location.search))setTimeout(function T(){try{const sc=document.querySelector('#bookBox .scroll.bkch'),b=sc&&sc.querySelector('.sc-body');if(!b||!b.clientWidth||!IMG||!IMG.mid||!IMG.mid.complete){try{setTab('book')}catch(e){}setTimeout(T,700);return}
+   const W=b.clientWidth,k=Math.min(2,devicePixelRatio||1),pn=document.createElement('div');pn.style.cssText='position:fixed;inset:0;z-index:99999;background:#111;overflow:auto;padding:8px;color:#eee;font:13px system-ui';
+   pn.innerHTML='<b>Проверка снимка (айфон). Сравни размер текста с образцом сверху.</b><div style="margin:6px 0">Образец — настоящий текст:</div>';const ref=b.cloneNode(true);ref.querySelectorAll('.scFx,canvas').forEach(e=>e.remove());
+   const holder=document.createElement('div');holder.style.cssText='width:'+W+'px;height:150px;overflow:hidden;position:relative;outline:1px solid #555';pn.appendChild(holder);document.body.appendChild(pn);
+   const bx=document.createElement('div');bx.id='bookBox';bx.style.cssText='width:'+W+'px;margin:0;padding:0';const scw=document.createElement('div');scw.className='scroll bkch';scw.style.cssText='margin:0;max-width:none';ref.style.maxHeight='none';ref.style.margin='0';scw.appendChild(ref);bx.appendChild(scw);holder.appendChild(bx);
+   ['0: transform у foreignObject','1: CSS transform','2: CSS zoom','3: 1× и растянуть'].forEach((nm,m)=>{const lab=document.createElement('div');lab.textContent=nm;lab.style.margin='10px 0 4px';pn.appendChild(lab);const c=document.createElement('canvas');c.style.cssText='width:'+W+'px;height:150px;outline:1px solid #555;display:block';c.width=W*k;c.height=150*k;pn.appendChild(c);
+     shot(b,0,150,W,k,f=>{if(!f){lab.textContent+=' — не получилось';return}c.getContext('2d').drawImage(f,0,0,W*k,150*k)},m)});
+   const note=document.createElement('div');note.style.margin='10px 0';note.textContent='Устройство: '+navigator.userAgent+' · dpr '+devicePixelRatio;pn.appendChild(note)}catch(e){alert(e)}},2500);
  window.__bkShot=(sc,cb)=>{const b=sc.querySelector('.sc-body');shot(b,0,Math.min(b.scrollHeight,900),b.clientWidth,2,cb)};
  function wmaps(){if(WM)return WM;const I=IMG;if(!I||!I.dm1)return null;WM={ok:0};let n=0;
    [['m1',I.dm1],['m2',I.dm2],['m3',I.dm3||I.dm1]].forEach(([k,u])=>{const im=new Image();im.onload=()=>{try{const w=im.naturalWidth,hh=im.naturalHeight,c=mk(w,hh),g=c.getContext('2d');g.drawImage(im,0,0);const d=g.getImageData(0,0,w,hh).data,P=new Float32Array(hh);
@@ -4484,9 +4494,12 @@ html[data-gn="zoom"]::view-transition-new(root){animation:gzIn .38s cubic-bezier
        for(let y=0;y<hh;y++){let s=0;for(let x=0;x<w;x++){const i=(y*w+x)*4;s+=d[i+1];const fx=Math.max(0,Math.min(1,(Math.min(x,w-1-x)-w*.06)/(w*.08))),v=d[i+2];o[i]=o[i+1]=o[i+2]=v;o[i+3]=Math.round(255*fx*fx*(3-2*fx))}P[y]=s/w/255-.5}
        sg.putImageData(od,0,0);WM[k]={P,sh,h:hh}}catch(e){}if(++n===3)WM.ok=1};im.src=u});return WM}
  function prof(m,y,top,hgt){if(!m)return 0;const v=(y-top)/hgt*m.h;if(v<0||v>=m.h-1)return 0;const i=v|0,f=v-i;return m.P[i]*(1-f)+m.P[i+1]*f}
- function shot(b,vt,vh,W,k,done){try{const cl=b.cloneNode(true);cl.querySelectorAll('.scFx,canvas').forEach(e=>e.remove());cl.style.maxHeight='none';cl.style.overflow='visible';
+ let SM=0;   /* способ масштаба снимка: 0 — transform у foreignObject, 1 — CSS transform у обёртки, 2 — CSS zoom, 3 — снимок 1× и растяжение в canvas */
+ function shot(b,vt,vh,W,k,done,mode){mode=mode===undefined?SM:mode;try{const cl=b.cloneNode(true);cl.querySelectorAll('.scFx,canvas').forEach(e=>e.remove());cl.style.maxHeight='none';cl.style.overflow='visible';
      const xml=new XMLSerializer().serializeToString(cl),Wk=Math.round(W*k),Hk=Math.round(vh*k);
-     const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+Wk+'" height="'+Hk+'"><foreignObject x="0" y="0" width="'+W+'" height="'+(vt+vh+40)+'" transform="scale('+k+') translate(0,'+(-vt)+')"><div xmlns="http://www.w3.org/1999/xhtml" id="bookBox" style="width:'+W+'px;margin:0;padding:0;'+bodyFont()+'"><style>'+bookCss().replace(/<\/style/gi,'')+'</style><div class="scroll bkch">'+xml+'</div></div></foreignObject></svg>';
+     const ks=mode===3?1:k,Ws=Math.round(W*ks),Hs=Math.round(vh*ks),fo=mode===0?'width="'+W+'" height="'+(vt+vh+40)+'" transform="scale('+ks+') translate(0,'+(-vt)+')"':'width="'+Ws+'" height="'+Hs+'"',
+       wr=mode===1?'transform:scale('+ks+') translateY('+(-vt)+'px);transform-origin:0 0;':mode===2?'zoom:'+ks+';margin-top:'+(-vt)+'px!important;':'margin-top:'+(-vt)+'px!important;';
+     const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+Ws+'" height="'+Hs+'"><foreignObject x="0" y="0" '+fo+'><div xmlns="http://www.w3.org/1999/xhtml" id="bookBox" style="width:'+W+'px;margin:0;padding:0;'+bodyFont()+(mode===0?'':wr)+'"><style>'+bookCss().replace(/<\/style/gi,'')+'</style><div class="scroll bkch">'+xml+'</div></div></foreignObject></svg>';
      const im=new Image();im.onload=()=>requestAnimationFrame(()=>{try{const f=mk(Wk,Hk),g=f.getContext('2d'),I=IMG,tile=W*I.mid.naturalHeight/I.mid.naturalWidth;
          for(let ty=Math.floor(vt/tile);ty*tile<vt+vh;ty++)g.drawImage(I.mid,0,(ty*tile-vt)*k,Wk,tile*k);   /* бумага — как фон листа */
          g.drawImage(im,0,0,Wk,Hk);   /* текст */
