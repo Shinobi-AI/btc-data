@@ -184,7 +184,7 @@ try:
     LTF='.tgd/slot_t';_last=open(LTF).read().strip() if os.path.exists(LTF) else (_dts.datetime.utcnow()-_dts.timedelta(hours=12)).strftime('%Y-%m-%d %H:%M')
     try:FD=json.load(open('data/news_tg.json'))
     except Exception:FD=[]
-    N=[e for e in FD if str(e.get('t',''))>_last][:8]
+    N=[e for e in FD if str(e.get('add') or e.get('t',''))>_last][:8]   # 26.12: по времени попадания в ленту ('add'), не статьи
     TAG={'проверено_Kairos':'✅','подтверждено_СМИ':'☑️','не_проверено':'⚪'}
     if N:
         L+=["",f"📰 <b>Новости с прошлого выпуска</b> ({len(N)})"]

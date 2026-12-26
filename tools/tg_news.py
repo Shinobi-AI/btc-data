@@ -135,6 +135,8 @@ else:
         print('в ленту', len(new) + len(newauto) + len(newsingle), '| в ТГ сразу:', SEND, r.get('ok'))
         # ЛЕНТА ДЛЯ СТРАНИЦЫ — то же, что ушло в Телеграм (11.12.2026: «новости на сайте не синхронны с ТГ»)
         now_ = __import__('datetime').datetime.utcnow().strftime('%Y-%m-%d %H:%M')
+        # 26.12.2026: у проверенных Kairos 't' — время статьи (часто раньше прошлого выпуска), поэтому выпуск их не видел.
+        # 'add' — когда запись попала в ленту; по нему tools/tg_shot.py выбирает новости окна.
         FE = []
         for n in new: FE.append({'t': n.get('t') or now_, 'tag': 'проверено_Kairos', 'title': n.get('title_ru') or n.get('title', ''), 'note': n.get('note', ''), 'en': n.get('title', ''), 'src': [[n.get('src', ''), n.get('link', '')]]})
         if newauto:
@@ -145,6 +147,7 @@ else:
                 FE.append({'t': now_, 'tag': 'не_проверено', 'title': t, 'en': c['items'][0]['title'], 'src': [[c['items'][0]['src'], c['items'][0]['link']]]})
         try: old_ = json.load(open('data/news_tg.json'))
         except Exception: old_ = []
+        for e_ in FE: e_['add'] = now_
         json.dump((FE + old_)[:80], open('data/news_tg.json', 'w'), ensure_ascii=False, indent=0)
         sent |= {key(n) for n in new} | {i['link'] for c in newauto+newsingle for i in c['items']}
     else: print('новых подтверждённых нет')
