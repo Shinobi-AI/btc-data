@@ -1,0 +1,24 @@
+# 26.12.2026: отправка промо-ролика в чат выпусков (Shinobi_Di голосом: «да, отправляй»). Только ручной запуск.
+# Ролик берётся из ветки promo-voice. Ключи — только из секретов (TG_TOKEN, TG_CHAT), токен не печатается.
+name: promo_send
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: promo-voice}
+      - name: отправить видео
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
+        run: |
+          CAP=$(printf 'Карта цикла BTC — промо.\nСможешь торговать дисциплинированнее робота? Зеркало: ты против Kairos, правила одни для обоих.\n\nshinobi-ai.github.io/btc-data\nНе финансовый совет.')
+          R=$(curl -s -F "video=@promo_karta_cikla_9x16.mp4" --form-string "chat_id=$TG_CHAT" --form-string "caption=$CAP" \
+               --form-string "supports_streaming=true" --form-string "width=1080" --form-string "height=1920" --form-string "duration=90" \
+               "https://api.telegram.org/bot${TG_TOKEN}/sendVideo")
+          echo "$R" | python3 -c "import sys,json;r=json.load(sys.stdin);print('ok' if r.get('ok') else 'ошибка: '+str(r.get('description')));sys.exit(0 if r.get('ok') else 1)"
