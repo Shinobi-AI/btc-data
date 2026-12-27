@@ -151,7 +151,7 @@ def md(text):
                 h='<div class="bktoc">'
                 for n,t,st in rows[1:]:
                     if not n:h+=f'<div class="bkpart">{inline(t)}</div>';continue
-                    ok=st in('готова','пишется');cl={'готова':'ok','пишется':'wip'}.get(st,'off')
+                    ok=st in('готова','пишется') or f'\n## Глава {n}.' in text;cl={'готова':'ok','пишется':'wip'}.get(st,'off')   # 28.12 (262): запечатанный свиток (глава 14) — ссылка есть, строка по-прежнему «off» со счётчиком сделок
                     tgt='app' if n=='П' else n                  # 22.12: строка «П» ведёт в приложение
                     a=f' onclick="bkOpen(\'ch-{tgt}\');return false" href="#"' if ok else ''
                     tag='a' if ok else 'div'
