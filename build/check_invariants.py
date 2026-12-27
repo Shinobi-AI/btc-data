@@ -20,6 +20,10 @@ need('simSizeRisk' in H,'симулятор ставит объём под ри�
 need('DATA.sig_pf' in H,'сигналы T3★/O★ на странице')
 need("kw.setdefault('slip',SLIP)" in open('../tools/research/pf_audit.py',encoding='utf-8').read(),'аудит портфеля считает с тем же проскальзыванием, что фаворит')
 need('PK=max(PK,B)   # 14.12' in E,'пик стоп-крана — после всех выходов дня')
+# 27.12 (217): метки конфликта слияния не уходят на сайт (13.12 и 27.12 уходили: rebase/stash pop с конфликтом, git add добавил файл с метками)
+import os as _os
+_mk=[f for f in ('btc_cycle_map.html','data.json','../index.html') if _os.path.exists(f) and re.search(r'^(<<<<<<< |>>>>>>> |=======$)',open(f,encoding='utf-8').read(),re.M)]
+need(not _mk,'нет меток конфликта слияния (<<<<<<< / ======= / >>>>>>>) в '+', '.join(_mk))
 pf=(D.get('replay') or {}).get('PF') or {}
 need(bool(pf.get('eq')) and abs(pf['eq'][-1][1]-pf.get('bal',0))<1,'кривая фаворита заканчивается на его балансе')
 _i=P.index('_pf=merge_pf');need('risk=0.03' not in P[_i:_i+200] and 'PF_RISK=RISK' in P and abs(((D.get("replay") or {}).get("PF") or {}).get("bal",0)-((D.get("replay") or {}).get("PF3") or {}).get("bal",0))>1,'живой счёт фаворита — риск 1,5%; ступень 3% только в реплее')
