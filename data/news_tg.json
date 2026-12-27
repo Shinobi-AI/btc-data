@@ -1,5 +1,57 @@
 [
 {
+"t": "2026-12-27 19:43",
+"tag": "не_проверено",
+"title": "ETF на биткоин продемонстрировали рост на 282 млн $ в канун Рождества, а фонд Zcash стал лидером",
+"en": "Bitcoin ETFs see $282 million Christmas Eve rebound while Zcash’s fund takes the crown",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/markets/2026-12-27-bitcoin-etfs-see-282-million-christmas-eve-rebound-while-zcashs-fund-takes-the-crown-457874"
+]
+],
+"add": "2026-12-27 19:43"
+},
+{
+"t": "2026-12-27 19:43",
+"tag": "не_проверено",
+"title": "Рост биткоина замедляется, поскольку инфляция в США достигла 3,4%, Robinhood ставит цель по квантовой защите на 2027 год и многое другое — дайджест за неделю",
+"en": "Bitcoin’s Rally Fades as US Inflation Hits 3.4%, Robinhood Sets 2027 Quantum Defense Target, And More – Weekly Recap",
+"src": [
+[
+"Bitcoin.com",
+"https://news.bitcoin.com/featured/bitcoins-rally-fades-as-us-inflation-hits-3-4-robinhood-sets-2027-quantum-defense-target-and-more-weekly-recap/"
+]
+],
+"add": "2026-12-27 19:43"
+},
+{
+"t": "2026-12-27 19:43",
+"tag": "не_проверено",
+"title": "Почему уровень $50 625 был важнее уровня $50 000 для коротких позиций по биткоину в воскресенье",
+"en": "Why $50,625 mattered more than $50,000 for Bitcoin shorts on Sunday",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/why-50625-mattered-more-than-50000-for-bitcoin-shorts-on-sunday/"
+]
+],
+"add": "2026-12-27 19:43"
+},
+{
+"t": "2026-12-27 19:43",
+"tag": "не_проверено",
+"title": "WSJ предупреждает о новой угрозе инфляции в связи с продолжающимся повышением цен компаниями",
+"en": "WSJ Flags New Inflation Threat as Corporate Price Hikes Stick",
+"src": [
+[
+"Bitcoin.com",
+"https://news.bitcoin.com/finance/wsj-flags-new-inflation-threat-as-corporate-price-hikes-stick/"
+]
+],
+"add": "2026-12-27 19:43"
+},
+{
 "t": "2026-12-27 16:46",
 "tag": "не_проверено",
 "title": "Торговля токенизированным золотом продолжалась и в период рождественских праздников, а разница в цене между Tether и Paxos увеличилась на 61%.",
@@ -941,66 +993,6 @@
 [
 "Bitcoin Magazine",
 "https://bitcoinmagazine.com/news/bitgo-btgo-publishes-post-quantum-roadmap"
-]
-]
-},
-{
-"t": "2026-12-21 19:56",
-"tag": "не_проверено",
-"title": "Биткоин упал до $45 тыс., поскольку Иран обещает прорвать военно-морскую блокаду США",
-"en": "Bitcoin falls toward $45K as Iran vows to break US naval blockade",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/bitcoin-falls-toward-45k-as-iran-vows-to-break-us-naval-blockade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-21 19:56",
-"tag": "не_проверено",
-"title": "Гонконг требует от криптоброкеров ужесточить меры безопасности или прекратить вывод средств после серии взломов",
-"en": "Hong Kong tells crypto brokers to tighten security or halt withdrawals following string of hacks",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/regulation/2026-12-21-hong-kong-crypto-brokers-tighten-security-halt-withdrawals-following-string-hacks-456325"
-]
-]
-},
-{
-"t": "2026-12-21 16:31",
-"tag": "подтверждено_СМИ",
-"title": "Компания Strategy покупает 1500 BTC, увеличив свои резервы биткоинов до 855 000, а Strive добавляет еще 40 BTC.",
-"en": "Strategy buys 1,500 BTC, lifting bitcoin treasury holdings to 855,000 as Strive adds 40 more",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/news/strive-asst-buys-40-bitcoin-for-million"
-],
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/strategy-500-btc-buy-stock-sales-raise-630-million?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-],
-[
-"Decrypt",
-"https://decrypt.co/385569/an-orange-dot-for-christmas-strategy-triples-weekly-bitcoin-buy-with-68-3m-purchase"
-],
-[
-"The Block",
-"https://www.theblock.co/news/markets/2026-12-21-strategy-buys-1500-bitcoin-855000-btc-strive-bitmine-456324"
-]
-]
-},
-{
-"t": "2026-12-21 16:31",
-"tag": "не_проверено",
-"title": "Bitwise заявляет, что прогресс в области квантовых технологий повышает вероятность обновления биткоина в 2027 году до рекордных 60%",
-"en": "Bitwise Says Quantum Progress Lifts Odds of Bitcoin Upgrade in 2027 to Record 60%",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/news/bitwise-says-quantum-progress-lifts-odds"
 ]
 ]
 }
