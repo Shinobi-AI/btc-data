@@ -81,6 +81,17 @@ def speech(L, slot, now, info):
             bits = ([f"ветер {w.group(1).strip('▲▼ ')}"] if w else []) + ([f"поток в ETF за пять дней {e.group(1)}"] if e and e.group(1) != 'нет данных' else [])
             if bits: out.append(spoken('Фон: ' + ', '.join(bits) + '. Это наблюдение, не сигнал'))
             continue
+        if 'Взгляд Kairos</b>' in raw:   # 27.12: свод всех данных перед выпуском — взгляд, не сигнал
+            pp = re.search(r'▲ (\d+)% · ↔ (\d+)% · ▼ (\d+)%', raw)
+            if pp: out.append(f'Взгляд Kairos на сутки: рост — {pp.group(1)} процентов, боковик — {pp.group(2)}, падение — {pp.group(3)}.')
+            else: out.append('Взгляд Kairos на сутки.')
+            while i < n and L[i] and not L[i].startswith('<i>'): out.append(spoken(clean(L[i]))); i += 1
+            if i < n and L[i].startswith('<i>'): out.append('Это взгляд, а не сигнал: робот входит только по своим правилам.'); i += 1
+            continue
+        if 'Неделя Kairos</b>' in raw:
+            out.append('Kairos подводит итог недели.')
+            while i < n and L[i] and not L[i].startswith('<i>'): out.append(spoken(clean(L[i]))); i += 1
+            continue
         if 'Итог дня</b>' in raw:
             out.append('Kairos подводит итог дня.')
             while i < n and L[i] and not L[i].startswith('<i>'): out.append(spoken(clean(L[i]))); i += 1

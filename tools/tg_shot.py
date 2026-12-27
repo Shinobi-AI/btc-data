@@ -219,9 +219,28 @@ try:
             cy=CN.get('cycle') or {};cs=(f" · цикл {'▲ дешевеют' if cy.get('dir',0)>0 else '▼ дорожают'} с {cy['from'][8:10]}.{cy['from'][5:7]}"+{1:', выше 0',-1:', ниже 0'}.get(CN.get('zone'),'')) if cy.get('from') else ''
             L+=["",f"🧩 <b>Совокупность</b>{cs}: ветер {w} · ETF 5 дн {es} · отпечаток 4Ч: {ps} · сигнал: {ss}"+(f" · наклонные: {CN['tl']}" if CN.get('tl') else "")+(f" · блоки: {CN['rng']}" if CN.get('rng') else "")+" <i>(наблюдение, не фильтр)</i>"]
     except Exception as e:print('совокупность:',e)
+    # 27.12.2026 ВЗГЛЯД KAIROS (Shinobi_Di: «данные есть — 4Ч, гипотезы, макро, — а пользоваться ими в совокупности не научились;
+    # при каждом анализе 3 раза в день, за день и за неделю сводить всё, чтобы понимать, насколько ошиблись и куда идём»).
+    # Перед выпуском Kairos сводит все данные (docs/README_KAIROS.md → «Взгляд Kairos») и пишет data/views.json; build/views.py
+    # сверяет вывод с ценой через 24 ч. Утром и в обед — блок до итога, вечером — после итога дня. По воскресеньям вечером — неделя.
+    def _view():
+        try:
+            VW=json.load(open('data/views.json'));VI=(VW.get('items') or [None])[0];VS=(json.load(open('build/data.json')).get('views') or {});R=[]
+            if VI and VI.get('id')==f'{TODAY}-{SLOT}' and VI.get('lines'):
+                P=VI.get('p') or {};ps=f"▲ {P.get('up',0)}% · ↔ {P.get('flat',0)}% · ▼ {P.get('down',0)}%" if P else {1:'▲ вверх',-1:'▼ вниз',0:'↔ боковик'}.get(VI.get('call'),'?')
+                R+=["",f"🧭 <b>Взгляд Kairos</b> · на сутки: {ps}"]+[H.escape(x) for x in VI['lines'][:6]]
+                sk=(f", навык против простых частот {VS['bss']:+.2f}" if VS.get('bss') is not None else '')
+                R.append(f"<i>Журнал взглядов: угадано {VS['hit']} из {VS['n']}{sk} (сверка через 24 ч, ▲/▼ — ход больше 1%). Это взгляд, не сигнал: робот входит только по ★.</i>" if VS.get('n') else "<i>Это взгляд, не сигнал: робот входит только по ★. Каждый взгляд сверяется с ценой через 24 ч.</i>")
+            WK=VW.get('weekly') or {}
+            if SLOT=='вечер' and _NH.weekday()==6 and WK.get('id')==_NH.strftime('%G-W%V') and WK.get('lines'):
+                R+=["",f"📅 <b>Неделя Kairos</b>  {H.escape(WK.get('when',''))}"]+[H.escape(x) for x in WK['lines'][:8]]
+            return R
+        except Exception as e:print('взгляд:',e);return []
+    if SLOT!='вечер':L+=_view()
     if SLOT=='вечер':
         if DGOK:L+=["",f"🧭 <b>Итог дня</b>  {H.escape(DG.get('when',''))}"]+[H.escape(x) for x in DG['lines']]
         else:L+=["","🧭 Итог дня сегодня не готов — Kairos допишет его в утреннем выпуске."]
+        L+=_view()
 except StopIteration: pass
 except Exception as e:print('новости:',e)
 L+=["","<i>🤖 Учебный робот на демо-счёте: журнал его решений, а не рекомендация и не сигнал к сделке.</i> Карта: shinobi-ai.github.io/btc-data"]
