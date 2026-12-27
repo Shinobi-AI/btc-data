@@ -1,19 +1,19 @@
 {
- "run_utc": "2026-12-27 00:01",
+ "run_utc": "2026-12-27 01:01",
  "sources": {
   "btc_daily": {
    "ok": true,
    "rows": 4413,
    "last": "2026-12-27",
    "src": "Bitstamp BTC/USD",
-   "sec": 1.1
+   "sec": 0.8
   },
   "btc_4h": {
    "ok": true,
    "rows": 848,
    "last": "2026-12-27T00",
    "src": "Bitstamp BTC/USD",
-   "sec": 1.8
+   "sec": 1.2
   },
   "binance_4h": {
    "ok": true,
@@ -27,21 +27,21 @@
    "rows": 347,
    "last": "2026-12-27T00",
    "src": "OKX BTC-USDT-SWAP",
-   "sec": 1.5
+   "sec": 1.7
   },
   "open_interest": {
    "ok": true,
    "rows": 201,
    "last": "2026-12-26",
    "src": "OKX rubik (все контракты BTC)",
-   "sec": 0.2
+   "sec": 0.1
   },
   "long_short": {
    "ok": true,
    "rows": 201,
    "last": "2026-12-26",
    "src": "OKX rubik",
-   "sec": 0.2
+   "sec": 0.1
   },
   "fred": {
    "ok": true,
@@ -62,35 +62,35 @@
     "M2SL": "2026-11-01"
    },
    "src": "FRED (St. Louis Fed)",
-   "sec": 27.2
+   "sec": 10.7
   },
   "stablecoins": {
    "ok": true,
    "rows": 3315,
    "last": "2026-12-26",
    "src": "DefiLlama",
-   "sec": 0.2
+   "sec": 0.1
   },
   "etf_flows": {
    "ok": true,
    "rows": 758,
    "last": "2026-12-24",
    "src": "Farside Investors",
-   "sec": 1.2
+   "sec": 1.4
   },
   "delta": {
    "ok": true,
    "rows": 3418,
    "last": "2026-12-25",
    "src": "Binance data.binance.vision (BTCUSDT спот и USDT-фьючерс)",
-   "sec": 16.6
+   "sec": 9.5
   },
   "coinmetrics": {
    "ok": true,
-   "rows": 5473,
-   "last": "2026-12-25",
+   "rows": 5474,
+   "last": "2026-12-26",
    "metrics": {
-    "PriceUSD": 5473,
+    "PriceUSD": 5474,
     "CapMrktCurUSD": 5473,
     "CapRealUSD": "нет: HTTP Error 403: Forbidden",
     "CapMVRVCur": 5473,
@@ -99,7 +99,7 @@
     "RevUSD": "нет: HTTP Error 403: Forbidden",
     "IssTotUSD": 5473,
     "FeeTotUSD": "нет: HTTP Error 403: Forbidden",
-    "AdrActCnt": 5473,
+    "AdrActCnt": 5474,
     "TxTfrValAdjUSD": "нет: HTTP Error 403: Forbidden"
    },
    "src": "Coin Metrics Community API",
@@ -110,14 +110,14 @@
     "FeeTotUSD",
     "TxTfrValAdjUSD"
    ],
-   "sec": 54.5
+   "sec": 54.9
   },
   "hashrate": {
    "ok": true,
-   "rows": 6567,
-   "last": "2026-12-26",
+   "rows": 6568,
+   "last": "2026-12-27",
    "src": "mempool.space",
-   "sec": 0.8
+   "sec": 2.7
   },
   "fred_first": {
    "ok": true,
@@ -132,7 +132,7 @@
     }
    },
    "src": "ALFRED (FRED, первые публикации)",
-   "sec": 1.1
+   "sec": 1.3
   },
   "binance_lev": {
    "ok": true,
@@ -142,14 +142,14 @@
    "funding_rows": 2526,
    "funding_last": "2026-11-30",
    "src": "Binance data.binance.vision (metrics, fundingRate)",
-   "sec": 61.5
+   "sec": 40.3
   },
   "coinbase": {
    "ok": true,
    "rows": 4179,
    "last": "2026-12-27",
    "src": "Coinbase Exchange API",
-   "sec": 7.6
+   "sec": 7.2
   }
  }
 }
