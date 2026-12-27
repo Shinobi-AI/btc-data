@@ -74,9 +74,9 @@ def di_v7(E,b0,d0,T,J,rplan):
 
 # ── движок сделок (как в симуляторе карты: лот 0,001, комиссия 0,055%×2, фандинг по дням, стоп −0,2% проскальзывания) ──
 def run_trades(days,OH,FD,entries,b0):
-  """entries: [(дата входа, сторона, стоп%, тейк%|None)] — вход на закрытии дня, риск 1,5% баланса на стоп, ≤3 позиций,
+  """entries: [(дата входа, сторона, стоп%, тейк%|None)] — вход на закрытии дня, риск 1,5% баланса на стоп, ≤2 позиций и вторая только встречная (с 27.12),
   выход: стоп (раньше тейка в один день) / тейк / закрытие дня вход+14. Возвращает E (капитал по закрытиям), сделки."""
-  B=b0;opn=[];out=[];E={};ei=0;entries=sorted(entries)
+  B=b0;opn=[];out=[];E={};ei=0;entries=sorted(entries,key=lambda x:x[0])   # 27.12 (257): входы одного дня — в порядке списка, как на странице (при правиле «вторая только встречная» порядок решает, какой вход пройдёт)
   for d in days:
     H,L,C=OH[d]
     for p in list(opn):
@@ -95,7 +95,7 @@ def run_trades(days,OH,FD,entries,b0):
         B+=pnl;opn.remove(p);out.append(dict(p,x=hit[1],xd=d,how=hit[0],pnl=pnl))
     while ei<len(entries) and entries[ei][0]<=d:
       ed,s,sp,tp=entries[ei];ei+=1
-      if ed<d or len(opn)>=3:continue
+      if ed<d or len(opn)>=2 or any(p['s']==s for p in opn):continue   # 27.12 (249): ≤2 позиций, вторая только встречная — как двойник страницы
       e=C;N=B*RISK/sp;q=math.floor(N/e/LOT+1e-9)*LOT
       if q<LOT:continue
       opn.append(dict(d=d,s=s,e=e,q=q,N=q*e,st=e*(1-s*sp),tk=(e*(1+s*tp) if tp else None),fd=[x for x in days if x>d]))

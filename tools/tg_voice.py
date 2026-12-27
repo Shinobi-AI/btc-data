@@ -101,7 +101,7 @@ def speech(L, slot, now, info):
             while i < n and L[i] and not L[i].startswith('<i>'): out.append(spoken(clean(L[i]))); i += 1
             continue
         if raw.startswith('<i>') and 'Учебный робот' in raw:
-            out.append('Это журнал решений учебного робота на демо-счёте, а не рекомендация и не сигнал к сделке. Сначала дисциплина, потом деньги.'); continue
+            out.append('Это журнал решений учебного робота на демо-счёте, а не рекомендация и не сигнал к сделке. Сначала дисциплина, потом результат.'); continue
         c = c.replace('РОБОТ ПРИНЯЛ РЕШЕНИЕ', 'Робот принял решение')
         out.append(spoken(c))
     return [x for x in out if len(x) > 2]
