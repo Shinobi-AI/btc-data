@@ -181,10 +181,15 @@ def test_mirror_page_equals_reference():
   D=json.load(open(os.path.join(ROOT,'build','data.json')))
   OH={r[0]:(r[1],r[2],r[3]) for r in D['day']};days=sorted(OH);FD={d:v for d,v in D['funding']}
   T=days[-1];W=[d for d in days if d>=M2.add(T,-364)];b0=1000.0;rf=M2.r_eff(0,D['replay']['PF']['stats']['cagr'])
-  rnd=random.Random(2);ent=[(d,rnd.choice((1,-1)),0.04,0.08) for d in W[:-1:9]]+[(W[-5],1,0.03,None)]
-  E,tr=M2.run_trades(W,OH,FD,ent,b0)
-  fl=[(W[40],'red','без стопа'),(W[120],'yellow','нет тезиса')];J=sorted(set(W[::3])|{t['d'] for t in tr});td=[t['d'] for t in tr]
-  py=M2.di2(E,b0,W[0],T,fl,set(J),td,rf)
+  # 27.12: окно теста скользит по датам; 27.12 случайный набор сделок за год ушёл в −21%, «цели» индекса стали 0 и
+  # проверка этой ветки потеряла смысл (тест упал на последней строке, страница и эталон при этом совпадали).
+  # Берём первый засев, где живы все ветки индекса; сама сверка страницы с эталоном — прежняя.
+  for seed in range(2,200):
+    rnd=random.Random(seed);ent=[(d,rnd.choice((1,-1)),0.04,0.08) for d in W[:-1:9]]+[(W[-5],1,0.03,None)]
+    E,tr=M2.run_trades(W,OH,FD,ent,b0)
+    fl=[(W[40],'red','без стопа'),(W[120],'yellow','нет тезиса')];J=sorted(set(W[::3])|{t['d'] for t in tr});td=[t['d'] for t in tr]
+    py=M2.di2(E,b0,W[0],T,fl,set(J),td,rf)
+    if len(tr)>=30 and py['rm']>0 and py['goals']>0:break
   R=page_eval("""(()=>{H4.length=0;S.live=false;const R=%s;
     const ent=R.ent.map(([d,s,sp,tp],i)=>{const e=DAY.find(r=>isoD(r.t)===d).c,t=Date.parse(d+'T00:00:00Z')+864e5;return {id:i+1,te:t,t0:t,date:d,side:s,e,st0:e*(1-s*sp),tk0:tp?e*(1+s*tp):null,th:'тезис для сверки с эталоном',ev:false};});
     const TW=mirTwin(ent,R.b0),C={};for(const r of DAY)C[isoD(r.t)]=r.c;
