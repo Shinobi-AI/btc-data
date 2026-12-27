@@ -1,5 +1,44 @@
 [
 {
+"t": "2026-12-27 08:16",
+"tag": "не_проверено",
+"title": "Приток биткойн-ETF возвращается с рекордно короткими процентами, нависающими над IBIT BlackRock",
+"en": "Bitcoin ETF inflows return with record short interest hanging over BlackRock’s IBIT",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/bitcoin-etf-inflows-return-with-record-short-interest-hanging-over-blackrocks-ibit/"
+]
+],
+"add": "2026-12-27 08:16"
+},
+{
+"t": "2026-12-27 08:16",
+"tag": "не_проверено",
+"title": "Биткойн-ETF в 2026 году: рекордные оттоки и первый убыточный год",
+"en": "Bitcoin ETFs in 2026: Record Outflows and the First Losing Year",
+"src": [
+[
+"Bitcoin.com",
+"https://news.bitcoin.com/bitcoin-etf/bitcoin-etfs-2026-record-outflows-first-losing-year/"
+]
+],
+"add": "2026-12-27 08:16"
+},
+{
+"t": "2026-12-27 08:16",
+"tag": "не_проверено",
+"title": "BlackRock контролирует почти девять из каждых десяти долларов, торгуемых в биткойн-ETF за ночь",
+"en": "BlackRock controls nearly nine out of every ten dollars traded in Bitcoin ETFs overnight",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/blackrock-controls-nearly-nine-out-of-every-ten-dollars-traded-in-bitcoin-etfs-overnight/"
+]
+],
+"add": "2026-12-27 08:16"
+},
+{
 "t": "2026-12-27 08:14",
 "tag": "не_проверено",
 "title": "USDC компании Circle перешел от контроля с 70% рынка стейблкоинов Соланы до менее половины",
@@ -955,42 +994,6 @@
 [
 "Cointelegraph",
 "https://cointelegraph.com/news/microsoft-ceo-warns-ai-risks-tipping-the-scales-in-favor-of-hackers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-20 21:05",
-"tag": "не_проверено",
-"title": "Дайджест Ходлера 2026: апокалипсис ИИ, цикл биткойнов оправдан, Трамп превосходит все",
-"en": "Hodler’s Digest 2026: AI apocalypse, Bitcoin cycle vindicated, Trump trumps everything",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/magazine/hodlers-digest-2026-ai-apocalypse-bitcoin-cycle-vindicated-trump-trumps-everything?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-20 18:06",
-"tag": "не_проверено",
-"title": "Сенат утверждает, что члены комиссии SEC и CFTC являются криптовалютами, а надзор за рынками прогнозов вырисовывается",
-"en": "Senate confirms SEC and CFTC commissioners as crypto, prediction markets oversight looms",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/regulation/2026-12-20-senate-confirms-sec-cftc-commissioners-crypto-prediction-markets-oversight-looms-451179"
-]
-]
-},
-{
-"t": "2026-12-20 12:41",
-"tag": "не_проверено",
-"title": "Microsoft ускоряет разработку постквантового шифрования: Reuters",
-"en": "Microsoft accelerates post-quantum encryption development: Reuters",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/microsoft-speeds-up-post-quantum-encryption-overhaul-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
 ]
 ]
 }
