@@ -1,3 +1,4 @@
+# 27.12.2026 вечер: промо v2 (гонка и план в Зеркале), Shinobi_Di голосом: «давай отсылай в чат».
 # 26.12.2026: отправка промо-ролика в чат выпусков (Shinobi_Di голосом: «да, отправляй»). Только ручной запуск.
 # Ролик берётся из ветки promo-voice. Ключи — только из секретов (TG_TOKEN, TG_CHAT), токен не печатается.
 name: promo_send
@@ -17,8 +18,8 @@ jobs:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT: ${{ secrets.TG_CHAT }}
         run: |
-          CAP=$(printf 'Карта цикла BTC — промо.\nТы против робота: побеждает дисциплина. В Зеркале твои сделки идут против Kairos на демо-счёте, правила одни для обоих.\nНовости — три раза в день здесь и в разделе «Новости» на сайте. Впервые на сайте — жми «старт».\n\nshinobi-ai.github.io/btc-data\nОбучающий контент, деньги виртуальные. Не финансовый совет.')
+          CAP=$(printf 'Карта цикла BTC — промо, новая версия.\nТы против робота: побеждает дисциплина. В Зеркале твои сделки идут против Kairos на демо-счёте, правила одни для обоих. Теперь гонка на одном графике: у каждого своя линия плана к цели, сразу видно, кто впереди.\nНовости — три раза в день здесь и в разделе «Новости» на сайте. Впервые на сайте — жми «старт».\n\nshinobi-ai.github.io/btc-data\nОбучающий контент, деньги виртуальные. Не финансовый совет.')
           R=$(curl -s -F "video=@promo_karta_cikla_9x16.mp4" --form-string "chat_id=$TG_CHAT" --form-string "caption=$CAP" \
-               --form-string "supports_streaming=true" --form-string "width=1080" --form-string "height=1920" --form-string "duration=93" \
+               --form-string "supports_streaming=true" --form-string "width=1080" --form-string "height=1920" --form-string "duration=104" \
                "https://api.telegram.org/bot${TG_TOKEN}/sendVideo")
           echo "$R" | python3 -c "import sys,json;r=json.load(sys.stdin);print(('ok message_id='+str(r['result']['message_id'])) if r.get('ok') else 'ошибка: '+str(r.get('description')));sys.exit(0 if r.get('ok') else 1)"
