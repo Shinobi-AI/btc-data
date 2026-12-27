@@ -18,7 +18,18 @@ PARTS = os.environ.get('VPARTS', '/tmp/vparts')
 def rd(path):
     r = subprocess.run([FF, '-v', 'error', '-i', path, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], check=True, capture_output=True)
     return np.frombuffer(r.stdout, np.float32)
+TGT = 10 ** (-20 / 20)                          # уровень речи абзаца в кэше: −20 дБ (по звучащим кускам, без пауз)
+def norm(a):
+    """27.12 (258): один уровень громкости у всех абзацев — и у нарезанных из готового mp3, и у свежих из модели,
+    иначе на склейке слышен скачок громкости"""
+    if len(a) < SR // 10: return a
+    f = a[:len(a) // 480 * 480].reshape(-1, 480); r = np.sqrt((f ** 2).mean(1) + 1e-12)
+    act = r[r > r.max() * 0.1]
+    if not len(act): return a
+    g = TGT / np.sqrt((act ** 2).mean()); g = min(g, 0.97 / (np.abs(a).max() + 1e-9))
+    return (a * g).astype(np.float32)
 def wr_flac(a, path):
+    a = norm(a)
     subprocess.run([FF, '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'flac', path], input=a.astype(np.float32).tobytes(), check=True)
 def gap(i, t): return GAP_H if V.head_item(i, t) else GAP_T
 C, J = voice_plan.plan(os.environ.get('VOICE_FORCE', ''))
