@@ -31,13 +31,18 @@ for src, urls in FEEDS.items():
     try:
         xml = fetch(urls)
         n = tot = 0; fr = ''
-        for it in re.findall(r'<item[\s>](.*?)</item>', xml, re.S):
+        atom = not re.search(r'<item[\s>]', xml)   # 27.12: Atom-ленты (<entry>, ссылка в href, дата ISO) — как у Blockworks
+        for it in re.findall(r'<entry[\s>](.*?)</entry>' if atom else r'<item[\s>](.*?)</item>', xml, re.S):
             g = lambda t: (re.search(rf'<{t}[^>]*>(.*?)</{t}>', it, re.S) or [None, ''])[1]
             title = html.unescape(re.sub(r'<!\[CDATA\[|\]\]>|<[^>]+>', '', g('title'))).strip()
-            link = re.sub(r'<!\[CDATA\[|\]\]>', '', g('link')).strip()
-            pub = g('pubDate').strip()
-            try: t = parsedate_to_datetime(pub).astimezone(dt.timezone.utc).strftime('%Y-%m-%d %H:%M')
-            except Exception: t = ''
+            if atom:
+                link = (re.search(r'<link[^>]*href="([^"]+)"', it) or [None, ''])[1].strip(); pub = (g('published') or g('updated')).strip()
+                try: t = dt.datetime.fromisoformat(pub.replace('Z', '+00:00')).astimezone(dt.timezone.utc).strftime('%Y-%m-%d %H:%M')
+                except Exception: t = ''
+            else:
+                link = re.sub(r'<!\[CDATA\[|\]\]>', '', g('link')).strip(); pub = g('pubDate').strip()
+                try: t = parsedate_to_datetime(pub).astimezone(dt.timezone.utc).strftime('%Y-%m-%d %H:%M')
+                except Exception: t = ''
             tot += 1; fr = max(fr, t)
             if not title or not link or link in seen or not KEY.search(title): continue
             seen.add(link); new.append({'t': t, 'src': src, 'title': title, 'link': link}); n += 1
