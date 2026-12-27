@@ -1,5 +1,70 @@
 [
 {
+"t": "2026-12-27 08:12",
+"tag": "не_проверено",
+"title": "XRP останется «Полярной звездой» Ripple в 2026 году с возможностью в 16 трлн долларов и квантовым спринтом",
+"en": "XRP Stays Ripple’s ‘North Star’ in 2026 With $16T Opportunity and a Quantum Sprint",
+"src": [
+[
+"Bitcoin.com",
+"https://news.bitcoin.com/featured/xrp-stays-ripples-north-star-2026-16t-opportunity-quantum-sprint/"
+]
+],
+"add": "2026-12-27 08:12"
+},
+{
+"t": "2026-12-27 08:12",
+"tag": "не_проверено",
+"title": "От 10 тысяч долларов до 1,33 миллиона долларов: самые смелые прогнозы цен на биткойны на 2026 год",
+"en": "From $10K to $1.33 Million: The Wildest Bitcoin Price Predictions of 2026",
+"src": [
+[
+"Bitcoin.com",
+"https://news.bitcoin.com/price-predictions/from-10k-1-33-million-wildest-bitcoin-price-predictions-2026/"
+]
+],
+"add": "2026-12-27 08:12"
+},
+{
+"t": "2026-12-27 08:12",
+"tag": "не_проверено",
+"title": "WSJ раскрывает нераскрытые нарушения Binance перед ограблением на 6,3 миллиарда долларов",
+"en": "WSJ Uncovers Undisclosed Binance Breaches Before $6.3B Heist",
+"src": [
+[
+"Bitcoin.com",
+"https://news.bitcoin.com/security/wsj-uncovers-undisclosed-binance-breaches-before-6-3b-heist/"
+]
+],
+"add": "2026-12-27 08:12"
+},
+{
+"t": "2026-12-27 08:12",
+"tag": "не_проверено",
+"title": "Почему обналичивание той же стабильной монеты Tether может принести вам на 30 000 долларов больше, если вы сделаете транзакцию в правильном месте",
+"en": "Why cashing out the same Tether stablecoin could pay you $30,000 more if you bank in the right place",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/why-cashing-out-the-same-tether-stablecoin-could-pay-you-30000-more-if-you-bank-in-the-right-place/"
+]
+],
+"add": "2026-12-27 08:12"
+},
+{
+"t": "2026-12-27 08:12",
+"tag": "не_проверено",
+"title": "В 2026 году из 761 части Casascius было освобождено 104 миллиона долларов в биткойнах",
+"en": "$104M in Bitcoin Liberated From 761 Casascius Pieces in 2026",
+"src": [
+[
+"Bitcoin.com",
+"https://news.bitcoin.com/featured/104m-bitcoin-liberated-761-casascius-pieces-2026/"
+]
+],
+"add": "2026-12-27 08:12"
+},
+{
 "t": "2026-12-26 19:44",
 "tag": "не_проверено",
 "title": "Регулирование криптовалюты в США: обзор года и что будет на кону в 2027 году",
@@ -922,72 +987,6 @@
 [
 "The Block",
 "https://www.theblock.co/newsletters/the-daily/2026-12-19-bitcoin-waystone-quantum-plan-drops-tripwireold-btc-wallets-move-92-million-more-crypto-news-456197"
-]
-]
-},
-{
-"t": "2026-12-17 19:19",
-"tag": "проверено_Kairos",
-"title": "Биткоин поднялся выше $46 000, акции Strategy и Strive выросли на 10%",
-"note": "Максимум дня 46 447 (Bitstamp, наша база) после минимума 42 456 в среду; рост MSTR на 9,8% и ASST на 10,0% — по данным Bitcoin Magazine, сами котировки я не сверял.",
-"en": "Bitcoin Price Soars Above $46,000 as Strategy (MSTR) and Strive (ASST) Jump 10%",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/markets/bitcoin-price-soars-above-46000"
-]
-]
-},
-{
-"t": "2026-12-19 00:04",
-"tag": "подтверждено_СМИ",
-"title": "Сотрудники SEC выпустили письмо об отказе от действий, позволяющее Equiniti и Bullish конвертировать акции в токены",
-"en": "SEC staff issues no-action letter letting Equiniti, Bullish convert shares to tokens",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/sec-staff-grants-relief-bullish-equiniti-stock-tokenization?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-],
-[
-"The Block",
-"https://www.theblock.co/news/regulation/2026-12-18-sec-staff-issues-no-action-letter-letting-equiniti-bullish-convert-shares-tokens-456203"
-]
-]
-},
-{
-"t": "2026-12-19 00:04",
-"tag": "не_проверено",
-"title": "Техас вводит новые тарифы на электросети для майнеров биткойнов и центров обработки данных искусственного интеллекта",
-"en": "Texas adopts new power grid fees for Bitcoin miners, AI data centers",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/texas-adopts-new-power-grid-fees-bitcoin-miners-ai-data-centers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-19 00:04",
-"tag": "не_проверено",
-"title": "Северокорейские хакеры выдавали себя за криптофирму «CITA Lab», чтобы атаковать сотрудников DevOps: ФБР",
-"en": "North Korean Hackers Posed as Crypto Firm 'CITA Lab' to Target DevOps Staff: FBI",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/385371/north-korean-hackers-posed-as-crypto-firm-cita-lab-to-target-devops-staff-fbi"
-]
-]
-},
-{
-"t": "2026-12-18 15:45",
-"tag": "проверено_Kairos",
-"title": "Block (Cash App) обвинена в нарушении закона о банковской тайне, сделка на $964 млн",
-"note": "Форма 8-K Block в SEC: соглашение с Минюстом США от 14.12 об отсрочке обвинения на три года, всего около $964 млн, к уплате около $764 млн; эта сумма уже учтена в отчётности на 30.09, про продажу BTC в документе речи не было.",
-"en": "Block (XYZ) Charged With Bank Secrecy Act Violation, Agrees to $964 Million Cash App Deal",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/news/block-xyz-charged-with-bank-secrecy"
 ]
 ]
 }
