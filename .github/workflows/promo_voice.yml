@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [{a: 0, b: 2, f: notes/promo_race.txt, p: race}]   # 27.12 вечер: новая фраза промо про гонку в Зеркале, три варианта интонации
+        part: [{a: 0, b: 2, f: notes/promo_rank.txt, p: rank}]   # 27.12 вечер: «За поединки присваиваются ранги» (Shinobi_Di), три варианта интонации
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
