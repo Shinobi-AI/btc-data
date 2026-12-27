@@ -39,6 +39,17 @@ class _X(HTMLParser):
         if s.cur: s.cur[3].append(d)
 
 
+def item_key(t):
+    """27.12 (258): ключ записи ОДНОГО абзаца (озвучка по абзацам — Shinobi_Di: «а то ждём по полчаса»). От текста и версии голоса,
+    не от номера и не от главы: перенос абзаца или новая нумерация глав запись не ломают."""
+    return hashlib.sha1((VOICE_VER + '\n' + t).encode()).hexdigest()[:16]
+
+
+def head_item(i, t):
+    """заголовок или первая строка — после неё пауза длиннее (0,75 с вместо 0,45)"""
+    return i == 0 or len(t) < 60 and not t.endswith(('.', '!', '?', '…', ':'))
+
+
 def chapters(html):
     """[{key, file, items:[текст элемента], hash}] — по свиткам; ключ = id заголовка (ch-N) или его текст"""
     x = _X(); x.feed(html); x.close()

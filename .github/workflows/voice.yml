@@ -1,6 +1,8 @@
 # 21.12.2026: ОЗВУЧКА КНИГИ голосом Kairos (Shinobi_Di выбрал пробу №4: клон «живого рассказчика»).
 # Qwen3-TTS (Apache 2.0) на процессорах GitHub, бесплатно. Голос = book/voice/ref.wav (сгенерирован моделью, не чужой голос).
 # Сам решает, какие главы озвучить: хэш текста главы ≠ хэш в book/voice/index.json. Поменяли главу — переозвучит только её.
+# 27.12 (258): ПО АБЗАЦАМ — в изменённой главе озвучиваются только новые абзацы, остальные берутся из кэша GitHub (voice-parts-*,
+# ~/vcache, <ключ абзаца>.flac); склейка — voice_merge.py. Пустой кэш — глава целиком, как раньше.
 # После склейки сам зовёт autobuild — страница подключает новый голос сразу (21.12, Shinobi_Di: «а при дополнениях или обновлениях?»).
 # Ручной запуск: force = all или ключи файлов через запятую (prolog, ch-1, …) — переозвучить принудительно.
 name: voice
@@ -25,6 +27,7 @@ jobs:
     outputs:
       matrix: ${{ steps.p.outputs.matrix }}
       any: ${{ steps.p.outputs.any }}
+      say: ${{ steps.p.outputs.say }}
       sha: ${{ steps.p.outputs.sha }}
     steps:
       # 22.12: план — по СВЕЖЕМУ main, а не по коммиту-запуску: иначе второй запуск не видит голос первого и озвучивает те же главы заново
@@ -32,11 +35,13 @@ jobs:
         with: {ref: main}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
+      - uses: actions/cache/restore@v4
+        with: {path: ~/vcache, key: 'voice-parts-${{ github.run_id }}', restore-keys: 'voice-parts-'}
       - id: p
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT" && cd build && python voice_plan.py "${{ inputs.force }}"
   say:
     needs: plan
-    if: needs.plan.outputs.any == 'yes'
+    if: needs.plan.outputs.say == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 75
     strategy:
@@ -49,7 +54,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts soundfile num2words
-      - run: cd build && python voice_say.py ${{ matrix.f }} ${{ matrix.p }} ${{ matrix.a }} ${{ matrix.b }}
+      - run: cd build && python voice_say.py ${{ matrix.f }} ${{ matrix.p }} "${{ matrix.ids }}"
       - uses: actions/upload-artifact@v4
         with: {name: 'vpart-${{ matrix.f }}-${{ matrix.p }}', path: /tmp/vparts/, retention-days: 3}
   merge:
@@ -63,10 +68,16 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install -q numpy soundfile imageio-ffmpeg   # 22.12: ffmpeg из pip (статическая сборка) — apt-get на сервере завис на 20+ минут
+      - uses: actions/cache/restore@v4
+        with: {path: ~/vcache, key: 'voice-parts-${{ github.run_id }}', restore-keys: 'voice-parts-'}
       - uses: actions/download-artifact@v4
+        continue-on-error: true      # 27.12 (258): все абзацы из кэша — озвучивать нечего, артефактов нет
         with: {path: /tmp/vparts, pattern: 'vpart-*', merge-multiple: true}
       - run: cd build && python voice_merge.py
         env: {VOICE_FORCE: '${{ inputs.force }}'}
+      - uses: actions/cache/save@v4
+        if: always()
+        with: {path: ~/vcache, key: 'voice-parts-${{ github.run_id }}'}
       - name: голос в репозиторий
         run: |
           git config user.name "kairos-bot"; git config user.email "kairos-bot@users.noreply.github.com"
