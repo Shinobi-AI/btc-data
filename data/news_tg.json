@@ -1,5 +1,44 @@
 [
 {
+"t": "2026-12-27 16:46",
+"tag": "не_проверено",
+"title": "Торговля токенизированным золотом продолжалась и в период рождественских праздников, а разница в цене между Tether и Paxos увеличилась на 61%.",
+"en": "Tokenized gold kept trading over Christmas as the price gap between Tether and Paxos widened 61%",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/tokenized-gold-kept-trading-over-christmas-as-the-price-gap-between-tether-and-paxos-widened-61/"
+]
+],
+"add": "2026-12-27 16:46"
+},
+{
+"t": "2026-12-27 16:46",
+"tag": "не_проверено",
+"title": "Год на рынках прогнозов — 2026: инсайдерская торговля вызывает недовольство регулирующих органов и законодателей",
+"en": "The Year in Prediction Markets 2026: Insider Trading Rumbles Regulators and Lawmakers",
+"src": [
+[
+"Decrypt",
+"https://decrypt.co/385030/the-year-in-prediction-markets-2026-insider-trading-rumbles-regulators-and-lawmakers"
+]
+],
+"add": "2026-12-27 16:46"
+},
+{
+"t": "2026-12-27 16:46",
+"tag": "не_проверено",
+"title": "Почему ETF на биткоин от Grayscale показали премии выше 2% в канун Рождества",
+"en": "Why Grayscale’s Bitcoin ETFs showed premiums above 2% on Christmas Eve",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/why-grayscales-bitcoin-etfs-showed-premiums-above-2-on-christmas-eve/"
+]
+],
+"add": "2026-12-27 16:46"
+},
+{
 "t": "2026-12-27 12:42",
 "tag": "не_проверено",
 "title": "Lido перемещает 259 596 ETH после инцидента с безопасностью. Кто покрывает пропущенные награды?",
@@ -962,42 +1001,6 @@
 [
 "Bitcoin Magazine",
 "https://bitcoinmagazine.com/news/bitwise-says-quantum-progress-lifts-odds"
-]
-]
-},
-{
-"t": "2026-12-21 16:31",
-"tag": "не_проверено",
-"title": "Цена биткоина упала ниже 45 000 $ по мере угасания ралли выходного дня",
-"en": "Bitcoin Price Falls Below $45,000 as Weekend Rally Fades",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/markets/bitcoin-price-falls-below-45000-weekend"
-]
-]
-},
-{
-"t": "2026-12-21 16:31",
-"tag": "не_проверено",
-"title": "Утренний обзор: биткоины Сатоши готовятся к движению?",
-"en": "Morning Minute: Are Satoshi’s Bitcoin Preparing to Move?",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/385562/morning-minute-are-satoshis-bitcoin-preparing-to-move"
-]
-]
-},
-{
-"t": "2026-12-21 16:31",
-"tag": "не_проверено",
-"title": "Сейлор утверждает, что для взлома биткоин-ключей потребуется 4 квадриллиона лет, и выступает против обязательных постквантовых обновлений",
-"en": "Saylor says cracking Bitcoin keys takes 4 quadrillion years, opposes mandatory post-quantum upgrades",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/ecosystems/2026-12-21-michael-saylor-cracking-bitcoin-keys-takes-4-quadrillion-years-opposes-mandatory-post-quantum-upgrades-456273"
 ]
 ]
 }
