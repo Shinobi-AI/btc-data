@@ -1,5 +1,31 @@
 [
 {
+"t": "2026-12-27 23:50",
+"tag": "не_проверено",
+"title": "Руководитель Coinbase взломал PDF-файлы технического документа о биткоине и не нашел имени автора",
+"en": "Coinbase Exec Cracks Bitcoin Whitepaper PDFs, Finds No Name",
+"src": [
+[
+"Bitcoin.com",
+"https://news.bitcoin.com/crypto-news/coinbase-exec-cracks-bitcoin-whitepaper-pdfs-finds-no-name/"
+]
+],
+"add": "2026-12-27 23:50"
+},
+{
+"t": "2026-12-27 23:50",
+"tag": "не_проверено",
+"title": "Девять основных альткоинов выросли в цене в течение рождественской недели, но биткоин обогнал семь из них",
+"en": "Nine major altcoins rallied during Christmas week but Bitcoin beat seven of them",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/nine-major-altcoins-rallied-during-christmas-week-but-bitcoin-beat-seven-of-them/"
+]
+],
+"add": "2026-12-27 23:50"
+},
+{
 "t": "2026-12-27 19:43",
 "tag": "не_проверено",
 "title": "ETF на биткоин продемонстрировали рост на 282 млн $ в канун Рождества, а фонд Zcash стал лидером",
@@ -969,30 +995,6 @@
 [
 "Bitcoin Magazine",
 "https://bitcoinmagazine.com/videos/coinbase-cto-responds-to-bitcoin-ai-quantum-threats-rob-witoff"
-]
-]
-},
-{
-"t": "2026-12-21 19:56",
-"tag": "не_проверено",
-"title": "Фонды BlackRock и VanEck занимают первое место в оценке рисков токена Solana",
-"en": "BlackRock, VanEck funds rank highest in Solana token risk assessment",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/blackrock-vaneck-funds-rank-highest-solana-token-risk-assessment?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-21 19:56",
-"tag": "не_проверено",
-"title": "BitGo (BTGO) публикует пост-квантовую дорожную карту, нацеленную на 100% охват хранящихся биткойнов",
-"en": "BitGo (BTGO) Publishes Post-Quantum Roadmap, Targets 100% Coverage of Custodied Bitcoin",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/news/bitgo-btgo-publishes-post-quantum-roadmap"
 ]
 ]
 }
