@@ -18,6 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       - run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q f5-tts ruaccent soundfile
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg   # torchaudio.load → torchcodec нужен FFmpeg
       - run: python tools/espeech_probe.py ${{ matrix.line }}
       - uses: actions/upload-artifact@v4
         with: {name: "promo-esp-${{ matrix.line }}", path: /tmp/promo/esp_*.wav, retention-days: 3}
