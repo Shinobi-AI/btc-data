@@ -12,12 +12,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [{a: 0, b: 2, f: notes/ranks.txt, p: rank}, {a: 3, b: 5, f: notes/ranks.txt, p: rank}, {a: 6, b: 8, f: notes/ranks.txt, p: rank}]   # 27.12: слоганы рангов по Мусаси (утвердил Shinobi_Di)
+        part: [{a: 0, b: 2, f: notes/ranks_stress.txt, p: stress, pre: 'tools/stress_probe.py 0,4,8'}]   # 27.12: проба автоударений Silero Stress на трёх слоганах
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q qwen-tts soundfile num2words
+      - if: matrix.part.pre
+        run: pip install -q silero-stress && python ${{ matrix.part.pre }}
       - run: python tools/promo_voice.py ${{ matrix.part.a }} ${{ matrix.part.b }} ${{ matrix.part.f || 'notes/promo.txt' }} ${{ matrix.part.p || 'line' }}
       - uses: actions/upload-artifact@v4
         with: {name: "promo-${{ matrix.part.p || 'line' }}-${{ matrix.part.a }}", path: /tmp/promo/, retention-days: 3}
