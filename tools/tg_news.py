@@ -39,18 +39,23 @@ def ru(lines):
     tok=os.environ.get('GH_MODELS','')
     if not tok or not lines: return lines
     body={'temperature':0,'messages':[{'role':'system','content':'Переведи каждую строку на русский, сохрани числа и названия. Верни ровно столько же строк, без нумерации.'},{'role':'user','content':'\n'.join(lines)}]}
-    for url,model in (('https://models.github.ai/inference/chat/completions','openai/gpt-4o-mini'),('https://models.inference.ai.azure.com/chat/completions','gpt-4o-mini')):
-        try:
-            req=urllib.request.Request(url,data=json.dumps(dict(body,model=model)).encode(),method='POST',
-              headers={'Authorization':'Bearer '+tok,'Content-Type':'application/json','Accept':'application/json','X-GitHub-Api-Version':'2022-11-28'})
-            raw_=urllib.request.urlopen(req,timeout=60).read().decode('utf-8','replace')
-            out=[o.strip() for o in json.loads(raw_)['choices'][0]['message']['content'].strip().split('\n') if o.strip()]
-            if len(out)==len(lines): return out
-            print('перевод: другое число строк', url)
-        except urllib.error.HTTPError as e:
-            print('перевод не вышел:',url,e.code,e.read()[:200])
-        except Exception as e:
-            print('перевод не вышел:',url,e,(raw_[:120] if 'raw_' in dir() else ''))
+    # 27.12.2026: старый адрес Azure умер (DNS), models.github.ai с прежней версией заголовка отвечал не-JSON — 15 заголовков
+    # застряли «отложенными». Перебираем версии API и модели, при сбое печатаем код и начало ответа, чтобы было видно, что не так.
+    url='https://models.github.ai/inference/chat/completions'
+    for ver in ('2026-03-10','2022-11-28'):
+        for model in ('openai/gpt-4.1-mini','openai/gpt-4o-mini','openai/gpt-4.1-nano'):
+            raw_=''
+            try:
+                req=urllib.request.Request(url,data=json.dumps(dict(body,model=model)).encode(),method='POST',
+                  headers={'Authorization':'Bearer '+tok,'Content-Type':'application/json','Accept':'application/vnd.github+json','X-GitHub-Api-Version':ver})
+                rs=urllib.request.urlopen(req,timeout=60);raw_=rs.read().decode('utf-8','replace')
+                out=[o.strip() for o in json.loads(raw_)['choices'][0]['message']['content'].strip().split('\n') if o.strip()]
+                if len(out)==len(lines): print('перевод:',model,ver);return out
+                print('перевод: другое число строк',model,ver)
+            except urllib.error.HTTPError as e:
+                print('перевод не вышел:',model,ver,e.code,e.read()[:200])
+            except Exception as e:
+                print('перевод не вышел:',model,ver,type(e).__name__,e,repr(raw_[:160]))
     # запасной путь (11.12.2026: Google отвечал 429 — слишком много запросов с адресов GitHub):
     # 1) Google одним запросом на все строки, до 3 попыток с паузой; 2) MyMemory (бесплатно, без ключа)
     import time
