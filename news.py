@@ -5,13 +5,12 @@
 """
 import json, os, re, time, datetime as dt, urllib.request, html
 from email.utils import parsedate_to_datetime
-FEEDS = {   # 27.12.2026: у каждой ленты — запасные адреса; плюс три издания, чтобы праздничная тишина пяти лент не оставляла выпуск пустым
+FEEDS = {   # 27.12.2026: у каждой ленты — запасные адреса; плюс два издания (Blockworks отдаёт статьи давностью почти год — убран), чтобы праздничная тишина пяти лент не оставляла выпуск пустым
     'CoinDesk': ['https://www.coindesk.com/arc/outboundfeeds/rss/', 'https://www.coindesk.com/arc/outboundfeeds/rss/?outputType=xml'],
     'The Block': ['https://www.theblock.co/rss.xml'],
     'Cointelegraph': ['https://cointelegraph.com/rss'],
     'Decrypt': ['https://decrypt.co/feed'],
     'Bitcoin Magazine': ['https://bitcoinmagazine.com/feed'],
-    'Blockworks': ['https://blockworks.co/feed'],
     'CryptoSlate': ['https://cryptoslate.com/feed/'],
     'Bitcoin.com': ['https://news.bitcoin.com/feed/'],
 }
