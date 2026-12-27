@@ -5,12 +5,15 @@
 """
 import json, os, re, time, datetime as dt, urllib.request, html
 from email.utils import parsedate_to_datetime
-FEEDS = {
-    'CoinDesk': 'https://www.coindesk.com/arc/outboundfeeds/rss/',
-    'The Block': 'https://www.theblock.co/rss.xml',
-    'Cointelegraph': 'https://cointelegraph.com/rss',
-    'Decrypt': 'https://decrypt.co/feed',
-    'Bitcoin Magazine': 'https://bitcoinmagazine.com/feed',
+FEEDS = {   # 27.12.2026: у каждой ленты — запасные адреса; плюс три издания, чтобы праздничная тишина пяти лент не оставляла выпуск пустым
+    'CoinDesk': ['https://www.coindesk.com/arc/outboundfeeds/rss/', 'https://www.coindesk.com/arc/outboundfeeds/rss/?outputType=xml'],
+    'The Block': ['https://www.theblock.co/rss.xml'],
+    'Cointelegraph': ['https://cointelegraph.com/rss'],
+    'Decrypt': ['https://decrypt.co/feed'],
+    'Bitcoin Magazine': ['https://bitcoinmagazine.com/feed'],
+    'Blockworks': ['https://blockworks.co/feed'],
+    'CryptoSlate': ['https://cryptoslate.com/feed/'],
+    'Bitcoin.com': ['https://news.bitcoin.com/feed/'],
 }
 KEY = re.compile(r'bitcoin|btc|etf|blackrock|ibit|microstrategy|strategy|saylor|fed|fomc|powell|cpi|inflation|rate|treasury|dollar|sec|regulat|hack|exploit|quantum|stablecoin|tether|usdc|liquidat|crash|rally|whale|binance|coinbase|metaplanet', re.I)
 UA = {'User-Agent': 'Mozilla/5.0 (btc-data news; personal research)'}
@@ -18,10 +21,15 @@ path = 'data/news_raw.json'
 old = json.load(open(path)) if os.path.exists(path) else []
 seen = {x['link'] for x in old}
 new, status, detail = [], {}, {}
-for src, url in FEEDS.items():
+def fetch(urls):
+    err = None
+    for u in urls:
+        try: return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30).read().decode('utf-8', 'replace')
+        except Exception as e: err = e
+    raise err
+for src, urls in FEEDS.items():
     try:
-        req = urllib.request.Request(url, headers=UA)
-        xml = urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'replace')
+        xml = fetch(urls)
         n = tot = 0; fr = ''
         for it in re.findall(r'<item[\s>](.*?)</item>', xml, re.S):
             g = lambda t: (re.search(rf'<{t}[^>]*>(.*?)</{t}>', it, re.S) or [None, ''])[1]
@@ -39,7 +47,8 @@ for src, url in FEEDS.items():
         status[src] = f'ok +{n} · в ленте {tot}' + (f' · свежая {fr[8:10]}.{fr[5:7]} {fr[11:]}' if fr else '')
         detail[src] = {'new': n, 'items': tot, 'fresh': fr}
     except Exception as e:
-        status[src] = f'ошибка: {type(e).__name__}'; detail[src] = {'err': type(e).__name__}
+        code = getattr(e, 'code', None)   # 27.12: код ответа (403 — не пускают, 404 — адрес сменился)
+        status[src] = f'ошибка: {type(e).__name__}' + (f' {code}' if code else ''); detail[src] = {'err': type(e).__name__ + (f' {code}' if code else '')}
 allv = sorted(new + old, key=lambda x: x['t'], reverse=True)[:150]
 json.dump(allv, open(path, 'w'), ensure_ascii=False, indent=0)
 json.dump({'run_utc': dt.datetime.utcnow().strftime('%Y-%m-%d %H:%M'), 'feeds': status, 'detail': detail, 'new': len(new)}, open('data/news_status.json', 'w'), ensure_ascii=False)
