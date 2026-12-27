@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [{a: 0, b: 2, f: notes/ranks_stress.txt, p: stress, pre: 'tools/stress_probe.py 0,4,8'}]   # 27.12: проба автоударений Silero Stress на трёх слоганах
+        part: [{a: 0, b: 2, f: notes/promo_race.txt, p: race}]   # 27.12 вечер: новая фраза промо про гонку в Зеркале, три варианта интонации
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
