@@ -84,6 +84,9 @@ jobs:
           # 22.12: не rebase (mp3 не сливаются), а «поверх свежего main»: сброс на main и вписать только свои главы,
           # и только если текст главы в main тот же, по которому озвучено (иначе её переозвучит следующий запуск)
           mkdir -p /tmp/vout && cp book/voice/*.mp3 /tmp/vout/
+          # 28.12 (260): рабочие mp3 и index.json уже скопированы — сбросить их, иначе checkout падает, если main за это время
+          # менял book/voice (так 27.12 пропал час озвучки: «Your local changes … would be overwritten by checkout»)
+          git reset -q --hard && git clean -fdq book/voice/
           for i in 1 2 3 4 5 6; do
             git fetch -q origin main && git checkout -q -B main origin/main   # 22.12: на ветку main (после checkout по sha — «не на ветке»)
             python3 build/voice_apply.py /tmp/vupd.json /tmp/vout
