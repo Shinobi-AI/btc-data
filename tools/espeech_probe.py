@@ -20,7 +20,7 @@ w, sr = sf.read('book/voice/ref.wav'); w = w[:int(sr * 11.85)]
 os.makedirs('/tmp/promo', exist_ok=True); sf.write('/tmp/promo/ref12.wav', w, sr)
 REF = ('А моя работа — другая. Вместе с Шиноби — Ди я пишу и проверяю правила, ищу в них ошибки и разбираю каждую закрытую '
        'сделку. Одного я сделать не могу: поменять правило на ходу.')
-clean = lambda s: ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn' or c == '\u0308').replace('е\u0308', 'ё')
+clean = lambda s: unicodedata.normalize('NFC', ''.join(c for c in unicodedata.normalize('NFD', s) if c not in '\u0300\u0301'))   # снимаем только знаки ударения; й и ё остаются
 rt = acc.process_all(REF); print('образец:', rt, flush=True)
 ra, rt = preprocess_ref_audio_text('/tmp/promo/ref12.wav', rt)
 gen = acc.process_all(clean(L[i])); print(i, gen, flush=True)
