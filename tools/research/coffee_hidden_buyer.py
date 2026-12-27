@@ -26,7 +26,9 @@ Shinobi_Di (разговор 27.12, недельный график KC1!): «к�
 • ГЛАВНЫЕ ЗАМЕРЫ (2 шт.): неделя, 8 недель, правило A и правило C. Порог каждого p < 0,025 (две проверки) И обе половины
   выше базы. Иначе — «не подтверждено». Всё остальное — справочно.
 • СЕЙЧАС: печатается состояние последних недель — есть ли формация C (и A/B) на последнем баре.
-Нужен интернет (Yahoo) → запуск через research.yml."""
+Нужен интернет (Yahoo) → запуск через research.yml.
+ПОПРАВКА ДО ПРОГОНА (27.12 ~12:55 UTC, данных ещё не видели): первый запуск — Yahoo query2 ответил 429 четыре раза.
+Добавлены запасные пути к тем же данным: query1, yfinance (curl_cffi), Stooq kc.f. Правила A/B/C и замеры не тронуты."""
 import os, sys, json, time, random, urllib.request, datetime as dt
 import numpy as np
 sys.stdout.reconfigure(line_buffering=True)
@@ -35,27 +37,54 @@ UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, 
 CSV = ROOT + '/data/research/coffee_kc_daily.csv'
 
 
+def _yahoo_chart(host):
+    raw = urllib.request.urlopen(urllib.request.Request(
+        f'https://{host}/v8/finance/chart/KC%3DF?range=max&interval=1d&includePrePost=false', headers=UA), timeout=30).read()
+    r = json.loads(raw)['chart']['result'][0]; q = r['indicators']['quote'][0]; rows = []
+    for i, t in enumerate(r['timestamp']):
+        o, h, l, c, v = (q[x][i] for x in ('open', 'high', 'low', 'close', 'volume'))
+        if None in (o, h, l, c): continue
+        rows.append((time.strftime('%Y-%m-%d', time.gmtime(t)), o, h, l, c, v or 0))
+    return rows
+
+
+def _yfinance():
+    import subprocess
+    subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', 'yfinance'], check=False)
+    import yfinance as yf
+    df = yf.Ticker('KC=F').history(period='max', interval='1d', auto_adjust=False)
+    return [(i.strftime('%Y-%m-%d'), float(r.Open), float(r.High), float(r.Low), float(r.Close), float(r.Volume or 0))
+            for i, r in df.iterrows() if r.Close == r.Close]
+
+
+def _stooq():
+    raw = urllib.request.urlopen(urllib.request.Request('https://stooq.com/q/d/l/?s=kc.f&i=d', headers=UA), timeout=30).read().decode()
+    if not raw.startswith('Date'): raise ValueError('stooq: не CSV')
+    rows = []
+    for l in raw.splitlines()[1:]:
+        a = l.split(',')
+        if len(a) >= 6: rows.append((a[0], float(a[1]), float(a[2]), float(a[3]), float(a[4]), float(a[5] or 0)))
+    return rows
+
+
 def load():
-    raw = None
-    for k in range(4):
+    rows = None
+    for name, fn in (('query1', lambda: _yahoo_chart('query1.finance.yahoo.com')), ('query2', lambda: _yahoo_chart('query2.finance.yahoo.com')),
+                     ('yfinance', _yfinance), ('query1-повтор', lambda: _yahoo_chart('query1.finance.yahoo.com')), ('stooq', _stooq)):
         try:
-            raw = urllib.request.urlopen(urllib.request.Request(
-                'https://query2.finance.yahoo.com/v8/finance/chart/KC%3DF?range=max&interval=1d&includePrePost=false',
-                headers=UA), timeout=30).read(); break
+            rows = fn()
+            if rows and len(rows) > 1000: print('источник:', name); break
+            print('  мало строк от', name, len(rows or []))
         except Exception as e:
-            print('  повтор Yahoo', e); time.sleep(8)
-    if raw:
-        r = json.loads(raw)['chart']['result'][0]; q = r['indicators']['quote'][0]; rows = []
-        for i, t in enumerate(r['timestamp']):
-            o, h, l, c, v = (q[x][i] for x in ('open', 'high', 'low', 'close', 'volume'))
-            if None in (o, h, l, c): continue
-            rows.append((time.strftime('%Y-%m-%d', time.gmtime(t)), o, h, l, c, v or 0))
+            print('  не вышло', name, str(e)[:120])
+        time.sleep(20)
+    if rows:
         with open(CSV, 'w') as f:
             f.write('date,open,high,low,close,volume\n')
             for x in rows: f.write(','.join(str(y) for y in x) + '\n')
-        print('Yahoo KC=F:', len(rows), 'дней', rows[0][0], '…', rows[-1][0])
+        print('KC=F:', len(rows), 'дней', rows[0][0], '…', rows[-1][0])
     elif os.path.exists(CSV):
-        print('Yahoo не ответил — беру сохранённый', CSV)
+        print('источники не ответили — беру сохранённый', CSV)
     else:
         sys.exit('нет данных')
     A = [l.strip().split(',') for l in open(CSV).read().splitlines()[1:]]
