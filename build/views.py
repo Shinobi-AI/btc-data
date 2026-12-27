@@ -49,12 +49,30 @@ for it in V.get('items', []):
                     a = fac.setdefault(k, [0, 0]); a[0] += 1; a[1] += (v > 0) == (oc == 'up')
     out.append(r)
 nb = sum(1 for x in out if 'brier' in x)
+# 27.12 (Shinobi_Di: «потом недельные сводки, потом месячные — сжимать всю информацию и смотреть, где мы ошиблись»):
+# итоги по ISO-неделям и месяцам + три самых больших промаха периода (наибольший Брайер) — материал для «Недели» и «Месяца Kairos»
+def agg(key):
+    G = {}
+    for x, it in zip(out, V.get('items', [])):
+        if 'out' not in x: continue
+        t = dt.datetime.strptime(x['t'], '%Y-%m-%d %H:%M'); k = key(t); g = G.setdefault(k, {'n': 0, 'hit': 0, 'bs': 0.0, 'bb': 0.0, 'nb': 0, 'miss': []})
+        g['n'] += 1; g['hit'] += x['hit']
+        if 'brier' in x:
+            g['bs'] += x['brier']; g['bb'] += brier(BASE, x['out']); g['nb'] += 1
+            g['miss'].append((x['brier'], x['id'], x['out'], x['ch'], x.get('p')))
+    R = {}
+    for k, g in sorted(G.items(), reverse=True)[:12]:
+        R[k] = {'n': g['n'], 'hit': g['hit'], 'brier': round(g['bs'] / g['nb'], 3) if g['nb'] else None,
+                'bss': round(1 - g['bs'] / g['bb'], 3) if g['nb'] and g['bb'] else None,
+                'miss': [{'id': m[1], 'out': m[2], 'ch': m[3], 'p': m[4], 'brier': m[0]} for m in sorted(g['miss'], reverse=True)[:3]]}
+    return R
 D['views'] = {'rule': 'взгляд Kairos v1 — наблюдение, не сигнал; исход за 24 ч: ▲ ≥ +1%, ▼ ≤ −1%, иначе ↔; Брайер против базы частот за 2 года',
               'n': n, 'hit': hit, 'base': {k: round(v * 100) for k, v in BASE.items()},
               'brier': round(bs / nb, 3) if nb else None, 'brier_base': round(bb / nb, 3) if nb else None,
               'bss': round(1 - bs / bb, 3) if nb and bb else None,
               'factors': {k: {'n': a[0], 'ok': a[1]} for k, a in fac.items()},
-              'items': out[:40], 'last': V['items'][0] if V.get('items') else None, 'weekly': V.get('weekly')}
+              'weeks': agg(lambda t: t.strftime('%G-W%V')), 'months': agg(lambda t: t.strftime('%Y-%m')),
+              'items': out[:40], 'last': V['items'][0] if V.get('items') else None, 'weekly': V.get('weekly'), 'monthly': V.get('monthly')}
 json.dump(D, open('data.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print(f"взгляды: всего {len(out)}, засчитано {n}, угадано {hit}; база ▲{D['views']['base']['up']}% ↔{D['views']['base']['flat']}% ▼{D['views']['base']['down']}%"
       + (f"; Брайер {D['views']['brier']} против базы {D['views']['brier_base']}, навык {D['views']['bss']}" if nb else ''))

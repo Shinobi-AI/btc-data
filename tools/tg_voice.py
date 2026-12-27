@@ -88,6 +88,10 @@ def speech(L, slot, now, info):
             while i < n and L[i] and not L[i].startswith('<i>'): out.append(spoken(clean(L[i]))); i += 1
             if i < n and L[i].startswith('<i>'): out.append('Это взгляд, а не сигнал: робот входит только по своим правилам.'); i += 1
             continue
+        if 'Месяц Kairos</b>' in raw:
+            out.append('Kairos подводит итог месяца.')
+            while i < n and L[i] and not L[i].startswith('<i>'): out.append(spoken(clean(L[i]))); i += 1
+            continue
         if 'Неделя Kairos</b>' in raw:
             out.append('Kairos подводит итог недели.')
             while i < n and L[i] and not L[i].startswith('<i>'): out.append(spoken(clean(L[i]))); i += 1

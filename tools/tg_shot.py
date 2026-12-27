@@ -234,6 +234,9 @@ try:
             WK=VW.get('weekly') or {}
             if SLOT=='вечер' and _NH.weekday()==6 and WK.get('id')==_NH.strftime('%G-W%V') and WK.get('lines'):
                 R+=["",f"📅 <b>Неделя Kairos</b>  {H.escape(WK.get('when',''))}"]+[H.escape(x) for x in WK['lines'][:8]]
+            MN=VW.get('monthly') or {};_pm=(_NH.replace(day=1)-_dts.timedelta(days=1)).strftime('%Y-%m')   # 27.12: «Месяц Kairos» — вечером 1-го числа
+            if SLOT=='вечер' and _NH.day==1 and MN.get('id')==_pm and MN.get('lines'):
+                R+=["",f"🗓 <b>Месяц Kairos</b>  {H.escape(MN.get('when',''))}"]+[H.escape(x) for x in MN['lines'][:10]]
             return R
         except Exception as e:print('взгляд:',e);return []
     if SLOT!='вечер':L+=_view()
