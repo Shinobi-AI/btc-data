@@ -2920,7 +2920,7 @@ function simOpen(){const c=simCalc();if(c.m>SIM.bal){alert('Маржа боль�
   if(c.liqFirst){alert('Ликвидация наступит раньше стопа — уменьши плечо.');return;}
   // 27.12 (249): ПОЗИЦИИ — ЖЁСТКО (Shinobi_Di: «пожёстче: максимум 2 сделки, и только встречные, лонг и шорт; 2 лонга и 2 шорта не открыть»)
   if(SIM.pos.length>=2){alert('Уже открыто 2 позиции — это предел: одна LONG и одна SHORT. Закрой одну, чтобы открыть новую.');return;}
-  if(SIM.pos.some(p=>p.side===SF.side)){const sd=SF.side>0?'LONG':'SHORT';alert('Уже открыт '+sd+' — второй '+sd+' не откроется. Вторая позиция может быть только встречной: '+(SF.side>0?'SHORT':'LONG')+'.');return;}
+  if(SIM.pos.some(p=>p.side===SF.side)){const sd=SF.side>0?'LONG':'SHORT';alert('Уже открыт '+sd+' — второй '+sd+' не откроется. Вторая позиция может быть только встречной: '+(SF.side>0?'SHORT':'LONG')+'. Нарастить '+sd+' можно Катаной: «⚔ вторая часть входа» в карточке открытой позиции, по уровню Фибоначчи.');return;}
   // 27.12 (249): ДЕНЬ СОБЫТИЯ — ЖЁСТКО (Shinobi_Di: «давай и в дни ФРС… мы же описываем в книге, что обжигались»). Накануне и в день
   // важного события (календарь, важность 3: ФРС, CPI, NFP, PCE, Банк Японии) новая сделка не откроется — как у робота.
   {const NT=noTradeDays(),td=todayISO();if(NT.has(td)){const ev=(DATA.cal||[]).filter(e=>e.imp>=3&&(e.d===td||e.d===new Date(Date.parse(td)+864e5).toISOString().slice(0,10))).map(e=>e.e||'').filter(Boolean).slice(0,2).join(', ');
