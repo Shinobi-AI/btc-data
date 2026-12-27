@@ -79,14 +79,14 @@ def katana():
     s.append(f"<circle cx='{m:.1f}' cy='{Y(95)}' r='9' fill='{GD}'/><text x='{m-14:.1f}' y='{Y(95)+6}' text-anchor='end' fill='{GD}' font-size='15' font-weight='700'>⚔ манёвр по 95</text>")
     s.append(f"<text x='{m-14:.1f}' y='{Y(95)+26}' text-anchor='end' fill='{INK}' font-size='14'>+2 объёма, сразу закрыть</text>")
     d=sx(410)
-    s.append(f"<circle cx='{d:.1f}' cy='{Y(94)}' r='7' fill='{BL}'/><text x='{d+12:.1f}' y='{Y(94)+30}' fill='{BL}' font-size='14'>добор по 94</text>")
+    s.append(f"<circle cx='{d:.1f}' cy='{Y(94)}' r='7' fill='{BL}'/><text x='{d+12:.1f}' y='{Y(94)+30}' fill='{BL}' font-size='14'>2-я часть по 94</text>")
     s.append(f"<circle cx='{X1}' cy='{Y(100.3):.1f}' r='7' fill='{GR}'/><text x='{X1-4}' y='{Y(100.3)+30:.1f}' text-anchor='end' fill='{GR}' font-size='14' font-weight='700'>к 100: +3 вместо 0</text>")
     s.append("</svg>");open(os.path.join(D,'katana.svg'),'w').write(''.join(s))
 def averaging():
-    """Шпаргалка усреднения (по картинке Shinobi_Di): 100 — первый вход, 0 — цена добавки; лонг: средняя = 100/(1+v), шорт — зеркально"""
+    """Шпаргалка средней цены (по картинке Shinobi_Di): 100 — первый вход, 0 — цена второй части; лонг: средняя = 100/(1+v), шорт — зеркально"""
     W,H=480,400;X0,X1,Y0,Y1=58,462,30,330
     px=lambda v:X0+v/10*(X1-X0);py=lambda p:Y1-p/100*(Y1-Y0)
-    s=[f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {W} {H}' role='img' aria-label='Шпаргалка усреднения' font-family='Georgia,Times New Roman,serif'>"+CARD(W,H)]
+    s=[f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {W} {H}' role='img' aria-label='Шпаргалка средней цены входа' font-family='Georgia,Times New Roman,serif'>"+CARD(W,H)]
     for v in range(0,11):s.append(f"<line x1='{px(v):.1f}' y1='{Y0}' x2='{px(v):.1f}' y2='{Y1}' stroke='{GRID}' stroke-width='.7'/><text x='{px(v):.1f}' y='{Y1+18}' text-anchor='middle' fill='{MUT}' font-size='12'>×{v}</text>")
     for p in range(0,101,25):s.append(f"<line x1='{X0}' y1='{py(p):.1f}' x2='{X1}' y2='{py(p):.1f}' stroke='{GRID}' stroke-width='.7'/><text x='{X0-8}' y='{py(p)+4:.1f}' text-anchor='end' fill='{MUT}' font-size='12'>{p}</text>")
     L=' '.join(f'{px(v):.1f},{py(100/(1+v)):.1f}' for v in [i/20 for i in range(201)])
@@ -96,7 +96,7 @@ def averaging():
         s.append(f"<circle cx='{px(v):.1f}' cy='{py(100/(1+v)):.1f}' r='4.5' fill='{GR}'/><text x='{px(v)+7:.1f}' y='{py(100/(1+v))+17:.1f}' fill='{GR}' font-size='13' font-weight='700'>{lab}</text>")
     s.append(f"<text x='{px(5.3):.1f}' y='{py(25):.1f}' fill='{GR}' font-size='14' font-weight='700'>лонг: средняя идёт вниз</text>")
     s.append(f"<text x='{px(5.3):.1f}' y='{py(94):.1f}' fill='{RD}' font-size='14' font-weight='700'>шорт: средняя идёт вверх</text>")
-    s.append(f"<text x='{(X0+X1)/2}' y='{H-12}' text-anchor='middle' fill='{INK}' font-size='13'>добавленный объём (во сколько раз больше начального)</text>")
-    s.append(f"<text x='14' y='{(Y0+Y1)/2}' text-anchor='middle' fill='{INK}' font-size='13' transform='rotate(-90 14 {(Y0+Y1)/2})'>средняя: 100 — вход, 0 — цена добавки</text>")
+    s.append(f"<text x='{(X0+X1)/2}' y='{H-12}' text-anchor='middle' fill='{INK}' font-size='13'>объём второй части (во сколько раз больше первой)</text>")
+    s.append(f"<text x='14' y='{(Y0+Y1)/2}' text-anchor='middle' fill='{INK}' font-size='13' transform='rotate(-90 14 {(Y0+Y1)/2})'>средняя: 100 — вход, 0 — цена второй части</text>")
     s.append("</svg>");open(os.path.join(D,'averaging.svg'),'w').write(''.join(s))
 cover();cycle();katana();averaging();print('ok',os.listdir(D))

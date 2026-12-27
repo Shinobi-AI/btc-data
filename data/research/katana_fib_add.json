@@ -1,0 +1,149 @@
+{
+ "note": "Где доливать по Фибоначчи: бэктест на 96 сделках робота (27.12.2026). Проверка, не внедрение.",
+ "rows": {
+  "A волна 20 дн. 0.236": {
+   "n": 29,
+   "fills": 21,
+   "sum_R": 4.5,
+   "avg_R_per_fill": 0.214,
+   "win_fill": 0.476,
+   "fib": true
+  },
+  "A волна 20 дн. 0.382": {
+   "n": 26,
+   "fills": 13,
+   "sum_R": 12.9,
+   "avg_R_per_fill": 0.992,
+   "win_fill": 0.462,
+   "fib": true
+  },
+  "A волна 20 дн. 0.500": {
+   "n": 30,
+   "fills": 13,
+   "sum_R": -1.79,
+   "avg_R_per_fill": -0.138,
+   "win_fill": 0.308,
+   "fib": true
+  },
+  "A волна 20 дн. 0.618": {
+   "n": 25,
+   "fills": 10,
+   "sum_R": -1.53,
+   "avg_R_per_fill": -0.153,
+   "win_fill": 0.3,
+   "fib": true
+  },
+  "A волна 20 дн. 0.786": {
+   "n": 33,
+   "fills": 15,
+   "sum_R": -1.4,
+   "avg_R_per_fill": -0.093,
+   "win_fill": 0.4,
+   "fib": true
+  },
+  "A волна 20 дн. 0.300": {
+   "n": 32,
+   "fills": 21,
+   "sum_R": 4.53,
+   "avg_R_per_fill": 0.216,
+   "win_fill": 0.476,
+   "fib": false
+  },
+  "A волна 20 дн. 0.450": {
+   "n": 27,
+   "fills": 14,
+   "sum_R": 1.64,
+   "avg_R_per_fill": 0.117,
+   "win_fill": 0.5,
+   "fib": false
+  },
+  "A волна 20 дн. 0.550": {
+   "n": 24,
+   "fills": 9,
+   "sum_R": -0.44,
+   "avg_R_per_fill": -0.049,
+   "win_fill": 0.444,
+   "fib": false
+  },
+  "A волна 20 дн. 0.700": {
+   "n": 26,
+   "fills": 14,
+   "sum_R": 0.32,
+   "avg_R_per_fill": 0.023,
+   "win_fill": 0.5,
+   "fib": false
+  },
+  "B вход→стоп 0.236": {
+   "n": 91,
+   "fills": 62,
+   "sum_R": 5.02,
+   "avg_R_per_fill": 0.081,
+   "win_fill": 0.5,
+   "fib": true
+  },
+  "B вход→стоп 0.382": {
+   "n": 91,
+   "fills": 50,
+   "sum_R": 4.88,
+   "avg_R_per_fill": 0.098,
+   "win_fill": 0.46,
+   "fib": true
+  },
+  "B вход→стоп 0.500": {
+   "n": 91,
+   "fills": 40,
+   "sum_R": 2.01,
+   "avg_R_per_fill": 0.05,
+   "win_fill": 0.35,
+   "fib": true
+  },
+  "B вход→стоп 0.618": {
+   "n": 91,
+   "fills": 38,
+   "sum_R": 5.45,
+   "avg_R_per_fill": 0.143,
+   "win_fill": 0.368,
+   "fib": true
+  },
+  "B вход→стоп 0.786": {
+   "n": 91,
+   "fills": 30,
+   "sum_R": 1.8,
+   "avg_R_per_fill": 0.06,
+   "win_fill": 0.2,
+   "fib": true
+  },
+  "B вход→стоп 0.300": {
+   "n": 91,
+   "fills": 55,
+   "sum_R": 4.26,
+   "avg_R_per_fill": 0.077,
+   "win_fill": 0.473,
+   "fib": false
+  },
+  "B вход→стоп 0.450": {
+   "n": 91,
+   "fills": 43,
+   "sum_R": 3.8,
+   "avg_R_per_fill": 0.088,
+   "win_fill": 0.372,
+   "fib": false
+  },
+  "B вход→стоп 0.550": {
+   "n": 91,
+   "fills": 39,
+   "sum_R": 2.97,
+   "avg_R_per_fill": 0.076,
+   "win_fill": 0.385,
+   "fib": false
+  },
+  "B вход→стоп 0.700": {
+   "n": 91,
+   "fills": 32,
+   "sum_R": 2.06,
+   "avg_R_per_fill": 0.064,
+   "win_fill": 0.25,
+   "fib": false
+  }
+ }
+}
