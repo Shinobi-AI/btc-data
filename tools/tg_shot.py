@@ -268,10 +268,7 @@ out='{"ok":true} (без графика: срочное о позиции)' if E
 print('график', 'ok' if '"ok":true' in out else out[:300])
 if os.environ.get('PHOTO_ONLY','')=='1':   # 13.12: только скрин с кнопкой (ручной запуск), без текста и новостей; день не отмечаем
     sys.exit(0)
-try:r=call('sendMessage',{'chat_id':chat,'text':text,'parse_mode':'HTML','disable_web_page_preview':'true','reply_markup':KB})
-except Exception as e:
-    import re;print('HTML не прошёл:',e);r=call('sendMessage',{'chat_id':chat,'text':re.sub('<[^>]+>','',text),'disable_web_page_preview':'true'})
-print('текст', 'ok' if r.get('ok') else r)
+import tg_voice;r=tg_voice.send_text(call,chat,text,KB)   # 28.12: кусками до 4096 знаков (лимит Telegram), как в выпуске с голосом
 os.makedirs('.tgd',exist_ok=True);open(DF,'w').write(info['d'])
 if not ALERT and not EVONLY and SLOT:
     open(SLF,'w').write('\n'.join(sorted(x for x in SLS|{f'{TODAY}:{SLOT}'} if x[:10]>=(_NH-_dts.timedelta(days=7)).strftime('%Y-%m-%d'))))

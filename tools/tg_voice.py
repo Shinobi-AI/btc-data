@@ -167,6 +167,35 @@ def build_voice():
             subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), '-y', '-loglevel', 'error', '-i', '/tmp/tgv.wav', '-b:a', '64k', '-ac', '1', out], check=True)
     d = len(a) / sr; print(f'голосовое: {d:.0f} с, {os.path.getsize(out) // 1024} КБ'); return out, int(round(d))
 
+def parts(text, n=3800):
+    """28.12.2026: текст выпуска кусками до 4096 знаков (лимит Telegram). Вечерний выпуск 28.12 вырос до ~6000 знаков
+    (итог дня + взгляд + 8 новостей) — Telegram ответил 400 и на HTML, и на простой текст: дошёл только график, без текста
+    и голоса. Режем по строкам (теги в выпуске не переходят через строку), слишком длинную строку — по словам."""
+    out, cur = [], ''
+    for ln in text.split('\n'):
+        while len(ln) > n:
+            k = ln.rfind(' ', 0, n); k = k if k > 0 else n
+            if cur: out.append(cur); cur = ''
+            out.append(ln[:k]); ln = ln[k:].lstrip()
+        if cur and len(cur) + 1 + len(ln) > n: out.append(cur); cur = ln
+        else: cur = cur + '\n' + ln if cur else ln
+    if cur.strip(): out.append(cur)
+    return out
+
+def send_text(call, chat, text, kb):
+    """куски по очереди; кнопка «Открыть карту» — у последнего; не прошёл HTML — тот же кусок простым текстом"""
+    ok = False; P = parts(text)
+    for i, t in enumerate(P):
+        d = {'chat_id': chat, 'text': t, 'parse_mode': 'HTML', 'disable_web_page_preview': 'true'}
+        if i == len(P) - 1: d['reply_markup'] = kb
+        try: r = call('sendMessage', d)
+        except Exception as e:
+            print(f'кусок {i + 1}/{len(P)}: HTML не прошёл:', e); d.pop('parse_mode'); d['text'] = re.sub('<[^>]+>', '', t)
+            try: r = call('sendMessage', d)
+            except Exception as e2: print(f'кусок {i + 1}/{len(P)}: и простым текстом не прошёл:', e2); r = {}
+        print(f'текст {i + 1}/{len(P)} ({len(t)} зн):', 'ok' if r.get('ok') else r); ok = ok or bool(r.get('ok'))
+    return {'ok': ok}
+
 def send():
     R = json.load(open('.tgv/rel.json')); voice, dur = build_voice()
     if os.environ.get('VOICE_TEST', '') == '1':              # проба: ничего не шлём в чат, файл — в артефакт запуска
@@ -181,10 +210,7 @@ def send():
     ph = subprocess.run(['curl', '-s', '-F', f'chat_id={chat}', '-F', 'photo=@.tgv/shot_chart.png', '--form-string', 'reply_markup=' + R['kb'],
                          '--form-string', 'caption=' + R['caption'], API + 'sendPhoto'], capture_output=True, text=True).stdout
     print('график', 'ok' if '"ok":true' in ph else ph[:300])
-    try: r = call('sendMessage', {'chat_id': chat, 'text': R['text'], 'parse_mode': 'HTML', 'disable_web_page_preview': 'true', 'reply_markup': R['kb']})
-    except Exception as e:
-        print('HTML не прошёл:', e); r = call('sendMessage', {'chat_id': chat, 'text': re.sub('<[^>]+>', '', R['text']), 'disable_web_page_preview': 'true'})
-    print('текст', 'ok' if r.get('ok') else r)
+    r = send_text(call, chat, R['text'], R['kb'])            # 28.12: кусками до 4096 знаков; упал текст — голос всё равно уходит
     if voice:
         vo = subprocess.run(['curl', '-s', '-F', f'chat_id={chat}', '-F', f'voice=@{voice}', '--form-string', f'duration={dur}',
                              '--form-string', 'caption=🔊 Kairos читает выпуск', API + 'sendVoice'], capture_output=True, text=True).stdout
