@@ -1,5 +1,139 @@
 [
 {
+"t": "2026-12-21 10:08",
+"tag": "проверено_Kairos",
+"title": "Биткоин ниже $46 000 после оттока $900 млн из ETF за неделю",
+"note": "По Farside (наша база) 14–18.12 нетто −$902,4 млн, в пятницу 18.12 +$12,6 млн; данных за 21.12 на момент проверки ещё нет; экспирация опционов Deribit 25.12 на ~$9,5 млрд — по Cointelegraph.",
+"en": "Bitcoin slips below $46k after $900M in weekly ETF outflows",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/markets/bitcoin-slips-46k-900m-weekly-etf-outflows"
+]
+],
+"add": "2026-12-28 18:58"
+},
+{
+"t": "2026-12-28 18:58",
+"tag": "подтверждено_СМИ",
+"title": "Coinbase (COIN) подтверждает, что в Рождество произошла утечка корпоративных средств из-за бага в системе депозитов, а трекеры насчитали вывод средств на сумму 86 млн $",
+"en": "Coinbase (COIN) Confirms Christmas Day Exploit of Its Corporate Cash Through a Deposit Bug, as Trackers Count $86 Million in Withdrawals",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/coinbase-coin-confirms-christmas-exploit"
+],
+[
+"Cointelegraph",
+"https://cointelegraph.com/magazine/coinbases-christmas-exploit-bitcoins-santa-rally-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+],
+"add": "2026-12-28 18:58"
+},
+{
+"t": "2026-12-28 18:58",
+"tag": "подтверждено_СМИ",
+"title": "Strategy отказывается от покупок биткоина и тратит 243 млн $ на выкуп STRC, а Strive приобретает 94 BTC",
+"en": "Strategy skips bitcoin purchases, spends $243 million on STRC buyback as Strive adds 94 BTC",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/strategy-mstr-pauses-bitcoin-purchases"
+],
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/strategy-skips-bitcoin-buy-243m-strc-repurchase?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+],
+[
+"The Block",
+"https://www.theblock.co/news/markets/2026-12-28-strategy-skips-bitcoin-purchases-spends-243-million-strc-buyback-strive-adds-94-btc-457923"
+]
+],
+"add": "2026-12-28 18:58"
+},
+{
+"t": "2026-12-28 18:58",
+"tag": "подтверждено_СМИ",
+"title": "Южная Корея планирует проводить проверки на предмет квантовых рисков при листинге криптовалют во второй половине 2027 года",
+"en": "South Korea plans quantum-risk checks for crypto listings in H2 2027",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/south-korea-quantum-risk-checks-crypto-listings-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+],
+[
+"The Block",
+"https://www.theblock.co/news/regulation/2026-12-28-south-korea-post-quantum-cryptography-plans-457910"
+]
+],
+"add": "2026-12-28 18:58"
+},
+{
+"t": "2026-12-28 18:58",
+"tag": "не_проверено",
+"title": "Вьетнам выдает SCEX первую лицензию на криптобиржу по мере формирования регулируемого рынка",
+"en": "Vietnam grants SCEX its first crypto exchange license as regulated market takes shape",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/regulation/2026-12-28-vietnam-grants-scex-first-crypto-exchange-license-regulated-market-takes-shape-457936"
+]
+],
+"add": "2026-12-28 18:58"
+},
+{
+"t": "2026-12-28 18:58",
+"tag": "не_проверено",
+"title": "Трамп сбрасывает бомбы на Кубу, биткоин падает ниже 48 000 $",
+"en": "Trump Drops Bombs on Cuba, Bitcoin Drops Below $48,000",
+"src": [
+[
+"Decrypt",
+"https://decrypt.co/385682/trump-drops-bombs-cuba-bitcoin-drops-below"
+]
+],
+"add": "2026-12-28 18:58"
+},
+{
+"t": "2026-12-28 18:58",
+"tag": "не_проверено",
+"title": "Почему Налоговое управление США может учитывать прибыль от фьючерсов на биткоин до закрытия сделки",
+"en": "Why the IRS can count a Bitcoin futures gain before you close the trade",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/why-the-irs-can-count-a-bitcoin-futures-gain-before-you-close-the-trade/"
+]
+],
+"add": "2026-12-28 18:58"
+},
+{
+"t": "2026-12-28 18:58",
+"tag": "не_проверено",
+"title": "Тодд Олт: «Страх перед квантовыми компьютерами — это спланированная атака на биткоин»",
+"en": "Todd Ault: The Quantum Scare Is a “Hit Job” on Bitcoin",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/videos/todd-ault-the-quantum-scare-is-a-hit-job-on-bitcoin"
+]
+],
+"add": "2026-12-28 18:58"
+},
+{
+"t": "2026-12-28 18:58",
+"tag": "не_проверено",
+"title": "Кандидат на роль Сатоши и первый публичный критик Биткоина предостерегал от использования кривых NIST 13 лет назад",
+"en": "Satoshi Suspect and Bitcoin’s First Public Critic Warned Against NIST Curves 13 Years Ago",
+"src": [
+[
+"Bitcoin.com",
+"https://news.bitcoin.com/featured/satoshi-suspect-and-bitcoins-first-public-critic-warned-against-nist-curves-13-years-ago/"
+]
+],
+"add": "2026-12-28 18:58"
+},
+{
 "t": "2026-12-28 17:44",
 "tag": "не_проверено",
 "title": "Сложность майнинга биткоина снизилась на 5,9%, что сделало 2026 год первым годом снижения за всю историю.",
@@ -897,119 +1031,6 @@
 [
 "The Block",
 "https://www.theblock.co/newsletters/data-and-insights/2026-12-23-data-insights-predicting-2026-bitcoins-attention-vacuum-456563"
-]
-]
-},
-{
-"t": "2026-12-23 18:32",
-"tag": "не_проверено",
-"title": "Стратег Morgan Stanley говорит, что Биткойн «несколько отстает» в квантовой подготовке, но ИИ и квантовые риски не делают цифровые активы недействительными",
-"en": "Morgan Stanley Strategist Says Bitcoin Is ‘Somewhat Behind’ on Quantum Prep, but AI and Quantum Risks Don’t Invalidate Digital Assets",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/news/morgan-stanley-strategist-says-bitcoin"
-]
-]
-},
-{
-"t": "2026-12-23 11:43",
-"tag": "не_проверено",
-"title": "Биткойн сокращает прибыль после роста до 49 тысяч долларов по результатам квантового обзора Anthropic",
-"en": "Bitcoin pares gains after rallying to $49K on Anthropic quantum review",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/markets/bitcoin-pares-rallying-49k-anthropic-quantum-review?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-23 11:43",
-"tag": "не_проверено",
-"title": "Новый биткойн-налог в Иллинойсе: 324 торговца теперь принимают биткойны",
-"en": "New Illinois Bitcoin Tax: 324 Merchants Now Accepting Bitcoin",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/culture/illinois-bitcoin-tax-vagabond"
-]
-]
-},
-{
-"t": "2026-12-23 11:43",
-"tag": "не_проверено",
-"title": "Китай предпринимает еще один шаг в майнинге биткойнов, на этот раз нацелен на производство буровых установок",
-"en": "China takes another swing at Bitcoin mining, this time targets rig production",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/china-hardware-sales-crypto-mining-ban?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-23 04:22",
-"tag": "не_проверено",
-"title": "Правительства отключают услуги, поскольку хакеры с искусственным интеллектом угрожают Рождеству",
-"en": "Governments take services offline as AI hackers threaten Christmas",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/governments-take-services-offline-as-ai-hackers-threaten-christmas?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-23 04:22",
-"tag": "не_проверено",
-"title": "Макропрогноз Биткоина на 2027 год Мэтта Кросби: новый исторический максимум на горизонте",
-"en": "Matt Crosby’s Bitcoin 2027 Macro Outlook: New All-Time High on the Horizon",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/videos/matt-crosbys-bitcoin-2027-macro-outlook-new-all-time-high-on-the-horizon"
-]
-]
-},
-{
-"t": "2026-12-22 17:15",
-"tag": "проверено_Kairos",
-"title": "BTC держится у $45K, рынок ждёт PCE в среду",
-"note": "PCE за ноябрь (BEA) и финальный ВВП за 3 кв. — ср 23.12 в 8:30 Нью-Йорка (14:30 Гаага), подтверждено календарём BEA и AP.",
-"en": "Bitcoin holds near $45K as chip stocks fall, investors await US inflation data",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/bitcoin-holds-45k-chip-stocks-fall-investors-us-inflation-data"
-]
-]
-},
-{
-"t": "2026-12-22 23:38",
-"tag": "подтверждено_СМИ",
-"title": "Цена биткойнов взлетела выше $48 000, поскольку трейдеры указывают на заметки Клода Anthropic о квантовой защите",
-"en": "Bitcoin Price Soars Past $48,000 as Traders Point to Anthropic’s Claude Notes on Quantum Defenses",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/markets/bitcoin-price-soars-past-48000"
-],
-[
-"The Block",
-"https://www.theblock.co/news/ecosystems/2026-12-22-zcash-surges-25-bitcoin-edges-higher-after-anthropic-publishes-post-quantum-research-notes-456611"
-]
-]
-},
-{
-"t": "2026-12-22 23:38",
-"tag": "не_проверено",
-"title": "Nomad Exploiter признал себя виновным в отмывании 2,89 миллиона долларов, включая биткойны в упаковке",
-"en": "Nomad Exploiter Pleads Guilty to Laundering $2.89 Million, Including Wrapped Bitcoin",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/news/nomad-exploiter-pleads-guilty-laundering"
 ]
 ]
 }
