@@ -1,5 +1,245 @@
 [
 {
+"t": "2026-12-28 16:58",
+"tag": "проверено_Kairos",
+"title": "Кошельки Mt. Gox перевели биткоины на $1,66 млрд — почти весь остаток",
+"note": "По данным Arkham ~34 358 BTC (24 052 + 10 306) ушли на новые адреса, не на биржи; на помеченных кошельках осталось ~29 BTC; срок выплат кредиторам — до 31.10.2027 (Coin Edition, DailyCoin, The Block).",
+"en": "Mt. Gox Wallets Move $1.66 Billion in Bitcoin, Nearly Emptying the Defunct Exchange's Stash",
+"src": [
+[
+"Decrypt",
+"https://coinedition.com/mt-gox-resumes-activity-after-six-months-shifting-1-66-billion-in-btc-to-fresh-addresses/"
+]
+],
+"add": "2026-12-28 22:14"
+},
+{
+"t": "2026-12-28 17:36",
+"tag": "проверено_Kairos",
+"title": "Сложность майнинга упала на 5,94% до 126,67 трлн — первый годовой спад",
+"note": "Наш ряд mempool.space: 27.12 — 126,67 трлн против 134,68 трлн 12.12 (−5,9%) и ~148 трлн в начале года; «первый годовой спад» подтверждают The Block и CryptoSlate.",
+"en": "Bitcoin Mining Difficulty Falls 5.94% to 126.67 Trillion, Locking In Its First Annual Decline on Record",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/bitcoin-mining-difficulty-falls-5-94-to"
+]
+],
+"add": "2026-12-28 22:14"
+},
+{
+"t": "2026-12-23 09:00",
+"tag": "проверено_Kairos",
+"title": "Китай снова бьёт по майнингу — теперь по производству оборудования",
+"note": "NDRC 22.12 опубликовала ПРОЕКТ расширенного определения майнинга (включая производство и продажу машин), обсуждение до 21.01.2027 — это не окончательный запрет.",
+"en": "China takes another swing at Bitcoin mining, this time targets rig production",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/china-hardware-sales-crypto-mining-ban"
+]
+],
+"add": "2026-12-28 22:14"
+},
+{
+"t": "2026-12-22 09:27",
+"tag": "проверено_Kairos",
+"title": "ETF на эфир — три дня притока, из биткоин-ETF снова отток",
+"note": "Отток из спот-BTC ETF 21.12 −$216,7M по SoSoValue; Farside даёт −$216,6M (IBIT −102, FBTC −101); с начала декабря −$1,9 млрд.",
+"en": "Ether ETFs notch 3-day inflow streak as Bitcoin outflows resume",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/markets/ether-etf-three-day-inflow-bitcoin-outflows"
+]
+],
+"add": "2026-12-28 22:14"
+},
+{
+"t": "2026-12-22 00:25",
+"tag": "проверено_Kairos",
+"title": "Casa предупредила о фишинге после утечки данных клиентов",
+"note": "Casa в блоге 21.12: 13.12 утекли e-mail и данные подписок; ключи и средства не затронуты (CEO Ник Нойман).",
+"en": "Bitcoin wallet provider Casa warns of phishing after customer data breach",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/bitcoin-wallet-provider-casa-warns-of-phishing-after-customer-data-breach"
+]
+],
+"add": "2026-12-28 22:14"
+},
+{
+"t": "2026-12-28 22:14",
+"tag": "подтверждено_СМИ",
+"title": "🌍 Трамп назвал нападение на кубинские военные объекты, которому давно угрожали, успешным - Reuters",
+"en": "Trump hails long-threatened attack on Cuban military targets a success - Reuters",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/news/2026/12/28/us-congress-reacts-to-trumps-military-attack-on-cuba?traffic_source=rss"
+],
+[
+"Google News World",
+"https://news.google.com/rss/articles/CBMimwFBVV95cUxOb0lrZDBpWEVXVEdhLVY5OW5ETkZ3anJMelJYeVdPM3lpMEY4WHpCeS1OLWpLS21JYlBoWW5xQlZnMWhNb1B5U0FubmMwVFYyakxncmR4U3NYNFEzbU5DRDZTajZBRWNWdVNsSUk5V0RWNU0zNTd6Q1cyWnpHMkZibUtHV3YzYVlMSnZqbjlWa2J1V3ZoYzA1MHRfdw?oc=5"
+],
+[
+"Reuters",
+"https://news.google.com/rss/articles/CBMiXEFVX3lxTE1Xdm9uNnhvTHJEMDdoU1B4djRfVFZUWlVJRzI3Y0ZRXzRwOE8zc0VKRG05bXhxM2tWOVoxd1FIWkktZ1QtX2FibWhaWjM0bDBrNk9lamV0SXMzTmto?oc=5"
+]
+],
+"add": "2026-12-28 22:14"
+},
+{
+"t": "2026-12-28 22:14",
+"tag": "подтверждено_СМИ",
+"title": "🌍 Пять ключевых выводов из речи Дональда Трампа об ударах США по Кубе",
+"en": "Five key takeaways from Donald Trump’s speech about the US strikes in Cuba",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/news/2026/12/28/five-key-takeaways-from-donald-trumps-speech-about-the-us-strikes-in-cuba?traffic_source=rss"
+],
+[
+"BBC World",
+"https://www.bbc.co.uk/news/videos/c6evvem420gro?at_medium=RSS&amp;at_campaign=rss"
+],
+[
+"Google News World",
+"https://news.google.com/rss/articles/CBMirwFBVV95cUxNRzR2ZDN5c0QzZWRZU0xrSXBDd2xFQUdQZ2tiZ1V0a2lYdXRORl9fUzhCOElONGY2T1hOcnJRRnpwQTBueUtjb21hRldZblJtaGFzRUpZdzRwd2pqN1pXZ21MVXM2YlZiV0NaNFNhNHRaYlV0SFIyX0gwQndzb181YjZtczI2UnpNazBubVQ4dUV4MldSb2llMWszYTE4b2p5VEY3b2dkTWI0T0pSUU1j?oc=5"
+],
+[
+"Guardian World",
+"https://www.theguardian.com/world/2026/dec/28/cuba-president-miguel-diaz-canel-accuses-us-unjustified-attack-world-leaders-condemn-strike"
+],
+[
+"NYT World",
+"https://www.nytimes.com/2026/12/28/world/americas/miami-cuba-strikes-reactions.html"
+],
+[
+"Reuters",
+"https://news.google.com/rss/articles/CBMisgFBVV95cUxPSmN0ZVBEYU9RbDg4aU9CTmxUN1VQeGdIeUpZRll1eXFHc3o1Wk9fQlBlUzRSLVJRZ3pyOUdBTE1PM1E0S05kc0x5MlpZZWxWcjNBbXdZTTNSVzg2QjVVU3lGTWI3cVhmV0FzeklHOHAyTTRGcUhOSVZFZWRLazJaOWgwNmRkMTNGSlZjWlltbDduaEpJQk1pUzVxTXdoTFg0ZWVhYllidFAydm1RbFpvdE9B?oc=5"
+]
+],
+"add": "2026-12-28 22:14"
+},
+{
+"t": "2026-12-28 22:14",
+"tag": "подтверждено_СМИ",
+"title": "🌍 Решение Трампа нанести удар по Кубе вызвало резкую критику со стороны Конгресса",
+"en": "Trump’s Decision to Strike Cuba Draws Swift Rebukes From Congress",
+"src": [
+[
+"Guardian World",
+"https://www.theguardian.com/politics/2026/dec/28/andy-burnham-mps-us-strike-cuba"
+],
+[
+"NYT World",
+"https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strike-trump-gang-of-eight.html"
+]
+],
+"add": "2026-12-28 22:14"
+},
+{
+"t": "2026-12-28 22:14",
+"tag": "подтверждено_СМИ",
+"title": "🌍 В результате российских ударов на Украине погибли восемь человек, поскольку Путин подтверждает, что ракета попала в Финляндию",
+"en": "Russian strikes kill 8 in Ukraine as Putin confirms missile entered Finland",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland?traffic_source=rss"
+],
+[
+"Google News World",
+"https://news.google.com/rss/articles/CBMiyAFBVV95cUxNc09QNjA0eG9LaGZTbVUyRkhtZ3NIMF9UZ090Ny1MS2xPTnY5ZUNJVFc1RGplM19DU0NQS2hRbjNZREZuWThxUmhBeWdxSU5IOE9JZGh1QnNyN0ZkeGhuVzRxQlpRdjhFRGM2MzViOFJ6Ny1UMzVEMnFDc01TbzBiR054UTZ1cy1xR2F0cElYY1RoYjVpRHVLMFpPWEFmWHlIVjFUVHdWelNqa3lXZFhMdkFjOEVBOXdoNlg5ZEN6LUU2MC0tS3Zfbw?oc=5"
+]
+],
+"add": "2026-12-28 22:14"
+},
+{
+"t": "2026-12-28 22:14",
+"tag": "подтверждено_СМИ",
+"title": "🌍 Нападения израильских протестующих на арабских граждан создают атмосферу страха",
+"en": "Attacks on Arab Citizens by Israeli Protesters Create Climate of Fear",
+"src": [
+[
+"Google News World",
+"https://news.google.com/rss/articles/CBMinAFBVV95cUxQZ2F4YmpnVGVPMWItNF9rWjBjbkJOZUkyQ1FudjVBRVBjUHJQTWFGOWVUTTR1ZUpOMUVUZlJxVDYzeFlRODBpQmg2dHEzT1hBLS1rQnhVcU1lbmZGVjRDa05qRFJrYVNqWEptNVk1Q1Vic3Fld0xRUV9QTHhjeElUR2tkZFdXaGhTdG96YnBPYy1JazhiaUR3NzluVGI?oc=5"
+],
+[
+"NYT World",
+"https://www.nytimes.com/2026/12/28/world/middleeast/arab-citizen-attacks-israeli-protesters.html"
+]
+],
+"add": "2026-12-28 22:14"
+},
+{
+"t": "2026-12-28 22:14",
+"tag": "не_проверено",
+"title": "На долю Bitwise пришлось 99% пяти ETF XRP, добавленных за рождественскую неделю.",
+"en": "Bitwise accounted for 99% of the XRP five ETFs added over Christmas week",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/bitwise-accounted-for-99-of-the-xrp-five-etfs-added-over-christmas-week/"
+]
+],
+"add": "2026-12-28 22:14"
+},
+{
+"t": "2026-12-28 22:14",
+"tag": "не_проверено",
+"title": "🌍 75 000 палестинцев убиты в геноцидной войне Израиля в секторе Газа",
+"en": "75,000 Palestinians killed in Israel’s genocidal war on Gaza",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/video/newsfeed/2026/12/28/75000-palestinians-killed-in-israels-genocidal-war-on-gaza?traffic_source=rss"
+]
+],
+"add": "2026-12-28 22:14"
+},
+{
+"t": "2026-12-28 22:14",
+"tag": "не_проверено",
+"title": "🌍 Мир отреагировал на удары США по Кубе",
+"en": "World reacts to US strikes on Cuba",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/video/newsfeed/2026/12/28/world-reacts-to-us-strikes-on-cuba?traffic_source=rss"
+]
+],
+"add": "2026-12-28 22:14"
+},
+{
+"t": "2026-12-28 22:14",
+"tag": "не_проверено",
+"title": "🌍 Два танкера были поражены снарядами вблизи Омана при транзите через Ормуз, сообщает UKMTO - Reuters",
+"en": "Two tankers struck by projectiles near Oman while transiting Hormuz, UKMTO says - Reuters",
+"src": [
+[
+"Reuters",
+"https://news.google.com/rss/articles/CBMizAFBVV95cUxNTU45RTZ6ZDlZNnNxX0RiWWxDbUpBSktnT0RsX2hXRWdIcDRyY3hBdXFMR0stdTYzcFJPVHFTTzhaT295SU5teUVlTkJfcUhUX3VIaWNteUFxQWoyQmhzT0V3WFdTZ1gtSExYOVYzY2p1MVU2czJ6aGVSLXl3enNLc3VkdWtvQlE1S01jeGtHWk9LTUZyX0FaRWpwMVRJcDBMSWNIbkJDTTEyVkg5NldEbGd1cWUyb1hNX2FTWjZyYXJ2QXRyRVB5cEx6MVY?oc=5"
+]
+],
+"add": "2026-12-28 22:14"
+},
+{
+"t": "2026-12-28 22:14",
+"tag": "не_проверено",
+"title": "🌍 Куба, вооруженная и одинокая, практически не имеет возможности нанести ответный удар после ударов США",
+"en": "Outgunned and Alone, Cuba Has Little Ability to Retaliate After U.S. Strikes",
+"src": [
+[
+"NYT World",
+"https://www.nytimes.com/2026/12/28/world/americas/cuba-us-military-strikes-drones-retaliation.html"
+]
+],
+"add": "2026-12-28 22:14"
+},
+{
 "t": "2026-12-21 17:42",
 "tag": "проверено_Kairos",
 "title": "Биткоин падает к $45 000 — Иран пообещал прорвать морскую блокаду США",
@@ -849,190 +1089,6 @@
 [
 "Cointelegraph",
 "https://cointelegraph.com/news/butter-network-urges-users-to-revoke-token-approvals-as-exploit-losses-top-3-million?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-24 18:11",
-"tag": "не_проверено",
-"title": "XRP и SOL будут доминировать в потоках ETF на альткоины в 2026 году, а ZEC и HYPE станут новыми претендентами",
-"en": "XRP and SOL dominate altcoin ETF flows in 2026 as ZEC, HYPE emerge as new contenders",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/markets/2026-12-24-xrp-sol-dominate-altcoin-etf-flows-2026-zec-hype-emerge-new-contenders-448117"
-]
-]
-},
-{
-"t": "2026-12-24 18:11",
-"tag": "не_проверено",
-"title": "Биткоин приближается к 50 000 $, поскольку глобальная напряженность ослабевает, но рождественский рост сопряжен с рисками",
-"en": "Bitcoin nears $50K as global tensions ease, but Christmas rally faces risks",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/markets/bitcoin-nears-50k-as-global-tensions-ease-but-christmas-rally-faces-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-24 11:53",
-"tag": "не_проверено",
-"title": "Министерство финансов США завершает разработку правил государственного надзора за стейблкоинами",
-"en": "US Treasury finalizes rules for state oversight of stablecoins",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/treasurys-genius-act-rule-stablecoin-issuers-10b-state-oversight?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-24 11:53",
-"tag": "не_проверено",
-"title": "Биткоин и азиатские акции радуются рождественскому перемирию между США и Китаем",
-"en": "Bitcoin, Asian stocks find Christmas cheer in US-China trade truce",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/markets/bitcoin-asian-stocks-christmas-cheer-us-china-trade-truce?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-24 11:53",
-"tag": "не_проверено",
-"title": "Ondo Finance и дочерняя компания Mizuho изучают возможности токенизации японских ETF",
-"en": "Ondo Finance and Mizuho affiliate to explore tokenization of Japanese ETFs",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/business/2026-12-24-ondo-finance-mizuho-mou-456681"
-]
-]
-},
-{
-"t": "2026-12-24 04:29",
-"tag": "не_проверено",
-"title": "Evernode закроется и перезапустится после взлома, предостерегает от покупки EVR",
-"en": "Evernode to shut down and relaunch after hack, warns against buying EVR",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/evernode-to-shut-down-and-relaunch-after-hack-warns-against-buying-evr?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-24 04:29",
-"tag": "не_проверено",
-"title": "Аллен Хелм: прогноз Bitcoin Treasury Company на 2027 год | МСТР, АССТ, МТПЛФ",
-"en": "Allen Helm: Bitcoin Treasury Company 2027 Outlook | MSTR, ASST, MTPLF",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/videos/allen-helm-bitcoin-treasury-company-2027-outlook-mstr-asst-mtplf"
-]
-]
-},
-{
-"t": "2026-12-23 16:46",
-"tag": "проверено_Kairos",
-"title": "BTC отдал часть роста выше $48K после горячего PCE за ноябрь",
-"note": "По данным BEA (через BM/CNBC): PCE 3,8% г/г, базовый 3,4% — выше прогнозов 3,7%/3,3%; ВВП 3 кв. 4,3% без изменений; BTC упал до ~$46,1K.",
-"en": "Bitcoin Price Surrenders Part of Tuesday’s Rally Past $48,000 After Hot November PCE Report",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/markets/bitcoin-price-surrenders-part-of-tuesdays-rally-past-48000-after-hot-november-pce-report"
-]
-]
-},
-{
-"t": "2026-12-22 20:24",
-"tag": "проверено_Kairos",
-"title": "OCC может смягчить требования к эмитентам стейблкоинов перед запуском GENIUS Act",
-"note": "Бюллетень OCC 2026-67 от 22.12: запросы на смягчение операционного буфера (12 мес. расходов) рассмотрят индивидуально; новой нормы нет; GENIUS Act вступает в силу 18.01.2027.",
-"en": "OCC weighs easing stablecoin rules ahead of GENIUS Act rollout",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/occ-weighs-easing-stablecoin-requirements-genius-act-rollout"
-]
-]
-},
-{
-"t": "2026-12-23 07:31",
-"tag": "проверено_Kairos",
-"title": "«Миссия без права на провал»: конгрессмены США торопят банки и крипту с постквантовой защитой",
-"note": "Письмо 22.12 от Хилла, Уотерс, Кроуфорда и Хаймса (комитеты по финуслугам и разведке Палаты) 48 отраслевым организациям; PDF на financialservices.house.gov.",
-"en": "‘No-fail mission’: US lawmakers press financial and crypto firms on quantum readiness",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/regulation/2026-12-23-us-lawmakers-press-financial-firms-quantum-readiness-456632"
-]
-]
-},
-{
-"t": "2026-12-23 18:08",
-"tag": "проверено_Kairos",
-"title": "Зеленский подписал закон о криптовалютном рынке Украины и налоге на прибыль",
-"note": "Подписание подтвердила Рада (Telegram); основные нормы с 01.07.2027, налог 18% + 5% военный сбор с прибыли; на цену BTC влияние минимальное.",
-"en": "Zelenskyy signs law regulating Ukraine’s crypto market, taxing profits",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/zelenskyy-signs-ukraines-crypto-regulation-taxation-bill-law"
-]
-]
-},
-{
-"t": "2026-12-23 23:37",
-"tag": "не_проверено",
-"title": "USDT от Tether запускается в сети Биткойн | Виктор Игнатюк, UTEXO",
-"en": "Tether’s USDT Launches on the Bitcoin Network | Viktor Ihnatiuk, UTEXO",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/videos/tethers-usdt-launches-on-the-bitcoin-network-viktor-ihnatiuk-utexo"
-]
-]
-},
-{
-"t": "2026-12-23 23:37",
-"tag": "не_проверено",
-"title": "Blue Macellari Т. Роу Прайса: поворот ФРС и квантовое обновление Prime Bitcoin для восстановления в 2027 году",
-"en": "T. Rowe Price’s Blue Macellari: Fed Pivot & Quantum Upgrade Prime Bitcoin for a 2027 Rebound",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/videos/t-rowe-prices-blue-macellari-fed-pivot-quantum-upgrade-prime-bitcoin-for-a-2027-rebound"
-]
-]
-},
-{
-"t": "2026-12-23 23:37",
-"tag": "не_проверено",
-"title": "2026 год в биткойне: война и угрозы криптографии пугают инвесторов",
-"en": "The Year in Bitcoin 2026: War and Cryptography Threats Scare Investors",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/385031/the-year-in-bitcoin-2026-war-and-cryptography-threats-scare-investors"
-]
-]
-},
-{
-"t": "2026-12-23 18:32",
-"tag": "не_проверено",
-"title": "Биткойн торгуется около $47 тыс., поскольку инфляция в США подогревает ожидания повышения ставок",
-"en": "Bitcoin trades near $47K as US inflation fuels rate hike expectations",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/markets/bitcoin-holds-gains-us-core-us-inflation-rises?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
 ]
 ]
 }
