@@ -1,5 +1,19 @@
 [
 {
+"t": "2026-12-21 17:42",
+"tag": "проверено_Kairos",
+"title": "Биткоин падает к $45 000 — Иран пообещал прорвать морскую блокаду США",
+"note": "Заместитель главкома КСИР Мостафа Изади заявил, что операция по прорыву блокады готовится и пройдёт «в подходящее время» (IranWire со ссылкой на Fars, 21.12); Brent $90,35 и падение BTC до ~$45 054 — по Cointelegraph/TradingView, минимум 4Ч по нашей базе Binance 44 673.",
+"en": "Bitcoin falls toward $45K as Iran vows to break US naval blockade",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/bitcoin-falls-toward-45k-as-iran-vows-to-break-us-naval-blockade"
+]
+],
+"add": "2026-12-28 19:41"
+},
+{
 "t": "2026-12-21 10:08",
 "tag": "проверено_Kairos",
 "title": "Биткоин ниже $46 000 после оттока $900 млн из ETF за неделю",
@@ -1019,18 +1033,6 @@
 [
 "Cointelegraph",
 "https://cointelegraph.com/markets/bitcoin-holds-gains-us-core-us-inflation-rises?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-23 18:32",
-"tag": "не_проверено",
-"title": "Вакуум внимания Биткойна",
-"en": "Bitcoin’s Attention Vacuum",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/newsletters/data-and-insights/2026-12-23-data-insights-predicting-2026-bitcoins-attention-vacuum-456563"
 ]
 ]
 }
