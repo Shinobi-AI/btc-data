@@ -16,8 +16,8 @@ async def main():
         await pg.screenshot(path='shot_macro.png', clip={'x': bb['x'], 'y': bb['y'], 'width': bb['width'], 'height': min(bb['height'], 1750)}, timeout=60000, animations='disabled')
         await b.close(); return info
 info = asyncio.run(main())
-w = {1: 'попутный', -1: 'встречный', 0: 'смешанный'}.get(info.get('w'), '—')
+w = {1: 'деньги дешёвые · ветер попутный', -1: 'деньги дорогие · ветер встречный', 0: 'ветер не определён'}.get(info.get('w'), '—')   # 28.12 (275): одно состояние
 out = subprocess.run(['curl', '-s', '-F', f'chat_id={CHAT}', '-F', 'photo=@shot_macro.png',
-                      '--form-string', 'reply_markup=' + KB, '--form-string', f"caption=🌍 Макро-компас · ветер {w}", API + 'sendPhoto'],
+                      '--form-string', 'reply_markup=' + KB, '--form-string', f"caption=🌍 Макро · {w}", API + 'sendPhoto'],
                      capture_output=True, text=True).stdout
 print('макро-скрин', 'ok' if '"ok":true' in out else out[:300])

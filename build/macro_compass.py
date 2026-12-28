@@ -4,7 +4,8 @@
 #        делённое на его стандартное отклонение. Выше нуля = деньги дешевеют.
 #   S  — сигнальная линия EMA40 от P. Пересечения P/S: «откат над нулём» — бычье, «перегрев» и «спуск под нулём» — медвежье.
 #   Q  — чистая ликвидность ФРС (баланс − TGA − обратное РЕПО), изменение за 90 дн., %.
-#   Ветер: попутный (P>0 и Q>−1%), встречный (P<0 и Q<+1%), иначе смешанный.
+#   Ветер (с 28.12, 275): знак быстрой линии EMA20(P), держится 7 дней — выше нуля попутный, ниже встречный. Q на ветер не влияет.
+#   (до 28.12: попутный при P>0 и Q>−1%, встречный при P<0 и Q<+1%, иначе смешанный)
 # Вероятности по типам сигналов — из реплея (эпоха ETF, 2024+), с n. Меньше 10 случаев — «мало данных».
 import csv, json, math, datetime as dt, os, sys
 
@@ -163,6 +164,37 @@ for i, (x, y) in enumerate(zip(A20, B60)):
     if run == 7 and sg != cur:
         if cur is not None: TR.append({'d': CAL[i].isoformat(), 'dir': sg, 'p': round(x, 2)})
         cur = sg
+# 28.12.2026 (275): ОДНО СОСТОЯНИЕ ДЛЯ ВСЕЙ ВКЛАДКИ (Shinobi_Di: «деньги дорожают и смешанный ветер — путает; объединить или правильно
+# обозначить»). Раньше было три разные мерки: ветер (знак P и количество денег Q), плашка «Сейчас» (последнее пересечение P и сигнальной)
+# и вертикальные линии (быстрая через 0). Теперь одна: знак БЫСТРОЙ линии (EMA20 цены денег), засчитан, когда держится 7 дней подряд.
+# Выше нуля — деньги дешёвые (ветер попутный), ниже — дорогие (встречный). Количество денег (Q) показываем отдельно, на вывод не влияет:
+# проверка 28.12 — его пересечения дают ~61%, как обычные дни. Смены состояния (ZC) — вертикальные линии; итог — цена BTC через 120 дн.
+WS = [0] * len(CAL); _st = 0; _run = 0; _prev = None; ZC = []
+for i, x in enumerate(A20):
+    if x is not None:
+        sg = 1 if x > 0 else -1; _run = _run + 1 if sg == _prev else 1; _prev = sg
+        if _run == 7 and sg != _st:
+            if _st != 0: ZC.append({'d': CAL[i].isoformat(), 'dir': sg, 'f': round(x, 2)})
+            _st = sg
+    WS[i] = _st
+def wind_at(i): return WS[i]
+import bisect as _bs
+def _seg(d0, d1):
+    a = _bs.bisect_left(bk, d0); b = _bs.bisect_right(bk, d1); return [BTC[k] for k in bk[a:b]]
+for z in ZC:
+    e = (dt.date.fromisoformat(z['d']) + dt.timedelta(days=120)).isoformat(); z['p'] = px(z['d'])
+    if e <= bk[-1]: z['r'] = round(px(e) / z['p'] - 1, 4)
+def _zs(dr):
+    v = sorted(z['r'] for z in ZC if z['dir'] == dr and z['d'] >= '2016-01-01' and 'r' in z)
+    return {'n': len(v), 'up': sum(x > 0 for x in v), 'med': v[len(v) // 2] if v else 0}
+ZCS = {'up': _zs(1), 'dn': _zs(-1), 'from': '2016-01-01'}
+_g = {1: [], -1: []}
+for j in range(0, len(CAL), 3):
+    d = CAL[j].isoformat(); e = (CAL[j] + dt.timedelta(days=120)).isoformat()
+    if d < '2016-01-01' or e > bk[-1] or WS[j] == 0: continue
+    p0 = px(d); sg_ = _seg(d, e); _g[WS[j]].append((px(e) / p0 - 1, min(sg_) / p0 - 1))
+ZREG = {str(k): {'n': len(v), 'up': round(sum(a > 0 for a, b in v) / len(v) * 100), 'dd': round(sorted(b for a, b in v)[len(v) // 2] * 100)} for k, v in _g.items() if v}
+ST_TURN = ST; ST = WS   # фон, «цикл» у сигналов и таблица фаворита — то же состояние; повороты быстрой/медленной (TR) — только в «подробнее»
 # ПРОВЕРКА ТОЧНОГО АЛГОРИТМА СТРЕЛОК (то, что на странице): продолжила ли экономика поворот через 30/60 дн. и что сделал BTC за 90 дн.
 TS = {'n': 0, 'c30': 0, 'c60': 0, 'b90': 0, 'nb': 0, 'up_b': [0, 0], 'dn_b': [0, 0]}
 for x in TR:
@@ -220,7 +252,7 @@ D['compass'] = {
     'upd': CAL[i].isoformat(), 'P': round(P[i], 3), 'S': round(S[i], 3),
     'Q': None if Q[i] is None else round(Q[i] * 100, 2), 'NL': None if NL[i] is None else round(NL[i] / 1000, 3),
     'wind': wind_at(i), 'last': X[-1] if X else None, 'kind60': last_kind(CAL[i].isoformat()),
-    'hist': hist, 'cross': X[-120:], 'sig': SIG, 'trend': TR[-80:], 'tstat': TS, 't24': T24, 'zn': ZN, 'probc': probc, 'cyc': ST[i], 'cyc_from': TR[-1]['d'] if TR else None, 'hits': [sum(y['hit'] for y in done), len(done)], 'hits1': [sum(y['hit'] for y in first), len(first)], 'prob': prob,
+    'hist': hist, 'cross': X[-120:], 'sig': SIG, 'trend': TR[-80:], 'tstat': TS, 't24': T24, 'zn': ZN, 'probc': probc, 'cyc': WS[i], 'cyc_from': ZC[-1]['d'] if ZC else None, 'zc': ZC, 'zcs': ZCS, 'zreg': ZREG, 'hits': [sum(y['hit'] for y in done), len(done)], 'hits1': [sum(y['hit'] for y in first), len(first)], 'prob': prob,
     'shadow': {'name': 'с NFCI (до 28.12)', 'P': None if P3[i] is None else round(P3[i], 3), 'fast': None if F3[i] is None else round(F3[i], 3)},
     'note': 'Фон, не сигнал. Метка и вероятности — эпоха ETF (2024+); на 12 годах эффект не подтверждён. В правила — после 15+ живых случаев.',
 }
