@@ -5,7 +5,7 @@
 Ряд WALCL (все активы ФРС, недельно, трлн $) с 2016 года — 100 недель на разгон средних к 2018; кресты 50/100 с ценой BTC (Bitstamp):
 для креста вверх — пик за 24 месяца после креста и минимум за 400 дней после пика (только если окно уже закрыто).
 Вызывается из robot_sync.py; отдельно: python3 fedx.py [/путь/к/btc-data] — дописывает DATA.macro2.fedx в data.json."""
-import csv, json, sys, datetime as dt
+import csv, json, sys, bisect, datetime as dt
 
 
 def build(R):
@@ -34,7 +34,31 @@ def build(R):
                     lo = min((k for k in BD if pk <= k <= e2), key=lambda k: BC[k])
                     x.update(pk=[pk, round(BC[pk])], lo=[lo, round(BC[lo])])
         xs.append(x)
-    return {'w': [[d, v] for d, v in wl if d >= '2016-01-01'], 'x': xs,
+    # 28.12 (267): годовой горизонт двух осей макро для общего вывода вкладки «Макро».
+    #   цена денег: ставка ФРС (DFF) за 52 недели — снизили ≥ 0,25 п.п. → «за» (+1), подняли ≥ 0,25 → «против» (−1), иначе 0;
+    #   количество денег: баланс ФРС, средняя 50 недель выше 100 → «за», ниже → «против».
+    #   periods — отрезки каждого сочетания с ценой BTC в начале и конце (с декабря 2014): история, а не статистика.
+    with open(f'{R}/data/fred_DFF.csv') as f:
+        FF = {r[0]: float(r[1]) for r in list(csv.reader(f))[1:] if len(r) > 1 and r[1] not in ('', '.')}
+    FK = sorted(FF)
+    def ff(d):
+        i = bisect.bisect_right(FK, d) - 1
+        return FF[FK[i]] if i >= 0 else None
+    st = []
+    for i in range(99, len(WV)):
+        d = wl[i][0]; r1 = ff(d); r0 = ff((dt.date.fromisoformat(d) - dt.timedelta(days=365)).isoformat())
+        if r1 is None or r0 is None: continue
+        dr = r1 - r0; st.append((d, 1 if dr <= -0.25 else -1 if dr >= 0.25 else 0, 1 if sma(i, 50) > sma(i, 100) else -1, dr, r1, i))
+    per = []
+    for d, pp, q, dr, r1, i in st:
+        if d < '2014-12-01': continue
+        if per and per[-1]['p'] == pp and per[-1]['q'] == q: per[-1]['b'] = d; per[-1]['n'] += 1
+        else: per.append({'p': pp, 'q': q, 'a': d, 'b': d, 'n': 1})
+    for x in per:
+        x['ba'], x['bb'] = round(at(x['a']) or 0), round(at(x['b']) or 0)
+    d, pp, q, dr, r1, i = st[-1]
+    now = {'d': d, 'p': pp, 'q': q, 'dr': round(dr, 2), 'r': r1, 's50': round(sma(i, 50), 3), 's100': round(sma(i, 100), 3)}
+    return {'w': [[d, v] for d, v in wl if d >= '2016-01-01'], 'x': xs, 'periods': per, 'now': now,
             'src': 'FRED WALCL — все активы ФРС, недельно, трлн $; цена BTC — Bitstamp, закрытие дня'}
 
 
@@ -43,4 +67,6 @@ if __name__ == '__main__':
     D = json.load(open('data.json', encoding='utf-8'))
     D['macro2']['fedx'] = F = build(R)
     json.dump(D, open('data.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    print('ФРС:', F['w'][-1], 'кресты:', [(x['d'], x['dir'], x.get('btc'), x.get('pk'), x.get('lo')) for x in F['x']])
+    print('ФРС:', F['w'][-1], 'сейчас:', F['now'], 'отрезков:', len(F['periods']))
+    for x in F['periods']:
+        if x['n'] >= 8: print('  ', x)
