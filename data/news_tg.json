@@ -1,5 +1,31 @@
 [
 {
+"t": "2026-12-28 01:28",
+"tag": "не_проверено",
+"title": "Как объем переводов в стейблкоинах достиг 88,5 трлн долларов за 11 месяцев, несмотря на сокращение предложения?",
+"en": "How did stablecoin transfers hit $88.5 trillion in 11 months as supply shrank?",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/how-did-stablecoin-transfers-hit-88-5-trillion-in-11-months-as-supply-shrank/"
+]
+],
+"add": "2026-12-28 01:28"
+},
+{
+"t": "2026-12-28 01:28",
+"tag": "не_проверено",
+"title": "Самые успешные и неудачные криптовалюты 2026 года: только 7 монет стоимостью в миллиарды долларов принесли прибыль",
+"en": "2026’s Biggest Crypto Winners and Losers: Only 7 Billion-Dollar Coins Made Money",
+"src": [
+[
+"Bitcoin.com",
+"https://news.bitcoin.com/finance/biggest-crypto-winners-losers-2026-only-7-billion-dollar-coins-made-money/"
+]
+],
+"add": "2026-12-28 01:28"
+},
+{
 "t": "2026-12-27 23:50",
 "tag": "не_проверено",
 "title": "Руководитель Coinbase взломал PDF-файлы технического документа о биткоине и не нашел имени автора",
@@ -971,30 +997,6 @@
 [
 "Cointelegraph",
 "https://cointelegraph.com/news/bitcoin-wallet-provider-casa-warns-of-phishing-after-customer-data-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-22 04:05",
-"tag": "не_проверено",
-"title": "Бывший разработчик Bitcoin Core отвечает на предупреждение Google о криптографии",
-"en": "Former Bitcoin Core Dev Responds to Google’s Cryptography Warning",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/videos/former-bitcoin-core-dev-responds-to-googles-cryptography-warning-2"
-]
-]
-},
-{
-"t": "2026-12-21 23:13",
-"tag": "не_проверено",
-"title": "Технический директор Coinbase отвечает на вопросы об угрозах для биткоина, связанных с ИИ и квантовыми вычислениями | Роб Витофф",
-"en": "Coinbase CTO Responds to Bitcoin AI & Quantum Threats | Rob Witoff",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/videos/coinbase-cto-responds-to-bitcoin-ai-quantum-threats-rob-witoff"
 ]
 ]
 }
