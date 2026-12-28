@@ -1,5 +1,31 @@
 [
 {
+"t": "2026-12-28 06:56",
+"tag": "не_проверено",
+"title": "Никакого «Счастливого Рождества» для криптовалюты, поскольку праздничные хаки достигли рекордного уровня",
+"en": "No ‘Merry Christmas’ for crypto as holiday hacks hit record high",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/no-merry-christmas-for-crypto-as-holiday-hacks-hit-record-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+],
+"add": "2026-12-28 06:56"
+},
+{
+"t": "2026-12-28 06:56",
+"tag": "не_проверено",
+"title": "Биткоин упал до $48,5 тыс., поскольку рождественское ралли снова затухает",
+"en": "Bitcoin slips to $48.5K as Christmas rally loses steam again",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/markets/bitcoin-slips-to-485k-as-christmas-rally-loses-steam?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+],
+"add": "2026-12-28 06:56"
+},
+{
 "t": "2026-12-28 01:28",
 "tag": "не_проверено",
 "title": "Как объем переводов в стейблкоинах достиг 88,5 трлн долларов за 11 месяцев, несмотря на сокращение предложения?",
@@ -973,30 +999,6 @@
 [
 "The Block",
 "https://www.theblock.co/newsletters/the-daily/2026-12-21-strategys-saylor-bitcoin-quantum-upgrade-ethereum-og-moves-152-million-more-crypto-news-456446"
-]
-]
-},
-{
-"t": "2026-12-22 04:05",
-"tag": "не_проверено",
-"title": "Генеральный директор Coinbase Брайан Армстронг говорит, что биткоин — это то, что «действительно работает», и называет большинство криптотокенов «шумом»",
-"en": "Coinbase CEO Brian Armstrong Says Bitcoin Is What ‘Actually Works,’ Calls Most Crypto Tokens ‘Noise’",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/news/coinbase-ceo-brian-armstrong-says-bitcoin"
-]
-]
-},
-{
-"t": "2026-12-22 04:05",
-"tag": "не_проверено",
-"title": "Провайдер биткоин-кошельков Casa предупреждает о фишинге после утечки данных клиентов",
-"en": "Bitcoin wallet provider Casa warns of phishing after customer data breach",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/bitcoin-wallet-provider-casa-warns-of-phishing-after-customer-data-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
 ]
 ]
 }
