@@ -43,14 +43,6 @@ def tag(dr, w, e, p):
     pp = 0 if not p else ((1 if p['side'] == 'покупатель' else -1) * dr)
     return {'ветер': pw, 'etf': pe, 'отпечаток': pp, 'за': sum(x > 0 for x in (pw, pe, pp)), 'против': sum(x < 0 for x in (pw, pe, pp))}
 
-def flow_at(D, d):
-    # 28.12 (268): «течение» — годовой горизонт двух осей макро (build/fedx.py: ставка ФРС за 12 мес. и баланс ФРС 50/100 недель).
-    # Обе оси за рост → 1, обе против → −1, разошлись → 0. Метка в журнал наперёд — в «за/против» не входит, решение после 10–15 сделок.
-    P = ((D.get('macro2') or {}).get('fedx') or {}).get('periods') or []
-    xs = [x for x in P if x['a'] <= d]
-    if not xs: return None
-    x = xs[-1]; return x['p'] if x['p'] == x['q'] and x['p'] != 0 else 0
-
 def cycles(H):
     # 17.12 (37): периоды наблюдения = макро-ЦИКЛЫ (колонка 8 истории компаса: 1 — деньги дешевеют, −1 — дорожают), а не дневной
     # «ветер»: ветер с 2024 переключался 113 раз (дрожит), цикл — 16 раз (~раз в 2 месяца). Цикл сменился — период закрыт, итог.
@@ -91,7 +83,6 @@ def run(D):
     PF = D.get('paper_pf') or {}
     stars = [{'sd': x.get('sd'), 'src': x.get('src'), 'dir': x.get('dir')} for x in (PF.get('pending') or []) + (PF.get('open_all') or [])]
     now = {'d': last, 'wind': w, 'zone': zone_at(H, '9999'), 'P': D['compass'].get('P'), 'etf5': e, 'etf_last': fd[-1] if fd else None, 'print': p, 'stars': stars}
-    now['flow'] = flow_at(D, '9999')
     J = []
     for t in (PF.get('trades') or []) + (PF.get('open_all') or []):
         sd = t.get('sd')
@@ -99,7 +90,6 @@ def run(D):
         ww, ee, pp = wind_at(H, sd), etf5(F, fd, sd), print_at(P, sd)
         J.append({'id': t.get('id'), 'sd': sd, 'src': t.get('src'), 'dir': t.get('dir'), 'wind': ww, 'zone': zone_at(H, sd), 'cycle': cyc_at(H, sd), 'etf5': ee,
                   'print': pp and pp['side'], **tag(t.get('dir') or 0, ww, ee, pp),
-                  'flow': flow_at(D, sd), 'течение': (lambda f, dr: 0 if not f or not dr else (1 if f * dr > 0 else -1))(flow_at(D, sd), t.get('dir') or 0),
                   'pnl': t.get('pnl'), 'how': t.get('how') or 'открыта'})
     PR = periods(H, J, P); now['cycle'] = PR[-1] if PR else None
     return {'note': 'наблюдение, не фильтр: на сигналы и риск не влияет; периоды — макро-циклы; решение после 10–15 живых ★-сделок', 'from': FROM, 'now': now, 'journal': J, 'periods': PR}

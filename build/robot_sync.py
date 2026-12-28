@@ -74,14 +74,6 @@ for d, v in ff:
 _, g = rd('fred_DGS10.csv'); _, ti = rd('fred_DFII10.csv')
 D['macro2']['daily'] = {'y10': g[-1], 'real10': ti[-1], 'usd': rd('fred_DTWEXBGS.csv')[1][-1], 'dff': ff[-1]}
 log.append(f'макро: 10л {g[-1]}, реальная {ti[-1]}, доллар {D["macro2"]["daily"]["usd"]}')
-# 5б) 28.12 (266): баланс ФРС — крест 50/100 недель для вкладки «Макро» (build/fedx.py)
-try:
-    import fedx; D['macro2']['fedx'] = fedx.build(R); log.append(f'ФРС: {D["macro2"]["fedx"]["w"][-1]}, кресты {[(x["d"], x["dir"]) for x in D["macro2"]["fedx"]["x"]][-2:]}')
-except Exception as e: log.append(f'ФРС: не собран ({e})')
-# 5в) 28.12 (270): параллели макро ↔ BTC по неделям с 2016 — фоны графика «Экономика → BTC» и вывод на плашке (build/macpar.py)
-try:
-    import macpar; D['macro2']['par'] = macpar.build(D, R); log.append(f'параллели: {len(D["macro2"]["par"]["w"])} нед., сейчас {D["macro2"]["par"]["w"][-1][:5]}')
-except Exception as e: log.append(f'параллели: не собраны ({e})')
 # 6) деривативы (OKX)
 _, fu = rd('funding_okx.csv'); _, oi = rd('oi_okx_daily.csv'); _, ls = rd('long_short_okx_daily.csv')
 fr = [float(r[1]) for r in fu]

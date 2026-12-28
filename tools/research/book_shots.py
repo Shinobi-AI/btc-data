@@ -20,7 +20,7 @@ SH = [
     ('ch15_sig', "setTab('sig')", '.pane[data-t=sig]', 705, None),
     ('ch15_kai', "setTab('kai')", '.pane[data-t=kai]', 930, None),
     ('ch15_obs', "setTab('kai');kaiGo('obs')", '.pane[data-t=kai]', 720, None),
-    ('ch15_mac', "setTab('mac')", '.pane[data-t=mac]', 1180, None),   # 28.12 (270): плашка-вывод и график из четырёх полей
+    ('ch15_mac', "setTab('mac')", '.pane[data-t=mac]', 470, None),   # 28.12 (271): откат Макро к виду до 266
     ('ch15_news', "setTab('news')", '.pane[data-t=news]', 565, None),
     ('ch15_sim', NICK + ";setTab('sim');msGo('trade')", '.pane[data-t=sim]', 1022, None),
     ('ch15_plantab', NICK + ";setTab('sim');msGo('plan')", '.card.ms-plan', 1000, None),
