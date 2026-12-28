@@ -1,5 +1,84 @@
 [
 {
+"t": "2026-12-21 10:32",
+"tag": "проверено_Kairos",
+"title": "Сенат США утвердил четырёх новых членов SEC и CFTC",
+"note": "Протокол голосования Сената №331: 20.12 в 00:46 пакет по S.Res.979 утверждён 50 против 47 — в SEC Левин и Джонсон, в CFTC Аноник и Роуленд; на цену BTC напрямую не влияет.",
+"en": "US Senate confirms four new SEC, CFTC commissioners",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/us-senate-confirms-sec-cftc-commissioners-crypto-regulations"
+]
+],
+"add": "2026-12-28 11:26"
+},
+{
+"t": "2026-12-28 11:26",
+"tag": "не_проверено",
+"title": "21shares прекращает использовать ETF Dogecoin, Sui и Hyperliquid с кредитным плечом",
+"en": "21shares pulls the plug on leveraged Dogecoin, Sui and Hyperliquid ETFs",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/21shares-pulls-the-plug-on-leveraged-dogecoin-sui-and-hyperliquid-etfs/"
+]
+],
+"add": "2026-12-28 11:26"
+},
+{
+"t": "2026-12-28 11:26",
+"tag": "не_проверено",
+"title": "Дикий 2026 год для XRP: раннее ралли, статус сырьевых товаров в США, затем падение ниже 1 доллара",
+"en": "XRP’s Wild 2026: Early Rally, US Commodity Status, Then a Slide Below $1",
+"src": [
+[
+"Bitcoin.com",
+"https://news.bitcoin.com/market-updates/xrps-wild-2026-early-rally-us-commodity-status-slide-below-dollar/"
+]
+],
+"add": "2026-12-28 11:26"
+},
+{
+"t": "2026-12-28 11:26",
+"tag": "не_проверено",
+"title": "Забастовка на Кубе омрачила прогноз цены BTC на 50 тысяч долларов: три вещи, которые нужно знать о биткойнах на этой неделе",
+"en": "Cuba strike clouds $50K BTC price outlook: Three things to know in Bitcoin this week",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/markets/cuba-strike-btc-price-three-things-bitcoin-this-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+],
+"add": "2026-12-28 11:26"
+},
+{
+"t": "2026-12-28 11:26",
+"tag": "не_проверено",
+"title": "Успех стейблкоина Ripple RLUSD все чаще происходит за пределами XRP Ledger",
+"en": "Ripple’s RLUSD stablecoin success is increasingly happening outside the XRP Ledger",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/ripples-rlusd-stablecoin-success-is-increasingly-happening-outside-the-xrp-ledger/"
+]
+],
+"add": "2026-12-28 11:26"
+},
+{
+"t": "2026-12-28 11:26",
+"tag": "не_проверено",
+"title": "Биткоин упал ниже 48 тысяч долларов после военного удара США по Кубе",
+"en": "Bitcoin Slides Below $48K After US Military Strikes Cuba",
+"src": [
+[
+"Bitcoin.com",
+"https://news.bitcoin.com/crypto-news/bitcoin-slides-below-48k-after-us-military-strikes-cuba/"
+]
+],
+"add": "2026-12-28 11:26"
+},
+{
 "t": "2026-12-28 08:38",
 "tag": "не_проверено",
 "title": "Strategy может потратить 94% своих свободных денежных средств на одно погашение долга",
@@ -930,78 +1009,6 @@
 [
 "Bitcoin Magazine",
 "https://bitcoinmagazine.com/videos/dhaval-joshi-ais-hidden-depreciation-risk-could-force-the-feds-hand"
-]
-]
-},
-{
-"t": "2026-12-22 23:38",
-"tag": "не_проверено",
-"title": "Alloc Init выпускает шифрование EPOQUE Witness для пост-квантовой конфиденциальности биткойнов",
-"en": "Alloc Init Releases EPOQUE Witness Encryption for Post-Quantum Bitcoin Privacy",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/news/alloc-init-releases-epoque-witness"
-]
-]
-},
-{
-"t": "2026-12-22 23:38",
-"tag": "не_проверено",
-"title": "Лин Олден и Ник Картер обсуждают будущее монет Сатоши и пост-квантовую дорожную карту Биткойна",
-"en": "Lyn Alden & Nic Carter Debate the Future of Satoshi’s Coins, Bitcoin’s Post-Quantum Roadmap",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/videos/lyn-alden-nic-carter-debate-the-future-of-satoshis-coins-bitcoins-post-quantum-roadmap"
-]
-]
-},
-{
-"t": "2026-12-22 18:37",
-"tag": "не_проверено",
-"title": "KBW понизил рейтинг Coinbase (COIN) из-за «криптографической неопределенности» на фоне приближения Биткойна к 2027 году",
-"en": "KBW Downgrades Coinbase (COIN) on ‘Cryptographic Uncertainty’ as Bitcoin Heads Into 2027",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/news/kbw-downgrades-coinbase-coin-on"
-]
-]
-},
-{
-"t": "2026-12-22 18:37",
-"tag": "не_проверено",
-"title": "Цена биткойнов держится около $45 000 и приближается к худшему кварталу с 2022 года",
-"en": "Bitcoin Price Holds Near $45,000 and Heads for Worst Quarter Since 2022",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/markets/bitcoin-price-holds-near-45000-heads"
-]
-]
-},
-{
-"t": "2026-12-22 18:37",
-"tag": "не_проверено",
-"title": "Квантовая дилемма Биткойна может разделить сеть на две части, говорит Шаулов",
-"en": "Bitcoin’s quantum dilemma could split the network in two, Shaulov says",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/magazine/bitcoin-split-freezing-coins-risk-quantum-theft-shaulov?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-22 11:55",
-"tag": "не_проверено",
-"title": "Крупнейшая биткойн-казначейская фирма Южной Кореи планирует продать все свои биткойны",
-"en": "South Korea’s top Bitcoin treasury firm plans to sell all its Bitcoin",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/south-korea-bitmax-sell-551-5-btc?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
 ]
 ]
 }
