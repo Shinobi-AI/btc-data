@@ -22,6 +22,8 @@ STOP=set('with from that this will after amid into over says said than have been
 # заголовки про доллар, стейблкоины, китов, Binance/Coinbase, обвал и ралли сборщик брал, а сюда они не проходили. Теперь здесь
 # всё, что берёт сборщик, плюс свои слова (jobs, nfp, payroll, tariff). Меняешь KEY в news.py — дополни и эту строку.
 REL=re.compile(r'bitcoin|btc|etf|blackrock|ibit|microstrategy|strategy|saylor|fed|fomc|powell|cpi|inflation|rate|treasury|dollar|sec|regulat|hack|exploit|quantum|stablecoin|tether|usdc|liquidat|crash|rally|whale|binance|coinbase|metaplanet|jobs|nfp|payroll|tariff', re.I)
+# 28.12.2026: громкие политические события из мировых лент (news.py WORLD/GEO) — тоже проходят в ленту
+REL=re.compile(REL.pattern+r'|attack|airstrike|\bstrikes?\b|\bstruck\b|missile|bomb|invasion|invade|troops|\bwar\b|sanction|tariff|embargo|nuclear|\bcoup\b|ceasefire|blockade|martial law|state of emergency|terror|assassinat|government shutdown|evacuat|explosion|drone',re.I)
 def toks(t): return {w for w in re.findall(r"[a-z]{4,}|\d+(?:\.\d+)?[kmb%]?", t.lower()) if w not in STOP}
 raw=json.load(open('data/news_raw.json'))
 now=dt.datetime.utcnow(); fresh=[r for r in raw if r.get('t') and (now-dt.datetime.strptime(r['t'],'%Y-%m-%d %H:%M')).total_seconds()<24*3600 and REL.search(r['title'])]
@@ -149,10 +151,10 @@ else:
         for n in new: FE.append({'t': n.get('t') or now_, 'tag': 'проверено_Kairos', 'title': n.get('title_ru') or n.get('title', ''), 'note': n.get('note', ''), 'en': n.get('title', ''), 'src': [[n.get('src', ''), n.get('link', '')]]})
         if newauto:
             for c, t in zip(newauto, TA):
-                FE.append({'t': now_, 'tag': 'подтверждено_СМИ', 'title': t, 'en': c['items'][0]['title'], 'src': [[s_, next(i['link'] for i in c['items'] if i['src'] == s_)] for s_ in sorted({i['src'] for i in c['items']})]})
+                FE.append({'t': now_, 'tag': 'подтверждено_СМИ', 'title': ('🌍 ' if any(i.get('cat') == 'geo' for i in c['items']) else '') + t, 'en': c['items'][0]['title'], 'src': [[s_, next(i['link'] for i in c['items'] if i['src'] == s_)] for s_ in sorted({i['src'] for i in c['items']})]})
         if newsingle:
             for c, t in zip(newsingle, TS):
-                FE.append({'t': now_, 'tag': 'не_проверено', 'title': t, 'en': c['items'][0]['title'], 'src': [[c['items'][0]['src'], c['items'][0]['link']]]})
+                FE.append({'t': now_, 'tag': 'не_проверено', 'title': ('🌍 ' if c['items'][0].get('cat') == 'geo' else '') + t, 'en': c['items'][0]['title'], 'src': [[c['items'][0]['src'], c['items'][0]['link']]]})
         try: old_ = json.load(open('data/news_tg.json'))
         except Exception: old_ = []
         for e_ in FE: e_['add'] = now_

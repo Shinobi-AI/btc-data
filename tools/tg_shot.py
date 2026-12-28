@@ -248,6 +248,30 @@ except StopIteration: pass
 except Exception as e:print('новости:',e)
 L+=["","<i>🥷 ShinobiAI — школа дисциплины трейдера: сначала дисциплина, потом результат. 🤖 Учебный робот на демо-счёте: журнал его решений, а не рекомендация и не сигнал к сделке.</i> Карта: shinobi-ai.github.io/btc-data"]   # 27.12 (245): нить проекта
 text='\n'.join(L)
+# 28.12.2026 (Shinobi_Di: «не так много писать — увидев большое сообщение, вряд ли будут читать; кратко писать, а раскрыто рассказывать»):
+# плановый выпуск в тексте — коротко (цена, робот, 3 главные новости, строка взгляда/итога), всё подробно — в голосовом.
+# Голос строится из полного L (tg_voice.speech), текст — из краткого. Срочные (ALERT/EVONLY) и так короткие — не трогаем.
+def _short(L):
+    B=[];cur=[]
+    for x in L:
+        if x=='':
+            if cur:B.append(cur)
+            cur=[]
+        else:cur.append(x)
+    if cur:B.append(cur)
+    out=[];nn=0
+    for b in B:
+        h=b[0]
+        if h.startswith('📰'):
+            news=[x for x in b[1:] if not x.startswith('<i>')];nn=len(news)
+            out.append([h]+news[:3]+([f"<i>…и ещё {len(news)-3} — на сайте, в разделе «Новости», и в голосовом</i>"] if len(news)>3 else []))
+        elif h.startswith('🔎') or h.startswith('🧩'):continue                       # отпечатки и совокупность — только голосом
+        elif h.startswith('🧭') or h.startswith('📅') or h.startswith('🗓'):out.append(b[:2] if 'Итог дня' in h else b[:1])
+        elif h.startswith('<i>🥷'):out.append(["🔊 <b>Подробно — в голосовом Kairos.</b> <i>Учебный робот на демо-счёте: журнал решений, не рекомендация.</i> Карта: shinobi-ai.github.io/btc-data"])
+        else:out.append(b)
+    return '\n\n'.join('\n'.join(b) for b in out)
+if SLOT and not ALERT and not EVONLY:
+    _full=text;text=_short(L);print(f'выпуск: кратко {len(text)} зн (полный {len(_full)} — в голос)')
 # 23.12 (Shinobi_Di: «давай голосовой, это не надо никуда переходить… пусть приходит на 10 минут позже, но зато придёт вместе»):
 # ПЛАНОВЫЙ выпуск с голосом — здесь только готовим .tgv/ (текст, график, текст для голоса, итоговая отметка «уже отправлено»)
 # и ничего не шлём; голос Kairos считают задачи say в tg.yml, а график + текст + голосовое отправляет задача send (tools/tg_voice.py).

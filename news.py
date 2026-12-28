@@ -14,6 +14,19 @@ FEEDS = {   # 27.12.2026: у каждой ленты — запасные адр
     'CryptoSlate': ['https://cryptoslate.com/feed/'],
     'Bitcoin.com': ['https://news.bitcoin.com/feed/'],
 }
+# 28.12.2026 (Shinobi_Di: «нужны не только экономические, а громкие политические — США напали на Кубу; все телеграм-каналы трубят,
+# это повлияло на фондовый и крипторынок, а мы пропустили»). Мировые ленты: из них берём только громкие события — война, удар,
+# ракеты, санкции, пошлины, ядерное, переворот, блокада, чрезвычайное положение (GEO). Reuters своей ленты не даёт — его заголовки
+# за последний час через поиск Google News; там же раздел «Мир». Помечены cat='geo' — в ленте сайта и ТГ идут с 🌍.
+WORLD = {
+    'BBC World': ['https://feeds.bbci.co.uk/news/world/rss.xml'],
+    'Al Jazeera': ['https://www.aljazeera.com/xml/rss/all.xml'],
+    'Guardian World': ['https://www.theguardian.com/world/rss'],
+    'NYT World': ['https://rss.nytimes.com/services/xml/rss/nyt/World.xml'],
+    'Reuters': ['https://news.google.com/rss/search?q=when:1h+site:reuters.com&hl=en-US&gl=US&ceid=US:en'],
+    'Google News World': ['https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en'],
+}
+GEO = re.compile(r'attack|airstrike|\bstrikes?\b|\bstruck\b|missile|bomb|invasion|invade|troops|\bwar\b|declares war|sanction|tariff|embargo|nuclear|\bcoup\b|ceasefire|blockade|martial law|state of emergency|terror|assassinat|government shutdown|\bdefault\b|evacuat|explosion|drone', re.I)
 KEY = re.compile(r'bitcoin|btc|etf|blackrock|ibit|microstrategy|strategy|saylor|fed|fomc|powell|cpi|inflation|rate|treasury|dollar|sec|regulat|hack|exploit|quantum|stablecoin|tether|usdc|liquidat|crash|rally|whale|binance|coinbase|metaplanet', re.I)
 UA = {'User-Agent': 'Mozilla/5.0 (btc-data news; personal research)'}
 path = 'data/news_raw.json'
@@ -26,7 +39,8 @@ def fetch(urls):
         try: return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30).read().decode('utf-8', 'replace')
         except Exception as e: err = e
     raise err
-for src, urls in FEEDS.items():
+for src, urls in list(FEEDS.items()) + list(WORLD.items()):
+    geo = src in WORLD
     try:
         xml = fetch(urls)
         n = tot = 0; fr = ''
@@ -43,8 +57,8 @@ for src, urls in FEEDS.items():
                 try: t = parsedate_to_datetime(pub).astimezone(dt.timezone.utc).strftime('%Y-%m-%d %H:%M')
                 except Exception: t = ''
             tot += 1; fr = max(fr, t)
-            if not title or not link or link in seen or not KEY.search(title): continue
-            seen.add(link); new.append({'t': t, 'src': src, 'title': title, 'link': link}); n += 1
+            if not title or not link or link in seen or not (GEO if geo else KEY).search(title): continue
+            seen.add(link); new.append(dict({'t': t, 'src': src, 'title': title, 'link': link}, **({'cat': 'geo'} if geo else {}))); n += 1
         # 26.12.2026 (Shinobi_Di: «нам нужен результат — чтобы люди новости читали»): в статусе ещё — сколько статей отдала
         # лента и когда вышла самая свежая (UTC). «ok +0 · в ленте 30 · свежая 26.12 14:10» — просто тихо; «в ленте 0» или
         # застрявшая дата — лента молчит (блок, кэш). detail — то же числами, его читает выпуск (tools/news_note.py).
