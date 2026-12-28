@@ -391,6 +391,8 @@
    направление после пересечения нуля быстрой линией (вверх 13 из 17) только в журнал наблюдений (З6). Остальное в «Подробно».
    Проверка на подгонку (критика экспертов: сдвиг подбирают задним числом): пик совпадения на 13 нед. в обеих половинах истории
    (63% и 65%), 2000 случайных сдвигов ряда не дали и 54%. Не проверено: пересмотры NFCI (возможное подглядывание).
+   270б: фон приглушён до 0,24 (Shinobi_Di: «цвета аж глаза выедает»), зелёный и красный по-прежнему различимы.
+   270в: края полос ступенькой, а не наклоном (Shinobi_Di: «на биткоине цвета клиньями, почему не ровные?»): у заливки шаг.
   28.12 (269): ОДИН ГРАФИК, ПАРАЛЛЕЛИ ЦВЕТОМ (Shinobi_Di: «может, нам один график и провести параллели, как сейчас красные и зелёные?»).
     График «Экономика → BTC»: фон всех трёх полей красится как таблица двух осей, по каждой точке истории. Переключатели «фон»: вывод
     (по умолчанию: сумма четырёх клеток ≥ 2 — зелёный, ≤ −2 — красный, иначе оранжевый), цена (сейчас), количество (сейчас), на год
@@ -2571,7 +2573,7 @@ function macChart(){const box=document.getElementById('macCh'),C=DATA.compass,PA
     /* 28.12 (264): вертикальный свайп листает страницу; влево-вправо и щипок — двигают и масштабируют график */
     handleScroll:{mouseWheel:true,pressedMouseMove:true,horzTouchDrag:true,vertTouchDrag:false},handleScale:{axisPressedMouseMove:true,mouseWheel:true,pinch:true}});MAC.ch=ch;
   /* фон — две сплошные заливки (зелёная и красная), а не столбики: у 570 недель столбики шириной в долю пикселя давали тёмные щели */
-  const bg=(pane,c)=>{[[1,'rgba(38,214,128,.46)'],[-1,'rgba(255,77,87,.44)']].forEach(([v,col])=>{const se=ch.addSeries(L.AreaSeries,{priceScaleId:'bg'+pane,lineColor:'rgba(0,0,0,0)',lineWidth:1,topColor:col,bottomColor:col,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,autoscaleInfoProvider:()=>({priceRange:{minValue:0,maxValue:1}})},pane);
+  const bg=(pane,c)=>{[[1,'rgba(38,214,128,.24)'],[-1,'rgba(255,77,87,.23)']]   /* 28.12 (270б): .46 — «аж глаза выедает» (Shinobi_Di), .10 — «почти неразличимы»; середина */.forEach(([v,col])=>{const se=ch.addSeries(L.AreaSeries,{priceScaleId:'bg'+pane,lineType:1,lineColor:'rgba(0,0,0,0)',lineWidth:1,topColor:col,bottomColor:col,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,autoscaleInfoProvider:()=>({priceRange:{minValue:0,maxValue:1}})},pane);
     se.setData(W.map(r=>({time:t(r[0]),value:r[c]===v?1:0})));try{se.priceScale().applyOptions({scaleMargins:{top:0,bottom:0},visible:false})}catch(e){}});};
   const ln=(pane,c,o)=>{const se=ch.addSeries(L.LineSeries,{priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false,...o},pane);se.setData(W.filter(r=>r[c]!=null).map(r=>({time:t(r[0]),value:r[c]})));return se;};
   const zero=se=>se.createPriceLine({price:0,color:'rgba(255,255,255,.45)',lineWidth:1,lineStyle:2,axisLabelVisible:false});
