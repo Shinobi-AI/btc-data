@@ -38,6 +38,28 @@ for it in H['items']:
     if it.get('progress')=='O':
         T=[t for t in (D.get('paper_pf') or {}).get('trades',[]) if t.get('src')=='O'];N=len((D.get('paper_pf') or {}).get('trades',[]))
         it['stat']=f"живых сделок фаворита {N}, из них O {len(T)}, итог O ${sum(t.get('pnl',0) for t in T):+.2f}"
+    if it.get('progress')=='macz':
+        # 28.12.2026 (274): живые случаи «быстрая линия экономики через 0» после даты записи (правила те же, что на графике Макро:
+        # подтверждение 7 дн., повтор в ту же сторону ближе 56 дн. не считается, итог — цена BTC через 120 дн.)
+        Hh=(D.get('compass') or {}).get('hist') or [];Dh=[r[0] for r in Hh];import bisect
+        def at(x):
+            i=bisect.bisect_left(Dh,x);return Hh[i] if i<len(Hh) else None
+        pl=lambda x,n:(dt.date.fromisoformat(x)+dt.timedelta(days=n)).isoformat();S=[];last={1:'2000-01-01',-1:'2000-01-01'}
+        for i in range(1,len(Hh)):
+            a_,b_=Hh[i-1][6],Hh[i][6]
+            if a_ is None or b_ is None:continue
+            for dr in (1,-1):
+                if not(a_*dr<=0<b_*dr):continue
+                c=at(pl(Hh[i][0],7))
+                if not c or c[6] is None or c[6]*dr<=0:continue
+                if (dt.date.fromisoformat(c[0])-dt.date.fromisoformat(last[dr])).days<56:continue
+                last[dr]=c[0]
+                if c[0]>=it['d']:
+                    e=at(pl(c[0],120));ok=e and e[0]<=pl(c[0],127) and c[4] and e[4]
+                    S.append((dr,None if not ok else (e[4]>c[4])==(dr>0)))
+        f=Hh[-1][6] if Hh else None;cl=[x for x in S if x[1] is not None]
+        it['stat']=(f"живых случаев {len(S)} (▲ {sum(x[0]>0 for x in S)}, ▼ {sum(x[0]<0 for x in S)}), закрыто через 4 мес. {len(cl)}, сбылось {sum(x[1] for x in cl)}" if S else
+                    "живых случаев пока нет — ждём пересечения нуля (быстрая сейчас "+(f"{f:+.2f}".replace('-','−').replace('.',','))+")")
     act.append(it)
 D['hyp']={'items':act,'note':H.get('note')}
 json.dump(D,open('data.json','w'),ensure_ascii=False,separators=(',',':'))

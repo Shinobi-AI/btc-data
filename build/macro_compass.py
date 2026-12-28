@@ -70,7 +70,12 @@ W, T, R = series('WALCL', 2), series('WTREGEN', 2), series('RRPONTSYD', 1)
 if not (RY and USD and NF):
     print('макро: нет рядов FRED — пропускаю'); sys.exit(0)
 a, b, c = zs(chg(RY, 126)), zs(chg(USD, 126, True)), zs(chg(NF, 126))
-P = [None if None in (x, y, z) else -(x + y + z) / 3 for x, y, z in zip(a, b, c)]
+# 28.12.2026 (274): индекс без NFCI (Shinobi_Di: «нет времени ждать — переделать индикатор и отслеживать по нему сейчас»).
+# Проверка (tools/research/macro_zero_deep.py): сигнал «деньги дешевеют» несут реальная доходность и доллар (каждая отдельно: BTC через
+# 4 мес. выше в 13 из 15), NFCI сам по себе — шум (10 из 18) и отчасти повторяет сам рынок (спреды, волатильность). Без NFCI проявилась
+# и сторона «дорогих денег»: после пересечения нуля вниз BTC ниже в 10 из 15. Прежний индекс с NFCI считаем тенью (P3) для сравнения.
+P3 = [None if None in (x, y, z) else -(x + y + z) / 3 for x, y, z in zip(a, b, c)]
+P = [None if None in (x, y) else -(x + y) / 2 for x, y in zip(a, b)]
 S = [None] * len(P); e = None; k = 2 / 41
 for i, x in enumerate(P):
     if x is None: continue
@@ -198,7 +203,8 @@ for x in TR:
 done = [y for y in SIG if 'hit' in y]
 first = [y for y in done if y['n'] == 1]
 step = 7  # история по неделям (компактно), последние 3 года — по дням
-hist = [[CAL[j].isoformat(), round(P[j], 3), round(S[j], 3), None if Q[j] is None else round(Q[j] * 100, 2), BTC.get(CAL[j].isoformat()), wind_at(j), None if A20[j] is None else round(A20[j], 3), None if B60[j] is None else round(B60[j], 3), ST[j]]
+F3 = ema(P3, 20)   # 28.12 (274): тень — быстрая линия прежнего индекса с NFCI, колонка 9
+hist = [[CAL[j].isoformat(), round(P[j], 3), round(S[j], 3), None if Q[j] is None else round(Q[j] * 100, 2), BTC.get(CAL[j].isoformat()), wind_at(j), None if A20[j] is None else round(A20[j], 3), None if B60[j] is None else round(B60[j], 3), ST[j], None if F3[j] is None else round(F3[j], 3)]
         for j in range(len(CAL)) if P[j] is not None and S[j] is not None and (j % step == 0 or j > len(CAL) - 1100)]
 # 13.12: фон для фаворита — ЦИКЛ экономики (▲…▼) на дату входа; доля сделок в плюсе по реплею
 probc = {}
@@ -215,6 +221,7 @@ D['compass'] = {
     'Q': None if Q[i] is None else round(Q[i] * 100, 2), 'NL': None if NL[i] is None else round(NL[i] / 1000, 3),
     'wind': wind_at(i), 'last': X[-1] if X else None, 'kind60': last_kind(CAL[i].isoformat()),
     'hist': hist, 'cross': X[-120:], 'sig': SIG, 'trend': TR[-80:], 'tstat': TS, 't24': T24, 'zn': ZN, 'probc': probc, 'cyc': ST[i], 'cyc_from': TR[-1]['d'] if TR else None, 'hits': [sum(y['hit'] for y in done), len(done)], 'hits1': [sum(y['hit'] for y in first), len(first)], 'prob': prob,
+    'shadow': {'name': 'с NFCI (до 28.12)', 'P': None if P3[i] is None else round(P3[i], 3), 'fast': None if F3[i] is None else round(F3[i], 3)},
     'note': 'Фон, не сигнал. Метка и вероятности — эпоха ETF (2024+); на 12 годах эффект не подтверждён. В правила — после 15+ живых случаев.',
 }
 json.dump(D, open(os.path.join(HERE, 'data.json'), 'w'), ensure_ascii=False)
