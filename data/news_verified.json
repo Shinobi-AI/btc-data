@@ -1,6 +1,51 @@
 {
- "updated": "27.12 21:50",
+ "updated": "28.12 21:45",
  "items": [
+  {
+   "t": "2026-12-28 17:50",
+   "src": "Decrypt",
+   "link": "https://breakingdefense.com/2026/12/us-launches-military-strikes-on-cuba-in-what-trump-calls-precision-strikes/",
+   "title": "Trump Drops Bombs on Cuba, Bitcoin Drops Below $48,000",
+   "title_ru": "США нанесли удар по Кубе, биткоин опустился ниже $48 000",
+   "verdict": "правда",
+   "note": "Удары 28.12 по военному объекту и верфи в порту Гаваны подтвердили Трамп (Truth Social) и министр обороны Хегсет, пишут Breaking Defense, CNBC, NPR, CBS; минимум BTC на Binance 4Ч — $47 676 (04–08 UTC)."
+  },
+  {
+   "t": "2026-12-28 16:58",
+   "src": "Decrypt",
+   "link": "https://coinedition.com/mt-gox-resumes-activity-after-six-months-shifting-1-66-billion-in-btc-to-fresh-addresses/",
+   "title": "Mt. Gox Wallets Move $1.66 Billion in Bitcoin, Nearly Emptying the Defunct Exchange's Stash",
+   "title_ru": "Кошельки Mt. Gox перевели биткоины на $1,66 млрд — почти весь остаток",
+   "verdict": "правда",
+   "note": "По данным Arkham ~34 358 BTC (24 052 + 10 306) ушли на новые адреса, не на биржи; на помеченных кошельках осталось ~29 BTC; срок выплат кредиторам — до 31.10.2027 (Coin Edition, DailyCoin, The Block)."
+  },
+  {
+   "t": "2026-12-28 14:04",
+   "src": "Bitcoin Magazine",
+   "link": "https://www.bloomberg.com/news/articles/2026-12-28/strategy-mstr-pauses-btc-buying-repurchases-243-million-of-preferred-shares",
+   "title": "Strategy (MSTR) Pauses Bitcoin Purchases, Spends $242.6 Million Buying Back STRC Preferred Stock",
+   "title_ru": "Strategy приостановила покупки биткоина и выкупила привилегированные акции STRC на $242,6 млн",
+   "verdict": "правда",
+   "note": "Форма 8-K от 28.12 (Bitcoin Magazine, Bloomberg, CryptoSlate): за 21–27.12 BTC не покупали, $300 млн от продажи акций ушли на выкуп STRC ($242,6M) и кэш; запас 855 000 BTC, средняя $75 340."
+  },
+  {
+   "t": "2026-12-28 14:57",
+   "src": "Bitcoin Magazine",
+   "link": "https://bitcoinmagazine.com/news/strategy-mstr-pauses-bitcoin-purchases",
+   "title": "Strive (ASST) Buys 94 Bitcoin at $48,344, Lifting Holdings to 44,444 BTC",
+   "title_ru": "Strive купила 94 BTC по $48 344, запас — 44 444 BTC",
+   "verdict": "частично",
+   "note": "Цифры (94 BTC за 19–24.12, средняя ~$48 344, 44 444 BTC) приводит Bitcoin Magazine со ссылкой на 8-K от 28.12; сам документ SEC не открывал. Объём ~$4,5 млн — на цену не влияет."
+  },
+  {
+   "t": "2026-12-28 17:36",
+   "src": "Bitcoin Magazine",
+   "link": "https://bitcoinmagazine.com/news/bitcoin-mining-difficulty-falls-5-94-to",
+   "title": "Bitcoin Mining Difficulty Falls 5.94% to 126.67 Trillion, Locking In Its First Annual Decline on Record",
+   "title_ru": "Сложность майнинга упала на 5,94% до 126,67 трлн — первый годовой спад",
+   "verdict": "правда",
+   "note": "Наш ряд mempool.space: 27.12 — 126,67 трлн против 134,68 трлн 12.12 (−5,9%) и ~148 трлн в начале года; «первый годовой спад» подтверждают The Block и CryptoSlate."
+  },
   {
    "t": "2026-12-27 18:00",
    "src": "Bitcoin.com",
@@ -315,64 +360,19 @@
    "title_ru": "Хакер вывел $4,5 млн из Gala Games, исследователь связывает это с атакой на Fusionist",
    "verdict": "частично",
    "note": "Сам взлом моста и выпуск лишних GALA описывают несколько изданий, но суммы расходятся ($4,5–5,8 млн), заявления Gala Games я не нашёл, связь с Fusionist не проверена; на BTC прямо не влияет."
-  },
-  {
-   "t": "2026-12-19 09:28",
-   "src": "CryptoTicker",
-   "link": "https://cryptoticker.io/en/bitcoin-price-tops-47000-as-etf-outflows-end-and-shorts-liquidated/",
-   "title": "Bitcoin price tops $47,000 as ETF outflow streak ends",
-   "title_ru": "Биткоин выше $47 000, серия оттоков из ETF прервалась",
-   "verdict": "частично",
-   "note": "Цену (максимум 47 444, Bitstamp) и приток ETF +$12,6 млн за 18.12 (Farside) подтверждает наша база; ликвидации шортов на $349 млн за сутки — по CoinGlass в пересказе издания, а что рост вызвали именно они — версия издания."
-  },
-  {
-   "t": "2026-12-18 22:09",
-   "src": "The Block",
-   "link": "https://www.theblock.co/news/regulation/2026-12-18-sec-staff-issues-no-action-letter-letting-equiniti-bullish-convert-shares-tokens-456203",
-   "title": "SEC staff issues no-action letter letting Equiniti, Bullish convert shares to tokens",
-   "title_ru": "Сотрудники SEC разрешили Equiniti и Bullish переводить акции в токены и обратно",
-   "verdict": "правда",
-   "note": "Письмо отдела корпоративных финансов SEC от 18.12 (по The Block, само письмо на sec.gov не открывал): отдел не будет рекомендовать санкции за программу; это не правило и не официальная позиция SEC."
-  },
-  {
-   "t": "2026-12-18 22:05",
-   "src": "Cointelegraph",
-   "link": "https://cointelegraph.com/news/binance-restricts-kucoin-transactions-following-eu-sanctions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "title": "Binance restricts KuCoin transactions following EU sanctions",
-   "title_ru": "Binance остановила операции с KuCoin после санкций ЕС",
-   "verdict": "правда",
-   "note": "Санкции ЕС приняты 17.12, запрет операций с KuCoin действует с 18.12 (по TRM Labs), Binance ввела ограничения 18.12, на завершение отношений дано время до 07.01 (по FinanceFeeds); сами документы ЕС и Binance открыть не удалось."
-  },
-  {
-   "t": "2026-12-18 21:09",
-   "src": "Cointelegraph",
-   "link": "https://cointelegraph.com/news/texas-adopts-new-power-grid-fees-bitcoin-miners-ai-data-centers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "title": "Texas adopts new power grid fees for Bitcoin miners, AI data centers",
-   "title_ru": "Техас утвердил новые сетевые тарифы для майнеров и дата-центров",
-   "verdict": "правда",
-   "note": "Комиссия Техаса (PUCT) 17.12 приняла изменения 5 голосами против 0: новые и расширяемые объекты от 75 МВт 15 лет платят минимум за 85% заявленной мощности (по Coindoo); текст приказа я не видел."
-  },
-  {
-   "t": "2026-12-18 17:40",
-   "src": "Cointelegraph",
-   "link": "https://cointelegraph.com/markets/bitcoin-reclaims-45k-japan-raises-interest-rates-31-year-high?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "title": "Bitcoin reclaims $45K as Japan raises interest rates to 31-year high",
-   "title_ru": "Биткоин вернулся выше $45 000, Япония подняла ставку до максимума за 31 год",
-   "verdict": "правда",
-   "note": "Банк Японии 18.12 поднял ставку с 1,25% до 1,5% (7 голосов против 2, действует с 21.12) — по Babypips и Trading Economics, сам документ банка открыть не удалось; цена по нашей базе: минимум дня 43 790, к вечеру около 45 600."
   }
  ],
  "digest": {
-  "id": "2026-12-27",
-  "when": "27.12 21:50",
+  "id": "2026-12-28",
+  "when": "28.12 21:45",
   "lines": [
-   "День: тихое воскресенье. Макро — базовый PCE за ноябрь 3,4% (максимум с 2023, общий 3,8%), данные BEA от 23.12 — правда; инфляция не уходит, ФРС в режиме ужесточения — это давит на риск. Шорты у $50 625 — не подтверждено (на Binance максимум $50 419). Lido выводит валидаторов после инцидентов у операторов — частично, это история ETH, не BTC. ETF: +$282M 24.12, неделя в плюсе — уже проверено (правда).",
-   "Цена ~$50,2K: впервые закрепляется над $50K, но под сопротивлением 4Ч $50,6K (−0,9%).",
-   "Дельта 4Ч за сутки: −1,1M, +2,6M, +7,5M, +4,4M, −7,2M, +7,1M — перевес у покупателя, но слабый, без всплесков. Новых отпечатков нет; последний — покупатель 16.12 (avg $45 759, закрыт по цели 2R), цена выше его avg на ~10%.",
-   "Фаворит C+E+T3+O: открытых и ждущих позиций нет, баланс $984 — фон ни за, ни против.",
-   "🧩 Совокупность: ветер компаса 0 (нейтрально), ETF за 5 дней +$20M (≈ноль), отпечаток — старый покупатель. Вместе — вразнобой с лёгким перекосом вверх. Наблюдение, не фильтр.",
-   "Ближайшее: тонкая праздничная ликвидность, ETF откроются 29.12. Закрытие 4Ч выше $50,6K с плюсом в дельте — шанс продолжения; потеря $49,9K — откат в блок $47,8K. События: NFP 08.01, CPI 13.01, ФРС 26–27.01 — 07–08.01 и 12–13.01 новых входов нет.",
-   "Вывод: покупатель на 4Ч тихо держит цену над $50K, но макро (инфляция 3,4–3,8%) против — без пробоя $50,6K с дельтой это ещё не тренд, а праздничный дрейф."
+   "День: США ударили по Кубе (верфь и военный объект в порту Гаваны, подтвердили Трамп и Хегсет) — правда; BTC в моменте упал до $47,7K. Strategy за неделю не купила ни одного BTC и потратила $243M на выкуп STRC (8-K) — правда: главный покупатель рынка взял паузу. Mt. Gox перевёл ~34 358 BTC ($1,66 млрд) на новые адреса, не на биржи — правда; сложность майнинга −5,9%, первый годовой спад — правда; Strive +94 BTC — частично, на цену не влияет.",
+   "Цена ~$48,6K: после ▼ пробоя поддержки 4Ч 27.12 три красные свечи (дельта −26,5M, −38,4M, −18,4M), затем три слабо зелёные (+7,9M, +1,0M, +1,9M) — продавец выдохся, но покупателя со всплеском нет; новых отпечатков нет (последний — покупатель 16.12, закрыт +1,97R). Низ блока $47,8K выдержал на закрытиях, сопротивление 4Ч $50,3K (+3,5%).",
+   "Фон на ближайшие дни скорее против роста: макро-компас после переделки — «деньги дорогие» (с 29.05), ETF за 5 дней ≈0 (+$20M, данных за 28.12 ещё нет), монеты Mt. Gox — навес предложения, пока не на биржах. Фандинг +0,003% и лонг/шорт 1,79 — толпа в лонгах, топлива для выноса шортов мало. Но урок 16.12: отскок к $49,3–50,3K не исключён, пока дельта 4Ч не красная.",
+   "Фаворит вне рынка: открытых и ждущих позиций нет, баланс $984 — фон ни за, ни против него.",
+   "События: протокол ФРС 30.12 20:00 (малая важность), NFP 08.01, CPI 13.01 — 07–08.01 и 12–13.01 новых входов нет.",
+   "Утренний и обеденный взгляд (▲21 ↔44 ▼35): цена с утра $48 597 → $48 588 (0%), с обеда ~$48 278 → +0,6% — пока выходит ↔ (боковик), окончательный зачёт через 24 ч.",
+   "Вывод: геополитика и пауза Strategy держат BTC под давлением, но продавец на 4Ч выдохся — ждём, удержит ли $47,8K, без входов против ★."
   ]
  }
 }
