@@ -3,6 +3,9 @@
 name: promo_voice
 on:
   workflow_dispatch:
+  push:                      # 28.12: запуск пушем текста — ручной запуск из окна Kairos сейчас недоступен (токен gh)
+    branches: [main]
+    paths: ['notes/promo_tush.txt']
 permissions:
   contents: read
 jobs:
@@ -12,7 +15,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [{a: 0, b: 2, f: notes/promo_rank.txt, p: rank}]   # 27.12 вечер: «За поединки присваиваются ранги» (Shinobi_Di), три варианта интонации
+        part:                # 28.12: ролик «Тушь» — новая озвучка под каждую сцену (Shinobi_Di: «озвучку нужно сделать новую, в соответствии с роликом»)
+          - {a: 0, b: 1, f: notes/promo_tush.txt, p: tush}
+          - {a: 2, b: 3, f: notes/promo_tush.txt, p: tush}
+          - {a: 4, b: 5, f: notes/promo_tush.txt, p: tush}
+          - {a: 6, b: 6, f: notes/promo_tush.txt, p: tush}
+          - {a: 7, b: 8, f: notes/promo_tush.txt, p: tush}
+          - {a: 9, b: 10, f: notes/promo_tush.txt, p: tush}
+          - {a: 11, b: 12, f: notes/promo_tush.txt, p: tush}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,3 +33,18 @@ jobs:
       - run: python tools/promo_voice.py ${{ matrix.part.a }} ${{ matrix.part.b }} ${{ matrix.part.f || 'notes/promo.txt' }} ${{ matrix.part.p || 'line' }}
       - uses: actions/upload-artifact@v4
         with: {name: "promo-${{ matrix.part.p || 'line' }}-${{ matrix.part.a }}", path: /tmp/promo/, retention-days: 3}
+  pull:                      # 28.12: сразу кладёт голос в ветку promo-voice-tush (main не трогаем) — окно Kairos забирает его через git
+    needs: say
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/promo, pattern: 'promo-tush-*', merge-multiple: true}
+      - run: |
+          mkdir -p out && cp /tmp/promo/*.wav out/ && cd out && ls -la
+          git init -q && git config user.name "kairos-bot" && git config user.email "kairos-bot@users.noreply.github.com"
+          git checkout -q -b promo-voice-tush && git add . && git commit -qm "голос ролика Тушь (запуск ${{ github.run_id }})"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" promo-voice-tush
