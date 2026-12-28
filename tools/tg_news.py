@@ -155,6 +155,23 @@ else:
         if newsingle:
             for c, t in zip(newsingle, TS):
                 FE.append({'t': now_, 'tag': 'не_проверено', 'title': ('🌍 ' if c['items'][0].get('cat') == 'geo' else '') + t, 'en': c['items'][0]['title'], 'src': [[c['items'][0]['src'], c['items'][0]['link']]]})
+        # 28.12.2026 СРОЧНО (Shinobi_Di: «если что-то совсем громкое, вроде удара по стране — слать сразу сообщение»). Громкое = мировая
+        # лента (cat geo) + совпадает в 2+ изданиях + слова войны/удара (атака, удар, ракеты, бомбы, вторжение, война, ядерное,
+        # переворот, военное положение, блокада). Одно короткое сообщение сразу, не ждём выпуска; не больше 3 в сутки, сюжет не повторяем.
+        try:
+            HARD = re.compile(r'attack|airstrike|\bstrikes?\b|\bstruck\b|missile|bomb|invasion|invade|\bwar\b|nuclear|\bcoup\b|martial law|blockade', re.I)
+            UF = '.tgn/urgent.json'; U = json.load(open(UF)) if os.path.exists(UF) else {}
+            day = now_[:10]; U = {k: v for k, v in U.items() if k >= (dt.datetime.utcnow() - dt.timedelta(days=3)).strftime('%Y-%m-%d')}
+            for c, t in zip(newauto or [], TA or []):
+                if not any(i.get('cat') == 'geo' for i in c['items']) or not any(HARD.search(i['title']) for i in c['items']): continue
+                if len(U.get(day, [])) >= 3: print('срочное: лимит 3 в сутки'); break
+                srcs = sorted({i['src'] for i in c['items']})
+                txt = (f"⚡ <b>СРОЧНО · 🌍 {H.escape(t)}</b>\n" + ' · '.join(f"<a href=\"{H.escape(next(i['link'] for i in c['items'] if i['src']==s_))}\">{H.escape(s_)}</a>" for s_ in srcs)
+                       + "\n<i>Громкое событие: рынки могут резко дёрнуться. Это фон, не сигнал — учебный робот входит только по ★.</i>")
+                r_ = call('sendMessage', {'chat_id': chat, 'text': txt, 'parse_mode': 'HTML', 'disable_web_page_preview': 'true', 'reply_markup': KB}) if os.environ.get('TG_URGENT', '1') == '1' else {'ok': 'выкл'}
+                print('срочное:', t[:80], r_.get('ok')); U.setdefault(day, []).append(c['items'][0]['title'][:120])
+            os.makedirs('.tgn', exist_ok=True); json.dump(U, open(UF, 'w'), ensure_ascii=False)
+        except Exception as e_: print('срочное: ошибка', e_)
         try: old_ = json.load(open('data/news_tg.json'))
         except Exception: old_ = []
         for e_ in FE: e_['add'] = now_
