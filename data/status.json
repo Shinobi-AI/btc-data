@@ -1,12 +1,12 @@
 {
- "run_utc": "2026-12-28 14:00",
+ "run_utc": "2026-12-28 15:01",
  "sources": {
   "btc_daily": {
    "ok": true,
    "rows": 4414,
    "last": "2026-12-28",
    "src": "Bitstamp BTC/USD",
-   "sec": 1.4
+   "sec": 0.9
   },
   "btc_4h": {
    "ok": true,
@@ -20,28 +20,28 @@
    "rows": 1064,
    "last": "2026-12-28T08",
    "src": "Binance спот BTCUSDT 4Ч (data-api.binance.vision)",
-   "sec": 1.0
+   "sec": 0.9
   },
   "funding": {
    "ok": true,
    "rows": 351,
    "last": "2026-12-28T08",
    "src": "OKX BTC-USDT-SWAP",
-   "sec": 1.7
+   "sec": 1.5
   },
   "open_interest": {
    "ok": true,
    "rows": 202,
    "last": "2026-12-27",
    "src": "OKX rubik (все контракты BTC)",
-   "sec": 0.2
+   "sec": 0.1
   },
   "long_short": {
    "ok": true,
    "rows": 202,
    "last": "2026-12-27",
    "src": "OKX rubik",
-   "sec": 0.2
+   "sec": 0.1
   },
   "fred": {
    "ok": true,
@@ -62,28 +62,28 @@
     "M2SL": "2026-11-01"
    },
    "src": "FRED (St. Louis Fed)",
-   "sec": 58.0
+   "sec": 26.9
   },
   "stablecoins": {
    "ok": true,
    "rows": 3317,
    "last": "2026-12-28",
    "src": "DefiLlama",
-   "sec": 0.2
+   "sec": 0.3
   },
   "etf_flows": {
    "ok": true,
    "rows": 759,
    "last": "2026-12-28",
    "src": "Farside Investors",
-   "sec": 2.5
+   "sec": 2.2
   },
   "delta": {
    "ok": true,
    "rows": 3420,
    "last": "2026-12-27",
    "src": "Binance data.binance.vision (BTCUSDT спот и USDT-фьючерс)",
-   "sec": 15.2
+   "sec": 10.9
   },
   "coinmetrics": {
    "ok": true,
@@ -110,14 +110,14 @@
     "FeeTotUSD",
     "TxTfrValAdjUSD"
    ],
-   "sec": 53.5
+   "sec": 54.4
   },
   "hashrate": {
    "ok": true,
    "rows": 6569,
    "last": "2026-12-28",
    "src": "mempool.space",
-   "sec": 1.3
+   "sec": 1.1
   },
   "fred_first": {
    "ok": true,
@@ -132,7 +132,7 @@
     }
    },
    "src": "ALFRED (FRED, первые публикации)",
-   "sec": 1.3
+   "sec": 1.2
   },
   "binance_lev": {
    "ok": true,
@@ -142,14 +142,14 @@
    "funding_rows": 2526,
    "funding_last": "2026-11-30",
    "src": "Binance data.binance.vision (metrics, fundingRate)",
-   "sec": 48.0
+   "sec": 35.5
   },
   "coinbase": {
    "ok": true,
    "rows": 4180,
    "last": "2026-12-28",
    "src": "Coinbase Exchange API",
-   "sec": 6.7
+   "sec": 7.5
   }
  }
 }
