@@ -1,5 +1,70 @@
 [
 {
+"t": "2026-12-29 01:50",
+"tag": "не_проверено",
+"title": "🌍 Удары США и запреты на воздушное пространство Кубы вызывают опасения по поводу задержек региональных рейсов - Reuters",
+"en": "US strikes, Cuban airspace bans raise fears of regional flight delays - Reuters",
+"src": [
+[
+"Reuters",
+"https://news.google.com/rss/articles/CBMipgFBVV95cUxQejFPVEhCYXBwYjRCeEFfTlBISE5UMl90YkxaSXQ1WEc1YXJHMkJKanpHTDNfYWkxR29yVy1Qa1RxRzA0ZE9KN0oyckR1bEVDR2FSc0FqTm9lUmd6cGJ1ZU5veG1IeFM3R0h3Q0RqdmhxUHBGZ3R0RjQ1NU5sSUhqeGRWRm9ZWHdJODZZSzhDS2tJb1pVTnZJVnFNUFdyczdOMndacG1R?oc=5"
+]
+],
+"add": "2026-12-29 01:50"
+},
+{
+"t": "2026-12-29 01:50",
+"tag": "не_проверено",
+"title": "Coinbase закрывает третье уведомление о переводе Solana со дня Рождества",
+"en": "Coinbase closes third Solana transfer alert since Christmas Day",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/coinbase-closes-third-solana-transfer-alert-since-christmas-day/"
+]
+],
+"add": "2026-12-29 01:50"
+},
+{
+"t": "2026-12-29 01:50",
+"tag": "не_проверено",
+"title": "🌍 Протесты против нападения США на Кубу вспыхивают в городах по всему миру.",
+"en": "Protests against the U.S. attack on Cuba break out in cities around the world.",
+"src": [
+[
+"NYT World",
+"https://www.nytimes.com/live/2026/12/28/world/cuba-us-strikes-attack-military/protests-against-the-us-attack-on-cuba-break-out-in-cities-around-the-world"
+]
+],
+"add": "2026-12-29 01:50"
+},
+{
+"t": "2026-12-29 01:50",
+"tag": "не_проверено",
+"title": "Aave одобрил выделение до 63 миллионов долларов на погашение долга по эксплуатации Kelp на Ethereum",
+"en": "Aave approves up to $63M to settle Kelp exploit debt on Ethereum",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/aave-approves-up-to-63m-settle-kelp-exploit-debt-ethereum?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+],
+"add": "2026-12-29 01:50"
+},
+{
+"t": "2026-12-29 01:50",
+"tag": "не_проверено",
+"title": "Как потери менее половины биткойнов могут свести на нет прибыль остальных",
+"en": "How losses on less than half of Bitcoin can erase gains across the rest",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/how-losses-on-less-than-half-of-bitcoin-can-erase-gains-across-the-rest/"
+]
+],
+"add": "2026-12-29 01:50"
+},
+{
 "t": "2026-12-28 16:58",
 "tag": "проверено_Kairos",
 "title": "Кошельки Mt. Gox перевели биткоины на $1,66 млрд — почти весь остаток",
@@ -1029,66 +1094,6 @@
 [
 "Cointelegraph",
 "https://cointelegraph.com/news/coinbase-christmas-day-exploit-user-funds-safe?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-25 10:56",
-"tag": "не_проверено",
-"title": "Биткоин впервые за 2 недели достиг отметки в 50 000 $, поскольку «рождественское ралли» продолжается",
-"en": "Bitcoin taps $50K for first time in 2 weeks as Santa rally holds",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/markets/bitcoin-taps-50k-first-time-two-weeks-btc-price-santa-rally-holds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-25 10:56",
-"tag": "не_проверено",
-"title": "В канун Рождества в биткоин-ETF пришло $ 282 млн, что позволило обратить вспять недельный отток средств",
-"en": "Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/bitcoin-etfs-281m-christmas-reverse-weekly-losses?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-]
-},
-{
-"t": "2026-12-24 23:09",
-"tag": "не_проверено",
-"title": "Как поговорить о биткойнах со своими родственниками во время праздников",
-"en": "How to Talk Bitcoin to Your Relatives Over the Holidays",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/videos/how-to-talk-bitcoin-to-your-relatives-over-the-holidays"
-]
-]
-},
-{
-"t": "2026-12-24 19:42",
-"tag": "не_проверено",
-"title": "Шон Оуэн: следующий выпуск ФРС «неизбежен» — прогноз инвестирования в биткойны на 2027 год",
-"en": "Shawn Owen: Next Fed Print “Inevitable” — Bitcoin Investing Outlook 2027",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/videos/shawn-owen-next-fed-print-inevitable-bitcoin-investing-outlook-2027"
-]
-]
-},
-{
-"t": "2026-12-24 18:11",
-"tag": "не_проверено",
-"title": "Butter Network призывает пользователей отозвать одобрения токенов, поскольку убытки от эксплойта превысили 3 млн $",
-"en": "Butter Network urges users to revoke token approvals as exploit losses top $3 million",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/butter-network-urges-users-to-revoke-token-approvals-as-exploit-losses-top-3-million?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
 ]
 ]
 }
