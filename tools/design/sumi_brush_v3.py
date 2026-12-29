@@ -6,7 +6,8 @@
   • голова у угла: нажим, полная ширина, тупая или рваная; хвост распадается на тонкие волоски; редкие брызги.
 Рисуется в 2× и сглаживается; результат 1200×36 (под экраны 3×), белое = тушь (маска), цвет даёт CSS (--ink).
 
-Запуск: python3 tools/design/sumi_brush_v3.py [--preview out.png] → печатает CSS-переменные --sumi1..4.
+Запуск: python3 tools/design/sumi_brush_v3.py [--preview out.png] → печатает CSS-переменные --sumi1..4 (маски) и --vein1..4
+(302б: чёрные прожилки — тёмные волоски внутри мазка, для нейтральных окон; по форме совпадают с маской).
   --sumi1 верх 「 (голова слева) · --sumi2 левый 「 (голова сверху) · --sumi3 низ 」 (голова справа) · --sumi4 правый 」 (голова снизу).
 """
 import base64, io, sys
@@ -24,9 +25,11 @@ def _smooth(R, n, k):
 
 def stroke(seed):
     R = np.random.default_rng(seed)
+    RV = np.random.default_rng(seed + 1000)                   # выбор прожилок — свой генератор, чтобы маски не менялись
     LL, WW = L * S, W * S
     x = np.arange(LL) / LL                                   # 0..1 по длине
     A = np.zeros((WW, LL), np.float32)
+    V = np.zeros((WW, LL), np.float32)                        # чёрные прожилки (302б): часть волосков, где туши много
     grain = R.random((WW, LL)).astype(np.float32)            # зерно бумаги
     # зерно тянется вдоль мазка: волокна, а не точки
     k = 9 * S
@@ -58,7 +61,10 @@ def stroke(seed):
         prof = np.clip(1.15 - d, 0, 1)                        # мягкий профиль поперёк
         dry = np.clip((0.75 - ink) / 0.6, 0, 1)                # 0 — мокро, 1 — сухо
         keep = grain > (0.18 + 0.62 * dry[None, :])            # сухо → больше просветов
-        A = np.maximum(A, prof * on[None, :] * np.where(keep, 1.0, 0.0))
+        hit = prof * on[None, :] * np.where(keep, 1.0, 0.0)
+        A = np.maximum(A, hit)
+        if RV.random() < 0.3:                                   # прожилка: тёмный волосок, гаснет к сухому хвосту
+            V = np.maximum(V, hit * np.clip(ink, 0, 1)[None, :] * np.clip(1.0 - 0.35 * edge, 0, 1))
     # голова: нажим в начале — сплошная, край тупой или рваный
     head = int(R.uniform(0.035, 0.06) * LL)
     ragged = R.random() < 0.6
@@ -77,12 +83,14 @@ def stroke(seed):
         r = R.uniform(0.6, 1.6) * S
         yy, xx = np.ogrid[:WW, :LL]
         A = np.maximum(A, (((xx - cx) / (r * 2.2)) ** 2 + ((yy - cy) / r) ** 2 < 1).astype(np.float32))
+    V = np.minimum(V, A) * np.clip((x - 0.03) / 0.09, 0, 1)[None, :]   # у головы прожилок нет: в углу два мазка накладываются — была «клетка»
     img = Image.fromarray((np.clip(A, 0, 1) * 255).astype(np.uint8), 'L').resize((L, W), Image.LANCZOS)
-    return np.asarray(img)
+    vim = Image.fromarray((np.clip(V, 0, 1) * 255).astype(np.uint8), 'L').resize((L, W), Image.LANCZOS)
+    return np.asarray(img), np.asarray(vim)
 
 
-def png_url(a):
-    im = Image.new('LA', (a.shape[1], a.shape[0]), (255, 0))
+def png_url(a, white=True):
+    im = Image.new('LA', (a.shape[1], a.shape[0]), (255 if white else 0, 0))
     im.putalpha(Image.fromarray(a, 'L'))
     buf = io.BytesIO(); im.save(buf, 'PNG', optimize=True)
     return 'url("data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode() + '")'
@@ -93,10 +101,13 @@ SEEDS = {'--sumi1': 11, '--sumi2': 23, '--sumi3': 37, '--sumi4': 53}
 ORIENT = {'--sumi1': lambda a: a, '--sumi2': lambda a: a.T, '--sumi3': lambda a: a[::-1, ::-1], '--sumi4': lambda a: a.T[::-1, ::-1]}
 
 if __name__ == '__main__':
-    S_ = {n: ORIENT[n](stroke(s)) for n, s in SEEDS.items()}
+    ST = {n: stroke(s) for n, s in SEEDS.items()}
+    S_ = {n: ORIENT[n](ST[n][0]) for n in SEEDS}
+    V_ = {n.replace('sumi', 'vein'): ORIENT[n](ST[n][1]) for n in SEEDS}
     if '--preview' in sys.argv:
         out = sys.argv[sys.argv.index('--preview') + 1]
-        rows = [255 - stroke(s) for s in SEEDS.values()]
+        rows = [255 - ST[n][0] for n in SEEDS]
         pad = np.full((24, L), 255, np.uint8)
         Image.fromarray(np.vstack(sum(([r, pad] for r in rows), [])), 'L').save(out)
-    print('body{' + ';'.join('%s:%s' % (n, png_url(np.ascontiguousarray(a))) for n, a in S_.items()) + '}')
+    print('body{' + ';'.join('%s:%s' % (n, png_url(np.ascontiguousarray(a))) for n, a in S_.items()) + ';'
+          + ';'.join('%s:%s' % (n, png_url(np.ascontiguousarray(a), False)) for n, a in V_.items()) + '}')
