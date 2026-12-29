@@ -24,7 +24,7 @@ UNGRAVE = str.maketrans({'\u00e0': 'а', '\u00e8': 'е', '\u00ec': 'и', '\u00f2
 def clean(t): return re.sub(r'\s+', ' ', V.say(t).replace('Шинòби', 'Шиноби').translate(UNGRAVE)).strip()
 # образец: первые 11,85 с ref.wav — ровно до паузы после «…поменять правило на ходу.» (F5 любит образец до 12 с, текст должен совпадать)
 REF = f'{OUT}/ref12.wav'
-subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', 'book/voice/ref.wav', '-t', '11.85', '-ac', '1', '-ar', '24000', REF], check=True)
+ra, rs = sf.read('book/voice/ref.wav'); ra = ra.mean(1) if ra.ndim > 1 else ra; sf.write(REF, ra[:int(11.85 * rs)], rs)   # без ffmpeg: на сервере GitHub его нет
 ref_text = acc.process_all('А моя работа — другая. Вместе с Шиноби — Ди я пишу и проверяю правила, ищу в них ошибки и разбираю каждую закрытую сделку. Одного я сделать не могу: поменять правило на ходу.')
 print('образец:', ref_text)
 lines = [l.strip() for l in open(sys.argv[1] if len(sys.argv) > 1 else 'notes/promo_duel.txt', encoding='utf-8') if l.strip()]
