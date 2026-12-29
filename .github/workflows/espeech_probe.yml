@@ -3,6 +3,8 @@
 name: espeech_probe
 on:
   workflow_dispatch:
+    inputs:
+      file: {description: 'файл с фразами (по строке)', default: 'notes/promo_duel.txt'}
   push:
     branches: [main]
     paths: ['tools/espeech_probe.py']
@@ -19,7 +21,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
       # torch 2.7: его torchaudio читает звук сам; новые требуют torchcodec, а тот на сервере тянет CUDA-библиотеки и падает
       - run: pip install -q torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q f5-tts ruaccent soundfile huggingface_hub && (pip uninstall -y -q torchcodec || true) && python -c "import torch,torchaudio;print(torch.__version__,torchaudio.__version__)"
-      - run: python tools/espeech_probe.py notes/promo_duel.txt
+      - run: python tools/espeech_probe.py ${{ inputs.file || 'notes/promo_duel.txt' }}
       - if: always()
         run: |
           mkdir -p out && cp /tmp/espeech/es_*.wav /tmp/espeech/accent.txt out/ 2>/dev/null; cd out && ls -la
