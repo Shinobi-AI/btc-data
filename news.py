@@ -63,9 +63,12 @@ for src, urls in list(FEEDS.items()) + list(WORLD.items()):
             desc = ''
             if geo and 'Google' not in src and src != 'Reuters':
                 d_ = html.unescape(re.sub(r'<!\[CDATA\[|\]\]>', '', g('description') or g('summary')))
+                mp = re.search(r'<p[^>]*>(.*?)</p>', d_, re.S)   # у Guardian в описании весь текст статьи и ссылки — берём первый абзац (лид)
+                if mp: d_ = mp.group(1)
                 d_ = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', d_))).strip()
+                d_ = re.split(r'\s*(?:Get our breaking news|Continue reading|Sign up to)', d_)[0].strip()
                 if len(d_) >= 40 and d_.lower()[:60] != title.lower()[:60]: desc = d_[:500]
-            if desc and link in seen and link in OLD and not OLD[link].get('desc'): OLD[link]['desc'] = desc   # уже было — дописываем описание
+            if desc and link in OLD and OLD[link].get('desc') != desc: OLD[link]['desc'] = desc   # уже было — дописываем описание
             if not title or not link or link in seen or not (GEO if geo else KEY).search(title): continue
             seen.add(link); new.append(dict({'t': t, 'src': src, 'title': title, 'link': link}, **({'cat': 'geo'} if geo else {}), **({'desc': desc} if desc else {}))); n += 1
         # 26.12.2026 (Shinobi_Di: «нам нужен результат — чтобы люди новости читали»): в статусе ещё — сколько статей отдала

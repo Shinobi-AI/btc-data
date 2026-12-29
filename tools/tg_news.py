@@ -125,7 +125,7 @@ def brief(c):
     # модель молчит — берём начало главной заметки (её собственный лид) и переводим
     L = lede(c)
     if L:
-        d = cut(L['desc'], 420); tr = ru([d])
+        d = cut(re.split(r'\s*(?:Get our breaking news|Continue reading|Sign up to)', L['desc'])[0], 420); tr = ru([d])
         if tr and tr[0] != d: return cut(tr[0], 450), f"Кратко — по заметке {L['src']}, перевод робота; Kairos ещё не проверял."
     return '', ''
 # проба без отправки: URGENT_TEST=1 — пересказ для свежих громких сюжетов (даже уже отправленных) только в журнал запуска
