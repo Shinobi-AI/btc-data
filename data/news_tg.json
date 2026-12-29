@@ -1,5 +1,130 @@
 [
 {
+"t": "2026-12-29 08:29",
+"tag": "проверено_Kairos",
+"title": "Спотовые BTC-ETF: +$449 млн за три торговых дня",
+"note": "Сходится с таблицей Farside в нашем репозитории: 23.12 +$19,8M, 24.12 +$281,7M, 28.12 +$147,8M = +$449,3M; данных за 29.12 ещё нет.",
+"en": "Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/markets/bitcoin-etf-inflow-streak-449-million-three-day"
+]
+],
+"add": "2026-12-29 23:33"
+},
+{
+"t": "2026-12-29 23:33",
+"tag": "подтверждено_СМИ",
+"title": "🌍 Некоторые страны, в том числе союзники США, стараются смягчить критику ударов по Кубе.",
+"en": "Some nations, including U.S. allies, take pains to soften criticism of the Cuba strikes.",
+"src": [
+[
+"BBC World",
+"https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&amp;at_campaign=rss"
+],
+[
+"NYT World",
+"https://www.nytimes.com/live/2026/12/29/world/cuba-us-strikes-trump/britain-france-australia-cuba-condemn"
+],
+[
+"Reuters",
+"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5qTnVIZjUwN3V1R3VIOGowbFNSSFYySVotMERfazlWZnJhNlBtaEJIY0RCWWNmV3ZFTkwtTG5ZclNaWlA0Zk90NGhTRHZjajNKbzhoa3NpcFVkalhCLXhBUWM3d2tjSXc?oc=5"
+]
+],
+"add": "2026-12-29 23:33"
+},
+{
+"t": "2026-12-29 23:33",
+"tag": "подтверждено_СМИ",
+"title": "🌍 Авиакомпании приостанавливают полеты на Кубу из-за военных ударов США - Reuters",
+"en": "Airlines suspend flights to Cuba following US military strikes - Reuters",
+"src": [
+[
+"Google News World",
+"https://news.google.com/rss/articles/CBMiywFBVV95cUxPdWtRdWJGX1dXb0NsQmpsdmNqdnJId3RnVHptN2l0X1BDTDNhTnBHd0VxaFduWmlYNWRSLVVwekNLS1VPVEp0UTRaUTlZQnhWaG9mWVZMZGtTbi1TYkZ3S0xCWWhiRzFwZmpyYlVSSXhnX0xqS0tvWnZpaWZRanJhTFBGQk5JTlUwWGl3NE9mSWl6b2N0eTNOZ1BJVll1azdHNkhRLXFLT3Y1cW8tT0ZvNUVQSTlCOExrU254UU91NkRKRXkxQWFibHBjdw?oc=5"
+],
+[
+"Guardian World",
+"https://www.theguardian.com/australia-news/2026/dec/29/pro-cuba-rallies-held-across-australia-to-denounce-us-military-strikes"
+],
+[
+"NYT World",
+"https://www.nytimes.com/2026/12/28/world/americas/cuba-us-attack-strikes.html"
+],
+[
+"Reuters",
+"https://news.google.com/rss/articles/CBMirwFBVV95cUxNNlJyMzdRZERIOExSak1XOExyT0dvQUwwUDloSGw2SVphUVpITmRHMXF3Tm15VUZBY0F2aXg5QWw2R2UySm1zb1Q4Wmx5Z1REaHdwcVdNTlp3VG5OdjA5Z1NFdU5aaDROcFphLVZNSnpXWjYtZ2hzcnJYS0RTSk9LeTdWNGxwMkR1N09aeGRGS3ZVd3JKR2l0UzFOT0tuQUk3ZjltY2MwanpfTGZ4eTZr?oc=5"
+]
+],
+"add": "2026-12-29 23:33"
+},
+{
+"t": "2026-12-29 23:33",
+"tag": "не_проверено",
+"title": "🌍 Бразилия, Канада и Мексика выступили с совместным осуждением нападения США на Кубу",
+"en": "Brazil, Canada and Mexico issue joint condemnation of US attack on Cuba",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/news/2026/12/29/brazil-canada-and-mexico-issue-joint-condemnation-of-us-attack-on-cuba?traffic_source=rss"
+]
+],
+"add": "2026-12-29 23:33"
+},
+{
+"t": "2026-12-29 23:33",
+"tag": "не_проверено",
+"title": "🌍 Годы санкций США не помешали этому человеку помочь Ирану - WSJ",
+"en": "Years of U.S. Sanctions Didn’t Stop This Man From Helping Iran - WSJ",
+"src": [
+[
+"Google News World",
+"https://news.google.com/rss/articles/CBMihAFBVV95cUxOamdfNlAwZXFhXzEyRHdHMm5iakg4TEMxWTB3M2JEbHFXN0xLczV6bnQ4dzhTeEpHX21hR3NOeVhoSU82RzNyODhOYlR6ZURlN0lRXy0xVldyZW41Q3JsOVI3eHF5UnZKS0h2c3R6SW9sdDRjakxYNDdzV3NSS251dDczVVI?oc=5"
+]
+],
+"add": "2026-12-29 23:33"
+},
+{
+"t": "2026-12-29 23:33",
+"tag": "не_проверено",
+"title": "🌍 Десятки убиты в результате ударов Саудовской Аравии по портовому городу на Красном море в Йемене, говорят хуситы",
+"en": "Dozens Killed in Saudi Strikes on Red Sea Port City in Yemen, Houthis Say",
+"src": [
+[
+"NYT World",
+"https://www.nytimes.com/2026/12/29/world/middleeast/saudi-strikes-mokha-yemen-houthis.html"
+]
+],
+"add": "2026-12-29 23:33"
+},
+{
+"t": "2026-12-29 23:33",
+"tag": "не_проверено",
+"title": "Биткойн-ETF привлекли 449 миллионов долларов за три торговых дня, но только два фонда получали приток каждый день.",
+"en": "Bitcoin ETFs drew $449 million in three trading days, but only two funds saw inflows every day",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/bitcoin-etfs-drew-449-million-in-three-trading-days-but-only-two-funds-saw-inflows-every-day/"
+]
+],
+"add": "2026-12-29 23:33"
+},
+{
+"t": "2026-12-29 23:33",
+"tag": "не_проверено",
+"title": "Initia прекращает работу блокчейна после потери $6,8 млн в результате ряда эксплойтов и переносит токен в Ethereum",
+"en": "Initia sunsets blockchain after losing $6.8 million in string of exploits, migrates token to Ethereum",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/ecosystems/2026-12-29-initia-sunsets-blockchain-losing-6-8-million-string-exploits-migrates-token-ethereum-457994"
+]
+],
+"add": "2026-12-29 23:33"
+},
+{
 "t": "2026-12-28 17:50",
 "tag": "проверено_Kairos",
 "title": "США нанесли удар по Кубе, биткоин опустился ниже $48 000",
@@ -967,122 +1092,5 @@
 ]
 ],
 "add": "2026-12-29 01:50"
-},
-{
-"t": "2026-12-29 01:50",
-"tag": "не_проверено",
-"title": "Aave одобрил выделение до 63 миллионов долларов на погашение долга по эксплуатации Kelp на Ethereum",
-"en": "Aave approves up to $63M to settle Kelp exploit debt on Ethereum",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/aave-approves-up-to-63m-settle-kelp-exploit-debt-ethereum?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-],
-"add": "2026-12-29 01:50"
-},
-{
-"t": "2026-12-29 01:50",
-"tag": "не_проверено",
-"title": "Как потери менее половины биткойнов могут свести на нет прибыль остальных",
-"en": "How losses on less than half of Bitcoin can erase gains across the rest",
-"src": [
-[
-"CryptoSlate",
-"https://cryptoslate.com/how-losses-on-less-than-half-of-bitcoin-can-erase-gains-across-the-rest/"
-]
-],
-"add": "2026-12-29 01:50"
-},
-{
-"t": "2026-12-28 16:58",
-"tag": "проверено_Kairos",
-"title": "Кошельки Mt. Gox перевели биткоины на $1,66 млрд — почти весь остаток",
-"note": "По данным Arkham ~34 358 BTC (24 052 + 10 306) ушли на новые адреса, не на биржи; на помеченных кошельках осталось ~29 BTC; срок выплат кредиторам — до 31.10.2027 (Coin Edition, DailyCoin, The Block).",
-"en": "Mt. Gox Wallets Move $1.66 Billion in Bitcoin, Nearly Emptying the Defunct Exchange's Stash",
-"src": [
-[
-"Decrypt",
-"https://coinedition.com/mt-gox-resumes-activity-after-six-months-shifting-1-66-billion-in-btc-to-fresh-addresses/"
-]
-],
-"add": "2026-12-28 22:14"
-},
-{
-"t": "2026-12-28 17:36",
-"tag": "проверено_Kairos",
-"title": "Сложность майнинга упала на 5,94% до 126,67 трлн — первый годовой спад",
-"note": "Наш ряд mempool.space: 27.12 — 126,67 трлн против 134,68 трлн 12.12 (−5,9%) и ~148 трлн в начале года; «первый годовой спад» подтверждают The Block и CryptoSlate.",
-"en": "Bitcoin Mining Difficulty Falls 5.94% to 126.67 Trillion, Locking In Its First Annual Decline on Record",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/news/bitcoin-mining-difficulty-falls-5-94-to"
-]
-],
-"add": "2026-12-28 22:14"
-},
-{
-"t": "2026-12-23 09:00",
-"tag": "проверено_Kairos",
-"title": "Китай снова бьёт по майнингу — теперь по производству оборудования",
-"note": "NDRC 22.12 опубликовала ПРОЕКТ расширенного определения майнинга (включая производство и продажу машин), обсуждение до 21.01.2027 — это не окончательный запрет.",
-"en": "China takes another swing at Bitcoin mining, this time targets rig production",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/china-hardware-sales-crypto-mining-ban"
-]
-],
-"add": "2026-12-28 22:14"
-},
-{
-"t": "2026-12-22 09:27",
-"tag": "проверено_Kairos",
-"title": "ETF на эфир — три дня притока, из биткоин-ETF снова отток",
-"note": "Отток из спот-BTC ETF 21.12 −$216,7M по SoSoValue; Farside даёт −$216,6M (IBIT −102, FBTC −101); с начала декабря −$1,9 млрд.",
-"en": "Ether ETFs notch 3-day inflow streak as Bitcoin outflows resume",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/markets/ether-etf-three-day-inflow-bitcoin-outflows"
-]
-],
-"add": "2026-12-28 22:14"
-},
-{
-"t": "2026-12-22 00:25",
-"tag": "проверено_Kairos",
-"title": "Casa предупредила о фишинге после утечки данных клиентов",
-"note": "Casa в блоге 21.12: 13.12 утекли e-mail и данные подписок; ключи и средства не затронуты (CEO Ник Нойман).",
-"en": "Bitcoin wallet provider Casa warns of phishing after customer data breach",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/bitcoin-wallet-provider-casa-warns-of-phishing-after-customer-data-breach"
-]
-],
-"add": "2026-12-28 22:14"
-},
-{
-"t": "2026-12-28 22:14",
-"tag": "подтверждено_СМИ",
-"title": "🌍 Трамп назвал нападение на кубинские военные объекты, которому давно угрожали, успешным - Reuters",
-"en": "Trump hails long-threatened attack on Cuban military targets a success - Reuters",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/news/2026/12/28/us-congress-reacts-to-trumps-military-attack-on-cuba?traffic_source=rss"
-],
-[
-"Google News World",
-"https://news.google.com/rss/articles/CBMimwFBVV95cUxOb0lrZDBpWEVXVEdhLVY5OW5ETkZ3anJMelJYeVdPM3lpMEY4WHpCeS1OLWpLS21JYlBoWW5xQlZnMWhNb1B5U0FubmMwVFYyakxncmR4U3NYNFEzbU5DRDZTajZBRWNWdVNsSUk5V0RWNU0zNTd6Q1cyWnpHMkZibUtHV3YzYVlMSnZqbjlWa2J1V3ZoYzA1MHRfdw?oc=5"
-],
-[
-"Reuters",
-"https://news.google.com/rss/articles/CBMiXEFVX3lxTE1Xdm9uNnhvTHJEMDdoU1B4djRfVFZUWlVJRzI3Y0ZRXzRwOE8zc0VKRG05bXhxM2tWOVoxd1FIWkktZ1QtX2FibWhaWjM0bDBrNk9lamV0SXMzTmto?oc=5"
-]
-],
-"add": "2026-12-28 22:14"
 }
 ]
