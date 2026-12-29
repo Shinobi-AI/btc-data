@@ -1,47 +1,47 @@
 {
- "run_utc": "2026-12-29 03:00",
+ "run_utc": "2026-12-29 04:01",
  "sources": {
   "btc_daily": {
    "ok": true,
    "rows": 4415,
    "last": "2026-12-29",
    "src": "Bitstamp BTC/USD",
-   "sec": 0.8
+   "sec": 1.0
   },
   "btc_4h": {
    "ok": true,
-   "rows": 860,
-   "last": "2026-12-29T00",
+   "rows": 861,
+   "last": "2026-12-29T04",
    "src": "Bitstamp BTC/USD",
-   "sec": 1.2
+   "sec": 1.5
   },
   "binance_4h": {
    "ok": true,
-   "rows": 1067,
-   "last": "2026-12-28T20",
+   "rows": 1068,
+   "last": "2026-12-29T00",
    "src": "Binance спот BTCUSDT 4Ч (data-api.binance.vision)",
-   "sec": 1.1
+   "sec": 0.7
   },
   "funding": {
    "ok": true,
    "rows": 353,
    "last": "2026-12-29T00",
    "src": "OKX BTC-USDT-SWAP",
-   "sec": 1.8
+   "sec": 1.4
   },
   "open_interest": {
    "ok": true,
    "rows": 203,
    "last": "2026-12-28",
    "src": "OKX rubik (все контракты BTC)",
-   "sec": 0.2
+   "sec": 0.1
   },
   "long_short": {
    "ok": true,
    "rows": 203,
    "last": "2026-12-28",
    "src": "OKX rubik",
-   "sec": 0.2
+   "sec": 0.1
   },
   "fred": {
    "ok": true,
@@ -62,28 +62,28 @@
     "M2SL": "2026-11-01"
    },
    "src": "FRED (St. Louis Fed)",
-   "sec": 10.5
+   "sec": 12.7
   },
   "stablecoins": {
    "ok": true,
    "rows": 3318,
    "last": "2026-12-29",
    "src": "DefiLlama",
-   "sec": 0.2
+   "sec": 0.1
   },
   "etf_flows": {
    "ok": true,
    "rows": 759,
    "last": "2026-12-28",
    "src": "Farside Investors",
-   "sec": 0.9
+   "sec": 1.1
   },
   "delta": {
    "ok": true,
    "rows": 3421,
    "last": "2026-12-28",
    "src": "Binance data.binance.vision (BTCUSDT спот и USDT-фьючерс)",
-   "sec": 17.3
+   "sec": 9.0
   },
   "coinmetrics": {
    "ok": true,
@@ -110,14 +110,14 @@
     "FeeTotUSD",
     "TxTfrValAdjUSD"
    ],
-   "sec": 54.1
+   "sec": 54.5
   },
   "hashrate": {
    "ok": true,
    "rows": 6570,
    "last": "2026-12-29",
    "src": "mempool.space",
-   "sec": 0.9
+   "sec": 2.3
   },
   "fred_first": {
    "ok": true,
@@ -132,7 +132,7 @@
     }
    },
    "src": "ALFRED (FRED, первые публикации)",
-   "sec": 1.2
+   "sec": 1.6
   },
   "binance_lev": {
    "ok": true,
@@ -142,14 +142,14 @@
    "funding_rows": 2526,
    "funding_last": "2026-11-30",
    "src": "Binance data.binance.vision (metrics, fundingRate)",
-   "sec": 55.6
+   "sec": 31.7
   },
   "coinbase": {
    "ok": true,
    "rows": 4181,
    "last": "2026-12-29",
    "src": "Coinbase Exchange API",
-   "sec": 7.7
+   "sec": 7.6
   }
  }
 }
