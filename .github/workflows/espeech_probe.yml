@@ -16,7 +16,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu && pip install -q f5-tts ruaccent soundfile huggingface_hub
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      # torch 2.7: его torchaudio читает звук сам; новые требуют torchcodec, а тот на сервере тянет CUDA-библиотеки и падает
+      - run: pip install -q torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q f5-tts ruaccent soundfile huggingface_hub && (pip uninstall -y -q torchcodec || true) && python -c "import torch,torchaudio;print(torch.__version__,torchaudio.__version__)"
       - run: python tools/espeech_probe.py notes/promo_duel.txt
       - if: always()
         run: |

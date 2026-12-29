@@ -26,11 +26,12 @@ def clean(t): return re.sub(r'\s+', ' ', V.say(t).replace('Шинòби', 'Ши�
 REF = f'{OUT}/ref12.wav'
 ra, rs = sf.read('book/voice/ref.wav'); ra = ra.mean(1) if ra.ndim > 1 else ra; sf.write(REF, ra[:int(11.85 * rs)], rs)   # без ffmpeg: на сервере GitHub его нет
 ref_text = acc.process_all('А моя работа — другая. Вместе с Шиноби — Ди я пишу и проверяю правила, ищу в них ошибки и разбираю каждую закрытую сделку. Одного я сделать не могу: поменять правило на ходу.')
-print('образец:', ref_text)
+ref_text = re.sub(r'Шин\+?об\+?и', 'Шин+оби', ref_text); print('образец:', ref_text)
 lines = [l.strip() for l in open(sys.argv[1] if len(sys.argv) > 1 else 'notes/promo_duel.txt', encoding='utf-8') if l.strip()]
 log = open(f'{OUT}/accent.txt', 'w', encoding='utf-8')
 for i, l in enumerate(lines):
     t = clean(l); g = t if '+' in t else acc.process_all(t)
+    g = re.sub(r'Шин\+?об\+?и', 'Шин+оби', g)                      # ник — по нашему правилу «Шинòби», RUAccent ставит на «и»
     print(f'{i:02d} ударения: {g}'); log.write(f'{i:02d}\t{g}\n')
     torch.manual_seed(42)
     wave, sr, _ = infer_process(REF, ref_text, g, model, voc, cross_fade_duration=0.15, nfe_step=32, speed=1.0, device='cpu')
