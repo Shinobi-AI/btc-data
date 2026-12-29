@@ -1,5 +1,42 @@
 [
 {
+"t": "2026-12-29 03:55",
+"src": "Guardian World",
+"title": "Witnesses describe ‘war zone-like’ moment jetski ploughed into swimmers at Melbourne beach, killing two",
+"link": "https://www.theguardian.com/australia-news/2026/dec/29/altona-beach-melbourne-jetski-deaths-dallas-man-melton-west-teenage-girl-ntwnfb",
+"cat": "geo",
+"desc": "Walid Akoumi, 66, and a 16-year-old Melton West girl were struck and killed by a jetski at Altona beach on Monday Get our breaking news email , free app or daily news podcast Witnesses have described the moment an out-of-control jetski ploughed into swimmers, killing a man and teenager, as feeling like a war zone. A 66-year-old Dallas man, Walid Akoumi, and a 16-year-old girl from Melton West, who is yet to be identified, were struck by the jetski at Altona beach, in Melbourne’s south-west, on M"
+},
+{
+"t": "2026-12-29 03:52",
+"src": "Reuters",
+"title": "Thousands of Cubans march in Havana to oppose US attack - Reuters",
+"link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOS285aGF6Y2RBQVRXYUVZOXBiM09fM29lMmxnaEduUUlJWUhwcUNsclQzUGFxbV9FbzdYVzlTMXJ2dVB3QVhrRndraWhIVkVrTE9UblJja3hxdHE2NHpEV0VfMTVwck9IYmE3VUhQRm9KakZudzRURnl3STBrakk2OFdZcHQyQ1Z5VFNxd3laaWhFbFNPQnpYTXBDUnAwQQ?oc=5",
+"cat": "geo"
+},
+{
+"t": "2026-12-29 03:10",
+"src": "CryptoSlate",
+"title": "Bitcoin holders can trigger two EU tax reporting fields without selling a single satoshi",
+"link": "https://cryptoslate.com/bitcoin-holders-can-trigger-two-eu-tax-reporting-fields-without-selling-a-single-satoshi/"
+},
+{
+"t": "2026-12-29 03:03",
+"src": "NYT World",
+"title": "At Time of U.S. Strike on Cuba, Data Shows Commercial Planes Were Flying Near Havana",
+"link": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strikes-havana-commercial-planes-flights.html",
+"cat": "geo",
+"desc": "Two planes were especially close to the Cuban capital, according to the data."
+},
+{
+"t": "2026-12-29 02:30",
+"src": "Al Jazeera",
+"title": "Asia’s stock markets climb, shrugging off US strikes on Cuba",
+"link": "https://www.aljazeera.com/economy/2026/12/29/asias-stock-markets-climb-shrugging-off-us-strikes-on-cuba?traffic_source=rss",
+"cat": "geo",
+"desc": "Stocks rise in Japan, South Korea, Taiwan and Hong Kong as investors brush off fallout from the attacks."
+},
+{
 "t": "2026-12-29 02:24",
 "src": "Reuters",
 "title": "Indian shares likely to see muted start as Hormuz attacks lift oil prices - Reuters",
@@ -18,7 +55,8 @@
 "src": "Al Jazeera",
 "title": "What does the US stand to gain from attacking Cuba?",
 "link": "https://www.aljazeera.com/news/2026/12/29/what-does-the-us-stand-to-gain-from-attacking-cuba?traffic_source=rss",
-"cat": "geo"
+"cat": "geo",
+"desc": "Experts question Trump’s security rationale, pointing instead to US political and economic interests in Cuba."
 },
 {
 "t": "2026-12-29 01:46",
@@ -64,14 +102,16 @@
 "src": "Al Jazeera",
 "title": "Morocco’s Israel ties face public opposition over Gaza war",
 "link": "https://www.aljazeera.com/news/2026/12/29/moroccos-israel-ties-face-public-opposition-over-gaza-war?traffic_source=rss",
-"cat": "geo"
+"cat": "geo",
+"desc": "Zineb Bentahila’s appointment as Morocco’s first ambassador to Israel renews opposition to normalisation amid Gaza war."
 },
 {
 "t": "2026-12-29 00:09",
 "src": "Al Jazeera",
 "title": "Why did the US attack Cuba?",
 "link": "https://www.aljazeera.com/video/newsfeed/2026/12/29/why-did-the-us-attack-cuba?traffic_source=rss",
-"cat": "geo"
+"cat": "geo",
+"desc": "Al Jazeera’s Hala Al Shami explains why the US attacked Cuba now."
 },
 {
 "t": "2026-12-29 00:08",
@@ -81,25 +121,35 @@
 "cat": "geo"
 },
 {
+"t": "2026-12-29 00:07",
+"src": "Google News World",
+"title": "Putin admits Russian missile crossed into Finland last week in an ‘unintentional’ incident - AP News",
+"link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNWWZoZ1pWZThpV09ZWmxxdTB0azBGdmd6dGJmdU16QldhVG0tcVJ4YTl3NVd2WnRwM05qTFQzdFFyTy1mYzA5ZjJXMmRmNXZsaTdWc1dKLWRnOGNYZnYzSGZvYlkyWFdRbmJkcTlpZTM5R05ORVVBcTk2QmdaQWRaaTN6VXhRZXE1cmdleTZXNXNyUQ?oc=5",
+"cat": "geo"
+},
+{
 "t": "2026-12-29 00:00",
 "src": "Al Jazeera",
 "title": "US strikes Cuba live: Havana slams imperial aggression, vows no concessions",
 "link": "https://www.aljazeera.com/news/liveblog/2026/12/29/us-strikes-cuba-live-havana-slams-imperial-aggression-vows-to-prevail?traffic_source=rss",
-"cat": "geo"
+"cat": "geo",
+"desc": "Cuba cuts ties with US as President Miguel Diaz-Canel says his government will not make concessions despite pressure."
 },
 {
 "t": "2026-12-28 23:45",
 "src": "NYT World",
 "title": "Amid U.S. Strikes, Cuba Has No Good Choices",
 "link": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strike-options.html",
-"cat": "geo"
+"cat": "geo",
+"desc": "After the U.S. attack, Cuba is faced with a far more powerful adversary intent on toppling its government, while its allies watch from afar."
 },
 {
 "t": "2026-12-28 23:33",
 "src": "NYT World",
 "title": "Satellite Images of Cuba Naval Facility Reveal More About Damage From Strikes",
 "link": "https://www.nytimes.com/2026/12/28/world/americas/cuba-strikes-satellite-photos-damage.html",
-"cat": "geo"
+"cat": "geo",
+"desc": "The buildings appear to be warehouses, offices or possibly maintenance facilities."
 },
 {
 "t": "2026-12-28 23:00",
@@ -112,21 +162,24 @@
 "src": "NYT World",
 "title": "After U.S. Strikes Cuba, Trump Warns ‘We’re Not Finished’",
 "link": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strikes-trump.html",
-"cat": "geo"
+"cat": "geo",
+"desc": "The predawn strike on a Cuban facility that the Trump administration says contained offensive weaponry comes as the president pushes for regime change in the country. But experts questioned the threat posed by Havana’s weapons."
 },
 {
 "t": "2026-12-28 22:34",
 "src": "Al Jazeera",
 "title": "Why did Trump strike Cuba now?",
 "link": "https://www.aljazeera.com/news/2026/12/28/why-did-trump-strike-cuba-now?traffic_source=rss",
-"cat": "geo"
+"cat": "geo",
+"desc": "The Trump administration's latest move builds on an ongoing US campaign against Havana."
 },
 {
 "t": "2026-12-28 22:24",
 "src": "Guardian World",
 "title": "Albanese says Australia doesn’t support Donald Trump’s strikes on Cuba: ‘We do not want to see another war’",
 "link": "https://www.theguardian.com/australia-news/2026/dec/29/donald-trump-cuba-strikes-havana-australia-doesnt-support-albanese-says",
-"cat": "geo"
+"cat": "geo",
+"desc": "PM refuses to ‘condemn’ US military attack on Havana shipyard but says ‘we don’t want to see the consequences of war that have an impact right around the world’ Get our breaking news email , free app or daily news podcast Australia has opposed Donald Trump’s missile strikes on Cuba and urged the two countries to resolve the dispute diplomatically. The US president said an overnight assault on a naval shipyard in Havana was aimed at eliminating drone and missile programs – and had been a success."
 },
 {
 "t": "2026-12-28 22:10",
@@ -146,21 +199,24 @@
 "src": "Al Jazeera",
 "title": "75,000 Palestinians killed in Israel’s genocidal war on Gaza",
 "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/75000-palestinians-killed-in-israels-genocidal-war-on-gaza?traffic_source=rss",
-"cat": "geo"
+"cat": "geo",
+"desc": "The killing of Anwar Abu Rayala brings the death toll in Israel’s war on Gaza to 75,000 Palestinians since October 2023."
 },
 {
 "t": "2026-12-28 21:57",
 "src": "Al Jazeera",
 "title": "Five key takeaways from Donald Trump’s speech about the US strikes in Cuba",
 "link": "https://www.aljazeera.com/news/2026/12/28/five-key-takeaways-from-donald-trumps-speech-about-the-us-strikes-in-cuba?traffic_source=rss",
-"cat": "geo"
+"cat": "geo",
+"desc": "Trump invokes Monroe Doctrine, asserts regional dominance and defends Cuba strikes as necessary for homeland security."
 },
 {
 "t": "2026-12-28 21:54",
 "src": "Al Jazeera",
 "title": "World reacts to US strikes on Cuba",
 "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/world-reacts-to-us-strikes-on-cuba?traffic_source=rss",
-"cat": "geo"
+"cat": "geo",
+"desc": "Protests have erupted around the world following US strikes on Cuba."
 },
 {
 "t": "2026-12-28 21:51",
@@ -174,7 +230,8 @@
 "src": "NYT World",
 "title": "Outgunned and Alone, Cuba Has Little Ability to Retaliate After U.S. Strikes",
 "link": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-military-strikes-drones-retaliation.html",
-"cat": "geo"
+"cat": "geo",
+"desc": "After U.S. attacks on Havana, Cuba’s aging military leaves it with few ways to strike back, while former U.S. officials question whether the drones cited by President Trump pose a meaningful threat."
 },
 {
 "t": "2026-12-28 21:29",
@@ -195,7 +252,8 @@
 "src": "Guardian World",
 "title": "US ‘may go all the way’ says Trump as world leaders condemn strikes on Cuba",
 "link": "https://www.theguardian.com/world/2026/dec/28/cuba-president-miguel-diaz-canel-accuses-us-unjustified-attack-world-leaders-condemn-strike",
-"cat": "geo"
+"cat": "geo",
+"desc": "President refuses to rule out further action, signalling possible push to topple island’s government US attacks Cuba – live updates Why has the US attacked Cuba? Donald Trump has warned the US “may go all the way” after Monday’s airstrikes on Cuba , signalling a possible push to topple the island’s communist government despite furious global criticism of the US president’s latest unilateral military action. Although Trump had claimed that the “precision strike” , launched in the early hours of M"
 },
 {
 "t": "2026-12-28 21:00",
@@ -228,7 +286,8 @@
 "src": "NYT World",
 "title": "Trump’s Decision to Strike Cuba Draws Swift Rebukes From Congress",
 "link": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strike-trump-gang-of-eight.html",
-"cat": "geo"
+"cat": "geo",
+"desc": "The military operation, undertaken without congressional authorization, sets up another fight over presidential war powers just days before Democrats take control."
 },
 {
 "t": "2026-12-28 20:30",
@@ -241,21 +300,24 @@
 "src": "BBC World",
 "title": "Why has the US struck Cuba and what do we know so far?",
 "link": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&amp;at_campaign=rss",
-"cat": "geo"
+"cat": "geo",
+"desc": "Trump says the US struck a naval facility in Havana after days of speculation that military action would be launched."
 },
 {
 "t": "2026-12-28 20:28",
 "src": "Al Jazeera",
 "title": "Six injured in ‘targeted’ attack at a Sikh temple in California",
 "link": "https://www.aljazeera.com/news/2026/12/28/six-injured-in-targeted-attack-at-a-sikh-temple-in-california?traffic_source=rss",
-"cat": "geo"
+"cat": "geo",
+"desc": "Authorities in French Camp describe the shooting incident as isolated, with no ongoing threat to public safety."
 },
 {
 "t": "2026-12-28 20:23",
 "src": "Al Jazeera",
 "title": "Yemeni army commander leading troops against Houthis killed in Taiz",
 "link": "https://www.aljazeera.com/news/2026/12/28/yemeni-army-commander-leading-troops-against-houthis-killed-in-taiz?traffic_source=rss",
-"cat": "geo"
+"cat": "geo",
+"desc": "Major-General Hamdi Shukri was described as 'leading the battle to break the siege of Taiz' by the Yemeni presidency."
 },
 {
 "t": "2026-12-28 20:04",
@@ -268,42 +330,48 @@
 "src": "Al Jazeera",
 "title": "Experts say US strike on Cuba violates domestic and international law",
 "link": "https://www.aljazeera.com/news/2026/12/28/experts-say-us-strike-on-cuba-violates-domestic-and-international-law?traffic_source=rss",
-"cat": "geo"
+"cat": "geo",
+"desc": "Congressional Democrats vow action as international law experts call on the international community to condemn."
 },
 {
 "t": "2026-12-28 20:02",
 "src": "Guardian World",
 "title": "Pro-Cuba rallies planned across Australia and calls to end Aukus after US strikes on Havana",
 "link": "https://www.theguardian.com/australia-news/2026/dec/28/pro-cuba-rallies-planned-across-australia-after-us-strikes-on-havana-amid-calls-to-end-aukus-in-retaliation",
-"cat": "geo"
+"cat": "geo",
+"desc": "Greens leader David Shoebridge condemns ‘criminal’ attack as protests set for Sydney, Melbourne, Brisbane and Perth US attacks Cuba – live updates Why has the US attacked Cuba? Get our breaking news email , free app or daily news podcast Protest rallies are planned in several Australian cities after the US president, Donald Trump, celebrated “precision strikes” on Havana to “eliminate” Cuba’s drone and missile program. Federal politicians warned about the dangers of Australia’s US alliance, with"
 },
 {
 "t": "2026-12-28 19:55",
 "src": "NYT World",
 "title": "Strikes on Cuba Highlight Latin America’s Split Over U.S. Policy",
 "link": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-attack-trump-latin-america.html",
-"cat": "geo"
+"cat": "geo",
+"desc": "On Monday, several right-wing American allies — joining left-wing critics — expressed concern over U.S. military action in Havana."
 },
 {
 "t": "2026-12-28 19:55",
 "src": "NYT World",
 "title": "Visual Analysis Undercuts Trump’s Claim That Cuban Drones Were a Threat",
 "link": "https://www.nytimes.com/2026/12/28/world/americas/cuba-drone-photos-trump-us-strikes.html",
-"cat": "geo"
+"cat": "geo",
+"desc": "Weapons experts say the images posted by President Trump appeared to be of short- to medium-range systems that were unlikely to pose an immediate security risk to the mainland United States."
 },
 {
 "t": "2026-12-28 19:50",
 "src": "Guardian World",
 "title": "Trump claims Cuba posed ‘direct threat’ to US as he defends airstrikes",
 "link": "https://www.theguardian.com/us-news/2026/dec/28/trump-cuba-press-conference",
-"cat": "geo"
+"cat": "geo",
+"desc": "US president says ‘all options’ are on the table after he launched military attacks on naval shipyard in Havana Why has the US attacked Cuba, and what might happen next? US attacks Cuba - live updates Donald Trump defended strikes on Cuba by claiming it had posed a “direct threat” to the US as he declared “all options” to be on the table. In a press conference at his Mar-a-Lago resort in Florida on Monday morning, the US president warned his officials were only prepared to talk to the regime in "
 },
 {
 "t": "2026-12-28 19:41",
 "src": "Guardian World",
 "title": "UK expresses ‘concern’ over US strike on Cuba without condemning Trump’s actions",
 "link": "https://www.theguardian.com/politics/2026/dec/28/andy-burnham-mps-us-strike-cuba",
-"cat": "geo"
+"cat": "geo",
+"desc": "Labour MPs and Lib Dem leader Ed Davey call on PM to condemn strike as breach of international law US attacks Cuba – latest updates Why has US attacked Cuba and what might happen next? The UK government has expressed “concern” about the US strike on Cuba , saying it is “vital to uphold international law”. The statement stopped short of condemning the US actions or accusing Donald Trump of violating international law, as France’s Emmanuel Macron has done. On Monday night, 43 MPs and peers wrote t"
 },
 {
 "t": "2026-12-28 19:40",
@@ -316,14 +384,16 @@
 "src": "Guardian World",
 "title": "Trump claims Cuban drones posed a threat to the US. Not everyone is convinced",
 "link": "https://www.theguardian.com/world/2026/dec/28/trump-justification-cuba-strike-danger-us-analysis",
-"cat": "geo"
+"cat": "geo",
+"desc": "There is little to suggest Havana poses an imminent danger to the US, the argument behind pre-emptive attack US attacks Cuba - live updates Why has the US attacked Cuba, and what might happen next? Donald Trump’s justification for the overnight bombing of a naval shipyard in Cuba was, he posted, Havana’s “offensive drone and missile program”, which he described as posing a potential maritime and aerial threat to the US. A series of less than convincing images followed: a couple of missiles, a fe"
 },
 {
 "t": "2026-12-28 19:30",
 "src": "NYT World",
 "title": "Cuba Strike Is Trump’s Latest Western Hemisphere Power Play",
 "link": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strike-trump-western-hemisphere.html",
-"cat": "geo"
+"cat": "geo",
+"desc": "The United States has used military force to assert dominance in the region, including by capturing Venezuela’s leader and launching deadly boat strikes."
 },
 {
 "t": "2026-12-28 19:25",
@@ -343,7 +413,8 @@
 "src": "NYT World",
 "title": "What to Know About the U.S. Military Strikes on Cuba",
 "link": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-attack-strikes.html",
-"cat": "geo"
+"cat": "geo",
+"desc": "The attack drastically escalated the Trump administration’s campaign to topple Cuba’s Communist government."
 },
 {
 "t": "2026-12-28 19:00",
@@ -363,7 +434,8 @@
 "src": "NYT World",
 "title": "Cubans Report Strikes Targeted Industrial Site and Container Terminal",
 "link": "https://www.nytimes.com/2026/12/28/world/americas/cuba-strikes-targets-terminal.html",
-"cat": "geo"
+"cat": "geo",
+"desc": "At least one person was injured, residents and workers at the industrial complex said."
 },
 {
 "t": "2026-12-28 18:45",
@@ -376,7 +448,8 @@
 "src": "Al Jazeera",
 "title": "‘Treacherous attack’: Cuba severs diplomatic ties with US",
 "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/treacherous-attack-cuba-severs-diplomatic-ties-with-us?traffic_source=rss",
-"cat": "geo"
+"cat": "geo",
+"desc": "Cuba’s foreign minister Bruno Rodriguez says the country’s leaders will not leave the island after a US air strike."
 },
 {
 "t": "2026-12-28 18:28",
@@ -411,7 +484,8 @@
 "src": "NYT World",
 "title": "Cuban Americans in Florida Respond With Jubilation to U.S. Strikes",
 "link": "https://www.nytimes.com/2026/12/28/world/americas/miami-cuba-strikes-reactions.html",
-"cat": "geo"
+"cat": "geo",
+"desc": "Hundreds of Cuban Americans gathered at historic celebration spots to demonstrate their support for military action to overthrow the island’s government."
 },
 {
 "t": "2026-12-28 18:01",
@@ -449,7 +523,8 @@
 "src": "Guardian World",
 "title": "Iran dismisses leaked US talks proposal as spin before ‘another attack’",
 "link": "https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks",
-"cat": "geo"
+"cat": "geo",
+"desc": "Tehran says US attack on Cuba another example of Trump’s disregard for international law over use of force US attacks Cuba – live updates The leak to US media of a three-week-old letter from the US vice-president, JD Vance, and the treasury secretary, Scott Bessent, to the Iranian leadership seeking direct talks was a “piece of propaganda designed to prepare the ground for another attack on Iran”, the Iranian leadership said on Monday. The briefing to US media claimed Vance and Bessent had on 5 "
 },
 {
 "t": "2026-12-28 17:12",
@@ -501,7 +576,8 @@
 "src": "NYT World",
 "title": "Unclear if Cuba’s Drone Program Could Threaten U.S., Experts Say",
 "link": "https://www.nytimes.com/2026/12/28/world/americas/cuba-drone-missile-program-threat-us.html",
-"cat": "geo"
+"cat": "geo",
+"desc": "The administration has cited Cuba’s drone and missile program to justify its strike."
 },
 {
 "t": "2026-12-28 16:35",
@@ -515,7 +591,8 @@
 "src": "NYT World",
 "title": "Witness in Havana Recounts Moment U.S. Attacked",
 "link": "https://www.nytimes.com/video/world/americas/100000011368217/cuba-havana-us-attack-reaction.html",
-"cat": "geo"
+"cat": "geo",
+"desc": "A music producer captured the sound of U.S. strikes targeting a naval shipyard in Havana from his balcony on Monday."
 },
 {
 "t": "2026-12-28 16:22",
@@ -528,7 +605,8 @@
 "src": "NYT World",
 "title": "Here’s What World Leaders Are Saying About the U.S. Strike on Cuba",
 "link": "https://www.nytimes.com/2026/12/28/world/americas/cuba-strike-trump-world-reaction.html",
-"cat": "geo"
+"cat": "geo",
+"desc": "Allies and adversaries largely condemned the attack and urged restraint, with some saying that the strikes violated international law."
 },
 {
 "t": "2026-12-28 16:07",
@@ -555,7 +633,8 @@
 "src": "NYT World",
 "title": "Attacks on Arab Citizens by Israeli Protesters Create Climate of Fear",
 "link": "https://www.nytimes.com/2026/12/28/world/middleeast/arab-citizen-attacks-israeli-protesters.html",
-"cat": "geo"
+"cat": "geo",
+"desc": "A spate of violence, mostly during antigovernment protests encouraged by former Prime Minister Benjamin Netanyahu, has left some Arabs afraid for their lives."
 },
 {
 "t": "2026-12-28 15:58",
@@ -614,14 +693,16 @@
 "src": "BBC World",
 "title": "Cuban drone pictures shared by US 'underwhelming' - analyst",
 "link": "https://www.bbc.co.uk/news/videos/cm3vvp4225w6o?at_medium=RSS&amp;at_campaign=rss",
-"cat": "geo"
+"cat": "geo",
+"desc": "The Economist's Washington Bureau chief says there's a gap between the threat portrayed by the US and the photos shared."
 },
 {
 "t": "2026-12-28 14:40",
 "src": "NYT World",
 "title": "Trump’s Goals and Justifications for Strike on Cuba Unclear",
 "link": "https://www.nytimes.com/2026/12/28/world/americas/trump-cuba-strike-goals.html",
-"cat": "geo"
+"cat": "geo",
+"desc": "Ahead of the president’s news conference, the administration has many questions to answer about the threat from the island nation."
 },
 {
 "t": "2026-12-28 14:40",
@@ -640,7 +721,8 @@
 "src": "BBC World",
 "title": "Why has the US launched an attack on Cuba?",
 "link": "https://www.bbc.co.uk/news/videos/ckr553070prvo?at_medium=RSS&amp;at_campaign=rss",
-"cat": "geo"
+"cat": "geo",
+"desc": "BBC security correspondent Frank Gardner analyses why the US attacked Cuba and what comes next."
 },
 {
 "t": "2026-12-28 14:17",
@@ -697,7 +779,8 @@
 "src": "BBC World",
 "title": "'Everyone woke up': Witnesses in Havana say they saw drones and felt explosions",
 "link": "https://www.bbc.co.uk/news/videos/c6evvem420gro?at_medium=RSS&amp;at_campaign=rss",
-"cat": "geo"
+"cat": "geo",
+"desc": "Two witnesses describe hearing drones and impacts from Havana after Donald Trump said the US had carried out a 'precision strike' on the country."
 },
 {
 "t": "2026-12-28 12:01",
@@ -735,7 +818,8 @@
 "src": "NYT World",
 "title": "Trump Says U.S. Strike on Cuba Targeted ‘Large Accumulation’ of Weapons",
 "link": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strike-attack-trump.html",
-"cat": "geo"
+"cat": "geo",
+"desc": "“We had to take it out,” President Trump told The New York Times. He said the strike did not involve ground troops, but he would not say what the longer-term goals of the operation were."
 },
 {
 "t": "2026-12-28 10:07",
@@ -761,7 +845,8 @@
 "src": "BBC World",
 "title": "Frank Gardner: Cuba strike 'hasn't come out of nowhere'",
 "link": "https://www.bbc.co.uk/news/videos/cm0llzyw4p6wo?at_medium=RSS&amp;at_campaign=rss",
-"cat": "geo"
+"cat": "geo",
+"desc": "In the hours before the attack, Cuba had accused the US of \"dangerously\" presenting the country as a security threat."
 },
 {
 "t": "2026-12-28 09:00",
@@ -774,7 +859,8 @@
 "src": "NYT World",
 "title": "Key Moments Leading to the U.S. Strike on Cuba",
 "link": "https://www.nytimes.com/2026/12/28/world/americas/trump-cuba-pressure-oil.html",
-"cat": "geo"
+"cat": "geo",
+"desc": "Over the last year, President Trump and his aides have made no secret of their desire to see a change of government in Cuba."
 },
 {
 "t": "2026-12-28 08:20",
@@ -813,7 +899,8 @@
 "src": "Guardian World",
 "title": "Monday briefing: ‘It doesn’t feel like a ceasefire’ – the reality of daily life in Gaza",
 "link": "https://www.theguardian.com/world/2026/dec/28/monday-briefing-it-doesnt-feel-like-a-ceasefire-the-reality-of-daily-life-in-gaza",
-"cat": "geo"
+"cat": "geo",
+"desc": "In today’s newsletter: Behind the headlines about Israel’s three-year military offensive are ordinary people trying to survive. Here, one resident tells their story Good morning. Israel’s three-year military campaign has made daily life in Gaza nearly impossible. More than two-thirds of its housing has been damaged or destroyed. Its environment has been so polluted by heavy metals and asbestos released during bombardment, and by rivers of sewage caused by the destruction of its wastewater system"
 },
 {
 "t": "2026-12-28 04:50",
@@ -859,7 +946,8 @@
 "src": "BBC World",
 "title": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
 "link": "https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&amp;at_campaign=rss",
-"cat": "geo"
+"cat": "geo",
+"desc": "Ukraine's leader says the country has achieved its goal of putting its home-made ballistic missiles into operational use before the end of the year."
 },
 {
 "t": "2026-12-27 23:00",
@@ -910,7 +998,8 @@
 "src": "NYT World",
 "title": "Sudan Says Paramilitaries Launched Cross-Border Attack From Ethiopia",
 "link": "https://www.nytimes.com/2026/12/27/world/africa/sudan-rsf-ethiopia.html",
-"cat": "geo"
+"cat": "geo",
+"desc": "The attack followed weeks of warnings about a military buildup by the Sudanese paramilitaries, known as the Rapid Support Forces, inside Ethiopia’s border."
 },
 {
 "t": "2026-12-27 19:34",
@@ -930,14 +1019,16 @@
 "src": "Guardian World",
 "title": "Israel escalates military action in Lebanon with airstrikes aimed at Hezbollah",
 "link": "https://www.theguardian.com/world/2026/dec/27/israel-escalates-military-action-in-lebanon-with-airstrikes-aimed-at-hezbollah",
-"cat": "geo"
+"cat": "geo",
+"desc": "Officials said arms store was among targets in Bekaa region, one day after killing of Hezbollah’s military commander Israel has launched a wave of airstrikes in Lebanon’s eastern Bekaa region, a Hezbollah stronghold, in a further escalation of Israeli military action in Lebanon since Gadi Eisenkot took over as prime minister earlier this ⁠month. Two airstrikes targeted a building in the village ⁠of Nabi Chit and followed an Israeli military evacuation warning – the first in Lebanon since early S"
 },
 {
 "t": "2026-12-27 18:07",
 "src": "NYT World",
 "title": "Ukraine Calls Strike Using Homegrown Ballistic Missiles a Milestone",
 "link": "https://www.nytimes.com/2026/12/27/world/europe/ukraine-ballistic-missiles.html",
-"cat": "geo"
+"cat": "geo",
+"desc": "An attack on a Russian plant came as Ukraine has been pushing hard to develop its own ballistic missiles and narrow a gap with Russia."
 },
 {
 "t": "2026-12-27 18:00",
@@ -950,45 +1041,7 @@
 "src": "BBC World",
 "title": "Funeral held for Hezbollah commander killed in Israeli strike",
 "link": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&amp;at_campaign=rss",
-"cat": "geo"
-},
-{
-"t": "2026-12-27 17:51",
-"src": "CryptoSlate",
-"title": "Why $50,625 mattered more than $50,000 for Bitcoin shorts on Sunday",
-"link": "https://cryptoslate.com/why-50625-mattered-more-than-50000-for-bitcoin-shorts-on-sunday/"
-},
-{
-"t": "2026-12-27 17:10",
-"src": "Google News World",
-"title": "Austria's chancellor wants his country, outside NATO and neutral since 1955, ready for potential war between Russia and the EU - Euromaidan Press",
-"link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNZDA2VEhjVkNWVEtjM0ZkdDlyRE04M3Nsd2k5SUpMclpmV3ZIMmRkeExxZXBUelBsZ0pad0Z1OUtybWpkUzhMa2pXazh1Xzl0YXFBS3RfN2drZTdvdExDNlhfazdWWk1Ob3B6Q0NXc3A1NUhncFFOTzJNR3p1WDNnb1V6UFN3NkFmWHdNT3Y4Zm9nUEg5T3NNaHI2U0MtU3V2OE5KVVdxN08tTUNpNk5NZ3ZkcDZrQ3piZHBkd1YydTFhZUh6RC1IWXAwSlpIeFlxbW5PTDlPbWFENzF5bXFOYmlZVkUwMmk5cE9jZHFJeHlmcFNjdXc?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-27 17:00",
-"src": "Bitcoin.com",
-"title": "WSJ Flags New Inflation Threat as Corporate Price Hikes Stick",
-"link": "https://news.bitcoin.com/finance/wsj-flags-new-inflation-threat-as-corporate-price-hikes-stick/"
-},
-{
-"t": "2026-12-27 16:00",
-"src": "Google News World",
-"title": "Suspected Chinese sea drone found in Penghu - Taipei Times",
-"link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5UUEtSU2pwZnIzbnNWT01EMlVqdy1qNW5iTTA3ZkxxaXBjX2d5dVZrYmxzVDJJWjJNMUpqWVdPWnVLeWZxM0NzM3IxU0hHZHBWZzRfajcxWmpGOFZ1SkJJNjVtdFQybmFXc0ZwMTlHRm9XYVBmWi1BbTlB?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-27 15:08",
-"src": "Google News World",
-"title": "Kremlin’s war against Ukraine spills across borders - Financial Times",
-"link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQUlo4OHZqQzRBZEpiUmg3WHA5MU5fenRQaHZ6WGJUamVOTzBsbEdlNW1ITG5nU1FUeG5nRTBFbG5MZC14RDlYdEFCZW50RXk4eEM0WDRucl9nU1h5djhxR09ZSGlXWTkzamVzQlJ4dHNzOW9Cd2diLTRYWTVNUk4tTlIyWWM?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-27 15:04",
-"src": "CryptoSlate",
-"title": "Tokenized gold kept trading over Christmas as the price gap between Tether and Paxos widened 61%",
-"link": "https://cryptoslate.com/tokenized-gold-kept-trading-over-christmas-as-the-price-gap-between-tether-and-paxos-widened-61/"
+"cat": "geo",
+"desc": "It marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month."
 }
 ]
