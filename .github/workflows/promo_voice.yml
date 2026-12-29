@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:                      # 28.12: запуск пушем текста — ручной запуск из окна Kairos сейчас недоступен (токен gh)
     branches: [main]
-    paths: ['notes/promo_tush.txt']
+    paths: ['notes/promo_duel.txt']   # 29.12: ролик «Поединок взглядов» («Тушь» на паузе)
 permissions:
   contents: read
 jobs:
@@ -15,14 +15,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part:                # 28.12: ролик «Тушь» — новая озвучка под каждую сцену (Shinobi_Di: «озвучку нужно сделать новую, в соответствии с роликом»)
-          - {a: 0, b: 1, f: notes/promo_tush.txt, p: tush}
-          - {a: 2, b: 3, f: notes/promo_tush.txt, p: tush}
-          - {a: 4, b: 5, f: notes/promo_tush.txt, p: tush}
-          - {a: 6, b: 6, f: notes/promo_tush.txt, p: tush}
-          - {a: 7, b: 8, f: notes/promo_tush.txt, p: tush}
-          - {a: 9, b: 10, f: notes/promo_tush.txt, p: tush}
-          - {a: 11, b: 12, f: notes/promo_tush.txt, p: tush}
+        part:                # 29.12: «Поединок взглядов» — самурай и робот (Shinobi_Di: «главное, что они смотрят друг на друга»)
+          - {a: 0, b: 1, f: notes/promo_duel.txt, p: duel}
+          - {a: 2, b: 3, f: notes/promo_duel.txt, p: duel}
+          - {a: 4, b: 5, f: notes/promo_duel.txt, p: duel}
+          - {a: 6, b: 6, f: notes/promo_duel.txt, p: duel}
+          - {a: 7, b: 7, f: notes/promo_duel.txt, p: duel}
+          - {a: 8, b: 8, f: notes/promo_duel.txt, p: duel}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,7 +32,7 @@ jobs:
       - run: python tools/promo_voice.py ${{ matrix.part.a }} ${{ matrix.part.b }} ${{ matrix.part.f || 'notes/promo.txt' }} ${{ matrix.part.p || 'line' }}
       - uses: actions/upload-artifact@v4
         with: {name: "promo-${{ matrix.part.p || 'line' }}-${{ matrix.part.a }}", path: /tmp/promo/, retention-days: 3}
-  pull:                      # 28.12: сразу кладёт голос в ветку promo-voice-tush (main не трогаем) — окно Kairos забирает его через git
+  pull:                      # 28.12: сразу кладёт голос в ветку promo-voice-duel (main не трогаем) — окно Kairos забирает его через git
     needs: say
     if: always()
     runs-on: ubuntu-latest
@@ -42,9 +41,9 @@ jobs:
       contents: write
     steps:
       - uses: actions/download-artifact@v4
-        with: {path: /tmp/promo, pattern: 'promo-tush-*', merge-multiple: true}
+        with: {path: /tmp/promo, pattern: 'promo-duel-*', merge-multiple: true}
       - run: |
           mkdir -p out && cp /tmp/promo/*.wav out/ && cd out && ls -la
           git init -q && git config user.name "kairos-bot" && git config user.email "kairos-bot@users.noreply.github.com"
-          git checkout -q -b promo-voice-tush && git add . && git commit -qm "голос ролика Тушь (запуск ${{ github.run_id }})"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" promo-voice-tush
+          git checkout -q -b promo-voice-duel && git add . && git commit -qm "голос ролика Поединок взглядов (запуск ${{ github.run_id }})"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" promo-voice-duel
