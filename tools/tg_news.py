@@ -100,13 +100,17 @@ def gm(messages):
             except Exception as e: print('пересказ не вышел:', model, ver, type(e).__name__, str(e)[:120])
     return ''
 BADT = re.compile(r'\blive\b|opinion|commentary|analysis|explainer|what we know|what to know|takeaways|\?|podcast|video|watch|photos|pictures|satellite images', re.I)
-def lede(c):
-    # главная заметка сюжета: прямое сообщение о событии (слова удара/войны в заголовке), не трансляция, не мнение, не «почему?»;
-    # из надёжных лент по порядку Reuters → BBC → Al Jazeera → Guardian → NYT, среди равных — самая ранняя
+def ledes(c):
+    # заметки сюжета по порядку: сначала свежая главная (первая в сюжете, если это прямое сообщение о событии), дальше —
+    # прямые сообщения (слова удара/войны в заголовке) из Reuters → BBC → Al Jazeera → Guardian → NYT; не трансляции, не мнения, не «почему?»
     pri = {'Reuters': 0, 'BBC World': 1, 'Al Jazeera': 2, 'Guardian World': 3, 'NYT World': 4}
     its = [i for i in c['items'] if i.get('desc') and not BADT.search(i['title'])]
-    hard = [i for i in its if HARD.search(i['title'])]
-    return min(hard or its, key=lambda i: (pri.get(i['src'], 9), i.get('t', ''))) if (hard or its) else None
+    hard = sorted([i for i in its if HARD.search(i['title'])], key=lambda i: (pri.get(i['src'], 9), i.get('t', '')))
+    i0 = c['items'][0]
+    if i0 in hard: hard.remove(i0); hard.insert(0, i0)
+    return hard or sorted(its, key=lambda i: (pri.get(i['src'], 9), i.get('t', '')))
+def lede(c):
+    L = ledes(c); return L[0] if L else None
 def cut(t, n):
     t = re.sub(r'\s+', ' ', t).strip()
     if len(t) <= n: return t
@@ -123,10 +127,16 @@ def brief(c):
     t = gm([{'role': 'system', 'content': sysm}, {'role': 'user', 'content': notes}])
     if t: return cut(t, 700), 'Пересказ робота по заметкам изданий — Kairos ещё не проверял.'
     # модель молчит — берём начало главной заметки (её собственный лид) и переводим
-    L = lede(c)
-    if L:
-        d = cut(re.split(r'\s*(?:Get our breaking news|Continue reading|Sign up to)', L['desc'])[0], 420); tr = ru([d])
-        if tr and tr[0] != d: return cut(tr[0], 450), f"Кратко — по заметке {L['src']}, перевод робота; Kairos ещё не проверял."
+    LL = ledes(c)
+    if LL:
+        cl = lambda x: cut(re.split(r'\s*(?:Get our breaking news|Continue reading|Sign up to)', x['desc'])[0], 330)
+        pick = [LL[0]]
+        for x in LL[1:]:   # вторая заметка — из другого издания и о другом (другая сторона, другой факт)
+            if x['src'] != LL[0]['src'] and len(toks(x['desc']) & toks(LL[0]['desc'])) / max(1, len(toks(x['desc']))) < 0.5: pick.append(x); break
+        ds = [cl(x) for x in pick]; tr = ru(ds)
+        if tr and len(tr) == len(ds) and tr != ds:
+            txt = tr[0] + (f" {pick[1]['src']}: {tr[1]}" if len(pick) > 1 else '')
+            return cut(txt, 650), 'Кратко — по заметкам ' + ' и '.join(x['src'] for x in pick) + ', перевод робота; Kairos ещё не проверял.'
     return '', ''
 # проба без отправки: URGENT_TEST=1 — пересказ для свежих громких сюжетов (даже уже отправленных) только в журнал запуска
 if os.environ.get('URGENT_TEST') == '1':
