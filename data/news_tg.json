@@ -1,5 +1,70 @@
 [
 {
+"t": "2026-12-29 06:55",
+"tag": "не_проверено",
+"title": "Владельцы биткойнов могут активировать два поля налоговой отчетности ЕС, не продавая ни единого сатоши.",
+"en": "Bitcoin holders can trigger two EU tax reporting fields without selling a single satoshi",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/bitcoin-holders-can-trigger-two-eu-tax-reporting-fields-without-selling-a-single-satoshi/"
+]
+],
+"add": "2026-12-29 06:55"
+},
+{
+"t": "2026-12-29 06:55",
+"tag": "не_проверено",
+"title": "🌍 Повреждения и разрушения на кубинском объекте после ударов США",
+"en": "Damage and destruction at Cuban site after US strikes",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/video/newsfeed/2026/12/28/damage-and-destruction-at-cuban-site-after-us-strikes?traffic_source=rss"
+]
+],
+"add": "2026-12-29 06:55"
+},
+{
+"t": "2026-12-29 06:55",
+"tag": "не_проверено",
+"title": "🌍 Иран отвергает просочившееся предложение США о переговорах как фальсификацию перед «новой атакой»",
+"en": "Iran dismisses leaked US talks proposal as spin before ‘another attack’",
+"src": [
+[
+"Guardian World",
+"https://www.theguardian.com/world/2026/dec/28/iran-dismisses-us-proposal-of-direct-talks"
+]
+],
+"add": "2026-12-29 06:55"
+},
+{
+"t": "2026-12-29 06:55",
+"tag": "не_проверено",
+"title": "🌍 Крупнейшие авиакомпании прекращают полеты на Кубу после авиаударов США",
+"en": "Major airlines halt flights to Cuba after US air strikes",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/economy/2026/12/28/major-airlines-halt-flights-to-cuba-after-us-air-strikes?traffic_source=rss"
+]
+],
+"add": "2026-12-29 06:55"
+},
+{
+"t": "2026-12-29 06:55",
+"tag": "не_проверено",
+"title": "Глобальная проблема: протокол доверия: как Kibera строит биткойн-экономику, призванную пережить своих основателей",
+"en": "The Global Issue: The Trust Protocol, How Kibera Is Building a Bitcoin Economy Meant to Outlive Its Founders",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/print/the-global-issue-the-trust-protocol-how-kibera-is-building-a-bitcoin-economy-meant-to-outlive-its-founders"
+]
+],
+"add": "2026-12-29 06:55"
+},
+{
 "t": "2026-12-29 04:38",
 "tag": "не_проверено",
 "title": "🌍 Трамп приказал нанести удары по 8 странам в 2026 году, что больше, чем пик Обамы из 7 - Military.com",
@@ -1041,70 +1106,5 @@
 ]
 ],
 "add": "2026-12-27 19:43"
-},
-{
-"t": "2026-12-27 19:43",
-"tag": "не_проверено",
-"title": "WSJ предупреждает о новой угрозе инфляции в связи с продолжающимся повышением цен компаниями",
-"en": "WSJ Flags New Inflation Threat as Corporate Price Hikes Stick",
-"src": [
-[
-"Bitcoin.com",
-"https://news.bitcoin.com/finance/wsj-flags-new-inflation-threat-as-corporate-price-hikes-stick/"
-]
-],
-"add": "2026-12-27 19:43"
-},
-{
-"t": "2026-12-27 16:46",
-"tag": "не_проверено",
-"title": "Торговля токенизированным золотом продолжалась и в период рождественских праздников, а разница в цене между Tether и Paxos увеличилась на 61%.",
-"en": "Tokenized gold kept trading over Christmas as the price gap between Tether and Paxos widened 61%",
-"src": [
-[
-"CryptoSlate",
-"https://cryptoslate.com/tokenized-gold-kept-trading-over-christmas-as-the-price-gap-between-tether-and-paxos-widened-61/"
-]
-],
-"add": "2026-12-27 16:46"
-},
-{
-"t": "2026-12-27 16:46",
-"tag": "не_проверено",
-"title": "Год на рынках прогнозов — 2026: инсайдерская торговля вызывает недовольство регулирующих органов и законодателей",
-"en": "The Year in Prediction Markets 2026: Insider Trading Rumbles Regulators and Lawmakers",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/385030/the-year-in-prediction-markets-2026-insider-trading-rumbles-regulators-and-lawmakers"
-]
-],
-"add": "2026-12-27 16:46"
-},
-{
-"t": "2026-12-27 16:46",
-"tag": "не_проверено",
-"title": "Почему ETF на биткоин от Grayscale показали премии выше 2% в канун Рождества",
-"en": "Why Grayscale’s Bitcoin ETFs showed premiums above 2% on Christmas Eve",
-"src": [
-[
-"CryptoSlate",
-"https://cryptoslate.com/why-grayscales-bitcoin-etfs-showed-premiums-above-2-on-christmas-eve/"
-]
-],
-"add": "2026-12-27 16:46"
-},
-{
-"t": "2026-12-27 12:42",
-"tag": "не_проверено",
-"title": "Lido перемещает 259 596 ETH после инцидента с безопасностью. Кто покрывает пропущенные награды?",
-"en": "Lido is moving 259,596 ETH after a security incident. Who covers missed rewards?",
-"src": [
-[
-"CryptoSlate",
-"https://cryptoslate.com/lido-is-moving-259596-eth-after-a-security-incident-who-covers-missed-rewards/"
-]
-],
-"add": "2026-12-27 12:42"
 }
 ]
