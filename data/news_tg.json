@@ -1,5 +1,101 @@
 [
 {
+"t": "2026-12-25 13:31",
+"tag": "проверено_Kairos",
+"title": "Coinbase подтвердила эксплойт в Рождество: средства клиентов не пострадали",
+"note": "Coinbase подтвердила баг в обработке депозитов, патч выпущен, клиентские средства не затронуты; сумму компания не назвала — $80–86M это оценки PeckShield/Lookonchain.",
+"en": "Coinbase confirms exploit on Christmas, says user funds safe",
+"src": [
+[
+"Cointelegraph",
+"https://cryptoslate.com/coinbase-suffers-85-million-christmas-day-exploit-as-crypto-thefts-approach-9-billion-in-2026/"
+]
+],
+"add": "2026-12-29 07:04"
+},
+{
+"t": "2026-12-29 07:04",
+"tag": "подтверждено_СМИ",
+"title": "🌍 Трамп заявил, что кубинские дроны и оружие представляют собой угрозу – во что верят аналитики?",
+"en": "Trump said Cuba's drones and weapons were a threat - what do analysts believe?",
+"src": [
+[
+"BBC World",
+"https://www.bbc.co.uk/news/articles/c6d99q3lgje4o?at_medium=RSS&amp;at_campaign=rss"
+],
+[
+"NYT World",
+"https://www.nytimes.com/2026/12/28/world/americas/cuba-drone-photos-trump-us-strikes.html"
+]
+],
+"add": "2026-12-29 07:04"
+},
+{
+"t": "2026-12-29 07:04",
+"tag": "не_проверено",
+"title": "🌍 Катарский газовоз столкнулся с неопознанными объектами в Ормузском проливе",
+"en": "Qatari gas carrier struck by unidentified objects in Strait of Hormuz",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss"
+]
+],
+"add": "2026-12-29 07:04"
+},
+{
+"t": "2026-12-29 07:04",
+"tag": "не_проверено",
+"title": "Продажа 11 000 долларов в стейблкоинах может привести к появлению двух налоговых форм IRS или вообще ни одной",
+"en": "Selling $11,000 in stablecoins could trigger two IRS tax forms or none at all",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/selling-11000-in-stablecoins-could-trigger-two-irs-tax-forms-or-none-at-all/"
+]
+],
+"add": "2026-12-29 07:04"
+},
+{
+"t": "2026-12-29 07:04",
+"tag": "не_проверено",
+"title": "🌍 Британцев призвали следить за симптомами сердечного приступа и остановки сердца на фоне сезонного всплеска",
+"en": "Britons urged to look out for heart attack and cardiac arrest symptoms amid seasonal surge",
+"src": [
+[
+"Guardian World",
+"https://www.theguardian.com/society/2026/dec/29/nhs-heart-attack-cardiac-arrest-symptoms-seasonal-surge"
+]
+],
+"add": "2026-12-29 07:04"
+},
+{
+"t": "2026-12-29 07:04",
+"tag": "не_проверено",
+"title": "🌍 Война в Иране в прямом эфире: Арагчи называет США угрозой глобальному миру; Корабли Ормуза попали в аварию",
+"en": "Iran war live: Araghchi calls US a threat to global peace; Hormuz ships hit",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/news/liveblog/2026/12/29/iran-war-live-araghchi-calls-us-a-threat-to-peace-ships-hit-in-hormuz?traffic_source=rss"
+]
+],
+"add": "2026-12-29 07:04"
+},
+{
+"t": "2026-12-29 07:04",
+"tag": "не_проверено",
+"title": "🌍 После ударов США кубинцы обеспокоены тем, что будет дальше",
+"en": "After U.S. Strikes, Cubans Worry What Comes Next",
+"src": [
+[
+"NYT World",
+"https://www.nytimes.com/2026/12/29/world/americas/cuba-strikes-reactions-citizens.html"
+]
+],
+"add": "2026-12-29 07:04"
+},
+{
 "t": "2026-12-29 06:55",
 "tag": "не_проверено",
 "title": "Владельцы биткойнов могут активировать два поля налоговой отчетности ЕС, не продавая ни единого сатоши.",
@@ -1015,96 +1111,5 @@
 ]
 ],
 "add": "2026-12-28 06:56"
-},
-{
-"t": "2026-12-28 01:28",
-"tag": "не_проверено",
-"title": "Как объем переводов в стейблкоинах достиг 88,5 трлн долларов за 11 месяцев, несмотря на сокращение предложения?",
-"en": "How did stablecoin transfers hit $88.5 trillion in 11 months as supply shrank?",
-"src": [
-[
-"CryptoSlate",
-"https://cryptoslate.com/how-did-stablecoin-transfers-hit-88-5-trillion-in-11-months-as-supply-shrank/"
-]
-],
-"add": "2026-12-28 01:28"
-},
-{
-"t": "2026-12-28 01:28",
-"tag": "не_проверено",
-"title": "Самые успешные и неудачные криптовалюты 2026 года: только 7 монет стоимостью в миллиарды долларов принесли прибыль",
-"en": "2026’s Biggest Crypto Winners and Losers: Only 7 Billion-Dollar Coins Made Money",
-"src": [
-[
-"Bitcoin.com",
-"https://news.bitcoin.com/finance/biggest-crypto-winners-losers-2026-only-7-billion-dollar-coins-made-money/"
-]
-],
-"add": "2026-12-28 01:28"
-},
-{
-"t": "2026-12-27 23:50",
-"tag": "не_проверено",
-"title": "Руководитель Coinbase взломал PDF-файлы технического документа о биткоине и не нашел имени автора",
-"en": "Coinbase Exec Cracks Bitcoin Whitepaper PDFs, Finds No Name",
-"src": [
-[
-"Bitcoin.com",
-"https://news.bitcoin.com/crypto-news/coinbase-exec-cracks-bitcoin-whitepaper-pdfs-finds-no-name/"
-]
-],
-"add": "2026-12-27 23:50"
-},
-{
-"t": "2026-12-27 23:50",
-"tag": "не_проверено",
-"title": "Девять основных альткоинов выросли в цене в течение рождественской недели, но биткоин обогнал семь из них",
-"en": "Nine major altcoins rallied during Christmas week but Bitcoin beat seven of them",
-"src": [
-[
-"CryptoSlate",
-"https://cryptoslate.com/nine-major-altcoins-rallied-during-christmas-week-but-bitcoin-beat-seven-of-them/"
-]
-],
-"add": "2026-12-27 23:50"
-},
-{
-"t": "2026-12-27 19:43",
-"tag": "не_проверено",
-"title": "ETF на биткоин продемонстрировали рост на 282 млн $ в канун Рождества, а фонд Zcash стал лидером",
-"en": "Bitcoin ETFs see $282 million Christmas Eve rebound while Zcash’s fund takes the crown",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/markets/2026-12-27-bitcoin-etfs-see-282-million-christmas-eve-rebound-while-zcashs-fund-takes-the-crown-457874"
-]
-],
-"add": "2026-12-27 19:43"
-},
-{
-"t": "2026-12-27 19:43",
-"tag": "не_проверено",
-"title": "Рост биткоина замедляется, поскольку инфляция в США достигла 3,4%, Robinhood ставит цель по квантовой защите на 2027 год и многое другое — дайджест за неделю",
-"en": "Bitcoin’s Rally Fades as US Inflation Hits 3.4%, Robinhood Sets 2027 Quantum Defense Target, And More – Weekly Recap",
-"src": [
-[
-"Bitcoin.com",
-"https://news.bitcoin.com/featured/bitcoins-rally-fades-as-us-inflation-hits-3-4-robinhood-sets-2027-quantum-defense-target-and-more-weekly-recap/"
-]
-],
-"add": "2026-12-27 19:43"
-},
-{
-"t": "2026-12-27 19:43",
-"tag": "не_проверено",
-"title": "Почему уровень $50 625 был важнее уровня $50 000 для коротких позиций по биткоину в воскресенье",
-"en": "Why $50,625 mattered more than $50,000 for Bitcoin shorts on Sunday",
-"src": [
-[
-"CryptoSlate",
-"https://cryptoslate.com/why-50625-mattered-more-than-50000-for-bitcoin-shorts-on-sunday/"
-]
-],
-"add": "2026-12-27 19:43"
 }
 ]
