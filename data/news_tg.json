@@ -1,5 +1,70 @@
 [
 {
+"t": "2026-12-29 04:38",
+"tag": "не_проверено",
+"title": "🌍 Шестеро ранены в результате «целенаправленного» нападения на сикхский храм в Калифорнии",
+"en": "Six injured in ‘targeted’ attack at a Sikh temple in California",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/news/2026/12/28/six-injured-in-targeted-attack-at-a-sikh-temple-in-california?traffic_source=rss"
+]
+],
+"add": "2026-12-29 04:38"
+},
+{
+"t": "2026-12-29 04:38",
+"tag": "не_проверено",
+"title": "🌍 Командующий йеменской армией, возглавлявший войска против хуситов, убит в Таизе",
+"en": "Yemeni army commander leading troops against Houthis killed in Taiz",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/news/2026/12/28/yemeni-army-commander-leading-troops-against-houthis-killed-in-taiz?traffic_source=rss"
+]
+],
+"add": "2026-12-29 04:38"
+},
+{
+"t": "2026-12-29 04:38",
+"tag": "не_проверено",
+"title": "🌍 Эксперты считают, что удар США по Кубе нарушает внутреннее и международное право",
+"en": "Experts say US strike on Cuba violates domestic and international law",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/news/2026/12/28/experts-say-us-strike-on-cuba-violates-domestic-and-international-law?traffic_source=rss"
+]
+],
+"add": "2026-12-29 04:38"
+},
+{
+"t": "2026-12-29 04:38",
+"tag": "не_проверено",
+"title": "🌍 Удары по Кубе подчеркивают раскол в Латинской Америке по поводу политики США",
+"en": "Strikes on Cuba Highlight Latin America’s Split Over U.S. Policy",
+"src": [
+[
+"NYT World",
+"https://www.nytimes.com/2026/12/28/world/americas/cuba-us-attack-trump-latin-america.html"
+]
+],
+"add": "2026-12-29 04:38"
+},
+{
+"t": "2026-12-29 04:38",
+"tag": "не_проверено",
+"title": "Ethereum L2 HPP отключит основную сеть и перейдет на Base",
+"en": "Ethereum L2 HPP to shut down mainnet, migrate to Base",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/ethereum-l2-hpp-shut-down-mainnet-migrate-base?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+],
+"add": "2026-12-29 04:38"
+},
+{
 "t": "2026-12-29 04:31",
 "tag": "не_проверено",
 "title": "🌍 Связи Марокко с Израилем сталкиваются с общественным сопротивлением из-за войны в Газе",
@@ -1041,70 +1106,5 @@
 ]
 ],
 "add": "2026-12-27 08:16"
-},
-{
-"t": "2026-12-27 08:16",
-"tag": "не_проверено",
-"title": "BlackRock контролирует почти девять из каждых десяти долларов, торгуемых в биткойн-ETF за ночь",
-"en": "BlackRock controls nearly nine out of every ten dollars traded in Bitcoin ETFs overnight",
-"src": [
-[
-"CryptoSlate",
-"https://cryptoslate.com/blackrock-controls-nearly-nine-out-of-every-ten-dollars-traded-in-bitcoin-etfs-overnight/"
-]
-],
-"add": "2026-12-27 08:16"
-},
-{
-"t": "2026-12-27 08:14",
-"tag": "не_проверено",
-"title": "USDC компании Circle перешел от контроля с 70% рынка стейблкоинов Соланы до менее половины",
-"en": "Circle’s USDC went from controlling 70% of Solana’s stablecoin market to less than half",
-"src": [
-[
-"CryptoSlate",
-"https://cryptoslate.com/circles-usdc-went-from-controlling-70-of-solanas-stablecoin-market-to-less-than-half/"
-]
-],
-"add": "2026-12-27 08:14"
-},
-{
-"t": "2026-12-27 08:14",
-"tag": "не_проверено",
-"title": "Все крупнейшие токены Crypto с обратным выкупом превзошли Биткойн в 2026 году, но большинство из них все равно потеряли деньги",
-"en": "Crypto’s biggest buyback tokens all beat Bitcoin in 2026 but most still lost money",
-"src": [
-[
-"CryptoSlate",
-"https://cryptoslate.com/cryptos-biggest-buyback-tokens-all-beat-bitcoin-in-2026-but-most-still-lost-money/"
-]
-],
-"add": "2026-12-27 08:14"
-},
-{
-"t": "2026-12-27 08:14",
-"tag": "не_проверено",
-"title": "Фирмы, продающие фьючерсы на биткойны на CME, должны финансировать сделки на выходных к кануну Нового года",
-"en": "Firms clearing CME Bitcoin futures must fund weekend trades by New Year’s Eve",
-"src": [
-[
-"CryptoSlate",
-"https://cryptoslate.com/firms-clearing-cme-bitcoin-futures-must-fund-weekend-trades-by-new-years-eve/"
-]
-],
-"add": "2026-12-27 08:14"
-},
-{
-"t": "2026-12-27 08:14",
-"tag": "не_проверено",
-"title": "Биткойн вырос до $50 000, однако долгосрочные держатели зафиксировали чистые убытки в $212 млн.",
-"en": "Bitcoin rose toward $50,000, yet long-term holders recorded $212 million in net losses",
-"src": [
-[
-"CryptoSlate",
-"https://cryptoslate.com/bitcoin-rose-toward-50000-yet-long-term-holders-recorded-212-million-in-net-losses/"
-]
-],
-"add": "2026-12-27 08:14"
 }
 ]
