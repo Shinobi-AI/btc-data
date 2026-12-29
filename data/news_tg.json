@@ -1,5 +1,70 @@
 [
 {
+"t": "2026-12-29 04:30",
+"tag": "не_проверено",
+"title": "🌍 Свидетели описывают момент, похожий на «зону боевых действий», когда водный мотоцикл врезался в пловцов на пляже в Мельбурне, в результате чего погибли двое",
+"en": "Witnesses describe ‘war zone-like’ moment jetski ploughed into swimmers at Melbourne beach, killing two",
+"src": [
+[
+"Guardian World",
+"https://www.theguardian.com/australia-news/2026/dec/29/altona-beach-melbourne-jetski-deaths-dallas-man-melton-west-teenage-girl-ntwnfb"
+]
+],
+"add": "2026-12-29 04:30"
+},
+{
+"t": "2026-12-29 04:30",
+"tag": "не_проверено",
+"title": "🌍 Тысячи кубинцев маршируют в Гаване в знак протеста против нападения США - Reuters",
+"en": "Thousands of Cubans march in Havana to oppose US attack - Reuters",
+"src": [
+[
+"Reuters",
+"https://news.google.com/rss/articles/CBMingFBVV95cUxOS285aGF6Y2RBQVRXYUVZOXBiM09fM29lMmxnaEduUUlJWUhwcUNsclQzUGFxbV9FbzdYVzlTMXJ2dVB3QVhrRndraWhIVkVrTE9UblJja3hxdHE2NHpEV0VfMTVwck9IYmE3VUhQRm9KakZudzRURnl3STBrakk2OFdZcHQyQ1Z5VFNxd3laaWhFbFNPQnpYTXBDUnAwQQ?oc=5"
+]
+],
+"add": "2026-12-29 04:30"
+},
+{
+"t": "2026-12-29 04:30",
+"tag": "не_проверено",
+"title": "🌍 Данные показывают, что во время удара США по Кубе вблизи Гаваны летали коммерческие самолеты",
+"en": "At Time of U.S. Strike on Cuba, Data Shows Commercial Planes Were Flying Near Havana",
+"src": [
+[
+"NYT World",
+"https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strikes-havana-commercial-planes-flights.html"
+]
+],
+"add": "2026-12-29 04:30"
+},
+{
+"t": "2026-12-29 04:30",
+"tag": "не_проверено",
+"title": "🌍 Фондовые рынки Азии растут, не обращая внимания на удары США по Кубе",
+"en": "Asia’s stock markets climb, shrugging off US strikes on Cuba",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/economy/2026/12/29/asias-stock-markets-climb-shrugging-off-us-strikes-on-cuba?traffic_source=rss"
+]
+],
+"add": "2026-12-29 04:30"
+},
+{
+"t": "2026-12-29 04:30",
+"tag": "не_проверено",
+"title": "Предложение Aave направлено на ускорение вывода ETH с кредитным плечом на сумму $477 млн.",
+"en": "Aave proposal seeks to accelerate $477M leveraged ETH unwind",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/aave-proposal-seeks-to-accelerate-477m-leveraged-eth-unwind?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+],
+"add": "2026-12-29 04:30"
+},
+{
 "t": "2026-12-29 02:44",
 "tag": "подтверждено_СМИ",
 "title": "🌍 Почему США напали на Кубу?",
@@ -1041,70 +1106,5 @@
 ]
 ],
 "add": "2026-12-27 08:12"
-},
-{
-"t": "2026-12-27 08:12",
-"tag": "не_проверено",
-"title": "В 2026 году из 761 части Casascius было освобождено 104 миллиона долларов в биткойнах",
-"en": "$104M in Bitcoin Liberated From 761 Casascius Pieces in 2026",
-"src": [
-[
-"Bitcoin.com",
-"https://news.bitcoin.com/featured/104m-bitcoin-liberated-761-casascius-pieces-2026/"
-]
-],
-"add": "2026-12-27 08:12"
-},
-{
-"t": "2026-12-26 19:44",
-"tag": "не_проверено",
-"title": "Регулирование криптовалюты в США: обзор года и что будет на кону в 2027 году",
-"en": "US crypto regulation: The year in review and what’s at stake in 2027",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/magazine/us-crypto-regulation-2026-review-whats-stake-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-],
-"add": "2026-12-26 19:44"
-},
-{
-"t": "2026-12-26 19:44",
-"tag": "не_проверено",
-"title": "Оператор Lido Launchnodes выйдет из валидаторов Ethereum из-за нарушения безопасности",
-"en": "Lido operator Launchnodes to exit Ethereum validators following security breach",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/lido-operator-launchnodes-exit-ethereum-validators-security-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-],
-"add": "2026-12-26 19:44"
-},
-{
-"t": "2026-12-26 19:38",
-"tag": "не_проверено",
-"title": "Северокорейские хакеры взломали компьютеры двух руководителей Binance, после чего отдельная группа украла 6,3 миллиарда долларов: WSJ",
-"en": "North Korean hackers breached two Binance executives’ computers before separate group stole $6.3 billion: WSJ",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/regulation/2026-12-26-north-korean-hackers-breached-two-binance-executives-computers-before-separate-group-stole-6-3-billion-wsj-457856"
-]
-],
-"add": "2026-12-26 19:38"
-},
-{
-"t": "2026-12-26 19:38",
-"tag": "не_проверено",
-"title": "Coinbase теряет 86 миллионов долларов, что больше, чем операционная прибыль в прошлом квартале, из-за взлома на Рождество: данные ончейна",
-"en": "Coinbase loses $86 million, more than last quarter’s operating income, to Christmas Day hack: onchain data",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/business/2026-12-26-coinbase-loses-86-million-more-than-last-quarters-operating-income-to-christmas-day-hack-onchain-data-457852"
-]
-],
-"add": "2026-12-26 19:38"
 }
 ]
