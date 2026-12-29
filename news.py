@@ -32,6 +32,7 @@ UA = {'User-Agent': 'Mozilla/5.0 (btc-data news; personal research)'}
 path = 'data/news_raw.json'
 old = json.load(open(path)) if os.path.exists(path) else []
 seen = {x['link'] for x in old}
+OLD = {x['link']: x for x in old}
 new, status, detail = [], {}, {}
 def fetch(urls):
     err = None
@@ -57,8 +58,16 @@ for src, urls in list(FEEDS.items()) + list(WORLD.items()):
                 try: t = parsedate_to_datetime(pub).astimezone(dt.timezone.utc).strftime('%Y-%m-%d %H:%M')
                 except Exception: t = ''
             tot += 1; fr = max(fr, t)
+            # 29.12.2026 (Shinobi_Di: «освещать срочные новости, а то приходят только заголовки»): у мировых лент берём ещё
+            # короткое описание статьи — по нему робот пересказывает срочное. У Google News вместо описания список ссылок — пропускаем.
+            desc = ''
+            if geo and 'Google' not in src and src != 'Reuters':
+                d_ = html.unescape(re.sub(r'<!\[CDATA\[|\]\]>', '', g('description') or g('summary')))
+                d_ = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', d_))).strip()
+                if len(d_) >= 40 and d_.lower()[:60] != title.lower()[:60]: desc = d_[:500]
+            if desc and link in seen and link in OLD and not OLD[link].get('desc'): OLD[link]['desc'] = desc   # уже было — дописываем описание
             if not title or not link or link in seen or not (GEO if geo else KEY).search(title): continue
-            seen.add(link); new.append(dict({'t': t, 'src': src, 'title': title, 'link': link}, **({'cat': 'geo'} if geo else {}))); n += 1
+            seen.add(link); new.append(dict({'t': t, 'src': src, 'title': title, 'link': link}, **({'cat': 'geo'} if geo else {}), **({'desc': desc} if desc else {}))); n += 1
         # 26.12.2026 (Shinobi_Di: «нам нужен результат — чтобы люди новости читали»): в статусе ещё — сколько статей отдала
         # лента и когда вышла самая свежая (UTC). «ok +0 · в ленте 30 · свежая 26.12 14:10» — просто тихо; «в ленте 0» или
         # застрявшая дата — лента молчит (блок, кэш). detail — то же числами, его читает выпуск (tools/news_note.py).

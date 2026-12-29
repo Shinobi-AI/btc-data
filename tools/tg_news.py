@@ -81,6 +81,44 @@ def ru(lines):
         if len(out)==len(lines): return out
     except Exception as e: print('перевод MyMemory не вышел:',e)
     return lines
+# 29.12.2026 СРОЧНОЕ С ПЕРЕСКАЗОМ (Shinobi_Di: «можешь хотя бы немножко освещать такие срочные новости, а то приходят только
+# заголовки»). По заметкам изданий (заголовок + описание из news.py) GitHub Models пишет 2–4 предложения: что случилось, где, кто,
+# что заявляют стороны. Строго только факты из заметок — без оценок и прогнозов; подписано «пересказ робота, Kairos не проверял».
+# Модель не ответила — переводим описания статей; описаний нет — шлём как раньше, одним заголовком.
+HARD = re.compile(r'attack|airstrike|\bstrikes?\b|\bstruck\b|missile|bomb|invasion|invade|\bwar\b|nuclear|\bcoup\b|martial law|blockade', re.I)
+def gm(messages):
+    tok = os.environ.get('GH_MODELS', '')
+    if not tok: return ''
+    for ver in ('2026-03-10', '2022-11-28'):
+        for model in ('openai/gpt-4.1-mini', 'openai/gpt-4o-mini'):
+            try:
+                req = urllib.request.Request('https://models.github.ai/inference/chat/completions', method='POST',
+                    data=json.dumps({'model': model, 'temperature': 0, 'messages': messages}).encode(),
+                    headers={'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json', 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': ver})
+                out = json.loads(urllib.request.urlopen(req, timeout=60).read().decode('utf-8', 'replace'))['choices'][0]['message']['content'].strip()
+                if out: print('пересказ:', model, ver); return out
+            except Exception as e: print('пересказ не вышел:', model, ver, type(e).__name__, str(e)[:120])
+    return ''
+def brief(c):
+    its = c['items'][:6]
+    notes = '\n'.join(f"[{i['src']}] {i['title']}" + (f" — {i['desc']}" if i.get('desc') else '') for i in its)
+    sysm = ('Ты выпускающий редактор срочных новостей. По заметкам изданий ниже напиши по-русски 2–4 коротких предложения: '
+            'что произошло, где, кто это сделал и что заявляют стороны. Пиши ТОЛЬКО то, что прямо есть в заметках: ничего не '
+            'добавляй от себя, без оценок, прогнозов и советов. Если издания расходятся — так и скажи. Числа, имена и названия '
+            'сохраняй. Только сплошной текст, без заголовка, списков и ссылок.')
+    t = gm([{'role': 'system', 'content': sysm}, {'role': 'user', 'content': notes}])
+    if t: return re.sub(r'\s+', ' ', t)[:700]
+    ds = [i['desc'] for i in its if i.get('desc')][:2]
+    if ds:
+        tr = ru(ds)
+        if tr != ds: return ' '.join(tr)[:700]
+    return ''
+# проба без отправки: URGENT_TEST=1 — пересказ для свежих громких сюжетов (даже уже отправленных) только в журнал запуска
+if os.environ.get('URGENT_TEST') == '1':
+    for c in [c for c in auto if any(i.get('cat') == 'geo' for i in c['items']) and any(HARD.search(i['title']) for i in c['items'])][:3]:
+        print('ПРОБА · сюжет:', c['items'][0]['title'][:120], '| источников', len({i['src'] for i in c['items']}), '| с описанием', sum(1 for i in c['items'] if i.get('desc')))
+        print('ПРОБА · пересказ:', brief(c) or '(пусто — ушёл бы один заголовок)')
+    sys.exit(0)
 ok = [n for n in items if str(n.get('verdict', '')).lower() in ('правда', 'подтверждено')]
 key = lambda n: n.get('link') or n.get('title')
 if sent is None:  # первый запуск: запоминаем, что уже было, ничего не шлём
@@ -159,14 +197,17 @@ else:
         # лента (cat geo) + совпадает в 2+ изданиях + слова войны/удара (атака, удар, ракеты, бомбы, вторжение, война, ядерное,
         # переворот, военное положение, блокада). Одно короткое сообщение сразу, не ждём выпуска; не больше 3 в сутки, сюжет не повторяем.
         try:
-            HARD = re.compile(r'attack|airstrike|\bstrikes?\b|\bstruck\b|missile|bomb|invasion|invade|\bwar\b|nuclear|\bcoup\b|martial law|blockade', re.I)
             UF = '.tgn/urgent.json'; U = json.load(open(UF)) if os.path.exists(UF) else {}
             day = now_[:10]; U = {k: v for k, v in U.items() if k >= (dt.datetime.utcnow() - dt.timedelta(days=3)).strftime('%Y-%m-%d')}
             for c, t in zip(newauto or [], TA or []):
                 if not any(i.get('cat') == 'geo' for i in c['items']) or not any(HARD.search(i['title']) for i in c['items']): continue
                 if len(U.get(day, [])) >= 3: print('срочное: лимит 3 в сутки'); break
                 srcs = sorted({i['src'] for i in c['items']})
-                txt = (f"⚡ <b>СРОЧНО · 🌍 {H.escape(t)}</b>\n" + ' · '.join(f"<a href=\"{H.escape(next(i['link'] for i in c['items'] if i['src']==s_))}\">{H.escape(s_)}</a>" for s_ in srcs)
+                bf = brief(c)
+                for e_ in FE:
+                    if bf and e_.get('en') == c['items'][0]['title']: e_['note'] = bf   # пересказ — и в ленту сайта
+                txt = (f"⚡ <b>СРОЧНО · 🌍 {H.escape(t)}</b>\n" + (f"{H.escape(bf)}\n" if bf else '') + ' · '.join(f"<a href=\"{H.escape(next(i['link'] for i in c['items'] if i['src']==s_))}\">{H.escape(s_)}</a>" for s_ in srcs)
+                       + ("\n<i>Пересказ робота по заметкам изданий — Kairos ещё не проверял.</i>" if bf else '')
                        + "\n<i>Громкое событие: рынки могут резко дёрнуться. Это фон, не сигнал — учебный робот входит только по ★.</i>")
                 r_ = call('sendMessage', {'chat_id': chat, 'text': txt, 'parse_mode': 'HTML', 'disable_web_page_preview': 'true', 'reply_markup': KB}) if os.environ.get('TG_URGENT', '1') == '1' else {'ok': 'выкл'}
                 print('срочное:', t[:80], r_.get('ok')); U.setdefault(day, []).append(c['items'][0]['title'][:120])
