@@ -1,33 +1,33 @@
 {
- "run_utc": "2026-12-29 01:01",
+ "run_utc": "2026-12-29 02:01",
  "sources": {
   "btc_daily": {
    "ok": true,
    "rows": 4415,
    "last": "2026-12-29",
    "src": "Bitstamp BTC/USD",
-   "sec": 0.8
+   "sec": 0.7
   },
   "btc_4h": {
    "ok": true,
    "rows": 860,
    "last": "2026-12-29T00",
    "src": "Bitstamp BTC/USD",
-   "sec": 1.4
+   "sec": 0.9
   },
   "binance_4h": {
    "ok": true,
    "rows": 1067,
    "last": "2026-12-28T20",
    "src": "Binance спот BTCUSDT 4Ч (data-api.binance.vision)",
-   "sec": 0.9
+   "sec": 1.3
   },
   "funding": {
    "ok": true,
    "rows": 353,
    "last": "2026-12-29T00",
    "src": "OKX BTC-USDT-SWAP",
-   "sec": 1.8
+   "sec": 1.7
   },
   "open_interest": {
    "ok": true,
@@ -62,28 +62,28 @@
     "M2SL": "2026-11-01"
    },
    "src": "FRED (St. Louis Fed)",
-   "sec": 16.5
+   "sec": 19.1
   },
   "stablecoins": {
    "ok": true,
-   "rows": 3317,
-   "last": "2026-12-28",
+   "rows": 3318,
+   "last": "2026-12-29",
    "src": "DefiLlama",
-   "sec": 0.4
+   "sec": 0.1
   },
   "etf_flows": {
    "ok": true,
    "rows": 759,
    "last": "2026-12-28",
    "src": "Farside Investors",
-   "sec": 1.3
+   "sec": 0.8
   },
   "delta": {
    "ok": true,
    "rows": 3420,
    "last": "2026-12-27",
    "src": "Binance data.binance.vision (BTCUSDT спот и USDT-фьючерс)",
-   "sec": 13.2
+   "sec": 13.1
   },
   "coinmetrics": {
    "ok": true,
@@ -95,11 +95,11 @@
     "CapRealUSD": "нет: HTTP Error 403: Forbidden",
     "CapMVRVCur": 5475,
     "SplyCur": 5475,
-    "HashRate": 5475,
+    "HashRate": 5476,
     "RevUSD": "нет: HTTP Error 403: Forbidden",
-    "IssTotUSD": 5475,
+    "IssTotUSD": 5476,
     "FeeTotUSD": "нет: HTTP Error 403: Forbidden",
-    "AdrActCnt": 5475,
+    "AdrActCnt": 5476,
     "TxTfrValAdjUSD": "нет: HTTP Error 403: Forbidden"
    },
    "src": "Coin Metrics Community API",
@@ -110,14 +110,11 @@
     "FeeTotUSD",
     "TxTfrValAdjUSD"
    ],
-   "sec": 56.1
+   "sec": 52.0
   },
   "hashrate": {
-   "ok": true,
-   "rows": 6570,
-   "last": "2026-12-29",
-   "src": "mempool.space",
-   "sec": 0.9
+   "ok": false,
+   "error": "URLError: <urlopen error [Errno 101] Network is unreachable>"
   },
   "fred_first": {
    "ok": true,
@@ -132,7 +129,7 @@
     }
    },
    "src": "ALFRED (FRED, первые публикации)",
-   "sec": 1.5
+   "sec": 1.2
   },
   "binance_lev": {
    "ok": true,
@@ -142,14 +139,14 @@
    "funding_rows": 2526,
    "funding_last": "2026-11-30",
    "src": "Binance data.binance.vision (metrics, fundingRate)",
-   "sec": 45.2
+   "sec": 42.2
   },
   "coinbase": {
    "ok": true,
    "rows": 4181,
    "last": "2026-12-29",
    "src": "Coinbase Exchange API",
-   "sec": 8.6
+   "sec": 5.9
   }
  }
 }
