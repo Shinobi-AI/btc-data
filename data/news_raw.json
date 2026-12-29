@@ -1,5 +1,20 @@
 [
 {
+"t": "2026-12-29 18:33",
+"src": "Reuters",
+"title": "At least five people killed in Russian strikes on Ukraine's Zaporizhzhia, governor says - Reuters",
+"link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQMWhUb2ZmcnFxb2VyVFhlaU5JYk1EaGxtQ29IRGJicmltcUlHcm11SVhJQktrX2FqTUk3aENiZ2xSZm5UU3ZsdnA2b05sa0tBMTFyaHlPT0w1Tk0zX01VeWxJV3drSFRUZVlpY2h5VWoxdXJjM3hCMG44cXRXZ0EtWUlzd1JIY1BTeUl4eV9YVzRIUXljOGZYXzdsVmxVUDc2X3Y4anYzSWRuTXh4UnhmZHJUam5nUjV0Um9rdUFaZU12UlE?oc=5",
+"cat": "geo"
+},
+{
+"t": "2026-12-29 18:01",
+"src": "Al Jazeera",
+"title": "Brazil, Canada and Mexico issue joint condemnation of US attack on Cuba",
+"link": "https://www.aljazeera.com/news/2026/12/29/brazil-canada-and-mexico-issue-joint-condemnation-of-us-attack-on-cuba?traffic_source=rss",
+"cat": "geo",
+"desc": "The statement, signed by each country's top diplomat, signals deepening ties amid growing global uncertainty."
+},
+{
 "t": "2026-12-29 17:57",
 "src": "NYT World",
 "title": "Some nations, including U.S. allies, take pains to soften criticism of the Cuba strikes.",
@@ -7,10 +22,25 @@
 "cat": "geo"
 },
 {
+"t": "2026-12-29 17:43",
+"src": "Al Jazeera",
+"title": "UK PM ‘can’t support’ but avoids condemning US attack on Cuba",
+"link": "https://www.aljazeera.com/news/2026/12/29/uk-pm-cant-support-but-avoids-condemning-us-attack-on-cuba?traffic_source=rss",
+"cat": "geo",
+"desc": "Burnham questions evidence to justify US strike as Russia and China stand firmly with their ally in Havana."
+},
+{
 "t": "2026-12-29 17:41",
 "src": "Cointelegraph",
 "title": "Crypto exchange Brasil Bitcoin halts operations after suspected $6.7M hack",
 "link": "https://cointelegraph.com/news/crypto-exchange-brasil-bitcoin-halts-operations-after-suspected-67m-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-29 17:31",
+"src": "Google News World",
+"title": "Years of U.S. Sanctions Didn’t Stop This Man From Helping Iran - WSJ",
+"link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOamdfNlAwZXFhXzEyRHdHMm5iakg4TEMxWTB3M2JEbHFXN0xLczV6bnQ4dzhTeEpHX21hR3NOeVhoSU82RzNyODhOYlR6ZURlN0lRXy0xVldyZW41Q3JsOVI3eHF5UnZKS0h2c3R6SW9sdDRjakxYNDdzV3NSS251dDczVVI?oc=5",
+"cat": "geo"
 },
 {
 "t": "2026-12-29 17:31",
@@ -92,6 +122,14 @@
 "link": "https://www.theguardian.com/society/2026/dec/29/child-on-parent-violence-police-figures-england",
 "cat": "geo",
 "desc": "Exclusive: Expert says sense of entitlement among young people is adding to surge in violent incidents"
+},
+{
+"t": "2026-12-29 15:58",
+"src": "NYT World",
+"title": "Witness in Havana Recounts Moment U.S. Attacked",
+"link": "https://www.nytimes.com/video/world/americas/100000011368217/cuba-havana-us-attack-reaction.html",
+"cat": "geo",
+"desc": "A music producer captured the sound of U.S. strikes targeting a naval shipyard in Havana from his balcony on Monday."
 },
 {
 "t": "2026-12-29 15:53",
@@ -244,6 +282,13 @@
 "link": "https://www.nytimes.com/live/2026/12/29/world/cuba-us-strikes-trump/europes-far-right-parties-not-quite-unified-on-us-strike-in-cuba",
 "cat": "geo",
 "desc": "The divide shows some splintering of what once appeared to be an ideological alliance founded on cultural issues and opposition to migration."
+},
+{
+"t": "2026-12-29 12:38",
+"src": "Google News World",
+"title": "World’s Largest Most Heavily Armed Nuclear Combat Ship Completes New Sea Trials in Russia - Military Watch Magazine",
+"link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNdUFTeDFCZGwtRFdQZjhUM01LWWhEOHVCYmVtbnd6OVpZcmhHRmN6V2FMX2RHeU41emJvMmZVZHQ4elAxN1FkVkNSaHFxdWZsUzdSeHV5NzVIZjFVWGJBSkFLdTRtdXFFc1U5Z2xVeDQwdnpLNnoxaG9SaThwX0Z5LW1UN2ptUENONm5mME5CSkpVT216VUljdS1IMHVLT1NoWHAtTHFIY1J5YTA?oc=5",
+"cat": "geo"
 },
 {
 "t": "2026-12-29 12:11",
@@ -412,7 +457,7 @@
 "title": "UK ‘can’t support’ US attack on Cuba as Trump threatens further strikes – live",
 "link": "https://www.theguardian.com/world/live/2026/dec/29/us-cuba-strikes-live-updates-protests-un-security-council-meeting",
 "cat": "geo",
-"desc": "US envoy to the UN claims Cuba presented ‘growing offensive military threat’ as UN chief says Trump’s use of military force violates international law"
+"desc": "Cuba responds furiously to US envoy at emergency meeting where US use of military force is condemned as violation of international law"
 },
 {
 "t": "2026-12-29 10:01",
@@ -608,6 +653,14 @@
 "title": "Fox News Star Grills Trump’s New Mouthpiece on Shock Strikes - The Daily Beast",
 "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOUXpVZ24wckF1NUFPYkRmM1NHR0hNRTVhNDV3Tzh6aTdqdUxaSHVRbWJId3lUWks2c3ZsUmdsR2V1ZkZqUWRKR2Y2YjFiR1J3eXRvd0ZRNlZudlF1amkxRmZOZHRyNkk0dUE4RTdfUElJTjNqLWg3bVpmaVhJbjRqS0ZYOVZWUjZPTXpZQk9ELUwxZnM?oc=5",
 "cat": "geo"
+},
+{
+"t": "2026-12-29 05:47",
+"src": "NYT World",
+"title": "Here’s What World Leaders Are Saying About the U.S. Strike on Cuba",
+"link": "https://www.nytimes.com/2026/12/28/world/americas/cuba-strike-trump-world-reaction.html",
+"cat": "geo",
+"desc": "Allies and adversaries largely condemned the attack and urged restraint, with some saying that the strikes violated international law."
 },
 {
 "t": "2026-12-29 05:45",
@@ -824,6 +877,14 @@
 {
 "t": "2026-12-28 23:45",
 "src": "NYT World",
+"title": "What to Know About the U.S. Military Strikes on Cuba",
+"link": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-attack-strikes.html",
+"cat": "geo",
+"desc": "The attack drastically escalated the Trump administration’s campaign to topple Cuba’s Communist government."
+},
+{
+"t": "2026-12-28 23:45",
+"src": "NYT World",
 "title": "Amid U.S. Strikes, Cuba Has No Good Choices",
 "link": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strike-options.html",
 "cat": "geo",
@@ -836,6 +897,14 @@
 "link": "https://www.nytimes.com/2026/12/28/world/americas/cuba-strikes-satellite-photos-damage.html",
 "cat": "geo",
 "desc": "The buildings appear to be warehouses, offices or possibly maintenance facilities."
+},
+{
+"t": "2026-12-28 23:14",
+"src": "NYT World",
+"title": "Cubans Report Strikes Targeted Industrial Site and Container Terminal",
+"link": "https://www.nytimes.com/2026/12/28/world/americas/cuba-strikes-targets-terminal.html",
+"cat": "geo",
+"desc": "At least one person was injured, residents and workers at the industrial complex said."
 },
 {
 "t": "2026-12-28 23:00",
@@ -873,6 +942,21 @@
 "link": "https://www.theguardian.com/australia-news/2026/dec/29/donald-trump-cuba-strikes-havana-australia-doesnt-support-albanese-says",
 "cat": "geo",
 "desc": "PM refuses to ‘condemn’ US military attack on Havana shipyard but says ‘we don’t want to see the consequences of war that have an impact right around the world’"
+},
+{
+"t": "2026-12-28 22:15",
+"src": "NYT World",
+"title": "Attacks on Arab Citizens by Israeli Protesters Create Climate of Fear",
+"link": "https://www.nytimes.com/2026/12/28/world/middleeast/arab-citizen-attacks-israeli-protesters.html",
+"cat": "geo",
+"desc": "A spate of violence, mostly during antigovernment protests encouraged by former Prime Minister Benjamin Netanyahu, has left some Arabs afraid for their lives."
+},
+{
+"t": "2026-12-28 22:15",
+"src": "Google News World",
+"title": "Attacks on Arab Citizens by Israeli Protesters Create Climate of Fear - The New York Times",
+"link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQZ2F4YmpnVGVPMWItNF9rWjBjbkJOZUkyQ1FudjVBRVBjUHJQTWFGOWVUTTR1ZUpOMUVUZlJxVDYzeFlRODBpQmg2dHEzT1hBLS1rQnhVcU1lbmZGVjRDa05qRFJrYVNqWEptNVk1Q1Vic3Fld0xRUV9QTHhjeElUR2tkZFdXaGhTdG96YnBPYy1JazhiaUR3NzluVGI?oc=5",
+"cat": "geo"
 },
 {
 "t": "2026-12-28 22:10",
@@ -1002,88 +1086,5 @@
 "title": "Yemeni army commander leading troops against Houthis killed in Taiz - Al Jazeera",
 "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNdGk2UmdqTHBqazRWNVA1Nzg5MzZhYmMtQ0tlZ2h2LTFmLUZaakk1N09TV3hsYkVpUjFNVGJBa1laVHMxeWpEWXFaRFViWDRSdjdXOGVRamxCVWczVUpmQ01rclhqMzVsVU1NSUhwUmlNbjJKWmloRy1URktoXzVYdHVLTmQ5ZVRuNjliODlvVGtsVFNBZHpVTUR1bk91RmpJUkNRdTU2SHJPRW1FYVHSAbMBQVVfeXFMUGJteWRlaHAyaGM5WHhtWDZMMFAxdU9aeWV2Sl9kYVBKYVVuQTY4bUkwak1rYTM0ckctNl9leG80UGtyWEtYaFhvV3ZSUVhFQmxQTVFxaHBsZVZZd3A4Y3FZREhqNXRad3M5cGMxckxSd0djSHVuQzBGTDNnWkprY29HWWw4Y3VDTUhrbnZtUlNUZHVLdDBUdGpjMW45Z0Y1N2xpbTR4cXEtNTFKRFdSRzZEdHM?oc=5",
 "cat": "geo"
-},
-{
-"t": "2026-12-28 20:30",
-"src": "CryptoSlate",
-"title": "How losses on less than half of Bitcoin can erase gains across the rest",
-"link": "https://cryptoslate.com/how-losses-on-less-than-half-of-bitcoin-can-erase-gains-across-the-rest/"
-},
-{
-"t": "2026-12-28 20:28",
-"src": "BBC World",
-"title": "Why has the US struck Cuba and what do we know so far?",
-"link": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&amp;at_campaign=rss",
-"cat": "geo",
-"desc": "Trump says the US struck a naval facility in Havana after days of speculation that military action would be launched."
-},
-{
-"t": "2026-12-28 20:28",
-"src": "Al Jazeera",
-"title": "Six injured in ‘targeted’ attack at a Sikh temple in California",
-"link": "https://www.aljazeera.com/news/2026/12/28/six-injured-in-targeted-attack-at-a-sikh-temple-in-california?traffic_source=rss",
-"cat": "geo",
-"desc": "Authorities in French Camp describe the shooting incident as isolated, with no ongoing threat to public safety."
-},
-{
-"t": "2026-12-28 20:23",
-"src": "Al Jazeera",
-"title": "Yemeni army commander leading troops against Houthis killed in Taiz",
-"link": "https://www.aljazeera.com/news/2026/12/28/yemeni-army-commander-leading-troops-against-houthis-killed-in-taiz?traffic_source=rss",
-"cat": "geo",
-"desc": "Major-General Hamdi Shukri was described as 'leading the battle to break the siege of Taiz' by the Yemeni presidency."
-},
-{
-"t": "2026-12-28 20:20",
-"src": "Google News World",
-"title": "Welcome to World War 3 A.M. - Ken Klippenstein | Substack",
-"link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBNTzQtNXNWU0o5cG4wNnB4MEN1MGF6dmhkOVNPQ3dwUnQzbm45QXB1ZGVMM1ZzY1RLOEJNTkVucHJwQUpLcEVSV0dYc3NKU3dkZXYtcG1udU82YVhuRFJQNzNMQXBEOWhuTlVF?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-28 20:04",
-"src": "CryptoSlate",
-"title": "Strategy pauses Bitcoin purchases after eight weeks and buys back $243 million of preferred stock",
-"link": "https://cryptoslate.com/strategy-pauses-bitcoin-purchases-after-eight-weeks-and-buys-back-243-million-of-preferred-stock/"
-},
-{
-"t": "2026-12-28 20:03",
-"src": "BBC World",
-"title": "Putin admits Russian cruise missile entered Finnish airspace",
-"link": "https://www.bbc.co.uk/news/articles/c9m223jg817po?at_medium=RSS&amp;at_campaign=rss",
-"cat": "geo",
-"desc": "The Russian president claimed a technical error was responsible for the incursion after a phone call with Finnish President Alexander Stubb."
-},
-{
-"t": "2026-12-28 20:02",
-"src": "Al Jazeera",
-"title": "Experts say US strike on Cuba violates domestic and international law",
-"link": "https://www.aljazeera.com/news/2026/12/28/experts-say-us-strike-on-cuba-violates-domestic-and-international-law?traffic_source=rss",
-"cat": "geo",
-"desc": "Congressional Democrats vow action as international law experts call on the international community to condemn."
-},
-{
-"t": "2026-12-28 20:02",
-"src": "Guardian World",
-"title": "Pro-Cuba rallies planned across Australia and calls to end Aukus after US strikes on Havana",
-"link": "https://www.theguardian.com/australia-news/2026/dec/28/pro-cuba-rallies-planned-across-australia-after-us-strikes-on-havana-amid-calls-to-end-aukus-in-retaliation",
-"cat": "geo",
-"desc": "Greens leader David Shoebridge condemns ‘criminal’ attack as protests set for Sydney, Melbourne, Brisbane and Perth"
-},
-{
-"t": "2026-12-28 19:55",
-"src": "NYT World",
-"title": "Strikes on Cuba Highlight Latin America’s Split Over U.S. Policy",
-"link": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-attack-trump-latin-america.html",
-"cat": "geo",
-"desc": "On Monday, several right-wing American allies — joining left-wing critics — expressed concern over U.S. military action in Havana."
-},
-{
-"t": "2026-12-28 19:55",
-"src": "NYT World",
-"title": "Visual Analysis Undercuts Trump’s Claim That Cuban Drones Were a Threat",
-"link": "https://www.nytimes.com/2026/12/28/world/americas/cuba-drone-photos-trump-us-strikes.html",
-"cat": "geo",
-"desc": "Weapons experts say the images posted by President Trump appeared to be of short- to medium-range systems that were unlikely to pose an immediate security risk to the mainland United States."
 }
 ]
