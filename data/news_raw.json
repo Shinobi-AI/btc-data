@@ -829,6 +829,13 @@
 "cat": "geo"
 },
 {
+"t": "2026-12-28 10:02",
+"src": "Google News World",
+"title": "Moscow rules out permanent ceasefire 'regardless of the talks,' Lavrov says - The Kyiv Independent",
+"link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOa0YzQU04eExObGxTTE4wRUlhQ19ORWFMUmctR3ctdnUtV29naDR4Wm92djNPdDI1eWNfdVVGQ0xKZUdva0pJeXZkZ1ZKVS0wYjItNXVWSlFNWjAtRGRHbEowQ0RSb1V1MkNXczVqWE5abHpVWWpGY0xBOHJ2OTJpcGRXTEtta3AtNkNOaEZUN2FSM2hQVGRZWE1YSFd0VlZVZFUw?oc=5",
+"cat": "geo"
+},
+{
 "t": "2026-12-28 09:51",
 "src": "The Block",
 "title": "South Korea unveils post-quantum cryptography plans for financial and crypto sectors",
@@ -1035,13 +1042,5 @@
 "src": "Bitcoin.com",
 "title": "Bitcoin’s Rally Fades as US Inflation Hits 3.4%, Robinhood Sets 2027 Quantum Defense Target, And More – Weekly Recap",
 "link": "https://news.bitcoin.com/featured/bitcoins-rally-fades-as-us-inflation-hits-3-4-robinhood-sets-2027-quantum-defense-target-and-more-weekly-recap/"
-},
-{
-"t": "2026-12-27 17:51",
-"src": "BBC World",
-"title": "Funeral held for Hezbollah commander killed in Israeli strike",
-"link": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&amp;at_campaign=rss",
-"cat": "geo",
-"desc": "It marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month."
 }
 ]
