@@ -1,6 +1,60 @@
 {
- "updated": "28.12 21:45",
+ "updated": "29.12 21:45",
  "items": [
+  {
+   "t": "2026-12-29 16:52",
+   "src": "Cointelegraph",
+   "link": "https://cointelegraph.com/markets/bitcoin-faces-45k-downside-risk-us-treasury-yields-climb",
+   "title": "Bitcoin faces $45K downside risk as US Treasury yields climb",
+   "title_ru": "Доходность 10-летних облигаций США выше 5% — для BTC риск отката к $45K",
+   "verdict": "частично",
+   "note": "Рост доходности 10-летних выше 5% 29.12 подтверждают CNBC и CoinDesk (может стать первым закрытием года выше 5% с 2001), FRED на 24.12 — 5,04%; цель $45K — мнение аналитиков, не факт."
+  },
+  {
+   "t": "2026-12-29 11:00",
+   "src": "Cointelegraph",
+   "link": "https://cointelegraph.com/markets/bitcoin-record-capital-outflows-continue-realized-cap-contracts",
+   "title": "Bitcoin capital outflows hit 'record' pace as realized cap falls 6.6%",
+   "title_ru": "Реализованная капитализация BTC −6,6% за месяц — самый быстрый отток капитала с 2020 года",
+   "verdict": "частично",
+   "note": "Цифру −6,6% (до ~$994,7 млрд) независимо повторяют несколько изданий (Phemex, KuCoin, GazeWire), но страницу с первичными ончейн-данными открыть не удалось."
+  },
+  {
+   "t": "2026-12-29 08:29",
+   "src": "Cointelegraph",
+   "link": "https://cointelegraph.com/markets/bitcoin-etf-inflow-streak-449-million-three-day",
+   "title": "Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
+   "title_ru": "Спотовые BTC-ETF: +$449 млн за три торговых дня",
+   "verdict": "правда",
+   "note": "Сходится с таблицей Farside в нашем репозитории: 23.12 +$19,8M, 24.12 +$281,7M, 28.12 +$147,8M = +$449,3M; данных за 29.12 ещё нет."
+  },
+  {
+   "t": "2026-12-29 17:41",
+   "src": "Cointelegraph",
+   "link": "https://cointelegraph.com/news/crypto-exchange-brasil-bitcoin-halts-operations-after-suspected-67m-hack",
+   "title": "Crypto exchange Brasil Bitcoin halts operations after suspected $6.7M hack",
+   "title_ru": "Бразильская биржа Brasil Bitcoin остановила работу после предполагаемого взлома",
+   "verdict": "частично",
+   "note": "Остановку и взлом пишут Exame (R$22,7 млн), Cryptobriefing, Forklog; оценки суммы расходятся — от ~$4 млн до $6,7 млн; на BTC в целом не влияет."
+  },
+  {
+   "t": "2026-12-29 12:11",
+   "src": "Cointelegraph",
+   "link": "https://cointelegraph.com/news/kazakhstan-mined-bitcoin-state-crypto-reserve",
+   "title": "Kazakhstan adds mined Bitcoin to crypto reserve, minister says",
+   "title_ru": "Казахстан пополняет госрезерв добытым BTC (резерв ~$700 млн)",
+   "verdict": "частично",
+   "note": "Госрезерв около $700 млн и программу «стратегического майнинга» подтверждают Trend.az и Astana Times (ноябрь); саму сегодняшнюю цитату министра открыть не удалось; объём на рынок мал."
+  },
+  {
+   "t": "2026-12-29 11:02",
+   "src": "Reuters",
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQVzdtTGxvbzF3R25xM0d0MUgwSGgwNVdhYkcxQU1tdjJvN3pMMFFzNk5NbEJQUHlYbFI0aGRFMUdCQVJtRGw4eWJqMWNfSW1yTW1ONVl6ZzNQTGZ4ekNhcDdOMWN4RDktRDBvOWZVb293Y21ZQmZtMC1LZGRpdGFWN3VEOA?oc=5",
+   "title": "Stocks rise as markets shrug off US attack on Cuba",
+   "title_ru": "Фондовые рынки растут, удар США по Кубе проигнорирован",
+   "verdict": "правда",
+   "note": "Reuters и Al Jazeera 29.12: азиатские и европейские акции выросли, нефть дорожает из-за атак на суда в Ормузском проливе; BTC при этом дешевеет."
+  },
   {
    "t": "2026-12-28 17:50",
    "src": "Decrypt",
@@ -306,73 +360,19 @@
    "title_ru": "Готовятся ли сдвинуться биткоины Сатоши?",
    "verdict": "не подтверждено",
    "note": "Основание заголовка — пост Адама Бэка 20.12 «думаю, он их сдвинет»; ни одной транзакции с адресов, приписываемых Сатоши, Decrypt не приводит, и я таких сообщений не нашёл."
-  },
-  {
-   "t": "2026-12-21 10:32",
-   "src": "Cointelegraph",
-   "link": "https://cointelegraph.com/news/us-senate-confirms-sec-cftc-commissioners-crypto-regulations",
-   "title": "US Senate confirms four new SEC, CFTC commissioners",
-   "title_ru": "Сенат США утвердил четырёх новых членов SEC и CFTC",
-   "verdict": "правда",
-   "note": "Протокол голосования Сената №331: 20.12 в 00:46 пакет по S.Res.979 утверждён 50 против 47 — в SEC Левин и Джонсон, в CFTC Аноник и Роуленд; на цену BTC напрямую не влияет."
-  },
-  {
-   "t": "2026-12-21 10:08",
-   "src": "Cointelegraph",
-   "link": "https://cointelegraph.com/markets/bitcoin-slips-46k-900m-weekly-etf-outflows",
-   "title": "Bitcoin slips below $46k after $900M in weekly ETF outflows",
-   "title_ru": "Биткоин ниже $46 000 после оттока $900 млн из ETF за неделю",
-   "verdict": "правда",
-   "note": "По Farside (наша база) 14–18.12 нетто −$902,4 млн, в пятницу 18.12 +$12,6 млн; данных за 21.12 на момент проверки ещё нет; экспирация опционов Deribit 25.12 на ~$9,5 млрд — по Cointelegraph."
-  },
-  {
-   "t": "2026-12-20 19:24",
-   "src": "KuCoin / The Crypto Basic",
-   "link": "https://www.kucoin.com/news/flash/bitcoin-surpasses-47-000-briefly-over-279m-in-liquidations-recorded",
-   "title": "Bitcoin Surpasses $47,000 Briefly, Over $279M in Liquidations Recorded",
-   "title_ru": "Биткоин ненадолго поднялся выше $47 000, ликвидировано свыше $279 млн",
-   "verdict": "частично",
-   "note": "Скачок до 47 442 и провал до 45 900 в одной 4Ч свече 12:00–16:00 UTC подтверждает наша база Binance; $279 млн ликвидаций за сутки (из них $182 млн лонгов) — данные CoinGlass в пересказе The Crypto Basic, другой трекер даёт $97 млн; причину рывка ни один источник не назвал."
-  },
-  {
-   "t": "2026-12-20 14:53",
-   "src": "The Block",
-   "link": "https://www.theblock.co/news/regulation/2026-12-20-senate-confirms-sec-cftc-commissioners-crypto-prediction-markets-oversight-looms-451179",
-   "title": "Senate confirms SEC and CFTC commissioners as crypto, prediction markets oversight looms",
-   "title_ru": "Сенат утвердил новых членов SEC и CFTC — впереди надзор за криптой и рынками прогнозов",
-   "verdict": "правда",
-   "note": "Поправка 21.12: протокол Сената №331 — пакет по S.Res.979 утверждён 20.12 в 00:46, 50 против 47 (Левин и Джонсон в SEC, Аноник и Роуленд в CFTC); прежняя версия про голосование 07.12 была моей ошибкой."
-  },
-  {
-   "t": "2026-12-20 11:53",
-   "src": "Cointelegraph",
-   "link": "https://cointelegraph.com/news/microsoft-speeds-up-post-quantum-encryption-overhaul-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-   "title": "Microsoft accelerates post-quantum encryption development: Reuters",
-   "title_ru": "Microsoft ускоряет переход на постквантовое шифрование (Reuters)",
-   "verdict": "правда",
-   "note": "Reuters 18.12: после предупреждения АНБ Microsoft перенесла срок перевода ключевых продуктов на гибридное шифрование на конец 2027 года (было 2029) и вступила в альянс PQC Linux Foundation; биткоин в заметке не упоминается."
-  },
-  {
-   "t": "2026-12-19 18:32",
-   "src": "The Block",
-   "link": "https://www.theblock.co/news/defi/2026-12-19-gala-games-hacker-nets-4-5-million-in-exploit-that-researcher-links-to-recent-fusionist-attack-456215",
-   "title": "Gala Games hacker nets $4.5 million in exploit that researcher links to recent Fusionist attack",
-   "title_ru": "Хакер вывел $4,5 млн из Gala Games, исследователь связывает это с атакой на Fusionist",
-   "verdict": "частично",
-   "note": "Сам взлом моста и выпуск лишних GALA описывают несколько изданий, но суммы расходятся ($4,5–5,8 млн), заявления Gala Games я не нашёл, связь с Fusionist не проверена; на BTC прямо не влияет."
   }
  ],
  "digest": {
-  "id": "2026-12-28",
-  "when": "28.12 21:45",
+  "id": "2026-12-29",
+  "when": "29.12 21:45",
   "lines": [
-   "День: США ударили по Кубе (верфь и военный объект в порту Гаваны, подтвердили Трамп и Хегсет) — правда; BTC в моменте упал до $47,7K. Strategy за неделю не купила ни одного BTC и потратила $243M на выкуп STRC (8-K) — правда: главный покупатель рынка взял паузу. Mt. Gox перевёл ~34 358 BTC ($1,66 млрд) на новые адреса, не на биржи — правда; сложность майнинга −5,9%, первый годовой спад — правда; Strive +94 BTC — частично, на цену не влияет.",
-   "Цена ~$48,6K: после ▼ пробоя поддержки 4Ч 27.12 три красные свечи (дельта −26,5M, −38,4M, −18,4M), затем три слабо зелёные (+7,9M, +1,0M, +1,9M) — продавец выдохся, но покупателя со всплеском нет; новых отпечатков нет (последний — покупатель 16.12, закрыт +1,97R). Низ блока $47,8K выдержал на закрытиях, сопротивление 4Ч $50,3K (+3,5%).",
-   "Фон на ближайшие дни скорее против роста: макро-компас после переделки — «деньги дорогие» (с 29.05), ETF за 5 дней ≈0 (+$20M, данных за 28.12 ещё нет), монеты Mt. Gox — навес предложения, пока не на биржах. Фандинг +0,003% и лонг/шорт 1,79 — толпа в лонгах, топлива для выноса шортов мало. Но урок 16.12: отскок к $49,3–50,3K не исключён, пока дельта 4Ч не красная.",
+   "День: доходность 10-летних облигаций США выше 5% (CNBC, CoinDesk) — частично (рост — правда, цель $45K для BTC — мнение аналитиков); реализованная капитализация BTC −6,6% за месяц, самый быстрый отток с 2020 — частично; ETF +$449M за 3 торговых дня — правда (Farside); Казахстан пополняет госрезерв ~$700M добытым BTC — частично; взлом Brasil Bitcoin ($4–6,7M) — частично, на цену не влияет. Акции растут, удар по Кубе рынок проглотил — правда.",
+   "Цена ~$47 840: за день −2,3% (закрытие 28.12 $48 968). На 4Ч в 20:00 по Гааге (16:00 UTC) — ▼ пробой авто-наклонной поддержки; закрытие $47 849 — ровно на нижней границе блока $47,8K. Дельта шести свечей +22,7M, +16,8M, затем четыре красные: −12,2M, −10,3M, −8,4M, −6,3M — продавец давит, но всё слабее; новых отпечатков (всплесков) нет, покупателя на дельте не видно.",
+   "Ближайшие дни: дорогие деньги (облигации выше 5%, компас «встречный») и отток капитала против ETF-притока — фон скорее вниз. Закрытие 4Ч под $47,8K — выход из блока вниз, следующая опора — поддержка 1Д ~$44,3K. Урок 16.12: отскок не отменён — пока дельта красная, но затухает; разворотом будет только зелёный всплеск дельты на 4Ч.",
    "Фаворит вне рынка: открытых и ждущих позиций нет, баланс $984 — фон ни за, ни против него.",
-   "События: протокол ФРС 30.12 20:00 (малая важность), NFP 08.01, CPI 13.01 — 07–08.01 и 12–13.01 новых входов нет.",
-   "Утренний и обеденный взгляд (▲21 ↔44 ▼35): цена с утра $48 597 → $48 588 (0%), с обеда ~$48 278 → +0,6% — пока выходит ↔ (боковик), окончательный зачёт через 24 ч.",
-   "Вывод: геополитика и пауза Strategy держат BTC под давлением, но продавец на 4Ч выдохся — ждём, удержит ли $47,8K, без входов против ★."
+   "События: протокол ФРС 30.12 20:00 по Гааге (малая важность) — запрета нет; NFP 08.01, CPI 13.01 — 07–08.01 и 12–13.01 новых входов нет.",
+   "Утренний взгляд (▲25 ↔46 ▼29): цена $49 145 → ~$47 840 (−2,7%) — пока выходит ▼, его вероятность была второй. Обеденный (▲22 ↔46 ▼32): ~$48 192 → ~$47 840 (−0,7%) — пока ↔. Окончательный зачёт через 24 ч.",
+   "Вывод: BTC сполз к низу блока $47,8K на затухающих продажах при дорогих деньгах — ждём, удержит ли блок, без входов против ★."
   ]
  }
 }
