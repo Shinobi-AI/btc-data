@@ -1,5 +1,137 @@
 [
 {
+"t": "2026-12-28 17:50",
+"tag": "проверено_Kairos",
+"title": "США нанесли удар по Кубе, биткоин опустился ниже $48 000",
+"note": "Удары 28.12 по военному объекту и верфи в порту Гаваны подтвердили Трамп (Truth Social) и министр обороны Хегсет, пишут Breaking Defense, CNBC, NPR, CBS; минимум BTC на Binance 4Ч — $47 676 (04–08 UTC).",
+"en": "Trump Drops Bombs on Cuba, Bitcoin Drops Below $48,000",
+"src": [
+[
+"Decrypt",
+"https://breakingdefense.com/2026/12/us-launches-military-strikes-on-cuba-in-what-trump-calls-precision-strikes/"
+]
+],
+"add": "2026-12-29 18:14"
+},
+{
+"t": "2026-12-22 11:40",
+"tag": "проверено_Kairos",
+"title": "Корейская Bitmax продаёт все 551,5 BTC за USDT",
+"note": "Решение совета директоров 21.12 раскрыто в DART: продажа 551,5 BTC частями до ~31.12, ≈25,8M USDT; ~$26M — для рынка мелочь, но сигнал капитуляции казначейств.",
+"en": "South Korea’s top Bitcoin treasury firm plans to sell all its Bitcoin",
+"src": [
+[
+"Cointelegraph",
+"https://bitcoinmagazine.com/news/south-korean-bitmax-plans-to-sell-all"
+]
+],
+"add": "2026-12-29 18:14"
+},
+{
+"t": "2026-12-29 18:14",
+"tag": "подтверждено_СМИ",
+"title": "🌍 Президент Финляндии рассказал BBC, как Путин извинился за сбившую самолет российскую ракету",
+"en": "Finland's president tells BBC how Putin apologised for downed Russian missile",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/news/2026/12/29/finland-boosts-air-defences-after-shooting-down-russian-missile?traffic_source=rss"
+],
+[
+"BBC World",
+"https://www.bbc.co.uk/news/videos/c64gg0w0x2j3o?at_medium=RSS&amp;at_campaign=rss"
+],
+[
+"Google News World",
+"https://news.google.com/rss/articles/CBMisgFBVV95cUxNdV96WkppNjRlSlB2Zmx6V01GS1RTbEMyTDRhYVRYUVRUakw3QW9wYW9oSTF4TnJXd082TG4yTUdiS2ZJbVB4NU0yenVydGdBeUxFR2sxeGh6V2RTa2oxMlRhTjBFX3g4bkVRU2dXdjktQWJrZU1oZG1aUzkxOFF0b29iMXpRcXhzaklXcWQtS2NRYlExMUdHdjVXMWJqdUVudkx1b0NGeFotQ1JGUkR6QTd3?oc=5"
+]
+],
+"note": "Александр Стубб сказал, что Владимиру Путину «довольно редко» приходится приносить такие извинения. Al Jazeera: Страна-член НАТО Финляндия покупает современный радар обнаружения беспилотников за 85 млн долларов США после перехвата российской ракеты.",
+"add": "2026-12-29 18:14"
+},
+{
+"t": "2026-12-29 18:14",
+"tag": "подтверждено_СМИ",
+"title": "🌍 Рост акций на фоне того, как рынки игнорируют нападение США на Кубу — Reuters",
+"en": "Stocks rise as markets shrug off US attack on Cuba - Reuters",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/news/2026/12/29/fight-submit-or-rise-up-what-are-cubas-options-after-us-attack?traffic_source=rss"
+],
+[
+"Reuters",
+"https://news.google.com/rss/articles/CBMigwFBVV95cUxQVzdtTGxvbzF3R25xM0d0MUgwSGgwNVdhYkcxQU1tdjJvN3pMMFFzNk5NbEJQUHlYbFI0aGRFMUdCQVJtRGw4eWJqMWNfSW1yTW1ONVl6ZzNQTGZ4ekNhcDdOMWN4RDktRDBvOWZVb293Y21ZQmZtMC1LZGRpdGFWN3VEOA?oc=5"
+]
+],
+"add": "2026-12-29 18:14"
+},
+{
+"t": "2026-12-29 18:14",
+"tag": "не_проверено",
+"title": "Криптовалютная биржа Brasil Bitcoin прекратила свою деятельность после предполагаемого взлома на сумму 6,7 млн $",
+"en": "Crypto exchange Brasil Bitcoin halts operations after suspected $6.7M hack",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/crypto-exchange-brasil-bitcoin-halts-operations-after-suspected-67m-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+],
+"add": "2026-12-29 18:14"
+},
+{
+"t": "2026-12-29 18:14",
+"tag": "не_проверено",
+"title": "🌍 Забастовка на Кубе угрожает основному маршруту транспортировки нефти и газа в США",
+"en": "Cuba Strike Threatens Key U.S. Oil and Gas Shipping Route",
+"src": [
+[
+"NYT World",
+"https://www.nytimes.com/2026/12/29/business/trump-cuba-strikes-us-oil-gas-shipping.html"
+]
+],
+"add": "2026-12-29 18:14"
+},
+{
+"t": "2026-12-29 18:14",
+"tag": "не_проверено",
+"title": "🌍 Десятки аккаунтов на Polymarket сделали ставки на удар США по Кубе за несколько часов до начала военной операции — СМИ",
+"en": "Dozens of Polymarket accounts placed bets on US strike on Cuba hours before military action – report",
+"src": [
+[
+"Guardian World",
+"https://www.theguardian.com/world/2026/dec/29/polymarket-bets-us-attack-cuba"
+]
+],
+"add": "2026-12-29 18:14"
+},
+{
+"t": "2026-12-29 18:14",
+"tag": "не_проверено",
+"title": "🌍 Новый инструмент на базе ИИ выявляет воспаление сердца за годы до того, как оно может вызвать инфаркт",
+"en": "New AI tool spots heart inflammation years before it can cause heart attack",
+"src": [
+[
+"Guardian World",
+"https://www.theguardian.com/society/2026/dec/29/new-ai-tool-spots-heart-inflammation-years-before-it-can-cause-heart-attack"
+]
+],
+"add": "2026-12-29 18:14"
+},
+{
+"t": "2026-12-29 18:14",
+"tag": "не_проверено",
+"title": "Биткоин рискует упасть до 45 000 $ на фоне роста доходности казначейских облигаций США",
+"en": "Bitcoin faces $45K downside risk as US Treasury yields climb",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/markets/bitcoin-faces-45k-downside-risk-us-treasury-yields-climb?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+],
+"add": "2026-12-29 18:14"
+},
+{
 "t": "2026-12-29 17:58",
 "tag": "не_проверено",
 "title": "🌍 Кубинцы рассказывают о шрапнели, падающей на дома во время нападения США",
@@ -949,155 +1081,6 @@
 [
 "Reuters",
 "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1Xdm9uNnhvTHJEMDdoU1B4djRfVFZUWlVJRzI3Y0ZRXzRwOE8zc0VKRG05bXhxM2tWOVoxd1FIWkktZ1QtX2FibWhaWjM0bDBrNk9lamV0SXMzTmto?oc=5"
-]
-],
-"add": "2026-12-28 22:14"
-},
-{
-"t": "2026-12-28 22:14",
-"tag": "подтверждено_СМИ",
-"title": "🌍 Пять ключевых выводов из речи Дональда Трампа об ударах США по Кубе",
-"en": "Five key takeaways from Donald Trump’s speech about the US strikes in Cuba",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/news/2026/12/28/five-key-takeaways-from-donald-trumps-speech-about-the-us-strikes-in-cuba?traffic_source=rss"
-],
-[
-"BBC World",
-"https://www.bbc.co.uk/news/videos/c6evvem420gro?at_medium=RSS&amp;at_campaign=rss"
-],
-[
-"Google News World",
-"https://news.google.com/rss/articles/CBMirwFBVV95cUxNRzR2ZDN5c0QzZWRZU0xrSXBDd2xFQUdQZ2tiZ1V0a2lYdXRORl9fUzhCOElONGY2T1hOcnJRRnpwQTBueUtjb21hRldZblJtaGFzRUpZdzRwd2pqN1pXZ21MVXM2YlZiV0NaNFNhNHRaYlV0SFIyX0gwQndzb181YjZtczI2UnpNazBubVQ4dUV4MldSb2llMWszYTE4b2p5VEY3b2dkTWI0T0pSUU1j?oc=5"
-],
-[
-"Guardian World",
-"https://www.theguardian.com/world/2026/dec/28/cuba-president-miguel-diaz-canel-accuses-us-unjustified-attack-world-leaders-condemn-strike"
-],
-[
-"NYT World",
-"https://www.nytimes.com/2026/12/28/world/americas/miami-cuba-strikes-reactions.html"
-],
-[
-"Reuters",
-"https://news.google.com/rss/articles/CBMisgFBVV95cUxPSmN0ZVBEYU9RbDg4aU9CTmxUN1VQeGdIeUpZRll1eXFHc3o1Wk9fQlBlUzRSLVJRZ3pyOUdBTE1PM1E0S05kc0x5MlpZZWxWcjNBbXdZTTNSVzg2QjVVU3lGTWI3cVhmV0FzeklHOHAyTTRGcUhOSVZFZWRLazJaOWgwNmRkMTNGSlZjWlltbDduaEpJQk1pUzVxTXdoTFg0ZWVhYllidFAydm1RbFpvdE9B?oc=5"
-]
-],
-"add": "2026-12-28 22:14"
-},
-{
-"t": "2026-12-28 22:14",
-"tag": "подтверждено_СМИ",
-"title": "🌍 Решение Трампа нанести удар по Кубе вызвало резкую критику со стороны Конгресса",
-"en": "Trump’s Decision to Strike Cuba Draws Swift Rebukes From Congress",
-"src": [
-[
-"Guardian World",
-"https://www.theguardian.com/politics/2026/dec/28/andy-burnham-mps-us-strike-cuba"
-],
-[
-"NYT World",
-"https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strike-trump-gang-of-eight.html"
-]
-],
-"add": "2026-12-28 22:14"
-},
-{
-"t": "2026-12-28 22:14",
-"tag": "подтверждено_СМИ",
-"title": "🌍 В результате российских ударов на Украине погибли восемь человек, поскольку Путин подтверждает, что ракета попала в Финляндию",
-"en": "Russian strikes kill 8 in Ukraine as Putin confirms missile entered Finland",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland?traffic_source=rss"
-],
-[
-"Google News World",
-"https://news.google.com/rss/articles/CBMiyAFBVV95cUxNc09QNjA0eG9LaGZTbVUyRkhtZ3NIMF9UZ090Ny1MS2xPTnY5ZUNJVFc1RGplM19DU0NQS2hRbjNZREZuWThxUmhBeWdxSU5IOE9JZGh1QnNyN0ZkeGhuVzRxQlpRdjhFRGM2MzViOFJ6Ny1UMzVEMnFDc01TbzBiR054UTZ1cy1xR2F0cElYY1RoYjVpRHVLMFpPWEFmWHlIVjFUVHdWelNqa3lXZFhMdkFjOEVBOXdoNlg5ZEN6LUU2MC0tS3Zfbw?oc=5"
-]
-],
-"add": "2026-12-28 22:14"
-},
-{
-"t": "2026-12-28 22:14",
-"tag": "подтверждено_СМИ",
-"title": "🌍 Нападения израильских протестующих на арабских граждан создают атмосферу страха",
-"en": "Attacks on Arab Citizens by Israeli Protesters Create Climate of Fear",
-"src": [
-[
-"Google News World",
-"https://news.google.com/rss/articles/CBMinAFBVV95cUxQZ2F4YmpnVGVPMWItNF9rWjBjbkJOZUkyQ1FudjVBRVBjUHJQTWFGOWVUTTR1ZUpOMUVUZlJxVDYzeFlRODBpQmg2dHEzT1hBLS1rQnhVcU1lbmZGVjRDa05qRFJrYVNqWEptNVk1Q1Vic3Fld0xRUV9QTHhjeElUR2tkZFdXaGhTdG96YnBPYy1JazhiaUR3NzluVGI?oc=5"
-],
-[
-"NYT World",
-"https://www.nytimes.com/2026/12/28/world/middleeast/arab-citizen-attacks-israeli-protesters.html"
-]
-],
-"add": "2026-12-28 22:14"
-},
-{
-"t": "2026-12-28 22:14",
-"tag": "не_проверено",
-"title": "На долю Bitwise пришлось 99% пяти ETF XRP, добавленных за рождественскую неделю.",
-"en": "Bitwise accounted for 99% of the XRP five ETFs added over Christmas week",
-"src": [
-[
-"CryptoSlate",
-"https://cryptoslate.com/bitwise-accounted-for-99-of-the-xrp-five-etfs-added-over-christmas-week/"
-]
-],
-"add": "2026-12-28 22:14"
-},
-{
-"t": "2026-12-28 22:14",
-"tag": "не_проверено",
-"title": "🌍 75 000 палестинцев убиты в геноцидной войне Израиля в секторе Газа",
-"en": "75,000 Palestinians killed in Israel’s genocidal war on Gaza",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/video/newsfeed/2026/12/28/75000-palestinians-killed-in-israels-genocidal-war-on-gaza?traffic_source=rss"
-]
-],
-"add": "2026-12-28 22:14"
-},
-{
-"t": "2026-12-28 22:14",
-"tag": "не_проверено",
-"title": "🌍 Мир отреагировал на удары США по Кубе",
-"en": "World reacts to US strikes on Cuba",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/video/newsfeed/2026/12/28/world-reacts-to-us-strikes-on-cuba?traffic_source=rss"
-]
-],
-"add": "2026-12-28 22:14"
-},
-{
-"t": "2026-12-28 22:14",
-"tag": "не_проверено",
-"title": "🌍 Два танкера были поражены снарядами вблизи Омана при транзите через Ормуз, сообщает UKMTO - Reuters",
-"en": "Two tankers struck by projectiles near Oman while transiting Hormuz, UKMTO says - Reuters",
-"src": [
-[
-"Reuters",
-"https://news.google.com/rss/articles/CBMizAFBVV95cUxNTU45RTZ6ZDlZNnNxX0RiWWxDbUpBSktnT0RsX2hXRWdIcDRyY3hBdXFMR0stdTYzcFJPVHFTTzhaT295SU5teUVlTkJfcUhUX3VIaWNteUFxQWoyQmhzT0V3WFdTZ1gtSExYOVYzY2p1MVU2czJ6aGVSLXl3enNLc3VkdWtvQlE1S01jeGtHWk9LTUZyX0FaRWpwMVRJcDBMSWNIbkJDTTEyVkg5NldEbGd1cWUyb1hNX2FTWjZyYXJ2QXRyRVB5cEx6MVY?oc=5"
-]
-],
-"add": "2026-12-28 22:14"
-},
-{
-"t": "2026-12-28 22:14",
-"tag": "не_проверено",
-"title": "🌍 Куба, вооруженная и одинокая, практически не имеет возможности нанести ответный удар после ударов США",
-"en": "Outgunned and Alone, Cuba Has Little Ability to Retaliate After U.S. Strikes",
-"src": [
-[
-"NYT World",
-"https://www.nytimes.com/2026/12/28/world/americas/cuba-us-military-strikes-drones-retaliation.html"
 ]
 ],
 "add": "2026-12-28 22:14"
