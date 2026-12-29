@@ -1,5 +1,88 @@
 [
 {
+"t": "2026-12-29 10:22",
+"tag": "подтверждено_СМИ",
+"title": "🌍 Нападение США на Кубу произошло после года экономического кризиса и отключений электроэнергии",
+"en": "U.S. Attack on Cuba Comes After Year of Economic Crisis and Blackouts",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/news/2026/12/29/chinas-wang-slams-us-attack-on-cuba-but-hails-historic-year-in-us-ties?traffic_source=rss"
+],
+[
+"NYT World",
+"https://www.nytimes.com/2026/12/29/world/americas/cuba-strikes-blackouts-food-economy.html"
+]
+],
+"note": "За несколько месяцев до военного удара, произошедшего в понедельник, кубинцы страдали от отключений электроэнергии, очередей за продуктами питания и стремительного роста цен. Эти трудности также представляют угрозу для выживания кубинского правительства. Al Jazeera: В своей речи, посвященной итогам года и отношениям между США и Китаем, министр иностранных дел раскритиковал «произвольное» нападение США на Кубу.",
+"add": "2026-12-29 10:22"
+},
+{
+"t": "2026-12-29 10:22",
+"tag": "не_проверено",
+"title": "Последние опасения по поводу безопасности биткоина, связанные с ИИ, основаны на выводах, которые независимые исследователи не могут подтвердить",
+"en": "Bitcoin’s latest AI security fears rest on findings independent researchers cannot verify",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/bitcoins-latest-ai-security-fears-rest-on-findings-independent-researchers-cannot-verify/"
+]
+],
+"add": "2026-12-29 10:22"
+},
+{
+"t": "2026-12-29 10:22",
+"tag": "не_проверено",
+"title": "🌍 «Сделать это невозможным»: как удары Украины изолировали оккупированный Россией Крым",
+"en": "‘Make It Impossible’: How Ukraine’s Strikes Isolated Russian-Held Crimea",
+"src": [
+[
+"NYT World",
+"https://www.nytimes.com/2026/12/29/world/europe/crimea-isolation-bridge-strikes.html"
+]
+],
+"add": "2026-12-29 10:22"
+},
+{
+"t": "2026-12-29 10:22",
+"tag": "не_проверено",
+"title": "🌍 Куба показывает, что война — это отличительная черта хромой утки Трампа, несмотря на то, чего хотят американские избиратели",
+"en": "Cuba shows war is lame duck Trump’s hallmark – despite what US voters want",
+"src": [
+[
+"Guardian World",
+"https://www.theguardian.com/us-news/2026/dec/29/cuba-trump-war"
+]
+],
+"add": "2026-12-29 10:22"
+},
+{
+"t": "2026-12-29 10:22",
+"tag": "не_проверено",
+"title": "Lido планирует провести в январе голосование по вопросам управления в связи с переходом на постквантовый стейкинг",
+"en": "Lido plans January governance vote for post-quantum staking transition",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/lido-january-vote-post-quantum-staking-transition?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+],
+"add": "2026-12-29 10:22"
+},
+{
+"t": "2026-12-29 10:22",
+"tag": "не_проверено",
+"title": "🌍 Финляндия покупает радиолокационную систему для борьбы с беспилотниками стоимостью 85 миллионов долларов после вторжений в воздушное пространство — Reuters",
+"en": "Finland buys $85 million anti-drone radar system after airspace incursions - Reuters",
+"src": [
+[
+"Reuters",
+"https://news.google.com/rss/articles/CBMi0gFBVV95cUxNbFJVTmJzMFhvc0N5WktfN0U2dWZSdnNQRFdVM0ItbVFka180bGs5NlZqcERmZ1hxcUFHT1cxUFRwUEZmbkJqM0lwMndWa3V3UzdHZ0JDN0ZrYjFGMUhyTXl6MlpXaTVyZ1pxaGtoeGc1MHBUUUVHZU1ILTQ4Qnh1TFJ3RjJDRE5SUVlzUFh4ekZOQmFNY3JOY2JBUmMzV01mR1VUczBEMmY2U1dWQThweEtWXzhTVlljWndYNlJzcllSNXkxV1BmSXJLTFhUa0ZaLUE?oc=5"
+]
+],
+"add": "2026-12-29 10:22"
+},
+{
 "t": "2026-12-29 09:29",
 "tag": "не_проверено",
 "title": "Хакер Coinbase начал подготовку за 19 месяцев до атаки: BitOK",
@@ -1032,84 +1115,5 @@
 ]
 ],
 "add": "2026-12-28 17:44"
-},
-{
-"t": "2026-12-21 10:32",
-"tag": "проверено_Kairos",
-"title": "Сенат США утвердил четырёх новых членов SEC и CFTC",
-"note": "Протокол голосования Сената №331: 20.12 в 00:46 пакет по S.Res.979 утверждён 50 против 47 — в SEC Левин и Джонсон, в CFTC Аноник и Роуленд; на цену BTC напрямую не влияет.",
-"en": "US Senate confirms four new SEC, CFTC commissioners",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/us-senate-confirms-sec-cftc-commissioners-crypto-regulations"
-]
-],
-"add": "2026-12-28 11:26"
-},
-{
-"t": "2026-12-28 11:26",
-"tag": "не_проверено",
-"title": "21shares прекращает использовать ETF Dogecoin, Sui и Hyperliquid с кредитным плечом",
-"en": "21shares pulls the plug on leveraged Dogecoin, Sui and Hyperliquid ETFs",
-"src": [
-[
-"CryptoSlate",
-"https://cryptoslate.com/21shares-pulls-the-plug-on-leveraged-dogecoin-sui-and-hyperliquid-etfs/"
-]
-],
-"add": "2026-12-28 11:26"
-},
-{
-"t": "2026-12-28 11:26",
-"tag": "не_проверено",
-"title": "Дикий 2026 год для XRP: раннее ралли, статус сырьевых товаров в США, затем падение ниже 1 доллара",
-"en": "XRP’s Wild 2026: Early Rally, US Commodity Status, Then a Slide Below $1",
-"src": [
-[
-"Bitcoin.com",
-"https://news.bitcoin.com/market-updates/xrps-wild-2026-early-rally-us-commodity-status-slide-below-dollar/"
-]
-],
-"add": "2026-12-28 11:26"
-},
-{
-"t": "2026-12-28 11:26",
-"tag": "не_проверено",
-"title": "Забастовка на Кубе омрачила прогноз цены BTC на 50 тысяч долларов: три вещи, которые нужно знать о биткойнах на этой неделе",
-"en": "Cuba strike clouds $50K BTC price outlook: Three things to know in Bitcoin this week",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/markets/cuba-strike-btc-price-three-things-bitcoin-this-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-],
-"add": "2026-12-28 11:26"
-},
-{
-"t": "2026-12-28 11:26",
-"tag": "не_проверено",
-"title": "Успех стейблкоина Ripple RLUSD все чаще происходит за пределами XRP Ledger",
-"en": "Ripple’s RLUSD stablecoin success is increasingly happening outside the XRP Ledger",
-"src": [
-[
-"CryptoSlate",
-"https://cryptoslate.com/ripples-rlusd-stablecoin-success-is-increasingly-happening-outside-the-xrp-ledger/"
-]
-],
-"add": "2026-12-28 11:26"
-},
-{
-"t": "2026-12-28 11:26",
-"tag": "не_проверено",
-"title": "Биткоин упал ниже 48 тысяч долларов после военного удара США по Кубе",
-"en": "Bitcoin Slides Below $48K After US Military Strikes Cuba",
-"src": [
-[
-"Bitcoin.com",
-"https://news.bitcoin.com/crypto-news/bitcoin-slides-below-48k-after-us-military-strikes-cuba/"
-]
-],
-"add": "2026-12-28 11:26"
 }
 ]
