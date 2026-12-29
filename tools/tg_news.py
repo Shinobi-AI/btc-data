@@ -135,7 +135,8 @@ def brief(c):
             if x['src'] != LL[0]['src'] and len(toks(x['desc']) & toks(LL[0]['desc'])) / max(1, len(toks(x['desc']))) < 0.5: pick.append(x); break
         ds = [cl(x) for x in pick]; tr = ru(ds)
         if tr and len(tr) == len(ds) and tr != ds:
-            txt = tr[0] + (f" {pick[1]['src']}: {tr[1]}" if len(pick) > 1 else '')
+            dot = lambda x: x.strip() + ('' if x.strip()[-1:] in '.!?…»"' else '.')
+            txt = dot(tr[0]) + (f" {pick[1]['src']}: {dot(tr[1])}" if len(pick) > 1 else '')
             return cut(txt, 650), 'Кратко — по заметкам ' + ' и '.join(x['src'] for x in pick) + ', перевод робота; Kairos ещё не проверял.'
     return '', ''
 # проба без отправки: URGENT_TEST=1 — пересказ для свежих громких сюжетов (даже уже отправленных) только в журнал запуска
