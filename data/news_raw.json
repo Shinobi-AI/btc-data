@@ -1,5 +1,93 @@
 [
 {
+"t": "2026-12-29 07:00",
+"src": "Bitcoin.com",
+"title": "Strategy Skips Bitcoin Buys, Spends $242.6M on STRC Buyback",
+"link": "https://news.bitcoin.com/finance/strategy-skips-bitcoin-buys-spends-242-6m-on-strc-buyback/"
+},
+{
+"t": "2026-12-29 06:38",
+"src": "Reuters",
+"title": "Protesters take to streets across South America over US strikes in Cuba - Reuters",
+"link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5qTnVIZjUwN3V1R3VIOGowbFNSSFYySVotMERfazlWZnJhNlBtaEJIY0RCWWNmV3ZFTkwtTG5ZclNaWlA0Zk90NGhTRHZjajNKbzhoa3NpcFVkalhCLXhBUWM3d2tjSXc?oc=5",
+"cat": "geo"
+},
+{
+"t": "2026-12-29 06:37",
+"src": "Al Jazeera",
+"title": "Qatari gas carrier struck by unidentified objects in Strait of Hormuz",
+"link": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss",
+"cat": "geo",
+"desc": "Nakilat reports no crew injuries after the Bu Samra gas carrier is hit in the Strait of Hormuz."
+},
+{
+"t": "2026-12-29 06:31",
+"src": "Al Jazeera",
+"title": "China’s Wang slams US attack on Cuba but hails ‘historic’ year in US ties",
+"link": "https://www.aljazeera.com/news/2026/12/29/chinas-wang-slams-us-attack-on-cuba-but-hails-historic-year-in-us-ties?traffic_source=rss",
+"cat": "geo",
+"desc": "Foreign minister's yearend speech on US-China relations includes criticism of 'arbitrary' US attack on Cuba."
+},
+{
+"t": "2026-12-29 06:21",
+"src": "Reuters",
+"title": "Trump faces mounting questions over Cuba strikes as US weighs next steps - Reuters",
+"link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNZHBqYWV3SklKbU53TC10N1R2RU5pYldDVTRHUHpiVl9MSllwRWRSa0Roa190WVA5ZTROQUYySHE0TmxoemVadVhsQ19kWnFteDhmclNtX05mQ3h1a0Z6NUo5N3Y5ZkhJM1VubDZOMWpLR2dXSFowU0paQ3JSMDVFVzNjYmlybVEyX1JiUDRRcVhzOGppRWdzVnV0Sm9Pb1k2M0JKV0h1TlhsLXhrSEtsNHNYek56cEk0NnBoRGF1Zw?oc=5",
+"cat": "geo"
+},
+{
+"t": "2026-12-29 06:10",
+"src": "CryptoSlate",
+"title": "Selling $11,000 in stablecoins could trigger two IRS tax forms or none at all",
+"link": "https://cryptoslate.com/selling-11000-in-stablecoins-could-trigger-two-irs-tax-forms-or-none-at-all/"
+},
+{
+"t": "2026-12-29 06:00",
+"src": "Guardian World",
+"title": "Britons urged to look out for heart attack and cardiac arrest symptoms amid seasonal surge",
+"link": "https://www.theguardian.com/society/2026/dec/29/nhs-heart-attack-cardiac-arrest-symptoms-seasonal-surge",
+"cat": "geo",
+"desc": "NHS data from previous years shows rises in hospital admissions for heart issues on 30 and 31 December"
+},
+{
+"t": "2026-12-29 05:45",
+"src": "Al Jazeera",
+"title": "Iran war live: Araghchi calls US a threat to global peace; Hormuz ships hit",
+"link": "https://www.aljazeera.com/news/liveblog/2026/12/29/iran-war-live-araghchi-calls-us-a-threat-to-peace-ships-hit-in-hormuz?traffic_source=rss",
+"cat": "geo",
+"desc": "Iran's Foreign Minister Abbas Araghchi calls the US a 'significant and urgent threat' to global peace."
+},
+{
+"t": "2026-12-29 05:34",
+"src": "Guardian World",
+"title": "Cuba’s leader says country will not surrender as Trump issues threats after US strike",
+"link": "https://www.theguardian.com/world/2026/dec/29/cuba-leader-no-surrender-us-trump-threatens-more-strikes",
+"cat": "geo",
+"desc": "China and EU among those condemning strikes as a violation of international law as Trump leaves door open to further attacks"
+},
+{
+"t": "2026-12-29 05:22",
+"src": "Al Jazeera",
+"title": "Thousands march in Havana to condemn US military strikes",
+"link": "https://www.aljazeera.com/video/newsfeed/2026/12/29/thousands-march-in-havana-to-condemn-us-military-strikes?traffic_source=rss",
+"cat": "geo",
+"desc": "Thousands of Cubans have marched with President Miguel Díaz-Canel in Havana to condemn US strikes on the country."
+},
+{
+"t": "2026-12-29 05:01",
+"src": "NYT World",
+"title": "After U.S. Strikes, Cubans Worry What Comes Next",
+"link": "https://www.nytimes.com/2026/12/29/world/americas/cuba-strikes-reactions-citizens.html",
+"cat": "geo",
+"desc": "Some were shocked and some were thrilled by the U.S. military action. But afterward, it was day-to-day worries that preoccupied people in Havana."
+},
+{
+"t": "2026-12-29 04:57",
+"src": "Cointelegraph",
+"title": "Coinbase hacker began prepping 19 months before attack: BitOK",
+"link": "https://cointelegraph.com/news/coinbase-hacker-probed-crypto-exchanges-for-19-months-before-attack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
 "t": "2026-12-29 03:55",
 "src": "Guardian World",
 "title": "Witnesses describe ‘war zone-like’ moment jetski ploughed into swimmers at Melbourne beach, killing two",
@@ -27,6 +115,14 @@
 "link": "https://www.nytimes.com/2026/12/28/world/americas/cuba-us-strikes-havana-commercial-planes-flights.html",
 "cat": "geo",
 "desc": "Two planes were especially close to the Cuban capital, according to the data."
+},
+{
+"t": "2026-12-29 02:49",
+"src": "BBC World",
+"title": "Trump said Cuba's drones and weapons were a threat - what do analysts believe?",
+"link": "https://www.bbc.co.uk/news/articles/c6d99q3lgje4o?at_medium=RSS&amp;at_campaign=rss",
+"cat": "geo",
+"desc": "Some experts have questioned whether Cuba's military has the technical capability to threaten the US mainland."
 },
 {
 "t": "2026-12-29 02:30",
@@ -73,11 +169,27 @@
 "cat": "geo"
 },
 {
+"t": "2026-12-29 01:41",
+"src": "BBC World",
+"title": "Democrats push war powers measure after Trump's strikes on Cuba",
+"link": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&amp;at_campaign=rss",
+"cat": "geo",
+"desc": "Top Democrats say they are unsatisfied with the Trump administration's justification for the strikes and threatened to curb military funding."
+},
+{
 "t": "2026-12-29 01:04",
 "src": "Google News World",
 "title": "Ukraine war briefing: Putin admits Russian missile entered Finland in ‘unintentional incident’ - The Guardian",
 "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQS1V6NnVQWVlUeWhDOFNDMlh0bFFmcHJObWVGU2dHVE81TUlwdVg0a2NTcWxTOU1zYmN0bThiZGRyc2VTTHZVQkplUUdvVjE0R1ZFbkdQLW5FWXloTnFpeC1PWnpwZXpjM1R3akpqWFg3Q3djd0Flc2tadEE1RlFBQm9zdHhsZVZtNjBRR0JYS29DM3RJdFlUcGttczdCbzNxek9WR2t3?oc=5",
 "cat": "geo"
+},
+{
+"t": "2026-12-29 01:01",
+"src": "BBC World",
+"title": "Bombs and severed ties: What's next after US strikes on Cuba?",
+"link": "https://www.bbc.co.uk/news/videos/c6n88rgk1e30o?at_medium=RSS&amp;at_campaign=rss",
+"cat": "geo",
+"desc": "The BBC's Tom Bateman explains what happens next after the US hit a Cuban military base in the early hours of Monday morning."
 },
 {
 "t": "2026-12-29 01:00",
@@ -282,6 +394,20 @@
 "cat": "geo"
 },
 {
+"t": "2026-12-28 20:50",
+"src": "Google News World",
+"title": "Palestinian death toll from the Israel-Hamas war has reached 75,000, Gaza’s Health Ministry says - AP News",
+"link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOUnZoTmlIUEtDMkVkT3RsZ0sxMFJ3WDloRTV6cXl1Qlh2VEp1LWtSNWk3bkxBZkJqQ2JzdUtmWDZuQUdrSzY2YU95UU5CWlF3TXR2OUJzSDh5T3VvOWNyN1hnVFZHUG1idlBsTXk5ZVpuT3l0WXAzT0xQd3g3U3g2WU9ob1pXSXhhX0Rjb3NtX2VaZ1ZoT3N1cExlNmpZN2JMNGc?oc=5",
+"cat": "geo"
+},
+{
+"t": "2026-12-28 20:50",
+"src": "Google News World",
+"title": "Incoming Senate Foreign Relations Chair Says Rubio Alerted Him Before Attack - WSJ",
+"link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNMTVtLUotMURrNGpRYVhxMmc0TlB2NTV5SV9peHl2aHJkcHN2Tk9YRUpZMS00U0J5QThQbG1DblRPZmhXVnhUZ2h1dDhkZmdpQUh5Sjhjak9CWEdQbUhVVGZKYUpfb1gwLUtrdW9xMEZKTXFCejdKTlZFakJFLVZxd2t1endub3kyaTRRclBLZGk4LXFXSU1lTnZjMnZ6NVM2ekdEamt6RGVZdnRuTlRDdXNPbk83TU9CaWZ0MXdxTWFEQUwwMXBzczdSSDZCOW5EZHdxQjlBQjNBUUZxUzJsbnpMdzZ5NGtmU1dkUC1jaWtUMGpJZUE4?oc=5",
+"cat": "geo"
+},
+{
 "t": "2026-12-28 20:48",
 "src": "NYT World",
 "title": "Trump’s Decision to Strike Cuba Draws Swift Rebukes From Congress",
@@ -324,6 +450,14 @@
 "src": "CryptoSlate",
 "title": "Strategy pauses Bitcoin purchases after eight weeks and buys back $243 million of preferred stock",
 "link": "https://cryptoslate.com/strategy-pauses-bitcoin-purchases-after-eight-weeks-and-buys-back-243-million-of-preferred-stock/"
+},
+{
+"t": "2026-12-28 20:03",
+"src": "BBC World",
+"title": "Putin admits Russian cruise missile entered Finnish airspace",
+"link": "https://www.bbc.co.uk/news/articles/c9m223jg817po?at_medium=RSS&amp;at_campaign=rss",
+"cat": "geo",
+"desc": "The Russian president claimed a technical error was responsible for the incursion after a phone call with Finnish President Alexander Stubb."
 },
 {
 "t": "2026-12-28 20:02",
@@ -921,126 +1055,5 @@
 "title": "Lavrov: Russia will continue war unless \"agreements\" are reached \"regardless of negotiations\" - Українська правда",
 "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFB3QUNlbEFZdG85cTNnOUZ5aHI1SzB5Z2JoYkZfaW9nSE0wMGlxT3FHS25iOWJob2VuYkZCWUNUakZPVTRWaGNpTFllQWg2RHptRFZHR0FzZUxFbEo5VG1JeFlmUVE?oc=5",
 "cat": "geo"
-},
-{
-"t": "2026-12-28 03:28",
-"src": "Cointelegraph",
-"title": "Bitcoin slips to $48.5K as Christmas rally loses steam again",
-"link": "https://cointelegraph.com/markets/bitcoin-slips-to-485k-as-christmas-rally-loses-steam?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-28 01:41",
-"src": "Cointelegraph",
-"title": "Coinbase’s Christmas exploit, Bitcoin’s Santa rally: Hodler’s Digest",
-"link": "https://cointelegraph.com/magazine/coinbases-christmas-exploit-bitcoins-santa-rally-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-28 01:14",
-"src": "Google News World",
-"title": "27 Photos Of The Spanish-American War, The 'Splendid Little War' That Made The U.S. A Global Power - All That's Interesting",
-"link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE55Wm9EWUFGUS1lYmVFeklUa0FuYlpXejRicVFlNUl3ZVZIaGdabWRZcFk0YV9qdnFWdjIwVEo0emdzUmNfdk1neFQ1czFUWGJVTDFqU0Y2Y3ZmNVIzRmlEREd3?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-28 00:09",
-"src": "Google News World",
-"title": "Russian soldier who defected to Ukraine reveals why Putin’s troops keep fighting despite heavy casualties - New York Post",
-"link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPMDg4MWc3ZHBHcnRxVFhrM2JaUkxHUUVwemFCRjVMc0N0U1RZRjM3dUd2QzhYaTZFN3JFeWlIencwQm94NWROTlZla2VGcnZVZml2aTlCX3Jma0JzTnpoakQydWxVOVJ3b3Y2LWZqempWRjFNc0ZjbHhzbHRMMHZqbUdSMU55cDF6S01HeWZkeWw1bThMY2NCVG0yRlFYMnllLXNvMmxOU21SdWI5RTVsaWowUmtWcERVcHBfQWZCamVHd0F6djFJQnZkWDA3RTFnQTJmcG5JZXdlbTFTNzM4?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-27 23:05",
-"src": "BBC World",
-"title": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
-"link": "https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&amp;at_campaign=rss",
-"cat": "geo",
-"desc": "Ukraine's leader says the country has achieved its goal of putting its home-made ballistic missiles into operational use before the end of the year."
-},
-{
-"t": "2026-12-27 23:00",
-"src": "CryptoSlate",
-"title": "How did stablecoin transfers hit $88.5 trillion in 11 months as supply shrank?",
-"link": "https://cryptoslate.com/how-did-stablecoin-transfers-hit-88-5-trillion-in-11-months-as-supply-shrank/"
-},
-{
-"t": "2026-12-27 23:00",
-"src": "Bitcoin.com",
-"title": "2026’s Biggest Crypto Winners and Losers: Only 7 Billion-Dollar Coins Made Money",
-"link": "https://news.bitcoin.com/finance/biggest-crypto-winners-losers-2026-only-7-billion-dollar-coins-made-money/"
-},
-{
-"t": "2026-12-27 21:20",
-"src": "The Block",
-"title": "Bitcoin mining difficulty drops 5.9%, making 2026 its first down year ever",
-"link": "https://www.theblock.co/news/ecosystems/2026-12-27-bitcoin-mining-difficulty-drops-5-9-making-2026-its-first-down-year-ever-457880"
-},
-{
-"t": "2026-12-27 21:00",
-"src": "Bitcoin.com",
-"title": "Coinbase Exec Cracks Bitcoin Whitepaper PDFs, Finds No Name",
-"link": "https://news.bitcoin.com/crypto-news/coinbase-exec-cracks-bitcoin-whitepaper-pdfs-finds-no-name/"
-},
-{
-"t": "2026-12-27 20:51",
-"src": "Google News World",
-"title": "Ukraine strikes Russia using only domestic missiles for first time - USA Today",
-"link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOWTdXc0Nyb1Y1Q2RfcVhyU1FhMGY5aEZrRTBRQl8wa3lOMkZ6TzRkanowZ0RkbGswTm9OU0MxYzhPSVVOY0d2a3RmakMxQjV5WWdpeEt1OTBRMVZjYWJwUmZYbFE4cC1MYUZ3bno1Q3ZMejJQQ244M2cxREZPSUtBQ1FVSHFONEo1elVidnQ4X1M1NHRiUEpUVjhkUHVFVENxaER3MVNaNA?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-27 20:04",
-"src": "CryptoSlate",
-"title": "Nine major altcoins rallied during Christmas week but Bitcoin beat seven of them",
-"link": "https://cryptoslate.com/nine-major-altcoins-rallied-during-christmas-week-but-bitcoin-beat-seven-of-them/"
-},
-{
-"t": "2026-12-27 19:48",
-"src": "Google News World",
-"title": "How the Trump Family Will Benefit From an Invasion or the Collapse of Cuba - Emerald Book",
-"link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1CaWQ2YUNvT3k2QTNvQkdvTlhLaWpJcVNralBtRm4zdUxhNjdrTjJ3azRXUlpLOVlWdlhpSkNSUGg4Q0R2TlQ4ZC1OTWJYYk0?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-27 19:34",
-"src": "NYT World",
-"title": "Sudan Says Paramilitaries Launched Cross-Border Attack From Ethiopia",
-"link": "https://www.nytimes.com/2026/12/27/world/africa/sudan-rsf-ethiopia.html",
-"cat": "geo",
-"desc": "The attack followed weeks of warnings about a military buildup by the Sudanese paramilitaries, known as the Rapid Support Forces, inside Ethiopia’s border."
-},
-{
-"t": "2026-12-27 19:34",
-"src": "Google News World",
-"title": "Sudan Says Paramilitaries Launched Cross-Border Attack From Ethiopia - The New York Times",
-"link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9qMlZDTzZYbzJRaTY4ZHhPcXhQMjhGaS1ZbGQ4UUtNSF9BdGpJVjdxWmpIWmZ5Wmd0c195OVlGZjEyYVFkdzV2ZkkzelZLZ0hxMUdpLVpWM3p5ZWppeVY2cHVNMm1XMmxacnM5WWljcExTWEhTY3lod0pzMA?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-27 18:59",
-"src": "The Block",
-"title": "Bitcoin ETFs see $282 million Christmas Eve rebound while Zcash’s fund takes the crown",
-"link": "https://www.theblock.co/news/markets/2026-12-27-bitcoin-etfs-see-282-million-christmas-eve-rebound-while-zcashs-fund-takes-the-crown-457874"
-},
-{
-"t": "2026-12-27 18:18",
-"src": "Guardian World",
-"title": "Israel escalates military action in Lebanon with airstrikes aimed at Hezbollah",
-"link": "https://www.theguardian.com/world/2026/dec/27/israel-escalates-military-action-in-lebanon-with-airstrikes-aimed-at-hezbollah",
-"cat": "geo",
-"desc": "Officials said arms store was among targets in Bekaa region, one day after killing of Hezbollah’s military commander"
-},
-{
-"t": "2026-12-27 18:07",
-"src": "NYT World",
-"title": "Ukraine Calls Strike Using Homegrown Ballistic Missiles a Milestone",
-"link": "https://www.nytimes.com/2026/12/27/world/europe/ukraine-ballistic-missiles.html",
-"cat": "geo",
-"desc": "An attack on a Russian plant came as Ukraine has been pushing hard to develop its own ballistic missiles and narrow a gap with Russia."
-},
-{
-"t": "2026-12-27 18:00",
-"src": "Bitcoin.com",
-"title": "Bitcoin’s Rally Fades as US Inflation Hits 3.4%, Robinhood Sets 2027 Quantum Defense Target, And More – Weekly Recap",
-"link": "https://news.bitcoin.com/featured/bitcoins-rally-fades-as-us-inflation-hits-3-4-robinhood-sets-2027-quantum-defense-target-and-more-weekly-recap/"
 }
 ]
