@@ -1,0 +1,22 @@
+# 29.12.2026: апскейлер Real-ESRGAN → ONNX (для чёткости аватаров в промо). Модель кладём в ветку sr-models.
+name: sr_export
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/sr_export.py']
+permissions:
+  contents: write
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install -q torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q onnx
+      - run: python tools/sr_export.py
+      - run: |
+          cd sr && git init -q && git config user.name "kairos-bot" && git config user.email "kairos-bot@users.noreply.github.com"
+          git checkout -q -b sr-models && git add . && git commit -qm "Real-ESRGAN ONNX (BSD-3)"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" sr-models
