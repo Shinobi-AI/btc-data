@@ -99,7 +99,21 @@ def gm(messages):
                 if out: print('пересказ:', model, ver); return out
             except Exception as e: print('пересказ не вышел:', model, ver, type(e).__name__, str(e)[:120])
     return ''
+BADT = re.compile(r'\blive\b|opinion|commentary|analysis|explainer|what we know|what to know|takeaways|\?|podcast|video|watch|photos|pictures|satellite images', re.I)
+def lede(c):
+    # главная заметка сюжета: прямое сообщение о событии (слова удара/войны в заголовке), не трансляция, не мнение, не «почему?»;
+    # из надёжных лент по порядку Reuters → BBC → Al Jazeera → Guardian → NYT, среди равных — самая ранняя
+    pri = {'Reuters': 0, 'BBC World': 1, 'Al Jazeera': 2, 'Guardian World': 3, 'NYT World': 4}
+    its = [i for i in c['items'] if i.get('desc') and not BADT.search(i['title'])]
+    hard = [i for i in its if HARD.search(i['title'])]
+    return min(hard or its, key=lambda i: (pri.get(i['src'], 9), i.get('t', ''))) if (hard or its) else None
+def cut(t, n):
+    t = re.sub(r'\s+', ' ', t).strip()
+    if len(t) <= n: return t
+    k = max(t.rfind('. ', 0, n), t.rfind('! ', 0, n))
+    return t[:k + 1] if k > n // 3 else t[:n].rsplit(' ', 1)[0] + '…'
 def brief(c):
+    """→ (текст, подпись) или ('', '')"""
     its = c['items'][:6]
     notes = '\n'.join(f"[{i['src']}] {i['title']}" + (f" — {i['desc']}" if i.get('desc') else '') for i in its)
     sysm = ('Ты выпускающий редактор срочных новостей. По заметкам изданий ниже напиши по-русски 2–4 коротких предложения: '
@@ -107,17 +121,19 @@ def brief(c):
             'добавляй от себя, без оценок, прогнозов и советов. Если издания расходятся — так и скажи. Числа, имена и названия '
             'сохраняй. Только сплошной текст, без заголовка, списков и ссылок.')
     t = gm([{'role': 'system', 'content': sysm}, {'role': 'user', 'content': notes}])
-    if t: return re.sub(r'\s+', ' ', t)[:700]
-    ds = [i['desc'] for i in its if i.get('desc')][:2]
-    if ds:
-        tr = ru(ds)
-        if tr != ds: return ' '.join(tr)[:700]
-    return ''
+    if t: return cut(t, 700), 'Пересказ робота по заметкам изданий — Kairos ещё не проверял.'
+    # модель молчит — берём начало главной заметки (её собственный лид) и переводим
+    L = lede(c)
+    if L:
+        d = cut(L['desc'], 420); tr = ru([d])
+        if tr and tr[0] != d: return cut(tr[0], 450), f"Кратко — по заметке {L['src']}, перевод робота; Kairos ещё не проверял."
+    return '', ''
 # проба без отправки: URGENT_TEST=1 — пересказ для свежих громких сюжетов (даже уже отправленных) только в журнал запуска
 if os.environ.get('URGENT_TEST') == '1':
     for c in [c for c in auto if any(i.get('cat') == 'geo' for i in c['items']) and any(HARD.search(i['title']) for i in c['items'])][:3]:
         print('ПРОБА · сюжет:', c['items'][0]['title'][:120], '| источников', len({i['src'] for i in c['items']}), '| с описанием', sum(1 for i in c['items'] if i.get('desc')))
-        print('ПРОБА · пересказ:', brief(c) or '(пусто — ушёл бы один заголовок)')
+        L_ = lede(c); print('ПРОБА · главная заметка:', (L_['src'] + ' | ' + L_['title'][:100]) if L_ else '—')
+        bf_, how_ = brief(c); print('ПРОБА · текст:', bf_ or '(пусто — ушёл бы один заголовок)', '|', how_)
     sys.exit(0)
 ok = [n for n in items if str(n.get('verdict', '')).lower() in ('правда', 'подтверждено')]
 key = lambda n: n.get('link') or n.get('title')
@@ -203,11 +219,14 @@ else:
                 if not any(i.get('cat') == 'geo' for i in c['items']) or not any(HARD.search(i['title']) for i in c['items']): continue
                 if len(U.get(day, [])) >= 3: print('срочное: лимит 3 в сутки'); break
                 srcs = sorted({i['src'] for i in c['items']})
-                bf = brief(c)
+                bf, how = brief(c)
+                L_ = lede(c)
+                if L_ and L_ is not c['items'][0] and HARD.search(L_['title']):   # заголовок — от главной заметки, не от побочной
+                    t2 = ru([L_['title']]); t = t2[0] if t2 and t2[0] != L_['title'] else t
                 for e_ in FE:
                     if bf and e_.get('en') == c['items'][0]['title']: e_['note'] = bf   # пересказ — и в ленту сайта
                 txt = (f"⚡ <b>СРОЧНО · 🌍 {H.escape(t)}</b>\n" + (f"{H.escape(bf)}\n" if bf else '') + ' · '.join(f"<a href=\"{H.escape(next(i['link'] for i in c['items'] if i['src']==s_))}\">{H.escape(s_)}</a>" for s_ in srcs)
-                       + ("\n<i>Пересказ робота по заметкам изданий — Kairos ещё не проверял.</i>" if bf else '')
+                       + (f"\n<i>{H.escape(how)}</i>" if bf else '')
                        + "\n<i>Громкое событие: рынки могут резко дёрнуться. Это фон, не сигнал — учебный робот входит только по ★.</i>")
                 r_ = call('sendMessage', {'chat_id': chat, 'text': txt, 'parse_mode': 'HTML', 'disable_web_page_preview': 'true', 'reply_markup': KB}) if os.environ.get('TG_URGENT', '1') == '1' else {'ok': 'выкл'}
                 print('срочное:', t[:80], r_.get('ok')); U.setdefault(day, []).append(c['items'][0]['title'][:120])

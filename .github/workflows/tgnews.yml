@@ -30,6 +30,11 @@ jobs:
           mkdir -p .tgn
           if git fetch -q --depth=1 origin tgn-state 2>/dev/null; then rm -rf .tgn && mkdir -p .tgn && git archive FETCH_HEAD | tar -x -C .tgn; fi
           ls .tgn
+      - name: проба GitHub Models (только при urgent_test)
+        if: ${{ inputs.urgent_test == '1' }}
+        env: {GH_MODELS: '${{ secrets.GITHUB_TOKEN }}'}
+        run: |
+          curl -sS -i -X POST https://models.github.ai/inference/chat/completions -H "Authorization: Bearer $GH_MODELS" -H "Content-Type: application/json" -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2026-03-10" -d '{"model":"openai/gpt-4.1-mini","messages":[{"role":"user","content":"Say OK"}]}' | head -c 900; echo
       - run: python3 tools/tg_news.py
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
