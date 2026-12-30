@@ -1,5 +1,112 @@
 [
 {
+"t": "2026-12-30 12:29",
+"tag": "подтверждено_СМИ",
+"title": "🌍 Эксперты ООН осуждают военные удары США по Кубе - Reuters",
+"en": "UN experts condemn US military strikes on Cuba - Reuters",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/video/newsfeed/2026/12/30/amsterdam-protesters-condemn-us-military-strikes-on-cuba?traffic_source=rss"
+],
+[
+"Guardian World",
+"https://www.theguardian.com/world/2026/dec/29/whats-next-trump-airstrikes-cuba"
+],
+[
+"NYT World",
+"https://www.nytimes.com/2026/12/29/world/americas/cuba-us-strikes-law-experts.html"
+],
+[
+"Reuters",
+"https://news.google.com/rss/articles/CBMimgFBVV95cUxPanluZFhKcFF1WU5QRXQtNWJWV2lKeXVsRlhLcTZFQXVfUm1lUEhmdkZpZ2NERmFfalMzYTgwWEExTndKWW1mY2RIQ2tTRXVUR2E2cHlyXy1xOFBUWTRwS0czeEZyaElOZVhHWVRpc005algySHV4VkFNdmkwenNRWFcyX1dfTVhaTWhKUDBTYTd4dXVvVkR4YnhB?oc=5"
+]
+],
+"add": "2026-12-30 12:29"
+},
+{
+"t": "2026-12-30 12:29",
+"tag": "подтверждено_СМИ",
+"title": "Руководитель Coinbase связал еще один миллиард долларов в биткойнах с Сатоши Накамото",
+"en": "Coinbase exec links another $1B in Bitcoin to Satoshi Nakamoto",
+"src": [
+[
+"Bitcoin.com",
+"https://news.bitcoin.com/crypto-news/coinbase-exec-finds-20-700-more-btc-tied-to-satoshi-nakamoto/"
+],
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/satoshi-nakamoto-extra-20800-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+],
+"add": "2026-12-30 12:29"
+},
+{
+"t": "2026-12-30 12:29",
+"tag": "не_проверено",
+"title": "🌍 Франция столкнулась с волной кибератак «беспрецедентной» интенсивности, заявил премьер-министр Лекорню - Reuters",
+"en": "France facing wave of cyberattacks of \"unprecedented\" intensity, PM Lecornu says - Reuters",
+"src": [
+[
+"Reuters",
+"https://news.google.com/rss/articles/CBMiwgFBVV95cUxQb0h6WnBGN21VcUttZGc3QzdWSUVnSlZZR3VaTThBUEt5Y284U2hidzNoblh2cGE1YzdXY09JaHljOGxGLTc5U0tmX3VFUG5FUVJZUG00aVd5dkFRZ2NYR0JfN3BNOUd3VUJENGhEeWpuWnIzcHBHWFpDSHFWTHVidXM4MlhXYVF1X3ZpVVp5cDlscTA3WHVYc09rWlA4STVXNnJaVEx2bzdmRHNTQ3VsZ2hhMGNZd2dXdU5Id2xXRU1vZw?oc=5"
+]
+],
+"add": "2026-12-30 12:29"
+},
+{
+"t": "2026-12-30 12:29",
+"tag": "не_проверено",
+"title": "🌍 Иранский учёный был убит Израилем, сообщает информационное агентство Тасним - Reuters",
+"en": "Iranian scientist was assassinated by Israel, Tasnim news agency reports - Reuters",
+"src": [
+[
+"Reuters",
+"https://news.google.com/rss/articles/CBMiwwFBVV95cUxPaEV1RkM3YWN3bExZWHBacWJJdTdleThWaWc3dUlmYUQ2Q0dLaUd5ZVA1clhqeE1iRjF5SjRjb0NCUklZRG1Za0hvV0lrd3VwUjktRllucHFtOFl6dW9EWE12U0RkbGtEX0RoMXZFWEZzTlhpTUwzUmhoanBXTzR5SWQycGJkMzROSmdCVGlmXzF1TWh2cmE0Vi1mN2trS0t1LWVnZHJ2TUppZFlqdGt0dGtxWmpkaFpTRGUtWWtUaWg1Zms?oc=5"
+]
+],
+"add": "2026-12-30 12:29"
+},
+{
+"t": "2026-12-30 12:29",
+"tag": "не_проверено",
+"title": "🌍 В результате последней забастовки на Украине в детском саду выбиты окна - Reuters",
+"en": "A kindergarten's windows are blown out in the latest strike on Ukraine - Reuters",
+"src": [
+[
+"Reuters",
+"https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBsTkQxSGE2T0JHVDFzdnRyOHNPLW1zWG9pUl9vVTF6eVdJNVNneVZyYks1UXpJeWJPQi1oMkZwbG04MnEteUJTQnVoUzdpMkJsLVVJN29fVlVRS0J3cXMtbzVBSzdacmc?oc=5"
+]
+],
+"add": "2026-12-30 12:29"
+},
+{
+"t": "2026-12-30 12:29",
+"tag": "не_проверено",
+"title": "Взлом бразильской криптовалютной биржи раскрывает пределы доказательства резервов",
+"en": "Brazilian crypto exchange hack exposes the limits of proof of reserves",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/brazilian-crypto-exchange-hack-exposes-the-limits-of-proof-of-reserves/"
+]
+],
+"add": "2026-12-30 12:29"
+},
+{
+"t": "2026-12-30 12:29",
+"tag": "не_проверено",
+"title": "Bittensor прекращает производить блоки из-за подозрения в криптоэксплойте",
+"en": "Bittensor stops producing blocks amid suspected crypto exploit",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/bittensor-halts-block-production-suspected-12m-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+],
+"add": "2026-12-30 12:29"
+},
+{
 "t": "2026-12-30 11:27",
 "tag": "подтверждено_СМИ",
 "title": "2026 год в крипто-ETF: Уолл-стрит открыла больше дверей, поскольку инвесторы направились к выходу",
@@ -1025,96 +1132,5 @@
 ]
 ],
 "add": "2026-12-29 04:38"
-},
-{
-"t": "2026-12-29 04:38",
-"tag": "не_проверено",
-"title": "🌍 Шестеро ранены в результате «целенаправленного» нападения на сикхский храм в Калифорнии",
-"en": "Six injured in ‘targeted’ attack at a Sikh temple in California",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/news/2026/12/28/six-injured-in-targeted-attack-at-a-sikh-temple-in-california?traffic_source=rss"
-]
-],
-"add": "2026-12-29 04:38"
-},
-{
-"t": "2026-12-29 04:38",
-"tag": "не_проверено",
-"title": "🌍 Командующий йеменской армией, возглавлявший войска против хуситов, убит в Таизе",
-"en": "Yemeni army commander leading troops against Houthis killed in Taiz",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/news/2026/12/28/yemeni-army-commander-leading-troops-against-houthis-killed-in-taiz?traffic_source=rss"
-]
-],
-"add": "2026-12-29 04:38"
-},
-{
-"t": "2026-12-29 04:38",
-"tag": "не_проверено",
-"title": "🌍 Эксперты считают, что удар США по Кубе нарушает внутреннее и международное право",
-"en": "Experts say US strike on Cuba violates domestic and international law",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/news/2026/12/28/experts-say-us-strike-on-cuba-violates-domestic-and-international-law?traffic_source=rss"
-]
-],
-"add": "2026-12-29 04:38"
-},
-{
-"t": "2026-12-29 04:38",
-"tag": "не_проверено",
-"title": "🌍 Удары по Кубе подчеркивают раскол в Латинской Америке по поводу политики США",
-"en": "Strikes on Cuba Highlight Latin America’s Split Over U.S. Policy",
-"src": [
-[
-"NYT World",
-"https://www.nytimes.com/2026/12/28/world/americas/cuba-us-attack-trump-latin-america.html"
-]
-],
-"add": "2026-12-29 04:38"
-},
-{
-"t": "2026-12-29 04:38",
-"tag": "не_проверено",
-"title": "Ethereum L2 HPP отключит основную сеть и перейдет на Base",
-"en": "Ethereum L2 HPP to shut down mainnet, migrate to Base",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/ethereum-l2-hpp-shut-down-mainnet-migrate-base?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-],
-"add": "2026-12-29 04:38"
-},
-{
-"t": "2026-12-29 04:31",
-"tag": "не_проверено",
-"title": "🌍 Связи Марокко с Израилем сталкиваются с общественным сопротивлением из-за войны в Газе",
-"en": "Morocco’s Israel ties face public opposition over Gaza war",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/news/2026/12/29/moroccos-israel-ties-face-public-opposition-over-gaza-war?traffic_source=rss"
-]
-],
-"add": "2026-12-29 04:31"
-},
-{
-"t": "2026-12-29 04:31",
-"tag": "не_проверено",
-"title": "🌍 Комментарий: Бомбежав Кубу, Трамп только что подорвал президентские надежды Рубио – Los Angeles Times",
-"en": "Commentary: By bombing Cuba, Trump just torpedoed Rubio's presidential hopes - Los Angeles Times",
-"src": [
-[
-"Google News World",
-"https://news.google.com/rss/articles/CBMimwFBVV95cUxPRXEydk9uU2pZZ0JqMXQxbkNnNXBBQ3NCbl9xa2E1MWcwX0RxdU4wOV9MZzFYc3FzTkplOVd1Qi11YUxqSUxaYzBvSzRfNDhTZENHZ0JITExOVzFRQzBSUlg1czVxajdVTWY3RHdfTzJBUXF3Q0ZsQVo0b3dCbERkc0xKYWZFWXViZVY1Ykd0NHN1eGg3WkE1TlZxMA?oc=5"
-]
-],
-"add": "2026-12-29 04:31"
 }
 ]
