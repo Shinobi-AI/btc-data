@@ -1,5 +1,269 @@
 [
 {
+"t": "2026-12-30 18:49",
+"src": "BBC World",
+"title": "Analysis: Vance and Rubio navigate 2028 election tightrope after Cuba attack",
+"link": "https://www.bbc.co.uk/news/articles/c9gkkg7pr32no?at_medium=RSS&amp;at_campaign=rss",
+"cat": "geo",
+"desc": "The two potential presidential contenders have to balance Trump’s legacy-defining ambitions with a frustrated Republican base."
+},
+{
+"t": "2026-12-30 18:33",
+"src": "BBC World",
+"title": "Ukrainians hope for respite ahead of new year ceasefire",
+"link": "https://www.bbc.co.uk/news/videos/c6233085kvjpo?at_medium=RSS&amp;at_campaign=rss",
+"cat": "geo",
+"desc": "Russia and Ukraine have traded deadly strikes before a two-day ceasefire comes into effect to mark the new year."
+},
+{
+"t": "2026-12-30 18:30",
+"src": "Guardian World",
+"title": "Badenoch and Farage criticised for silence over US attack on Cuba",
+"link": "https://www.theguardian.com/politics/2026/dec/30/badenoch-farage-criticised-for-silence-us-attack-on-cuba",
+"cat": "geo",
+"desc": "Tory and Reform leaders accused of being ‘remarkably relaxed’ about violation of national sovereignty"
+},
+{
+"t": "2026-12-30 18:27",
+"src": "Reuters",
+"title": "EXCLUSIVE: Cyberattack on IT provider affects dozens of Italian financial firms, sources say - Reuters",
+"link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbWRHd0hjWlFKMHJtMVVlVl9QSUZtd29iX3BDSFZDYk9DWWt3TXNFZ1JKODA2NmdhQ0hxb21ITWhWYlktcW1LdjM5T19PQ2V5SmI5aGJ0Y2FOUlV5c2pOOW8yYVRxV0lEc2hDakJ2QnA0VVpuV1FyMjMzTU1welAtdXJGTWNwTWNuWGZwc2RSbEY1MmY0MkY1cnBJcDhfd3UtWHlZUUhYRkU0Znd0S3NjcVhmMjF6Vm8?oc=5",
+"cat": "geo"
+},
+{
+"t": "2026-12-30 18:25",
+"src": "Cointelegraph",
+"title": "Bittensor co-founder pledges to repay users after $39M hack",
+"link": "https://cointelegraph.com/news/bittensor-co-founder-pledges-reimburse-users-following-39m-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-30 17:46",
+"src": "Decrypt",
+"title": "SpaceX Stock Sinks After Musk’s Engineers Get Caught Secretly Using Claude to Train Grok",
+"link": "https://decrypt.co/385814/spacex-stock-sinks-musk-engineers-secretly-using-claude-train-grok"
+},
+{
+"t": "2026-12-30 17:35",
+"src": "The Block",
+"title": "The Trillion-Dollar Haircut",
+"link": "https://www.theblock.co/newsletters/data-and-insights/2026-12-30-the-trillion-dollar-haircut-etf-carnage-456572"
+},
+{
+"t": "2026-12-30 17:22",
+"src": "The Block",
+"title": "New York regulator aligns stablecoin rules with GENIUS Act ahead of January rollout",
+"link": "https://www.theblock.co/news/regulation/2026-12-30-new-york-regulator-aligns-stablecoin-rules-with-genius-act-ahead-of-january-rollout-458052"
+},
+{
+"t": "2026-12-30 17:01",
+"src": "Decrypt",
+"title": "21Shares Is Closing Its Dogecoin, Ethereum and Solana ETFs",
+"link": "https://decrypt.co/385812/21shares-closing-dogecoin-ethereum-solana-etfs"
+},
+{
+"t": "2026-12-30 17:00",
+"src": "CryptoSlate",
+"title": "Why a Bitcoin block with 10 fewer transactions took up over twice the space",
+"link": "https://cryptoslate.com/why-a-bitcoin-block-with-10-fewer-transactions-took-up-over-twice-the-space/"
+},
+{
+"t": "2026-12-30 17:00",
+"src": "Bitcoin.com",
+"title": "Federal Judge Blocks CFTC Single-Stock Perpetuals Approvals",
+"link": "https://news.bitcoin.com/regulation-and-legal/federal-judge-blocks-cftc-single-stock-perpetuals-approvals/"
+},
+{
+"t": "2026-12-30 16:57",
+"src": "Al Jazeera",
+"title": "Cuban president says US claims of drone threat ‘completely ridiculous’",
+"link": "https://www.aljazeera.com/news/2026/12/30/cuban-president-says-us-claims-of-drone-threat-completely-ridiculous?traffic_source=rss",
+"cat": "geo",
+"desc": "Experts say images shared by Washington of drones it targeted do not have major offensive capabilities."
+},
+{
+"t": "2026-12-30 16:36",
+"src": "Decrypt",
+"title": "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Bug",
+"link": "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug"
+},
+{
+"t": "2026-12-30 16:27",
+"src": "NYT World",
+"title": "Russian Missiles Pound Kyiv and Ukrainian Cities Hours Before Truce",
+"link": "https://www.nytimes.com/2026/12/30/world/europe/ukraine-russia-strikes-kyiv-cease-fire.html",
+"cat": "geo",
+"desc": "At least nine regions of Ukraine reported major power cuts as Russia tried to break the backs of cities by shutting off heat and electricity."
+},
+{
+"t": "2026-12-30 16:25",
+"src": "Google News World",
+"title": "Ukraine hit by huge missile and drone attack as Trump says Putin wants peace - The Guardian",
+"link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQd3pBR2tGYmVvQURvMDlzak5qVTJjU3NRdmhUY2NYeFpHQUZxMGJIYlFhSE9KaGFXbmdjUGNnLTR4REJya3Z6UGcyQW5qR1ljUjlJalhoTzhwNWIyNDlQV0xPWEJpZHpOT3B1cTBES1BpbnAzNXVmUmVmbkwwY2ktZEZRTFd5Vm1naC1Nc05RZ0Ricml0Ul9ZVGZjN1JiUlg5aWJJdWd3am94SWdkYnliSXNRZzZHTnIyQ3Fv?oc=5",
+"cat": "geo"
+},
+{
+"t": "2026-12-30 16:21",
+"src": "Cointelegraph",
+"title": "Why Coinbase may need a new clearinghouse for Bitcoin perpetuals",
+"link": "https://cointelegraph.com/news/why-coinbase-may-need-new-clearinghouse-bitcoin-perpetuals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-30 16:16",
+"src": "Bitcoin Magazine",
+"title": "Coinbase (COIN) Puts Christmas Exploit Loss at $87.5 Million as Security Chief Says Customers Lost Nothing",
+"link": "https://bitcoinmagazine.com/news/coinbase-coin-puts-christmas-exploit-loss"
+},
+{
+"t": "2026-12-30 16:12",
+"src": "Google News World",
+"title": "Vessel ablaze after being struck off the United Arab Emirates’ coast, and other Mideast news - AP News",
+"link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMnFucWNnTVZzVENWQWd1VUhuOHg5SHJXSVczRmhpMEdZRDRUanpMekpDcVIxVWFkZWY4QXVCQ29JWjBqclYxWTdvbDY5cmZZdFZ6d3IwWlYwN25IcWFMbVdMYmdZUnlXSGprTms5bEhVYnZ1Skdzb2d4cl9iRFF5NmgyYnZyUHJCdTdkaTlPMmpmaURrQ2w5M2lBRHhNZzY1VVl0aUFDcw?oc=5",
+"cat": "geo"
+},
+{
+"t": "2026-12-30 16:02",
+"src": "Guardian World",
+"title": "Ukraine hit by huge missile and drone attack as Trump says Putin wants peace",
+"link": "https://www.theguardian.com/world/2026/dec/30/ukraine-hit-by-huge-missile-and-drone-attack-on-eve-of-new-year-ceasefire",
+"cat": "geo",
+"desc": "Attacks came as US president said fresh call with Russian counterpart had left him with ‘strong feeling’ that Moscow wanted to end war"
+},
+{
+"t": "2026-12-30 16:00",
+"src": "CryptoSlate",
+"title": "Bitcoin’s 30-minute rally beat every two-hour net move after Fed minutes this year",
+"link": "https://cryptoslate.com/bitcoins-30-minute-rally-beat-every-two-hour-net-move-after-fed-minutes-this-year/"
+},
+{
+"t": "2026-12-30 15:59",
+"src": "Cointelegraph",
+"title": "Bitcoin price tests $49K as markets brace for Fed minutes",
+"link": "https://cointelegraph.com/markets/bitcoin-price-tests-49k-as-markets-brace-for-fed-minutes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-30 15:31",
+"src": "Al Jazeera",
+"title": "Russia strikes Kyiv, damaging kindergarten ahead of New Year ceasefire",
+"link": "https://www.aljazeera.com/video/newsfeed/2026/12/30/30-12-clip-russia-strikes-kyiv-kindergarten-ceasefire?traffic_source=rss",
+"cat": "geo",
+"desc": "Russian strikes damaged at least three high-rise buildings and a kindergarten in Kyiv."
+},
+{
+"t": "2026-12-30 15:25",
+"src": "Google News World",
+"title": "Powerful Home-Grown Ukrainian Ballistic Missile to Enter Mass Production in 2027 - Kyiv Post",
+"link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1HNUtkS0hTQ2xlbXpfU0Q3WHh4cTZpalp6WWFVdzJfVEdyN3BfTmpXOHV1YW9JTjdHb0x0M3UxZG8yV3JzSmFGZ0VNcw?oc=5",
+"cat": "geo"
+},
+{
+"t": "2026-12-30 15:13",
+"src": "Google News World",
+"title": "Spain arrests man suspected of AI-powered cyberattack on traffic authority - Reuters",
+"link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSUNzMklHNWJyVVlWSDlTbFdhYXpCSUdsOEd2M0dzRzdWQ2Y5WkFLWGNYc3o2VENDQzdKVUI3R3BjYWtYeldFVk14c01OdU9UTWdHV05MRnVvSDV3WW1vLXM2ZTJ1bUk3d0xuUWExZGtLRFRWZE5OSjlLTi1FUkVicUx1ZXBVWkJUaWVLbHZac0w2bkxBR05ZdmkwUVZpNkUxcW5XTkpOVXJTdzRkd1o5M18zVzIxQQ?oc=5",
+"cat": "geo"
+},
+{
+"t": "2026-12-30 15:02",
+"src": "Al Jazeera",
+"title": "Germany questions legality of US strikes on Cuba",
+"link": "https://www.aljazeera.com/video/newsfeed/2026/12/30/germany-questions-legality-of-us-strikes-on-cuba?traffic_source=rss",
+"cat": "geo",
+"desc": "Germany has said the US strikes on Cuba have no basis in international law."
+},
+{
+"t": "2026-12-30 15:00",
+"src": "Bitcoin.com",
+"title": "Blackrock 2026 Crypto Recap: ETF Losses vs Tokenization Growth",
+"link": "https://news.bitcoin.com/featured/blackrocks-2026-crypto-review-etf-losses-tokenization-growth/"
+},
+{
+"t": "2026-12-30 14:46",
+"src": "The Block",
+"title": "Satoshi’s estimated Bitcoin fortune exceeds public trackers by $1 billion, Coinbase director says",
+"link": "https://www.theblock.co/news/ecosystems/2026-12-30-satoshis-estimated-bitcoin-fortune-exceeds-public-trackers-by-1-billion-coinbase-director-says-458033"
+},
+{
+"t": "2026-12-30 14:26",
+"src": "Al Jazeera",
+"title": "Trump’s tariffs have been ‘abject failure’ in achieving any goals: Experts",
+"link": "https://www.aljazeera.com/economy/2026/12/30/trumps-tariffs-have-been-abject-failure-in-achieving-any-goals-experts?traffic_source=rss",
+"cat": "geo",
+"desc": "After nearly two years of tariffs, none of the stated goals of more manufacturing, jobs and tax revenue have come true."
+},
+{
+"t": "2026-12-30 13:57",
+"src": "Bitcoin Magazine",
+"title": "Bitcoin Price Holds Near $48,600 and Heads for Worst Year Since 2022 as Fed Minutes Loom",
+"link": "https://bitcoinmagazine.com/markets/bitcoin-price-holds-near-48600"
+},
+{
+"t": "2026-12-30 13:48",
+"src": "Cointelegraph",
+"title": "Zcash co-founder aims to make privacy proofs quantum-resistant within weeks",
+"link": "https://cointelegraph.com/news/zcash-co-founder-quantum-proof-private-transactions-weeks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-30 13:45",
+"src": "Google News World",
+"title": "Trump defies midterm lessons, 2028 risks with strikes on Cuba - USA Today",
+"link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOYjNkT0dJcE9JLVZJSXhnYzVWSnNBelJvb1VkUkpZQ2hJaGdqMHBfZFFzSHZ3a1hGdE9OLTVDdm1abDU4R0praVRSck10Sk1Kcm1oRmh5RTZtbWNsb0ZlUUwtTTZ1eFZLZlp3QS1XT3VVUWUxa0dJVVB3VWNFaHpfbXJ5SklpQXJTOW80SDBEN1hIbktPaWFRVnB2WXJ0VmZtcS1fcDIxVzlHZFNKWkRGRkYtMl9rTkU?oc=5",
+"cat": "geo"
+},
+{
+"t": "2026-12-30 13:40",
+"src": "CryptoSlate",
+"title": "21Shares shuts down Solana ETF after $100 million in net outflows",
+"link": "https://cryptoslate.com/21shares-shuts-down-solana-etf-after-100-million-in-net-outflows/"
+},
+{
+"t": "2026-12-30 13:09",
+"src": "Google News World",
+"title": "Mozambique confirms attacks on \"religious communities\" after reported beheadings of 34 Christians - CBS News",
+"link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNT3BwdXotZy1WUWh0TFpNaWVlWmN0TU1iT1Vxc3QxWGFTMFdwSVBBWVJRUzRLQW42RXBiWDNmQ0UtS3lMaU05LTRiVnRKYTFsbVl6enFuNmtzY3k1RDJzOEJxNjdvNVRTLXdkNG45ZU5nSXNaOVNmMGF2VmNRNUo4UzBXbmtreG1rV0FDdFRQd1dIZw?oc=5",
+"cat": "geo"
+},
+{
+"t": "2026-12-30 13:07",
+"src": "Cointelegraph",
+"title": "US judge freezes approvals for stock perps on Coinbase and Kalshi",
+"link": "https://cointelegraph.com/news/us-judge-cftc-stock-perpetual-coinbase-bitnomial-kalshi?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-30 13:03",
+"src": "Cointelegraph",
+"title": "Would Bitcoin survive a zombie apocalypse? Big Questions",
+"link": "https://cointelegraph.com/magazine/would-bitcoin-survive-a-zombie-apocalypse-big-questions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-30 13:02",
+"src": "Guardian World",
+"title": "Pope Leo urges US and Cuba to open ‘sincere dialogue’ after Havana strike",
+"link": "https://www.theguardian.com/world/2026/dec/30/pope-concern-welfare-cuba-us-attack",
+"cat": "geo",
+"desc": "First US pope says wellbeing of Cuban people should be prioritised, in first public response to strike on naval shipyard"
+},
+{
+"t": "2026-12-30 13:00",
+"src": "Bitcoin.com",
+"title": "Bitcoin Survives ‘Going to Zero’ Fears as Strategist Calls the Bottom",
+"link": "https://news.bitcoin.com/market-updates/bitcoin-survives-going-to-zero-fears-as-strategist-calls-the-bottom/"
+},
+{
+"t": "2026-12-30 12:54",
+"src": "Google News World",
+"title": "German police suspect Leverkusen explosion that killed eight was deliberate - Al Jazeera",
+"link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPTzE3QW1vQ2ZFYlVBVm0yQ2F5eDdYTFJqcE9FUTVOM3F6THF4QWU5MEl1VEVWbG93NjJ5T0RYejNWXzdkLW1yLVhiZXlVa3Rkc1RSOVh4RGR1SGRkZkJmaE0tMzR3WGpFZklJTEZOVUpIMjJFb25WZXNqQ3ZyUzRtb1FxZFBfMmlZWmlhMTlGQnY4bXQ0dzlpVUEyR01pQ0JDcGd5Z0hjTzJrMnpaVk1yM0hBalVyQm5F0gG-AUFVX3lxTE5jeE8tRmstSDdaU05HTzZxV3NJd0tqVnVLLVp0WFgxSHJrSXdjUG9PRmFxNUpBYlBoSktURDF4R1kxaFJBU3ZNVVc4cVllZW9mZl9DZ180RWhaNlU3QVQ1MGJXT2JlMHFHdm1iQ0hGUnRqR3o4eVdGNTRlTDBfWVp6MEpmcEY1SnVvUlJxUWhYdDFRRm1vanZ1OVE4SHpLN0dCb0o2Rm5IQldmNWVqQ2JSZ2hCSFFjaXVHbF96Wmc?oc=5",
+"cat": "geo"
+},
+{
+"t": "2026-12-30 12:49",
+"src": "Al Jazeera",
+"title": "German police suspect Leverkusen explosion that killed eight was deliberate",
+"link": "https://www.aljazeera.com/news/2026/12/30/german-police-suspect-leverkusen-explosion-that-killed-eight-was-deliberate?traffic_source=rss",
+"cat": "geo",
+"desc": "A 56-year-old suspect was seriously injured during the incident and remains in a critical condition."
+},
+{
 "t": "2026-12-30 12:03",
 "src": "Reuters",
 "title": "UN experts condemn US military strikes on Cuba - Reuters",
@@ -11,6 +275,13 @@
 "src": "Reuters",
 "title": "France facing wave of cyberattacks of \"unprecedented\" intensity, PM Lecornu says - Reuters",
 "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQb0h6WnBGN21VcUttZGc3QzdWSUVnSlZZR3VaTThBUEt5Y284U2hidzNoblh2cGE1YzdXY09JaHljOGxGLTc5U0tmX3VFUG5FUVJZUG00aVd5dkFRZ2NYR0JfN3BNOUd3VUJENGhEeWpuWnIzcHBHWFpDSHFWTHVidXM4MlhXYVF1X3ZpVVp5cDlscTA3WHVYc09rWlA4STVXNnJaVEx2bzdmRHNTQ3VsZ2hhMGNZd2dXdU5Id2xXRU1vZw?oc=5",
+"cat": "geo"
+},
+{
+"t": "2026-12-30 11:51",
+"src": "Google News World",
+"title": "Germany blames Russia for foiled arson attack on key defence supplier - Financial Times",
+"link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOYXh2eUNDNkVHWFlaVWhCNVNteENlQVhUQzhFQ0I5NkhWSGNrTkc5OEVOY2dhbXU2MzkwNTJnWWNhZnBPWnVFUklTdjh3cnZBVVpxUkJJYW5RUElRcGlnNkJFeDlrQk5oTDNDdXd2TzBTRGJJWjRQc0dTQmQ2THJsNk1vQjk?oc=5",
 "cat": "geo"
 },
 {
@@ -79,7 +350,14 @@
 "title": "Trump claims Rubio held ‘good talks’ with Cuba as world warns against fresh strikes – live updates",
 "link": "https://www.theguardian.com/world/live/2026/dec/30/cuba-strikes-us-donald-trump-marco-rubio-latest-news-updates",
 "cat": "geo",
-"desc": "US president gave no more details of talks as he hosted Latin American leaders and suggested Cuba’s weapons could have come from Iran"
+"desc": "Miguel Díaz-Canel claimed many of the drones in images presented by US showed commercial models"
+},
+{
+"t": "2026-12-30 10:45",
+"src": "Google News World",
+"title": "At Least 15 Killed in Ukrainian Strike on Kursk Region - The Moscow Times",
+"link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPTXgtSURtWHFsMVUzcW5QdmlndzNNSTV1ZFdmYnNQeE8taTRoRUxkX0ZHLXpHTXFqM1dhY0NodVBWdktjZkhScFZvelF2MzVjR1pNdnFELXFqX3F0alJucjJnc0Z4MjlsQzk5cEVkX04ycW9UUVZiRHNvMnJqXzhFSW9rVWN5eTZsWGd5Y3NWNFkySmJFZmJINUNrSjhsNTlJZ0FFZGhqTQ?oc=5",
+"cat": "geo"
 },
 {
 "t": "2026-12-30 10:33",
@@ -136,6 +414,13 @@
 "src": "Cointelegraph",
 "title": "Bittensor stops producing blocks amid suspected crypto exploit",
 "link": "https://cointelegraph.com/news/bittensor-halts-block-production-suspected-12m-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-30 09:48",
+"src": "Google News World",
+"title": "France Opens Door to Shooting Down Russian Missiles Over Ukraine - UNITED24 Media",
+"link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQMjZ0SEtXTHlfVGg3OUdoV3BoU3FuZzFpVTJTaHB2eUluVERtaG1XM2hTNENPQnZnMnE4QjJDbnZVcWU3TUR3UXVXeG1QXzU4WGRWWUZRbUdvRFhDN0JiZjRfeXY2MjR5VWhHYU82OXJpYmhTQlB2X2Rkc0l0TXNmVGVyaU05T05mRVFpQ0ZpUF8xZUlyOXR2V3prUmtabjhCUzQ3UnR5MUp4aEM5NXI1Sg?oc=5",
+"cat": "geo"
 },
 {
 "t": "2026-12-30 09:10",
@@ -459,6 +744,13 @@
 "link": "https://cointelegraph.com/news/polygons-1-trillion-stablecoin-year-follows-shift-toward-payments?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
 },
 {
+"t": "2026-12-29 22:04",
+"src": "Google News World",
+"title": "Young Cuban Americans Have Mixed Feelings About the U.S. Attack - The New York Times",
+"link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNZXlJMXBVd01jUjMtcW5ITHZWU2xkczNnem9JTEtNeERmYm1ESGh2Zl9ydFA0SS1hN3VHcEoyVWxmYU1JQ2xoQUNjczNrMzJJejVhN0ZGNDNWYjlHTDJKbXlXUF9tNTgyaDl5WmZGZS1tZm05cWxWbnRla2w3amp4RXdNbW5XOWM?oc=5",
+"cat": "geo"
+},
+{
 "t": "2026-12-29 21:59",
 "src": "Cointelegraph",
 "title": "Solana lender Save to shut down after exploit, citing AI security risks",
@@ -470,7 +762,7 @@
 "title": "World Leaders Condemn U.S. Strike on Cuba but Show Little Will to Stop Trump",
 "link": "https://www.nytimes.com/2026/12/29/world/americas/us-trump-cuba-strikes-un-security-council.html",
 "cat": "geo",
-"desc": "The Trump administration accused Havana of amassing offensive weapons, while Cuba said it posed no threat. Much of the world criticized the attack, but offered Cuba little beyond words."
+"desc": "The Trump administration accused Havana of amassing offensive weapons, while Cuba said it posed no threat. Much of the world criticized the attack but offered Cuba little beyond words."
 },
 {
 "t": "2026-12-29 21:47",
@@ -536,6 +828,13 @@
 "link": "https://www.nytimes.com/2026/12/29/world/americas/cuba-strikes-blackouts-food-economy.html",
 "cat": "geo",
 "desc": "For months before Monday’s military strike, Cubans endured blackouts, food lines and soaring prices. Those hardships also represent a threat to the Cuban government’s survival."
+},
+{
+"t": "2026-12-29 21:00",
+"src": "Google News World",
+"title": "Chinese State Media Hypes Taiwan Reunification After Trump Attacks Cuba - Newsweek",
+"link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOSC1WLWh0UzNjNXAzLXlpUEhEWEYwNTUtbnk2QUl2bUJ0X2RzOG9NRVAtWFJkbzdQNkpsREFlYUhsS3J2M0RJYVhIV3Y1bU5Gal9NcnpuYWl3dHBBZU1PTDJFbW5qeDNoTFNpc05Fa1Q5NUxfeDRacm9QcDlWWF9LYUVSQ2N3V2JCVThzZlFoUXljeGZuOU9B?oc=5",
+"cat": "geo"
 },
 {
 "t": "2026-12-29 20:42",
@@ -746,324 +1045,5 @@
 "title": "Years of U.S. Sanctions Didn’t Stop This Man From Helping Iran - WSJ",
 "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOamdfNlAwZXFhXzEyRHdHMm5iakg4TEMxWTB3M2JEbHFXN0xLczV6bnQ4dzhTeEpHX21hR3NOeVhoSU82RzNyODhOYlR6ZURlN0lRXy0xVldyZW41Q3JsOVI3eHF5UnZKS0h2c3R6SW9sdDRjakxYNDdzV3NSS251dDczVVI?oc=5",
 "cat": "geo"
-},
-{
-"t": "2026-12-29 17:31",
-"src": "NYT World",
-"title": "Cuba Strike Threatens Key U.S. Oil and Gas Shipping Route",
-"link": "https://www.nytimes.com/2026/12/29/business/trump-cuba-strikes-us-oil-gas-shipping.html",
-"cat": "geo",
-"desc": "Rising tensions in the waterways around Cuba, which carry a large share of U.S. energy shipments, could increase insurance and freight costs, according to analysts."
-},
-{
-"t": "2026-12-29 17:22",
-"src": "Guardian World",
-"title": "Dozens of Polymarket accounts placed bets on US strike on Cuba hours before military action – report",
-"link": "https://www.theguardian.com/world/2026/dec/29/polymarket-bets-us-attack-cuba",
-"cat": "geo",
-"desc": "An analytics firm said 61 new accounts placed bets worth $17,000 on US strike, raising concerns about insider trading"
-},
-{
-"t": "2026-12-29 17:06",
-"src": "Google News World",
-"title": "Inside nuclear bunkers beneath Helsinki, where Finns play floorball and prepare for war - CBS News",
-"link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPNy1mckRKcDVlY2Zld2ljR24wNUZiejZGTF8xY25MV3RWMHAzbHFaQ05kcGFmQXY2SXBwNktYNE5pcHpWdWxsQlBPOHBaVDBVWm5PSllXVlR4ei1YeVVldGF5WEJxQWpLZm5fRFFUMk9qX2NsQWtTbDI4TDM4OEVNRWRtbms?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-29 17:06",
-"src": "Google News World",
-"title": "Ukrainian drone forces commander Madiar vs Russia's bridge to occupied Crimea: one arch already down, second \"soon\" to follow - Euromaidan Press",
-"link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOanA3UTlONUc1emJRRzA2Vng3MmN4QjdWOHVaN3B6Y1BJbkV2UVJtM1gxTm1KVUR4ZGJvMEpJelVpZDRGMklDSmJZd3llMHBwOGx4MmJ2Unl1RWhVbndMU2RVcXNzNjRtNzhvcEMtMkNMbDRLT0Y1U09lZjJpUXFrYjdoemVYRnl6bldPbnIxR2JKYVpWVzE1dXRMX205dllkSjRGVnd0bDM2VmNHMEtKSGpzV1VnRFZUbUFXZGFqUzdBbzM2Z3AxT2dUeXpDWm40RDNKaUlFT2NGRDhpWjRlcHlmX2FnQ3dObzVSRnBsa2hiQQ?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-29 17:00",
-"src": "Guardian World",
-"title": "New AI tool spots heart inflammation years before it can cause heart attack",
-"link": "https://www.theguardian.com/society/2026/dec/29/new-ai-tool-spots-heart-inflammation-years-before-it-can-cause-heart-attack",
-"cat": "geo",
-"desc": "Exclusive: Breakthrough technology using low-radiation CT heart scans used to measure calcium score could be ‘game-changer’"
-},
-{
-"t": "2026-12-29 16:52",
-"src": "Cointelegraph",
-"title": "Bitcoin faces $45K downside risk as US Treasury yields climb",
-"link": "https://cointelegraph.com/markets/bitcoin-faces-45k-downside-risk-us-treasury-yields-climb?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-29 16:47",
-"src": "NYT World",
-"title": "Trump’s Strike on Cuba Could Embolden China on Taiwan",
-"link": "https://www.nytimes.com/2026/12/29/world/asia/trump-cuba-taiwan-china.html",
-"cat": "geo",
-"desc": "Xi Jinping could use President Trump’s claim to dominance over the Western Hemisphere to assert Chinese power in Asia."
-},
-{
-"t": "2026-12-29 16:47",
-"src": "NYT World",
-"title": "Dozens Killed in Saudi Strikes on Red Sea Port City in Yemen, Houthis Say",
-"link": "https://www.nytimes.com/2026/12/29/world/middleeast/saudi-strikes-mokha-yemen-houthis.html",
-"cat": "geo",
-"desc": "Saudi Arabia has not commented on the Iran-backed militia’s claims. The Yemeni government began an operation months ago to retake the city, Mokha, from the Houthis, with Saudi support."
-},
-{
-"t": "2026-12-29 16:47",
-"src": "Google News World",
-"title": "Trump’s Strike on Cuba Could Embolden China on Taiwan - The New York Times",
-"link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBRS2hLNHFobzJLYXY0WUplR0dyOWFHZ2tSQkFMWDY0eUd0azNMMTBPWjREOUtiTV80NFQ0ak9mMVJiSkdwRkVFelVOSzhsbXY3bDduMmZKYkwxYjRnOG1kaTNZSTkxZGRjb1oyc19NeDNnU2ZkdGZISEJ5d2tJUm8?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-29 16:44",
-"src": "BBC World",
-"title": "Finland's president tells BBC how Putin apologised for downed Russian missile",
-"link": "https://www.bbc.co.uk/news/videos/c64gg0w0x2j3o?at_medium=RSS&amp;at_campaign=rss",
-"cat": "geo",
-"desc": "Alexander Stubb said it is \"quite rare\" for Vladimir Putin to issue such an apology."
-},
-{
-"t": "2026-12-29 16:44",
-"src": "Al Jazeera",
-"title": "Russian attack on Ukraine kills three people",
-"link": "https://www.aljazeera.com/video/newsfeed/2026/12/29/russian-attack-on-ukraine-kills-three-people?traffic_source=rss",
-"cat": "geo",
-"desc": "At least three people were killed and four injured in Russian attacks on Ukraine's Zaporizhzhia Tuesday morning."
-},
-{
-"t": "2026-12-29 16:39",
-"src": "Google News World",
-"title": "Robert ‘Magyar’ Brovdi: Russia Plans to Recruit One Million Troops in 2027 - Мілітарний",
-"link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQOXpsT0k0U2NIUm1WWXc1VGxhc1ZURU9zcXN4ejZCQk1CSGFFUmJIZnVudlNIMmNsbFN3aHlUZmpvWTdwVm1CeklTZzdRdUNwMF9YalhMOHl2NGRoSGR5NEtVa3JDT05nSENjU1Z6M3l5V2xLbzNmcDNWZWNxRjJBTGtXRnZvYmF0RUNqMFgtNUppbUZVTWRrbEVUOVFZSGZjbDV0dHl3?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-29 16:25",
-"src": "CryptoSlate",
-"title": "Bitcoin ETFs drew $449 million in three trading days, but only two funds saw inflows every day",
-"link": "https://cryptoslate.com/bitcoin-etfs-drew-449-million-in-three-trading-days-but-only-two-funds-saw-inflows-every-day/"
-},
-{
-"t": "2026-12-29 16:17",
-"src": "The Block",
-"title": "Initia sunsets blockchain after losing $6.8 million in string of exploits, migrates token to Ethereum",
-"link": "https://www.theblock.co/news/ecosystems/2026-12-29-initia-sunsets-blockchain-losing-6-8-million-string-exploits-migrates-token-ethereum-457994"
-},
-{
-"t": "2026-12-29 16:00",
-"src": "Guardian World",
-"title": "More than 18,000 cases of children attacking parents recorded by police in England last year",
-"link": "https://www.theguardian.com/society/2026/dec/29/child-on-parent-violence-police-figures-england",
-"cat": "geo",
-"desc": "Exclusive: Expert says sense of entitlement among young people is adding to surge in violent incidents"
-},
-{
-"t": "2026-12-29 15:58",
-"src": "NYT World",
-"title": "Witness in Havana Recounts Moment U.S. Attacked",
-"link": "https://www.nytimes.com/video/world/americas/100000011368217/cuba-havana-us-attack-reaction.html",
-"cat": "geo",
-"desc": "A music producer captured the sound of U.S. strikes targeting a naval shipyard in Havana from his balcony on Monday."
-},
-{
-"t": "2026-12-29 15:53",
-"src": "Google News World",
-"title": "Russia and Ukraine will swap more POWs as Kyiv warns of a major missile strike before ceasefire - AP News",
-"link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPQ1FDRmQ1X3ljeS1GOE5faTVfNHNyTmpMSkRreHB0Z1pUcURGSnBEdjdpaE9QT3BxeHJJWUJpZHVWd2JQUl9IRDRkTmJlV25RT1R0OERzN1FRaWNQS3g2aWlOZ0tRUC1xamt5R01uc3ZVOFRaSmNyd2h2RjZYd1hJVVFmNDdhdUNnSDFMRTFNSW1IWXprZnN3cw?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-29 15:53",
-"src": "Al Jazeera",
-"title": "Finland boosts air defences after shooting down Russian missile",
-"link": "https://www.aljazeera.com/news/2026/12/29/finland-boosts-air-defences-after-shooting-down-russian-missile?traffic_source=rss",
-"cat": "geo",
-"desc": "NATO member Finland buys $85m advanced drone detection radar after intercepting Russian missile."
-},
-{
-"t": "2026-12-29 15:53",
-"src": "NYT World",
-"title": "How The New York Times Is Fact-Checking Trump on Cuba Strikes",
-"link": "https://www.nytimes.com/2026/12/29/insider/trump-cuba-strikes-fact-checking.html",
-"cat": "geo",
-"desc": "Our reporters and visual investigations journalists are drawing on sources, photos, satellite imagery and other information to shed new light on the U.S. strikes in Cuba."
-},
-{
-"t": "2026-12-29 15:46",
-"src": "Google News World",
-"title": "Terror in Zaporizhzhia: As battlefield gains stall, Russia turns to destroying a city the size of Detroit - The Kyiv Independent",
-"link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNWHRhcDNiOFl0NmYyOFZwNXNZMFExemtfT2hiejg4UWZ2TTAxYjBEQmVtSlhVNVhiTHk5WW1kZ2ZqLUpNWGFvay0wMGhVY0VfbUZVT05ONGZaVnY5cHh2YnRiRXUxQVlSOVY0eHN5dVhpdnBOSVo4MlJuV2ktTldGM2FtaWNqZ0VTMWdRUFlXUHN5NWttN3ZwdW9hUnpJNmRBNXQzM29oVjh2N2ZCVjNn?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-29 15:40",
-"src": "Guardian World",
-"title": "Brush fire on Hawaii’s Big Island threatens homes and forces evacuations",
-"link": "https://www.theguardian.com/us-news/2026/dec/29/brush-fire-hawaii-big-island-evacuation",
-"cat": "geo",
-"desc": "Fire grew to more than 400 acres overnight and flames reached several hundred feet of residences"
-},
-{
-"t": "2026-12-29 15:25",
-"src": "CryptoSlate",
-"title": "Bitcoin bears could predict the selloff correctly and still lose money",
-"link": "https://cryptoslate.com/bitcoin-bears-could-predict-the-selloff-correctly-and-still-lose-money/"
-},
-{
-"t": "2026-12-29 15:21",
-"src": "Google News World",
-"title": "Seafarers Suffer Deadliest Month Since March as Iran Steps Up Strikes - WSJ",
-"link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNZTdOQk1QQkV0YUZQbFRBYVVwcHhJNDVMNlFackNmR3hPbGhJc25DdTNSVlByZHJUalVMdGgzMElaVmJKd2NVaElRckp3WGhZV0NESWxhUmkyMTRXSURUTzZ6MVY2QTZlMzJmTEdGSndyQi00ZnItTUVmYUk2bUlaSVYyMFBOcmQtekMtNFNoNXZjR1pNVHlYcExkR3JxY2R4VlZad2ZwdGwzSzRiYTZ6cUhfQ0lJcTQ?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-29 15:07",
-"src": "Al Jazeera",
-"title": "Protests erupt across US against attack on Cuba",
-"link": "https://www.aljazeera.com/video/newsfeed/2026/12/29/protests-erupt-across-us-against-attack-on-cuba?traffic_source=rss",
-"cat": "geo"
-},
-{
-"t": "2026-12-29 15:00",
-"src": "Cointelegraph",
-"title": "Stablecoins are changing Wall Street’s thinking on blockchains: Kraken co-CEO",
-"link": "https://cointelegraph.com/magazine/stablecoins-wall-streets-thinking-blockchains-kraken-ceo?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-29 14:44",
-"src": "Google News World",
-"title": "Expert Romanenko on Ukraine’s ballistic missiles, FP-9 test timelines - The New Voice of Ukraine",
-"link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOazlJRlF0M0pqMGlEMDl3cUZIaHNJQVV5TEg2cUtpSEJ3VkI4d080Zkp1ZTB2bGRoQzhyN0FsVzJNTWVDSFpNWHdfWW9fY1VsNkt3RU84ZkxJeENJTUd2Z2NZZldQcUQ0VkhTdnRVOTFISm9wN1U3Rjh3NEtOVkZFODN6S1l6WDEtcmxXaWZjYkg4Zm9lSWdCdlFNYjd5MnFHaGU5S3hucXFYSEwtR20zUVY5cjZ6VzlwQnpIRVMwQmt0cTg5cmfSAcIBQVVfeXFMTXRnWk5WX09PRGxuNG83UmZUbXRYV3BDb196T1dWYXRBRnJmRkxidzJPUFFkQ3RJLVN0SG5heGg5VHo0Z2RHRkdoaE9FLXpxVXVyTEVRcTB5bnZIRzRkdlFBRmJVc3hWOGlsTWh6TE5qRUtCREd0VFY1cEktTnozQjlzdjc2RFZzTlgyZ01qVjhYTUtHc1U4aktoWVNmNVRYZHV1NWtDT2dBOEdRNUprenZCckRZNTdpNC0wUnVaM2VSN3c?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-29 14:41",
-"src": "Al Jazeera",
-"title": "What’s driving Marco Rubio, mastermind behind US strike on Cuba?",
-"link": "https://www.aljazeera.com/news/2026/12/29/whats-driving-marco-rubio-mastermind-behind-us-strike-on-cuba?traffic_source=rss",
-"cat": "geo",
-"desc": "US Secretary of State's anti-communist stance, shaped by his Cuban roots, fuels his hardline strategy towards Havana."
-},
-{
-"t": "2026-12-29 14:32",
-"src": "Google News World",
-"title": "We texted 1,000 Americans about U.S. strikes in Cuba. Here’s what they said. - The Washington Post",
-"link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNN19pcUZwLVZYUjVKVW43ZjJHQVJiQldUN2JJdGQwRWg5M2kzd3QyT0xCY0JLd2l5Mjh2bkE0eTdZQVppc1BTeEZJd1o3Mzh6WkYwWGpLeE5pNUdvbTlRZDRLZ2U3V2xCY0NfNFQ0MHJnMnhHZ2pCelM0bjg4dFJKZVZsZEFQT3hlNUUxMmRuYnFYUFVsb09vQmZEc1hhWkdMazRoYXowQzBLMVBUNTBtUW53c1ZMbGJhT2xKR2tpTXpXcXh2RmNn?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-29 14:30",
-"src": "Bitcoin Magazine",
-"title": "How Bitcoin-Backed Loans and SBA Loans Offer Small Businesses Different Trade-Offs on Speed, Terms and Risk",
-"link": "https://bitcoinmagazine.com/business/how-bitcoin-backed-loans-and-sba-loans"
-},
-{
-"t": "2026-12-29 14:11",
-"src": "NYT World",
-"title": "Law Experts Condemn Strike on Cuba",
-"link": "https://www.nytimes.com/2026/12/29/world/americas/cuba-us-strikes-law-experts.html",
-"cat": "geo",
-"desc": "More than 120 people, most of them faculty members at U.S. universities and law schools, signed a letter saying that the attack violated international law."
-},
-{
-"t": "2026-12-29 14:00",
-"src": "CryptoSlate",
-"title": "How a one-cent move in BlackRock’s Bitcoin ETF could cost JPMorgan investors $300",
-"link": "https://cryptoslate.com/how-a-one-cent-move-in-blackrocks-bitcoin-etf-could-cost-jpmorgan-investors-300/"
-},
-{
-"t": "2026-12-29 13:46",
-"src": "Cointelegraph",
-"title": "Metaplanet invests in Japanese fintech Nudge, plans Bitcoin rewards card",
-"link": "https://cointelegraph.com/news/metaplanet-invests-fintech-nudge-bitcoin-rewards-card?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-29 13:34",
-"src": "BBC World",
-"title": "US strike on Havana in maps and images",
-"link": "https://www.bbc.co.uk/news/articles/ckg55yr1yv29o?at_medium=RSS&amp;at_campaign=rss",
-"cat": "geo",
-"desc": "Satellite images showed at least one building had been almost entirely destroyed."
-},
-{
-"t": "2026-12-29 13:28",
-"src": "Guardian World",
-"title": "Divided and evasive: US allies’ response to Cuba attack fails credibility test again",
-"link": "https://www.theguardian.com/world/2026/dec/29/us-allies-response-cuba-attack-divided-wary-diplomatic-offence-analysis",
-"cat": "geo",
-"desc": "Many countries call for need to uphold international law but are unwilling to explicitly state strikes were illegal"
-},
-{
-"t": "2026-12-29 13:23",
-"src": "Google News World",
-"title": "Putin’s rare admission raises new questions over Russian missile incursion - NBC News",
-"link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNdV96WkppNjRlSlB2Zmx6V01GS1RTbEMyTDRhYVRYUVRUakw3QW9wYW9oSTF4TnJXd082TG4yTUdiS2ZJbVB4NU0yenVydGdBeUxFR2sxeGh6V2RTa2oxMlRhTjBFX3g4bkVRU2dXdjktQWJrZU1oZG1aUzkxOFF0b29iMXpRcXhzaklXcWQtS2NRYlExMUdHdjVXMWJqdUVudkx1b0NGeFotQ1JGUkR6QTd3?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-29 13:15",
-"src": "Bitcoin Magazine",
-"title": "Kazakhstan Launches First Strategic Bitcoin Mining Project to Feed $700 Million State Crypto Reserve",
-"link": "https://bitcoinmagazine.com/news/kazakhstan-launches-first-bitcoin"
-},
-{
-"t": "2026-12-29 13:11",
-"src": "Al Jazeera",
-"title": "Russian attacks kill three in Ukraine’s Zaporizhzhia before prisoner swap",
-"link": "https://www.aljazeera.com/news/2026/12/29/russian-attacks-kill-three-in-ukraines-zaporizhzhia-before-prisoner-swap?traffic_source=rss",
-"cat": "geo",
-"desc": "Kyiv and Moscow plan to exchange 700 prisoners each as Ukraine warns of another major attack before New Year's truce."
-},
-{
-"t": "2026-12-29 13:03",
-"src": "NYT World",
-"title": "Many Cubans Worry More About Daily Survival Than Further Attacks",
-"link": "https://www.nytimes.com/2026/12/29/world/americas/cuba-strikes-reactions-citizens.html",
-"cat": "geo",
-"desc": "Some were shocked and some were thrilled by the U.S. military action. But afterward, it was day-to-day worries that preoccupied people in Havana."
-},
-{
-"t": "2026-12-29 13:00",
-"src": "Google News World",
-"title": "Tusk explains danger of Stubb's call with Putin, who apologised for missile - Українська правда",
-"link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9hRmd3c1Vkc1A5UGhaWmFIVE5kOEpvVDRXNmhXS2xpU3hpMVVLZGRjLV9xYlEzZXpJUmhNemhEVHNnMUNtNkNhWG5TOWthQW03WmgyQURoeTlKeS1NeE5kQW9QQkzSAXBBVV95cUxQemZKV1B0eko3eWJORUxnWWktSGp2cWg0TEJiUnVtSy1pcjVrdFFDRkhGWExvaVNDRDRqZWMwcm1EMDdMM0hNZVBGWHJ4Xy1VSG1CeklwYTllU2JleVJ5MkRreEY2eXEwX2Jnazh0M1dN?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-29 13:00",
-"src": "Guardian World",
-"title": "Misinformation quickly circulates online in hours after US attack on Cuba",
-"link": "https://www.theguardian.com/world/2026/dec/29/misinformation-online-us-attack-cuba",
-"cat": "geo",
-"desc": "Experts say barrage of AI videos on social media falsely portray Cubans celebrating attack or exaggerate US strikes"
-},
-{
-"t": "2026-12-29 13:00",
-"src": "Guardian World",
-"title": "Experts and officials question what’s next after Trump’s strikes on Cuba",
-"link": "https://www.theguardian.com/world/2026/dec/29/whats-next-trump-airstrikes-cuba",
-"cat": "geo",
-"desc": "Trump declared US airstrikes on Havana a success but it’s unclear what Washington plans to do and what the goal is"
-},
-{
-"t": "2026-12-29 12:44",
-"src": "NYT World",
-"title": "Europe’s Far-right Parties Split on Trump’s Cuba Strike",
-"link": "https://www.nytimes.com/live/2026/12/29/world/cuba-us-strikes-trump/europes-far-right-parties-not-quite-unified-on-us-strike-in-cuba",
-"cat": "geo",
-"desc": "The divide shows some splintering of what once appeared to be an ideological alliance founded on cultural issues and opposition to migration."
-},
-{
-"t": "2026-12-29 12:38",
-"src": "Google News World",
-"title": "World’s Largest Most Heavily Armed Nuclear Combat Ship Completes New Sea Trials in Russia - Military Watch Magazine",
-"link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNdUFTeDFCZGwtRFdQZjhUM01LWWhEOHVCYmVtbnd6OVpZcmhHRmN6V2FMX2RHeU41emJvMmZVZHQ4elAxN1FkVkNSaHFxdWZsUzdSeHV5NzVIZjFVWGJBSkFLdTRtdXFFc1U5Z2xVeDQwdnpLNnoxaG9SaThwX0Z5LW1UN2ptUENONm5mME5CSkpVT216VUljdS1IMHVLT1NoWHAtTHFIY1J5YTA?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-29 12:11",
-"src": "Cointelegraph",
-"title": "Kazakhstan adds mined Bitcoin to crypto reserve, minister says",
-"link": "https://cointelegraph.com/news/kazakhstan-mined-bitcoin-state-crypto-reserve?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
 }
 ]
