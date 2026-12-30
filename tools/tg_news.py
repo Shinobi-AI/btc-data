@@ -175,6 +175,31 @@ else:
     if newauto and TA == _o(newauto): print('перевод не вышел — авто-новости отложены'); newauto, TA = [], []
     TS = ru(_o(newsingle)) if newsingle else []
     if newsingle and TS == _o(newsingle): print('перевод не вышел — новости из одного источника отложены'); newsingle, TS = [], []
+    # 28.12.2026 СРОЧНО (Shinobi_Di: «если что-то совсем громкое, вроде удара по стране — слать сразу сообщение»). 30.12 (310): что громкое,
+    # решает tools/urgent.py — война, взлом, огромный перевод, остановка биржи, стейблкоин, ФРС, банк, обвал. Смотрим всю свежую ленту, а не
+    # только новые сюжеты: раньше заметка одного издания уходила в ленту, и второе подтверждение уже не делало её срочной. До 3 в сутки.
+    UNOTE = {}
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import urgent
+        os.makedirs('.tgn', exist_ok=True); now_ = now.strftime('%Y-%m-%d %H:%M')
+        UF = '.tgn/urgent.json'; U = json.load(open(UF)) if os.path.exists(UF) else {}
+        SN = '.tgn/urgent_seen.json'; first = not os.path.exists(SN); SEEN = {} if first else json.load(open(SN))
+        day = now_[:10]; U = {k: v for k, v in U.items() if k >= (now - dt.timedelta(days=3)).strftime('%Y-%m-%d')}
+        for e in urgent.pick(raw, SEEN, now, quiet=first):   # первый запуск — только запоминаем, что уже идёт
+            if len(U.get(day, [])) >= 3: print('срочное: лимит 3 в сутки'); break
+            c = {'items': e['items']}; h0 = e['items'][0]
+            t2 = ru([h0['title']]); t = t2[0] if t2 else h0['title']
+            bf, how = brief(c) if any(i.get('desc') for i in c['items']) else ('', '')
+            for i in c['items']:
+                if bf: UNOTE[i['title']] = bf
+            srcs = sorted({i['src'] for i in c['items']})
+            txt = (f"⚡ <b>СРОЧНО · {H.escape(e['label'])}</b>\n<b>{H.escape(t)}</b>\n" + (f"{H.escape(bf)}\n" if bf else '') + ' · '.join(f"<a href=\"{H.escape(next(i['link'] for i in c['items'] if i['src']==s_))}\">{H.escape(s_)}</a>" for s_ in srcs)
+                   + ("\n<i>Пока один источник — ждём подтверждения.</i>" if e['single'] else '') + (f"\n<i>{H.escape(how)}</i>" if bf else '')
+                   + "\n<i>Рынок может резко дёрнуться. Это фон, не сигнал — учебный робот входит только по ★.</i>")
+            r_ = call('sendMessage', {'chat_id': chat, 'text': txt, 'parse_mode': 'HTML', 'disable_web_page_preview': 'true', 'reply_markup': KB}) if os.environ.get('TG_URGENT', '1') == '1' else {'ok': 'выкл'}
+            print('срочное:', e['key'], t[:80], r_.get('ok')); U.setdefault(day, []).append(h0['title'][:120])
+        json.dump(U, open(UF, 'w'), ensure_ascii=False); json.dump(SEEN, open(SN, 'w'), ensure_ascii=False)
+    except Exception as e_: print('срочное: ошибка', type(e_).__name__, e_)
     if new or newauto or newsingle:
         L = ['📰 <b>KAIROS · новости</b>', '']
         for n in new:
@@ -220,29 +245,8 @@ else:
         if newsingle:
             for c, t in zip(newsingle, TS):
                 FE.append({'t': now_, 'tag': 'не_проверено', 'title': ('🌍 ' if c['items'][0].get('cat') == 'geo' else '') + t, 'en': c['items'][0]['title'], 'src': [[c['items'][0]['src'], c['items'][0]['link']]]})
-        # 28.12.2026 СРОЧНО (Shinobi_Di: «если что-то совсем громкое, вроде удара по стране — слать сразу сообщение»). Громкое = мировая
-        # лента (cat geo) + совпадает в 2+ изданиях + слова войны/удара (атака, удар, ракеты, бомбы, вторжение, война, ядерное,
-        # переворот, военное положение, блокада). Одно короткое сообщение сразу, не ждём выпуска; не больше 3 в сутки, сюжет не повторяем.
-        try:
-            UF = '.tgn/urgent.json'; U = json.load(open(UF)) if os.path.exists(UF) else {}
-            day = now_[:10]; U = {k: v for k, v in U.items() if k >= (dt.datetime.utcnow() - dt.timedelta(days=3)).strftime('%Y-%m-%d')}
-            for c, t in zip(newauto or [], TA or []):
-                if not any(i.get('cat') == 'geo' for i in c['items']) or not any(HARD.search(i['title']) for i in c['items']): continue
-                if len(U.get(day, [])) >= 3: print('срочное: лимит 3 в сутки'); break
-                srcs = sorted({i['src'] for i in c['items']})
-                bf, how = brief(c)
-                L_ = lede(c)
-                if L_ and L_ is not c['items'][0] and HARD.search(L_['title']):   # заголовок — от главной заметки, не от побочной
-                    t2 = ru([L_['title']]); t = t2[0] if t2 and t2[0] != L_['title'] else t
-                for e_ in FE:
-                    if bf and e_.get('en') == c['items'][0]['title']: e_['note'] = bf   # пересказ — и в ленту сайта
-                txt = (f"⚡ <b>СРОЧНО · 🌍 {H.escape(t)}</b>\n" + (f"{H.escape(bf)}\n" if bf else '') + ' · '.join(f"<a href=\"{H.escape(next(i['link'] for i in c['items'] if i['src']==s_))}\">{H.escape(s_)}</a>" for s_ in srcs)
-                       + (f"\n<i>{H.escape(how)}</i>" if bf else '')
-                       + "\n<i>Громкое событие: рынки могут резко дёрнуться. Это фон, не сигнал — учебный робот входит только по ★.</i>")
-                r_ = call('sendMessage', {'chat_id': chat, 'text': txt, 'parse_mode': 'HTML', 'disable_web_page_preview': 'true', 'reply_markup': KB}) if os.environ.get('TG_URGENT', '1') == '1' else {'ok': 'выкл'}
-                print('срочное:', t[:80], r_.get('ok')); U.setdefault(day, []).append(c['items'][0]['title'][:120])
-            os.makedirs('.tgn', exist_ok=True); json.dump(U, open(UF, 'w'), ensure_ascii=False)
-        except Exception as e_: print('срочное: ошибка', e_)
+        for e_ in FE:   # пересказ срочного — и в ленту сайта
+            if e_.get('en') in UNOTE: e_['note'] = UNOTE[e_['en']]
         try: old_ = json.load(open('data/news_tg.json'))
         except Exception: old_ = []
         for e_ in FE: e_['add'] = now_
