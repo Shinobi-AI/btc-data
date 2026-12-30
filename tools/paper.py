@@ -513,13 +513,17 @@ if all(k in RP for k in PFK):
   if '_t2' in dir():
     _bt,_tt,_ot=_t2('2026-12-01',reg=True);_LV['T3']=(_tt,_ot,_bt)
   setup_oi();_bo,_to,_oo=simulate({'start':'2026-12-01','bal0':1000,'rules':P['rules']},atr=True,hs=7);_LV['O']=(_to,_oo,_bo)
-  _pf=merge_pf([(k,v[0],1000) for k,v in _LV.items()],'2026-12-01')
-  _pf['open_all'],_pf['pending']=_opens([(k,v[1],v[2]) for k,v in _LV.items()],_pf['bal'])
+  # 30.12.2026 — СТАРТ АЛЬФЫ (Shinobi_Di: «обнуляй счёт, стартуем с 1000 у Кайроса, всё остальное — тесты до альфы»): счёт ★ идёт с ALPHA,
+  # в него попадают только сделки со входом не раньше этого дня. Счёт 01–29.12 заморожен в D['paper_pf_pre'] и здесь не трогается.
+  ALPHA='2026-12-30'
+  _pf=merge_pf([(k,v[0],1000) for k,v in _LV.items()],ALPHA)
+  if not _pf['eq']:_pf['eq']=[[ALPHA,1000]]   # первый день ещё не закрыт
+  _pf['open_all'],_pf['pending']=_opens([(k,v[1],v[2]) for k,v in _LV.items() if v[1] and (v[1]['d']>=ALPHA if v[1].get('e') else v[1]['d']>=_dtm.date.fromordinal(_dtm.date.fromisoformat(ALPHA).toordinal()-1).isoformat())],_pf['bal'])
   _tag(_pf['trades']);_tag(_pf['open_all']);_tag(_pf['pending'])
   # 24.12 (134): журнал робота — дни, когда робот реально проверил рынок (запуск сборки). Дописывается только сегодняшний день, задним числом не заполняется;
   # сервер не работал — дня нет, журнал робота проседает так же, как у человека без отметки. Посев 01–24.12: дни с данными/сборкой в git и записи дневника Kairos (01–04.12).
-  import time as _tmR;_RAN=sorted(set((D.get('paper_pf') or {}).get('ran',[]))|{_tmR.strftime('%Y-%m-%d',_tmR.gmtime())})
-  D['paper_pf']={'start':'2026-12-01','bal0':1000,'rules':dict(P['rules']),'note':'★ живой фаворит C+E+T3+O (с 13.12; T3 и O досчитаны по правилам с 01.12)',**_pf,'checked':dd[-1],'rv':RULES_V,'ran':_RAN}
+  import time as _tmR;_RAN=sorted(d for d in set((D.get('paper_pf') or {}).get('ran',[]))|{_tmR.strftime('%Y-%m-%d',_tmR.gmtime())} if d>=ALPHA)
+  D['paper_pf']={'start':ALPHA,'bal0':1000,'rules':dict(P['rules']),'note':'★ живой фаворит C+E+T3+O, счёт альфы с 30.12.2026',**_pf,'checked':dd[-1],'rv':RULES_V,'ran':_RAN}
   # ПРОВЕРКА НА НОВЫХ ДАННЫХ (15.12, аудит-PDF: «состав выбран на виденной истории»): с 16.12 параллельно ведём
   # фаворит C+E+T3+O и прежний вариант C+E на одних и тех же новых свечах, плюс удержание BTC. Правила не меняются — только измеряем.
   FW='2026-12-16'

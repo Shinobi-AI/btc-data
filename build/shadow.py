@@ -26,7 +26,7 @@ def shade(t):
             'r_stop': round(dr * (t['x'] / e - 1), 4), 'end': end, 'done': done, 'c': OH[last][2], 'cd': last,
             'r_shadow': round(dr * (OH[last][2] / e - 1), 4), 'worst': round(worst, 4)}
 
-live = [s for s in (shade(t) for t in (D.get('paper_pf') or {}).get('trades', [])) if s]
+live = [s for s in (shade(t) for t in ((D.get('paper_pf_pre') or {}).get('trades') or []) + ((D.get('paper_pf') or {}).get('trades') or [])) if s]   # 30.12: и тестовая сделка до альфы
 hist = {}
 for k in ('PF', 'C', 'E', 'O', 'T3'):
     T = (D['replay'].get(k) or {}).get('trades', [])

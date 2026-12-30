@@ -85,11 +85,17 @@ def equity_svg(P):
         else:yb=ya-30
     for y,c,top,bot in ((ya,'#7a6248','старт',money(b0)),(yb,cl,'баланс',money(last))):
         g.append(f"<rect x='{W-Rm+3}' y='{y-13:.1f}' width='{Rm-7}' height='27' rx='4' fill='{c}'/><text x='{W-Rm/2:.1f}' y='{y-2:.1f}' font-size='10.5' text-anchor='middle' fill='#f3e6cc'>{top}</text><text x='{W-Rm/2:.1f}' y='{y+10:.1f}' font-size='11.5' font-weight='700' text-anchor='middle' fill='#f3e6cc'>{bot}</text>")
-    g.append('</svg>');return f"<figure class='bkf'>{''.join(g)}<figcaption>Баланс живого счёта с 1 декабря. ■ — закрытая сделка. Рисуется сам при каждой сборке.</figcaption></figure>"
+    g.append('</svg>');return f"<figure class='bkf'>{''.join(g)}<figcaption>Баланс счёта с {ddmm(P.get('start') or E[0][0])}. ■ — закрытая сделка. Рисуется сам при каждой сборке.</figcaption></figure>"
 def trades_html(D):
+    """30.12.2026: старт альфы — счёт с $1000 заново; тестовый счёт 01–29.12 показан ниже отдельно, ничего не спрятано"""
+    P=D.get('paper_pf') or {};Q=D.get('paper_pf_pre') or {}
+    h='<p><b>Альфа с 30 декабря 2026.</b> Счёт робота начат заново: $1000, правила те же.</p>'+_trades_html(D,P,'Поединок')
+    if Q.get('trades'):h+='<p><b>Тесты до альфы, 1–29 декабря.</b> Этот счёт закрыт и больше не меняется. В зачёт живых сделок он не идёт, но и не спрятан.</p>'+_trades_html(D,Q,'Тестовый поединок')
+    return h
+def _trades_html(D,P,NAME):
     """карточки закрытых сделок живого счёта Kairos (data.json → paper_pf.trades) + мои заметки из book/trades.json"""
     import csv
-    P=D.get('paper_pf') or {};TT=P.get('trades') or []
+    TT=P.get('trades') or []
     if not TT:return '<p><i>Закрытых сделок пока нет.</i></p>'
     rows=[dict(date=r['date'],open=float(r['open']),high=float(r['high']),low=float(r['low']),close=float(r['close'])) for r in csv.DictReader(open(os.path.join(os.path.dirname(__file__),'..','data','btc_daily.csv'))) if r.get('close')]
     try:notes=json.load(open(os.path.join(os.path.dirname(__file__),'..','book','trades.json'),encoding='utf-8'))
@@ -115,7 +121,7 @@ def trades_html(D):
         note=notes.get(t['id'])
         # 21.12: Shinobi_Di: «поражения не было — спасла броня и искусное владение собой»; стоп — это броня, а не поражение
         res="<span class='up'>✓ победа</span>" if pn>0 else ("<span class='dn'>🛡 броня выдержала</span>" if t.get('how')=='стоп' else "<span class='dn'>⏳ отход по сроку</span>")
-        out.append(f"<div class='bktr'><div class='bktr-h'>Поединок №{k} · {res} · <b>{NM.get(t.get('src'),t.get('src',''))}★ {side}</b> · <span class='{cl}'>{'+' if pn>0 else '−' if pn<0 else ''}{money(pn)}</span></div>"
+        out.append(f"<div class='bktr'><div class='bktr-h'>{NAME} №{k} · {res} · <b>{NM.get(t.get('src'),t.get('src',''))}★ {side}</b> · <span class='{cl}'>{'+' if pn>0 else '−' if pn<0 else ''}{money(pn)}</span></div>"
                    +f"<figure class='bkf bktr-f'>{trade_svg(t,rows)}<figcaption>★ день сигнала · ● вход · ■ выход. График рисует сборка сама.</figcaption></figure>"
                    +"<div class='bktr-g'>"+''.join(f"<span>{a}</span><b>{v}</b>" for a,v in g)+"</div>"
                    +(f"<p class='bktr-k'><i>Kairos: {inline(note)}</i></p>" if note else '')+f"<div class='bktr-id'>{html.escape(t['id'])} · правила {html.escape(t.get('rv',''))}</div></div>")
