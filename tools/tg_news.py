@@ -193,9 +193,9 @@ else:
             for i in c['items']:
                 if bf: UNOTE[i['title']] = bf
             srcs = sorted({i['src'] for i in c['items']})
-            txt = (f"⚡ <b>СРОЧНО · {H.escape(e['label'])}</b>\n<b>{H.escape(t)}</b>\n" + (f"{H.escape(bf)}\n" if bf else '') + ' · '.join(f"<a href=\"{H.escape(next(i['link'] for i in c['items'] if i['src']==s_))}\">{H.escape(s_)}</a>" for s_ in srcs)
+            txt = (f"⚡ <b>СРОЧНО</b> {urgent.mark(e['kind'], [i['title'] for i in e['items']])} <b>{H.escape(e['label'])}</b>\n<b>{H.escape(t)}</b>\n" + (f"{H.escape(bf)}\n" if bf else '') + ' · '.join(f"<a href=\"{H.escape(next(i['link'] for i in c['items'] if i['src']==s_))}\">{H.escape(s_)}</a>" for s_ in srcs)
                    + ("\n<i>Пока один источник — ждём подтверждения.</i>" if e['single'] else '') + (f"\n<i>{H.escape(how)}</i>" if bf else '')
-                   + "\n<i>Рынок может резко дёрнуться. Это фон, не сигнал — учебный робот входит только по ★.</i>")
+                   + "\n<i>🟢 обычно хорошо для рынка, 🔴 плохо, ⚪ по-разному. Это фон, не сигнал — учебный робот входит только по ★.</i>")
             r_ = call('sendMessage', {'chat_id': chat, 'text': txt, 'parse_mode': 'HTML', 'disable_web_page_preview': 'true', 'reply_markup': KB}) if os.environ.get('TG_URGENT', '1') == '1' else {'ok': 'выкл'}
             print('срочное:', e['key'], t[:80], r_.get('ok')); U.setdefault(day, []).append(h0['title'][:120])
         json.dump(U, open(UF, 'w'), ensure_ascii=False); json.dump(SEEN, open(SN, 'w'), ensure_ascii=False)

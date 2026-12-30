@@ -46,10 +46,28 @@ def classify(t):
     if p and float(p[1]) >= 10 and not PERIOD.search(t): return 'crash', 'crash', 'резкое движение цены'
     if re.search(r"^(?:\bU\.?S\.?|China|EU|European Union|India|Senate|Congress)\s+(?:bans?|outlaws?) .{0,20}(?:bitcoin|crypto|stablecoins)", t, I): return 'ban', 'ban', 'запрет'
     if re.search(r'quantum.{0,40}(?:breaks|cracks|broke|cracked) .{0,20}(?:bitcoin|ECDSA|secp256k1|256-bit)', t, I): return 'quantum', 'quantum', 'квантовый взлом'
+    return good(t, v)
+# 30.12 (311; Shinobi_Di: «важно как негативные, так и позитивные, но чтобы не спамить») — хорошие события того же масштаба
+LAWM = r'(?:crypto|bitcoin|digital[- ]asset|stablecoin|CLARITY|market structure)'
+def good(t, v):
+    m = re.search(rf"({ANY})\W+(?:and\W+)?({ANY})\b.{{0,40}}\b(?:sign|agree|reach|strike|announce|seal|declare)\w*\b.{{0,30}}(?:ceasefire|truce|peace (?:deal|agreement|treaty|accord)|trade (?:deal|agreement))", t, I) \
+        or re.search(rf"(?:ceasefire|truce|peace (?:deal|agreement|treaty|accord)|trade (?:deal|agreement)) (?:between|with) (?:the )?({ANY})\W+and\W+(?:the )?({ANY})\b.{{0,30}}(?:signed|agreed|reached|takes effect|begins)", t, I)
+    if m and _c(m[1]) != _c(m[2]) and not re.search(r"holiday|temporary|planned|prisoner|swap|ahead of|won't|not |reject|violat|broke|collapse|hours?\b|\bdays?\b", t, I): return 'peace', 'peace:' + '-'.join(sorted((_c(m[1]), _c(m[2])))), 'мир или торговая сделка'
+    if v >= 1e9 and re.search(r'\b(?:buys?|bought|acquires?|acquired|purchases?|purchased|adds?|added)\b.{0,40}(?:bitcoin|btc)', t, I) and not PERIOD.search(t) and not re.search(r'unrealized|despite|buyback|loss|option', t, I): return 'buy', 'buy:' + re.sub(r'\W', '', t.split()[0]).lower(), 'огромная покупка'
+    if re.search(rf"({ANY}|EU|Germany|Brazil|Treasury|central bank)\b.{{0,40}}(?:buys?|bought|creates?|establishes|launches|approves|adopts)\b.{{0,25}}(?:strategic bitcoin reserve|bitcoin reserve|bitcoin as (?:legal tender|a reserve))", t, I): return 'state', 'state', 'государство берёт биткоин'
+    if re.search(rf"\b(?:Senate|House|Congress|EU Parliament|European Parliament)\b\s+(?:votes to |approves?|passes|passed|clears?)\b.{{0,60}}{LAWM}|\b(?:Trump|president)\b.{{0,12}}\bsigns?\b.{{0,60}}{LAWM}|{LAWM}.{{0,40}}(?:signed into law|becomes law|passes (?:the )?(?:Senate|House|Congress))", t, I) and not re.search(r'committee|panel|commissioner|state senate', t, I): return 'law', 'law', 'важный закон для крипты'
+    if re.search(rf"\b(?:China|India|Russia|South Korea|UK|Japan)\b.{{0,15}}(?:lifts?|ends?|scraps?|reverses?)\b.{{0,20}}\bban\b.{{0,20}}(?:crypto|bitcoin)|(?:lifts?|ends?|scraps?)\b.{{0,12}}(?:crypto|bitcoin).{{0,10}}\bban\b", t, I): return 'unban', 'unban', 'сняли запрет'
+    if v >= 1e9 and re.search(r'\bETFs?\b.{0,60}\binflows?\b|\binflows?\b.{0,60}\bETFs?\b', t, I) and re.search(r'bitcoin|btc|spot', t, I) and re.search(r'dai(?:ly|y)|single[- ]day|one[- ]day|in a day|record', t, I) and not re.search(r'weekly|month|year|\bweeks?\b|\b20\d\d\b|outflow', t, I): return 'flow', 'flow', 'рекордный приток в ETF'
+    if re.search(r'\b(?:bitcoin|btc)\b.{0,40}\b(?:hits?|sets?|reaches|breaks?|surges? to|soars? to|climbs? to|notches|smashes)\b.{0,30}(?:all[- ]time high|record high|new record|new high)', t, I) and not re.search(r'difficulty|hash|fear|dominance|open interest|hacks?', t, I): return 'ath', 'ath', 'новый максимум биткоина'
     return None
+GOOD = {'peace', 'buy', 'state', 'law', 'unban', 'flow', 'ath'}; BAD = {'war', 'hack', 'stop', 'peg', 'bank', 'ban', 'quantum'}
+def mark(kind, titles):
+    """знак: 🟢 обычно хорошо для рынка, 🔴 обычно плохо, ⚪ бывает по-разному (переводы, ФРС)"""
+    if kind == 'crash': return '🟢' if any(re.search(r'soar|surg|jump', t, I) for t in titles) else '🔴'
+    return '🟢' if kind in GOOD else '🔴' if kind in BAD else '⚪'
 # первоисточнику с именем верим одному, но подписываем «пока один источник»; войне — только два издания (там больше шума)
 TRUST = {'Reuters', 'BBC World', 'The Block', 'CoinDesk'}
-COOL = {'war': 14, 'hack': 14, 'move': 3, 'stop': 7, 'peg': 3, 'crash': 2}   # дней тишины по тому же событию
+COOL = {'war': 14, 'hack': 14, 'move': 3, 'stop': 7, 'peg': 3, 'crash': 2, 'peace': 14, 'buy': 7, 'state': 7, 'law': 5, 'flow': 7, 'ath': 14}   # дней тишины по тому же событию
 def events(raw, now, hours=6):
     """свежие заголовки → [{kind,key,label,items,single}] — по ключу события, самое старое первым"""
     G = {}
@@ -63,7 +81,7 @@ def events(raw, now, hours=6):
         # Reuters приходит и через Google News — это одно издание, не два
         s = 'Reuters' if r['title'].endswith('- Reuters') else r['title'].rsplit(' - ', 1)[-1] if r['src'] == 'Google News World' and ' - ' in r['title'] else r['src']
         g = G.setdefault(k[1], {'kind': k[0], 'key': k[1], 'label': k[2], 'items': [], 'pub': set(), 'strict': False}); g['strict'] |= strict; g['items'].insert(0, r) if strict and not any(classify(i['title']) for i in g['items']) else g['items'].append(r); g['pub'].add(s)
-    return [dict(g, single=len(g['pub']) < 2) for g in G.values() if g['strict'] and (len(g['pub']) >= 2 or (g['kind'] != 'war' and (g['pub'] & TRUST or any(re.search(r'\bconfirms?\b', i['title'], I) for i in g['items']))))]
+    return [dict(g, single=len(g['pub']) < 2) for g in G.values() if g['strict'] and (len(g['pub']) >= 2 or (g['kind'] not in ('war', 'peace') and (g['pub'] & TRUST or any(re.search(r'\bconfirms?\b', i['title'], I) for i in g['items']))))]
 def pick(raw, seen, now, quiet=False):
     """новые громкие события. seen {ключ: [начало эпизода, последнее упоминание, отправлено]}: пока о событии пишут, эпизод длится —
     идущая война или старый взлом не повторяются; новый эпизод — только после COOL дней тишины"""
@@ -82,7 +100,7 @@ if __name__ == '__main__':
     A = [x for x in json.load(open(sys.argv[1])) if x.get('t')]; seen = {}
     t = dt.datetime.strptime(min(x['t'] for x in A), '%Y-%m-%d %H:%M'); end = dt.datetime.strptime(max(x['t'] for x in A), '%Y-%m-%d %H:%M') + dt.timedelta(hours=1)
     while t <= end:
-        for e in pick(A, seen, t): print('СРОЧНО', t.strftime('%d.%m %H:%M'), e['kind'], e['key'], '| один источник' if e['single'] else '| ' + ', '.join(sorted(e['pub'])), '|', e['items'][0]['title'][:120])
+        for e in pick(A, seen, t): print('СРОЧНО', mark(e['kind'], [i['title'] for i in e['items']]), t.strftime('%d.%m %H:%M'), e['kind'], e['key'], '| один источник' if e['single'] else '| ' + ', '.join(sorted(e['pub'])), '|', e['items'][0]['title'][:120])
         t += dt.timedelta(minutes=30)
     print('— все совпавшие заголовки:')
     for x in A:
