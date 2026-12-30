@@ -1,5 +1,84 @@
 [
 {
+"t": "2026-12-30 19:00",
+"tag": "проверено_Kairos",
+"title": "Протокол ФРС: почти все члены ждут новых повышений ставки",
+"note": "Протокол заседания 8–9.12 (опубликован 30.12): повышение на 0,25 п.п. до 4–4,25% поддержали все, двое видели основания для 0,5 п.п., почти все считают дальнейшие повышения вероятными (Quartz, Bloomberg, Yahoo Finance).",
+"en": "Fed minutes show nearly all officials see more rate hikes ahead",
+"src": [
+[
+"Bloomberg / Quartz",
+"https://qz.com/fed-minutes-december-quarter-point-hike-half-point-123026"
+]
+],
+"add": "2026-12-30 21:20"
+},
+{
+"t": "2026-12-30 21:20",
+"tag": "не_проверено",
+"title": "🌍 Угрозы вооруженных нападений стали причиной срочного предупреждения США для путешественников: «Разработайте планы действий в чрезвычайных ситуациях» — Fox News",
+"en": "Armed attack threats prompt urgent US warning to travelers: 'Develop contingency plans' - Fox News",
+"src": [
+[
+"Google News World",
+"https://news.google.com/rss/articles/CBMisgFBVV95cUxQNGtoN0FqdXdfaFRCRnQ0ZGxIcWgwTFRkZXoyR09mX0gzTl8xU19QaFZRMVZObElidHhFTXhPUkRsMGszS2lXeUVhWUpaZ1d2aFlsUFpIamljUEpJM0ViSklWUGhGVjV0dzB3OWhicnBrU3NzU21aMG81WTZfdW5MNFBTb1RjeVBmRE92anY4ZEU5U2d0NHVfLVlHVEt2UXBBQVJzM3BlOGJ0UUxHazlmLUln0gG3AUFVX3lxTE9lU214RjJtWWdnZ3YtMDFBM1JtOFRzcEFNa3dDOTEtWWpZN1ZkMDc0ZjhHdHZrcGZhZ2t5WVNWMDBwblVjYW1fR2FFUzFBX1gwVl83RTlXZ3NUUnVUd3RCTk9lMFZxaERzVmZlVDhUSXF3NlV6MldHUExrdHhqb2h0b0xQUDEzX0xPNlAxNTh1N201ZHdxaUtlNkpEcjFhV0dSM19DUXNpMTJqOXJ1RDIyMHRZWlNROA?oc=5"
+]
+],
+"add": "2026-12-30 21:20"
+},
+{
+"t": "2026-12-30 21:20",
+"tag": "не_проверено",
+"title": "Почему блок биткоина с 10 транзакциями меньше занял более чем в два раза больше места",
+"en": "Why a Bitcoin block with 10 fewer transactions took up over twice the space",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/why-a-bitcoin-block-with-10-fewer-transactions-took-up-over-twice-the-space/"
+]
+],
+"add": "2026-12-30 21:20"
+},
+{
+"t": "2026-12-30 21:20",
+"tag": "не_проверено",
+"title": "🌍 Президент Кубы назвал заявления США об угрозе со стороны беспилотников «совершенно нелепыми»",
+"en": "Cuban president says US claims of drone threat ‘completely ridiculous’",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/news/2026/12/30/cuban-president-says-us-claims-of-drone-threat-completely-ridiculous?traffic_source=rss"
+]
+],
+"add": "2026-12-30 21:20"
+},
+{
+"t": "2026-12-30 21:20",
+"tag": "не_проверено",
+"title": "Почему Coinbase может понадобиться новая клиринговая палата для бессрочных контрактов на биткоин",
+"en": "Why Coinbase may need a new clearinghouse for Bitcoin perpetuals",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/why-coinbase-may-need-new-clearinghouse-bitcoin-perpetuals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+],
+"add": "2026-12-30 21:20"
+},
+{
+"t": "2026-12-30 21:20",
+"tag": "не_проверено",
+"title": "🌍 Судно загорелось после столкновения у берегов Объединенных Арабских Эмиратов, и другие новости Ближнего Востока — AP News",
+"en": "Vessel ablaze after being struck off the United Arab Emirates’ coast, and other Mideast news - AP News",
+"src": [
+[
+"Google News World",
+"https://news.google.com/rss/articles/CBMipwFBVV95cUxQMnFucWNnTVZzVENWQWd1VUhuOHg5SHJXSVczRmhpMEdZRDRUanpMekpDcVIxVWFkZWY4QXVCQ29JWjBqclYxWTdvbDY5cmZZdFZ6d3IwWlYwN25IcWFMbVdMYmdZUnlXSGprTms5bEhVYnZ1Skdzb2d4cl9iRFF5NmgyYnZyUHJCdTdkaTlPMmpmaURrQ2w5M2lBRHhNZzY1VVl0aUFDcw?oc=5"
+]
+],
+"add": "2026-12-30 21:20"
+},
+{
 "t": "2026-12-30 19:52",
 "tag": "подтверждено_СМИ",
 "title": "Нью-Йорк пересматривает правила, касающиеся стейблкоинов, в преддверии введения в действие закона GENIUS",
@@ -1088,88 +1167,5 @@
 ]
 ],
 "add": "2026-12-29 11:25"
-},
-{
-"t": "2026-12-29 11:25",
-"tag": "не_проверено",
-"title": "🌍 MSF временно закрывает клиники в Южном Судане после вооруженных нападений - Reuters",
-"en": "MSF temporarily closes clinics in South Sudan after armed attacks - Reuters",
-"src": [
-[
-"Reuters",
-"https://news.google.com/rss/articles/CBMizwFBVV95cUxQeDBlWEpxVWNuazhDc1Z1OHRieVFzeTVYQm1sQWMyckpnNFhTUHhGcFBac2pHalRZb0FXMl85Vmw1NTZsaFhzMVdTdU9ZNTl1NGM1YVh1Z180Y2lGbjV2RnRSbWhrZEFRbWJhd0xseEJtbzJrV3ZDNzkyS2sxUUh3MnNKT2tfbkRCSl93bzlfcDNtSTZlVlFjN2hnSFFkOVhXN0VzNzdOQmxTZlBfNTB5VkRQSzIzNndUalplbExiU3U1YlRaWHd1bFBVc204cFk?oc=5"
-]
-],
-"add": "2026-12-29 11:25"
-},
-{
-"t": "2026-12-29 11:25",
-"tag": "не_проверено",
-"title": "🌍 Боевики убили по меньшей мере 34 человека в результате нападения на церковь в Мозамбике, сообщает католическая благотворительная организация - Reuters",
-"en": "Gunmen kill at least 34 people in Mozambique church attack, Catholic charity says - Reuters",
-"src": [
-[
-"Reuters",
-"https://news.google.com/rss/articles/CBMiwAFBVV95cUxNX1dKNEJtSjAzNDQ5SDAyUkotZEMwdWlYeV9DdGdnRlJYTUFQYi1hMTlyV280dVQ5Qm5rNFBSY1F4RmZYTkx3dUtlUVVKTkdyaFdwbmFvdkxlT0MwcjB0VDVkZWhqSDFuRHdHZWJDR1gxRjYxSVEzQlZxSF8tMDctNFhnN3FraWxWcVA4b2hKOUUxcEJyTHBZYVh5SDFMb09IN1NoaEREYVVPbTg0eWpoNUl5cFZ3NGhybEhVQjBCeWs?oc=5"
-]
-],
-"add": "2026-12-29 11:25"
-},
-{
-"t": "2026-12-29 10:22",
-"tag": "подтверждено_СМИ",
-"title": "🌍 Нападение США на Кубу произошло после года экономического кризиса и отключений электроэнергии",
-"en": "U.S. Attack on Cuba Comes After Year of Economic Crisis and Blackouts",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/news/2026/12/29/chinas-wang-slams-us-attack-on-cuba-but-hails-historic-year-in-us-ties?traffic_source=rss"
-],
-[
-"NYT World",
-"https://www.nytimes.com/2026/12/29/world/americas/cuba-strikes-blackouts-food-economy.html"
-]
-],
-"note": "За несколько месяцев до военного удара, произошедшего в понедельник, кубинцы страдали от отключений электроэнергии, очередей за продуктами питания и стремительного роста цен. Эти трудности также представляют угрозу для выживания кубинского правительства. Al Jazeera: В своей речи, посвященной итогам года и отношениям между США и Китаем, министр иностранных дел раскритиковал «произвольное» нападение США на Кубу.",
-"add": "2026-12-29 10:22"
-},
-{
-"t": "2026-12-29 10:22",
-"tag": "не_проверено",
-"title": "Последние опасения по поводу безопасности биткоина, связанные с ИИ, основаны на выводах, которые независимые исследователи не могут подтвердить",
-"en": "Bitcoin’s latest AI security fears rest on findings independent researchers cannot verify",
-"src": [
-[
-"CryptoSlate",
-"https://cryptoslate.com/bitcoins-latest-ai-security-fears-rest-on-findings-independent-researchers-cannot-verify/"
-]
-],
-"add": "2026-12-29 10:22"
-},
-{
-"t": "2026-12-29 10:22",
-"tag": "не_проверено",
-"title": "🌍 «Сделать это невозможным»: как удары Украины изолировали оккупированный Россией Крым",
-"en": "‘Make It Impossible’: How Ukraine’s Strikes Isolated Russian-Held Crimea",
-"src": [
-[
-"NYT World",
-"https://www.nytimes.com/2026/12/29/world/europe/crimea-isolation-bridge-strikes.html"
-]
-],
-"add": "2026-12-29 10:22"
-},
-{
-"t": "2026-12-29 10:22",
-"tag": "не_проверено",
-"title": "🌍 Куба показывает, что война — это отличительная черта хромой утки Трампа, несмотря на то, чего хотят американские избиратели",
-"en": "Cuba shows war is lame duck Trump’s hallmark – despite what US voters want",
-"src": [
-[
-"Guardian World",
-"https://www.theguardian.com/us-news/2026/dec/29/cuba-trump-war"
-]
-],
-"add": "2026-12-29 10:22"
 }
 ]
