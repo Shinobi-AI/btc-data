@@ -1,5 +1,5 @@
 {
- "run_utc": "2026-12-30 09:00",
+ "run_utc": "2026-12-30 09:49",
  "sources": {
   "btc_daily": {
    "ok": true,
@@ -13,35 +13,35 @@
    "rows": 868,
    "last": "2026-12-30T08",
    "src": "Bitstamp BTC/USD",
-   "sec": 1.2
+   "sec": 1.5
   },
   "binance_4h": {
    "ok": true,
    "rows": 1075,
    "last": "2026-12-30T04",
    "src": "Binance спот BTCUSDT 4Ч (data-api.binance.vision)",
-   "sec": 0.8
+   "sec": 0.9
   },
   "funding": {
    "ok": true,
    "rows": 357,
    "last": "2026-12-30T08",
    "src": "OKX BTC-USDT-SWAP",
-   "sec": 1.6
+   "sec": 1.5
   },
   "open_interest": {
    "ok": true,
    "rows": 204,
    "last": "2026-12-29",
    "src": "OKX rubik (все контракты BTC)",
-   "sec": 0.2
+   "sec": 0.1
   },
   "long_short": {
    "ok": true,
    "rows": 204,
    "last": "2026-12-29",
    "src": "OKX rubik",
-   "sec": 0.2
+   "sec": 0.1
   },
   "fred": {
    "ok": true,
@@ -62,14 +62,14 @@
     "M2SL": "2026-11-01"
    },
    "src": "FRED (St. Louis Fed)",
-   "sec": 16.9
+   "sec": 8.1
   },
   "stablecoins": {
    "ok": true,
    "rows": 3319,
    "last": "2026-12-30",
    "src": "DefiLlama",
-   "sec": 0.2
+   "sec": 0.3
   },
   "etf_flows": {
    "ok": true,
@@ -83,7 +83,7 @@
    "rows": 3422,
    "last": "2026-12-29",
    "src": "Binance data.binance.vision (BTCUSDT спот и USDT-фьючерс)",
-   "sec": 12.4
+   "sec": 15.6
   },
   "coinmetrics": {
    "ok": true,
@@ -110,7 +110,7 @@
     "FeeTotUSD",
     "TxTfrValAdjUSD"
    ],
-   "sec": 54.9
+   "sec": 54.7
   },
   "hashrate": {
    "ok": true,
@@ -132,7 +132,7 @@
     }
    },
    "src": "ALFRED (FRED, первые публикации)",
-   "sec": 1.2
+   "sec": 1.8
   },
   "binance_lev": {
    "ok": true,
@@ -142,14 +142,14 @@
    "funding_rows": 2526,
    "funding_last": "2026-11-30",
    "src": "Binance data.binance.vision (metrics, fundingRate)",
-   "sec": 44.0
+   "sec": 48.1
   },
   "coinbase": {
    "ok": true,
    "rows": 4182,
    "last": "2026-12-30",
    "src": "Coinbase Exchange API",
-   "sec": 7.6
+   "sec": 7.3
   }
  }
 }
