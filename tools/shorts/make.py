@@ -21,7 +21,7 @@ def voice(f):
     x = np.frombuffer(raw, np.float32).copy(); k = np.where(np.abs(x) > .012)[0]; x = x[max(0, k[0] - 2400):k[-1] + 4800]
     return x * (.09 / np.sqrt((x[np.abs(x) > .01] ** 2).mean()))
 VO = [voice(f'{VD}/{N}/es_{i:02d}.wav') for i in range(len(LN))] + [voice(f'{VD}/{100 + N}/es_00.wav'), voice(f'{VD}/0/es_00.wav')]
-D = [len(v) / SR for v in VO]; ST = []; t = .35; L_ = len(LN)          # фразы, потом мудрость из книги (100+N), потом концовка
+D = [len(v) / SR for v in VO]; ST = []; t = .12; L_ = len(LN)          # фразы, потом мудрость из книги (100+N), потом концовка
 for i, d in enumerate(D): ST.append(t); t += d + (.45 if i < L_ - 1 else .8 if i == L_ - 1 else 1.0 if i == L_ else 0)
 END = ST[L_] - .5; END2 = ST[-1] - .45; TOT = t + 1.5
 # ── снимки сайта ──
@@ -50,6 +50,35 @@ def shots():
         b.close()
     return R
 SH = shots()
+# ── магнитная заставка: своя картинка на весь экран с нулевого кадра (tools/shorts/hooks.html), потом разрез катаной в сцену сайта ──
+import csv, re
+def art():
+    pr = {}
+    for r in csv.DictReader(open(f'{HERE}/../../data/btc_daily.csv')): pr[r['date'][:7]] = float(r['close'])   # последняя цена каждого месяца — свежая
+    em = [e for e in json.load(open(f'{HERE}/../../build/data.json'))['emb'] if e[0] not in pr]; em = sorted(em + [[k, v] for k, v in pr.items() if k >= '2017-08'])
+    pg = open(f'{HERE}/../../build/btc_cycle_map.html', encoding='utf-8').read(); j = pg.index('const RANKS2='); rk = re.findall(r"jp:'([^']+)',ru:'([^']+)'", pg[j:j + 12000])[:9]
+    o = {'hook': IT['hook'], 'big': IT.get('big'), 'em': em, 'ranks': rk}; n = int(math.ceil((HK + .4) * FPS)); R = []
+    want = range(n) if not ONLY else sorted({0, min(n - 1, int(HK * .5 * FPS)), min(n - 1, int((HK - .1) * FPS))})
+    with sync_playwright() as p:
+        b = p.chromium.launch(); g = b.new_page(viewport={'width': W, 'height': H}); g.goto('file://' + HERE + '/hooks.html'); g.wait_for_timeout(500); A = {}
+        for k in want:
+            g.evaluate('([k,t,o])=>draw(k,t,o)', [IT['art'], k / FPS, o]); A[k] = g.screenshot(type='jpeg', quality=95)
+        b.close()
+    return A
+C1 = ST[1] - .22; HK = min(C1, 2.7); HK = C1 if C1 - HK < .9 else HK          # остаток первой фразы короче 0,9 с — сайт сразу со второй
+ART = art() if IT.get('art') else None
+def artf(t):
+    k = int(t * FPS); k = k if k in ART else min(ART, key=lambda q: abs(q - k)); return cv2.cvtColor(cv2.imdecode(np.frombuffer(ART[k], np.uint8), 1), cv2.COLOR_BGR2RGB).astype(np.float32)
+DG = (np.mgrid[0:H, 0:W][0] - H * .5 + (np.mgrid[0:H, 0:W][1] - W / 2) * .55).astype(np.float32)      # косая линия разреза
+def cut(fr, t):
+    """заставка разрезана наискось: клинок-вспышка, половины разъезжаются"""
+    a = artf(t); k = max(0., (t - HK) / .34); ln = np.exp(-(DG / (5 + 10 * max(0, 1 - k * 3))) ** 2)[..., None]
+    if t < HK: return a
+    if k < .25: return np.clip(a + ln * 255, 0, 255)
+    q = ease((k - .25) / .75); d = int(q * 1250); out_ = fr
+    for sg in (-1, 1):
+        M = np.float32([[1, 0, sg * -d * .35], [0, 1, sg * d]]); h_ = cv2.warpAffine(a, M, (W, H)); m = cv2.warpAffine((DG * sg > 0).astype(np.float32), M, (W, H))[..., None]; out_ = out_ * (1 - m) + h_ * m
+    return out_
 # ── слои ──
 def layer(fn):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); fn(ImageDraw.Draw(im)); a = np.array(im).astype(np.float32); return a[..., :3], a[..., 3:] / 255
@@ -125,17 +154,19 @@ def window(i, t, dur):
             if s.get('tap') and q0 + .1 < t < q0 + .8:
                 l = o.copy(); g = (t - q0 - .1) / .7; cv2.circle(l, ((A[0] + B[0]) // 2, (A[1] + B[1]) // 2), int(30 + 90 * g), (255, 255, 255), 10, cv2.LINE_AA); o = cv2.addWeighted(l, 1 - g, o, g, 0)
     return o.astype(np.float32)
-CUT = [0] + [ST[i] - .22 for i in range(1, len(LN))] + [END]
+CUT = [HK if ART else 0] + [ST[i] - .22 for i in range(1, len(LN))] + [END]
 def frame(t):
     fr = BG.copy()
+    if ART and t < HK: return np.clip(artf(t), 0, 255).astype(np.uint8)
     if t < END + .35:
-        i = max(j for j in range(len(LN)) if CUT[j] <= t); i = min(i, len(LN) - 1); tl = t - CUT[i]; du = CUT[i + 1] - CUT[i]; o = window(i, tl, du)
-        if i and tl < .25: o = window(i - 1, CUT[i] - CUT[i - 1] + tl, CUT[i] - CUT[i - 1]) * (1 - tl / .25) + o * tl / .25
+        i = max([j for j in range(len(LN)) if CUT[j] <= t] or [0]); i = min(i, len(LN) - 1); tl = t - CUT[i]; du = CUT[i + 1] - CUT[i]; o = window(i, tl, du)
+        if i and tl < .25 and not (ART and i == 1 and HK == C1): o = window(i - 1, CUT[i] - CUT[i - 1] + tl, CUT[i] - CUT[i - 1]) * (1 - tl / .25) + o * tl / .25
         fr[WY:WY + WS, WX:WX + WS] = fr[WY:WY + WS, WX:WX + WS] * (1 - WM) + o * WM; fr = over(fr, FRM)
         if TS[i]: fr = over(fr, TS[i], ease((tl - .75) / .18))
         fr = over(fr, HOOK, 1, int(-26 * (1 - ease((t + .1) / .4))))
         for a, b, L in CP:
             if a <= t < b: fr = over(fr, L, ease((t - a + .08) / .12))
+    if ART and t < HK + .36: fr = cut(fr, t)
     if t > END:
         k = ease((t - END) / .35); fr = fr * (1 - k) + BG * k; fr = over(fr, WL, k * (1 - ease((t - END2) / .3)), int(18 * (1 - k))); fr = over(fr, EL, ease((t - END2 - .15) / .3))
     return np.clip(fr, 0, 255).astype(np.uint8)
@@ -154,13 +185,26 @@ def music():
         for q, v in ((0, 1), (2.5, .5)):
             u3 = np.arange(int(.9 * SR)) / SR; add(np.sin(2 * np.pi * (50 * u3 + 1.7 * (1 - np.exp(-u3 * 22)))) * np.exp(-u3 * 5), (k * 4 + q) * B, .22 * v)
     return o
+EV = {'stamp': .6, 'robot': .5, 'lock': .55, 'katana': .9, 'wind': 1.05}
+def fx(n):
+    o = np.zeros(n); R = np.random.default_rng(3); sos = lambda x, c, b: sosfilt(butter(2, c, b, fs=SR, output='sos'), x)
+    def add(x, a, g): i = max(0, int(a * SR)); j = min(n, i + len(x)); o[i:j] += x[:j - i] * g
+    def boom(d=1.3): u = np.arange(int(d * SR)) / SR; return np.sin(2 * np.pi * (44 * u + 2.4 * (1 - np.exp(-u * 20)))) * np.exp(-u * 4) + sos(R.normal(0, 1, len(u)), 1400, 'low') * np.exp(-u * 40) * .9
+    def swoosh(d=.42): u = np.arange(int(d * SR)) / SR; return sos(R.normal(0, 1, len(u)), [900, 5200], 'band') * np.sin(np.pi * u / d) ** 3
+    def ring(d=1.1): u = np.arange(int(d * SR)) / SR; return sum(np.sin(2 * np.pi * f * u) * np.exp(-u * (5 + k)) for k, f in enumerate((2310, 3470, 5190))) / 3
+    add(boom(), 0, .5)
+    if IT.get('art') in EV: add(boom(), EV[IT['art']] - .02, .62); add(swoosh(), EV[IT['art']] - .34, .3)
+    if IT.get('art') == 'katana': add(ring(), .9, .22)
+    if IT.get('art') == 'ranks': [add(boom(.35), .27 * k, .2) for k in range(1, 9)]
+    if ART: add(swoosh(), HK - .2, .55); add(ring(), HK + .02, .16); add(boom(), HK + .06, .4)
+    return o
 def audio(path):
     n = int(TOT * SR); v = np.zeros(n)
     for x, a in zip(VO, ST): i = int(a * SR); v[i:i + len(x)] += x[:n - i]
     env = np.clip(np.convolve(np.abs(v), np.ones(9600) / 9600, 'same') / .04, 0, 1); m = music(); m *= .055 / np.sqrt((m ** 2).mean()); u = np.arange(n) / SR
-    y = (v + m * (1 - .5 * env)) * np.clip(u / .04, 0, 1) * np.clip((TOT - u) / .9, 0, 1); y *= .92 / np.abs(y).max(); wf.write(path, SR, (y * 32767).astype(np.int16))
+    y = (v + m * (1 - .5 * env) + (fx(n) * .55 if ART else 0)) * np.clip(u / .004, 0, 1) * np.clip((TOT - u) / .9, 0, 1); y *= .92 / np.abs(y).max(); wf.write(path, SR, (y * 32767).astype(np.int16))
 if ONLY:
-    ts = [ST[0] + .3] + [CUT[i + 1] - .5 for i in range(len(LN))] + [END2 - .3, TOT - 1.2]; S = np.concatenate([cv2.resize(frame(t), (405, 720), interpolation=cv2.INTER_AREA) for t in ts], 1); Image.fromarray(S).save(OUT + '.png'); print('кадры', [round(t, 1) for t in ts], 'длина', round(TOT, 1)); sys.exit()
+    ts = ([0, HK * .5, HK - .1, HK + .22] if ART else [ST[0] + .3]) + [CUT[i + 1] - .5 for i in range(len(LN)) if CUT[i + 1] - CUT[i] > .6] + [END2 - .3, TOT - 1.2]; S = np.concatenate([cv2.resize(frame(t), (270, 480), interpolation=cv2.INTER_AREA) for t in ts], 1); Image.fromarray(S).save(OUT + '.png'); print('кадры', [round(t, 1) for t in ts], 'длина', round(TOT, 1)); sys.exit()
 audio(f'{TMP}/a.wav')
 ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', f'{TMP}/a.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-af', 'loudnorm=I=-15:TP=-1.5', '-ar', '48000', '-movflags', '+faststart', '-shortest', OUT], stdin=subprocess.PIPE)
 for k in range(int(TOT * FPS)): ff.stdin.write(frame(k / FPS).tobytes())
