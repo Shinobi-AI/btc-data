@@ -1,12 +1,12 @@
 {
- "run_utc": "2026-12-31 05:59",
+ "run_utc": "2026-12-31 06:04",
  "sources": {
   "btc_daily": {
    "ok": true,
    "rows": 4417,
    "last": "2026-12-31",
    "src": "Bitstamp BTC/USD",
-   "sec": 1.0
+   "sec": 1.2
   },
   "btc_4h": {
    "ok": true,
@@ -62,7 +62,7 @@
     "M2SL": "2026-11-01"
    },
    "src": "FRED (St. Louis Fed)",
-   "sec": 73.6
+   "sec": 8.3
   },
   "stablecoins": {
    "ok": true,
@@ -76,14 +76,14 @@
    "rows": 761,
    "last": "2026-12-30",
    "src": "Farside Investors",
-   "sec": 1.6
+   "sec": 1.4
   },
   "delta": {
    "ok": true,
    "rows": 3423,
    "last": "2026-12-30",
    "src": "Binance data.binance.vision (BTCUSDT спот и USDT-фьючерс)",
-   "sec": 16.6
+   "sec": 14.5
   },
   "coinmetrics": {
    "ok": true,
@@ -110,7 +110,7 @@
     "FeeTotUSD",
     "TxTfrValAdjUSD"
    ],
-   "sec": 53.8
+   "sec": 52.8
   },
   "hashrate": {
    "ok": true,
@@ -132,7 +132,7 @@
     }
    },
    "src": "ALFRED (FRED, первые публикации)",
-   "sec": 20.8
+   "sec": 21.2
   },
   "binance_lev": {
    "ok": true,
@@ -142,14 +142,14 @@
    "funding_rows": 2526,
    "funding_last": "2026-11-30",
    "src": "Binance data.binance.vision (metrics, fundingRate)",
-   "sec": 50.0
+   "sec": 48.0
   },
   "coinbase": {
    "ok": true,
    "rows": 4183,
    "last": "2026-12-31",
    "src": "Coinbase Exchange API",
-   "sec": 6.6
+   "sec": 5.6
   }
  }
 }
