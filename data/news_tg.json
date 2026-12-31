@@ -1,5 +1,84 @@
 [
 {
+"t": "2026-12-28 14:04",
+"tag": "проверено_Kairos",
+"title": "Strategy приостановила покупки биткоина и выкупила привилегированные акции STRC на $242,6 млн",
+"note": "Форма 8-K от 28.12 (Bitcoin Magazine, Bloomberg, CryptoSlate): за 21–27.12 BTC не покупали, $300 млн от продажи акций ушли на выкуп STRC ($242,6M) и кэш; запас 855 000 BTC, средняя $75 340.",
+"en": "Strategy (MSTR) Pauses Bitcoin Purchases, Spends $242.6 Million Buying Back STRC Preferred Stock",
+"src": [
+[
+"Bitcoin Magazine",
+"https://www.bloomberg.com/news/articles/2026-12-28/strategy-mstr-pauses-btc-buying-repurchases-243-million-of-preferred-shares"
+]
+],
+"add": "2026-12-31 02:38"
+},
+{
+"t": "2026-12-31 02:38",
+"tag": "не_проверено",
+"title": "🌍 Президент Израиля осуждает расизм после нападений на палестинских граждан",
+"en": "Israeli president condemns racism after attacks on Palestinian citizens",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/news/2026/12/30/israeli-president-condemns-racism-after-attacks-on-palestinian-citizens?traffic_source=rss"
+]
+],
+"add": "2026-12-31 02:38"
+},
+{
+"t": "2026-12-31 02:38",
+"tag": "не_проверено",
+"title": "Основные события Coinbase в 2026 году: торговля акциями, сокращение 700 рабочих мест и восстановление прибыли на 719 миллионов долларов",
+"en": "Coinbase’s 2026 Highlights: Stock Trading, 700 Job Cuts, and a $719M Profit Rebound",
+"src": [
+[
+"Bitcoin.com",
+"https://news.bitcoin.com/exchanges/coinbase-2026-highlights-stock-trading-700-job-cuts-719m-profit-rebound/"
+]
+],
+"add": "2026-12-31 02:38"
+},
+{
+"t": "2026-12-31 02:38",
+"tag": "не_проверено",
+"title": "Отток Ethereum ETF упал на 85% в декабре, но все улучшение пришлось на BlackRock",
+"en": "Ethereum ETF outflows fell 85% in December but BlackRock accounted for the entire improvement",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/ethereum-etf-outflows-fell-85-in-december-but-blackrock-accounted-for-the-entire-improvement/"
+]
+],
+"add": "2026-12-31 02:38"
+},
+{
+"t": "2026-12-31 02:38",
+"tag": "не_проверено",
+"title": "🌍 Как кубинцы реагируют на нападение США на Гавану?",
+"en": "How are Cubans reacting to the US attack on Havana?",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/news-analysis/2026/12/30/how-are-cubans-reacting-to-the-us-attack-on-havana?traffic_source=rss"
+]
+],
+"add": "2026-12-31 02:38"
+},
+{
+"t": "2026-12-31 02:38",
+"tag": "не_проверено",
+"title": "Цена биткойна стремительно приближается к $50 000 во время внезапного ралли в конце дня",
+"en": "Bitcoin Price Roars Toward $50,000 in Sudden Late-Day Rally",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/markets/bitcoin-price-roars-toward-50000"
+]
+],
+"add": "2026-12-31 02:38"
+},
+{
 "t": "2026-12-31 00:50",
 "tag": "подтверждено_СМИ",
 "title": "🌍 Удар Израиля по Триполи — первая атака на севере Ливана с июня",
@@ -1097,83 +1176,5 @@
 ]
 ],
 "add": "2026-12-29 18:14"
-},
-{
-"t": "2026-12-29 18:14",
-"tag": "не_проверено",
-"title": "Криптовалютная биржа Brasil Bitcoin прекратила свою деятельность после предполагаемого взлома на сумму 6,7 млн $",
-"en": "Crypto exchange Brasil Bitcoin halts operations after suspected $6.7M hack",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/crypto-exchange-brasil-bitcoin-halts-operations-after-suspected-67m-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-],
-"add": "2026-12-29 18:14"
-},
-{
-"t": "2026-12-29 18:14",
-"tag": "не_проверено",
-"title": "🌍 Забастовка на Кубе угрожает основному маршруту транспортировки нефти и газа в США",
-"en": "Cuba Strike Threatens Key U.S. Oil and Gas Shipping Route",
-"src": [
-[
-"NYT World",
-"https://www.nytimes.com/2026/12/29/business/trump-cuba-strikes-us-oil-gas-shipping.html"
-]
-],
-"add": "2026-12-29 18:14"
-},
-{
-"t": "2026-12-29 18:14",
-"tag": "не_проверено",
-"title": "🌍 Десятки аккаунтов на Polymarket сделали ставки на удар США по Кубе за несколько часов до начала военной операции — СМИ",
-"en": "Dozens of Polymarket accounts placed bets on US strike on Cuba hours before military action – report",
-"src": [
-[
-"Guardian World",
-"https://www.theguardian.com/world/2026/dec/29/polymarket-bets-us-attack-cuba"
-]
-],
-"add": "2026-12-29 18:14"
-},
-{
-"t": "2026-12-29 18:14",
-"tag": "не_проверено",
-"title": "🌍 Новый инструмент на базе ИИ выявляет воспаление сердца за годы до того, как оно может вызвать инфаркт",
-"en": "New AI tool spots heart inflammation years before it can cause heart attack",
-"src": [
-[
-"Guardian World",
-"https://www.theguardian.com/society/2026/dec/29/new-ai-tool-spots-heart-inflammation-years-before-it-can-cause-heart-attack"
-]
-],
-"add": "2026-12-29 18:14"
-},
-{
-"t": "2026-12-29 18:14",
-"tag": "не_проверено",
-"title": "Биткоин рискует упасть до 45 000 $ на фоне роста доходности казначейских облигаций США",
-"en": "Bitcoin faces $45K downside risk as US Treasury yields climb",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/markets/bitcoin-faces-45k-downside-risk-us-treasury-yields-climb?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-],
-"add": "2026-12-29 18:14"
-},
-{
-"t": "2026-12-29 17:58",
-"tag": "не_проверено",
-"title": "🌍 Кубинцы рассказывают о шрапнели, падающей на дома во время нападения США",
-"en": "Cubans describe shrapnel falling on homes during US attack",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/video/newsfeed/2026/12/29/cubans-describe-shrapnel-falling-on-homes-during-us-attack?traffic_source=rss"
-]
-],
-"add": "2026-12-29 17:58"
 }
 ]
