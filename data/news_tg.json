@@ -1,5 +1,101 @@
 [
 {
+"t": "2026-12-30 13:07",
+"tag": "проверено_Kairos",
+"title": "Суд США заморозил одобрение «вечных» фьючерсов на акции у Coinbase и Kalshi",
+"note": "Судья Л. Шофилд (Нью-Йорк, 29.12) приостановила три одобрения CFTC от 3.11 для Kalshi, Bitnomial и Coinbase Derivatives; биткоин-контракт Kalshi не затронут (CryptoSlate, Bitcoin Magazine).",
+"en": "US judge freezes approvals for stock perps on Coinbase and Kalshi",
+"src": [
+[
+"Cointelegraph",
+"https://cryptoslate.com/us-judge-freezes-stock-perpetuals-approvals-but-leaves-kalshis-bitcoin-contract-untouched/"
+]
+],
+"add": "2026-12-31 11:28"
+},
+{
+"t": "2026-12-31 11:28",
+"tag": "подтверждено_СМИ",
+"title": "АНБ выпустило уведомление о необходимости срочного перехода на постквантовые алгоритмы вместо алгоритмов на эллиптических кривых",
+"en": "NSA issues follow-up notice flagging elliptic-curve algorithms for urgent post-quantum migration",
+"src": [
+[
+"Bitcoin Magazine",
+"https://bitcoinmagazine.com/news/nsa-urges-faster-post-quantum-migration"
+],
+[
+"The Block",
+"https://www.theblock.co/news/defi/2026-12-31-nsa-follow-up-notice-post-quantum-migration-458072"
+]
+],
+"add": "2026-12-31 11:28"
+},
+{
+"t": "2026-12-31 11:28",
+"tag": "не_проверено",
+"title": "10 крупнейших достижений США в области регулирования криптовалют в 2026 году",
+"en": "The 10 Biggest US Crypto Regulatory Advances of 2026",
+"src": [
+[
+"Bitcoin.com",
+"https://news.bitcoin.com/regulation-and-legal/10-biggest-us-crypto-regulatory-advances-2026/"
+]
+],
+"add": "2026-12-31 11:28"
+},
+{
+"t": "2026-12-31 11:28",
+"tag": "не_проверено",
+"title": "🌍 Цены на нефть выросли на 6% после сообщения о том, что США рассматривают возможность нанесения новых ударов по Ирану — Reuters",
+"en": "Oil prices up 6% after report that US is weighing new Iran strikes - Reuters",
+"src": [
+[
+"Reuters",
+"https://news.google.com/rss/articles/CBMiswFBVV95cUxNMkF0elRIakw4V0NmeFFla2VLbmR5REJwSEl5RTVkem9jTDZvRUxRMUJaczZwNlE5TWhFUUFoNXpKam1hczNZQTlpS1JLWmg2NGgyU1JIcXUwRjJMeWNxTUN0bU5ld09UcERENTFmanNiRGM2TVljcTZCZ0cwUER3Y3h1SWFyOXRlYmlZclRxQUlSZC1jZks1NEJDQmU3dGdTNXBFb29ORUdaVmpjZGQxNDFKSQ?oc=5"
+]
+],
+"add": "2026-12-31 11:28"
+},
+{
+"t": "2026-12-31 11:28",
+"tag": "не_проверено",
+"title": "Количество активных биткоин-адресов за неделю снизилось на 11% до самого низкого уровня с 2019 года",
+"en": "Bitcoin active addresses fall 11% in a week to lowest since 2019",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/markets/bitcoin-active-addresses-fall-2019-levels-return?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+],
+"add": "2026-12-31 11:28"
+},
+{
+"t": "2026-12-31 11:28",
+"tag": "не_проверено",
+"title": "🌍 Палестинцы надеются, что 2027 год наконец принесет мир после многолетней войны с Израилем",
+"en": "Palestinians hope 2027 finally brings peace after years of Israel’s war",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/video/newsfeed/2026/12/31/palestinians-hope-2027-finally-brings-peace-after-years-of-israels-war?traffic_source=rss"
+]
+],
+"add": "2026-12-31 11:28"
+},
+{
+"t": "2026-12-31 11:28",
+"tag": "не_проверено",
+"title": "По сообщениям, в Камбодже задержан гражданин Северной Кореи по обвинению в мошенничестве и отмывании денег, связанном с переводами биткоинов на сумму 1,2 млрд долларов США",
+"en": "Cambodia detains North Korean man over fraud, money laundering charges linked to $1.2 billion in bitcoin transfers: report",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/regulation/2026-12-31-cambodia-detains-north-korean-man-bitcoin-458079"
+]
+],
+"add": "2026-12-31 11:28"
+},
+{
 "t": "2026-12-31 10:49",
 "tag": "подтверждено_СМИ",
 "title": "🌍 Украинцы надеются на передышку перед новогодним прекращением огня",
@@ -1049,108 +1145,5 @@
 ]
 ],
 "add": "2026-12-30 11:27"
-},
-{
-"t": "2026-12-30 11:27",
-"tag": "не_проверено",
-"title": "Почему биткойн-майнеры-одиночки продолжали превосходить астрономические шансы в 2026 году",
-"en": "Why Solo Bitcoin Miners Kept Beating Astronomical Odds in 2026",
-"src": [
-[
-"Bitcoin.com",
-"https://news.bitcoin.com/featured/why-solo-bitcoin-miners-kept-beating-astronomical-odds-2026/"
-]
-],
-"add": "2026-12-30 11:27"
-},
-{
-"t": "2026-12-30 11:27",
-"tag": "не_проверено",
-"title": "🌍 Папа Лев призвал к «искренним и конструктивным» переговорам между США и Кубой после авиаударов - Reuters",
-"en": "Pope Leo calls for 'sincere and constructive' US-Cuba talks after airstrikes - Reuters",
-"src": [
-[
-"Reuters",
-"https://news.google.com/rss/articles/CBMiuAFBVV95cUxQLUVCWFNfVlV5bDJOX1lyQ3ZpU2dTX0J3ZFZ0Z2I5cVc0SFFROHdfYUxuNWp2RFB5RFJ3R1I0VkJ2UmU2aWZrV1liRWhBNnlpb2JnNEhNcTlhNlJzRHpKQjZ1bGI4VC1lVFYwc2RCdHZ2MkhCQTZ2VzU3bFh1UU9qR2drVW1GWFVZZW5lNVRQeGw0Z0FmU3NpQjhXcTQ1RFNLcUVHYnJSS1l5V0dKQ0JYMHQ0NVpPZ05C?oc=5"
-]
-],
-"add": "2026-12-30 11:27"
-},
-{
-"t": "2026-12-30 11:27",
-"tag": "не_проверено",
-"title": "Покупатели биткойнов на Coinbase и Binance в центре внимания, поскольку прорыв в 50 тысяч долларов остается в игре",
-"en": "Bitcoin buyers on Coinbase, Binance in focus as $50K breakout stays play",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/markets/bitcoin-buyers-coinbase-binance-focus-50k-breakout-in-play?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-],
-"add": "2026-12-30 11:27"
-},
-{
-"t": "2026-12-30 11:27",
-"tag": "не_проверено",
-"title": "🌍 Он помог победить героин, но беспокоится о следующей войне с наркотиками",
-"en": "He Helped Beat Back Heroin but Worries About the Next Drug War",
-"src": [
-[
-"NYT World",
-"https://www.nytimes.com/2026/12/30/world/europe/drug-abuse-treatment-portugual.html"
-]
-],
-"add": "2026-12-30 11:27"
-},
-{
-"t": "2026-12-30 09:30",
-"tag": "подтверждено_СМИ",
-"title": "🌍 ЭКСКЛЮЗИВ: По словам источников, Индия просит банки смоделировать кибератаки в связи с ростом числа угроз, связанных с искусственным интеллектом — Reuters",
-"en": "EXCLUSIVE: India asks banks to simulate cyberattacks as AI-powered threats mount, sources say - Reuters",
-"src": [
-[
-"Google News World",
-"https://news.google.com/rss/articles/CBMivAFBVV95cUxQQVhLNlBlZ2ZfYnlxZEFMVV8wUXpGTl9wQmlYZUVfZzM4NW9CN0MxU0Frc1EzOEFzNXJrSWMybWJ6N1pGc0t3X2IxNHFWT1NWaEpCQ0Z0aHN4SlY0czVTSnJkQzA0ZXF1SFRHN3VsU3BkUXlGR3RwSkNiRGlyWGx2amdjeEhvQkJmU1BoTEk1UVdTVkdodzBDMzlCYXRpa19KNGtYWGhRY0doTnFBd09fSFo2ZUZUUGU0ZDU1bQ?oc=5"
-],
-[
-"Reuters",
-"https://news.google.com/rss/articles/CBMiwAFBVV95cUxNRHJfTTlVbzFzRXJhN1dWVm1UVGd3enN4MVpFWlE0SUVjTmZCQTFfMDhfWlktUW9wT3R5MjNFTVRldVc5LXVfQnV5NVlZTjljRTE3b1Q1QXo3QkhBTXlNeWZCSkZGSEg4WTY2SWNrX3gwTFVkQ3I1aHBobWxsNmdpXzhFa2ZkcksydmkycHJ1RENWbkhkRldnS0JySHotT3JNcTFIbExPT09pVnktSktGZ0NSWG84Vmd3ZmJBa3FtNC0?oc=5"
-]
-],
-"add": "2026-12-30 09:30"
-},
-{
-"t": "2026-12-30 09:30",
-"tag": "подтверждено_СМИ",
-"title": "🌍 США наносят удар по Кубе в прямом эфире: Трамп заявляет, что Рубио ведет переговоры с кубинскими лидерами",
-"en": "US strikes Cuba live: Trump says Rubio holding talks with Cuban leaders",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/news/liveblog/2026/12/30/us-strikes-cuba-live-trump-says-rubio-in-talks-with-cuban-leaders?traffic_source=rss"
-],
-[
-"Guardian World",
-"https://www.theguardian.com/us-news/2026/dec/29/us-cuba-strikes-conservative-media-response"
-]
-],
-"add": "2026-12-30 09:30"
-},
-{
-"t": "2026-12-30 09:30",
-"tag": "подтверждено_СМИ",
-"title": "🌍 По словам мэра, в результате российского авиаудара были повреждены здания в Киеве — Reuters",
-"en": "Russian air attack strikes buildings in Kyiv, mayor says - Reuters",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/video/newsfeed/2026/12/29/russian-attack-on-ukraine-kills-three-people?traffic_source=rss"
-],
-[
-"Reuters",
-"https://news.google.com/rss/articles/CBMimgFBVV95cUxOczFNUTVINC01S2hhb0xOQ0pCNmJtRV95RFkwWFBMZklnaW4wLVFrY1lrc0s3dEVUVGQtX0VxOTdfWmVhUmZWeTlUcXpTS0ZMbzBoQWQxbWxZSHhXMGZad3dVbmRFQjdJY0JkT0NMWnVVTDhzeUtQemJuVUpaUVNvNlFOS09HNE5VT0FKVktrcWh5N0VXOWY3cVdB?oc=5"
-]
-],
-"add": "2026-12-30 09:30"
 }
 ]
