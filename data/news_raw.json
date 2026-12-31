@@ -1,5 +1,60 @@
 [
 {
+"t": "2026-12-31 20:50",
+"src": "CryptoSlate",
+"title": "Coinbase can put Bitcoin purchase costs on your tax form without reporting them to the IRS",
+"link": "https://cryptoslate.com/coinbase-can-put-bitcoin-purchase-costs-on-your-tax-form-without-reporting-them-to-the-irs/"
+},
+{
+"t": "2026-12-31 20:34",
+"src": "Al Jazeera",
+"title": "Colombian president warns of ‘intensified offensive’ after new drone attack",
+"link": "https://www.aljazeera.com/news/2026/12/31/colombian-president-warns-of-intensified-offensive-after-new-drone-attack?traffic_source=rss",
+"cat": "geo",
+"desc": "President Abelardo de la Espriella said two soldiers were killed by an armed faction linked to FARC splinter group."
+},
+{
+"t": "2026-12-31 20:28",
+"src": "Al Jazeera",
+"title": "Gurez avalanche in Kashmir region reported days after it struck",
+"link": "https://www.aljazeera.com/video/newsfeed/2026/12/31/31-12-quotable-zafar-kashmir-gurez-avalanche-rescue-challenges?traffic_source=rss",
+"cat": "geo",
+"desc": "Rescue efforts continue in India-administered Kashmir’s Gurez valley after avalanches reportedly hit on December 27."
+},
+{
+"t": "2026-12-31 19:45",
+"src": "CryptoSlate",
+"title": "Bitcoin’s quantum upgrade could leave your coins exactly where they are",
+"link": "https://cryptoslate.com/bitcoins-quantum-upgrade-could-leave-your-coins-exactly-where-they-are/"
+},
+{
+"t": "2026-12-31 19:31",
+"src": "The Block",
+"title": "Best and worst crypto stocks of 2026: Riot Platforms bucks trend as Coinbase, Strategy and more slide",
+"link": "https://www.theblock.co/news/markets/2026-12-31-best-worst-crypto-stocks-2026-strategy-riot-coinbase-456332"
+},
+{
+"t": "2026-12-31 19:24",
+"src": "Al Jazeera",
+"title": "Could the war in Sudan spread beyond its borders?",
+"link": "https://www.aljazeera.com/video/inside-story/2026/12/31/could-the-war-in-sudan-spread-beyond-its-borders?traffic_source=rss",
+"cat": "geo",
+"desc": "Tensions between Khartoum and Addis Ababa are surging."
+},
+{
+"t": "2026-12-31 19:11",
+"src": "Google News World",
+"title": "Trump confirms he was briefed that Cuban drones could target Mar-a-Lago - NBC News",
+"link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPWXRKTTRpVFFYdzlRb25ha29Jd1ZTRGQ5ZVdJUUxFQ0ZrNndoWUJqNVpFblpYblVLeDRwVXh3Z0pkVkJzWHZYakU3ZzJ0ejFvU3ZWWGpyVEZYM2NYQVRMRVlQRjZiRGZDM2hFZ2JRNDl5cEcyTlA2YzFGTnVUbVZtMEVSR3ZZbzhhYU5mSnNid21hNVQ3NFBTcDJJMzNSWEE?oc=5",
+"cat": "geo"
+},
+{
+"t": "2026-12-31 19:01",
+"src": "The Block",
+"title": "CryptoQuant says bitcoin price could hit $99,000 in 2027 depending on Fed and quantum developments",
+"link": "https://www.theblock.co/news/markets/2026-12-31-cryptoquant-says-bitcoin-price-could-hit-99000-in-2027-depending-on-fed-and-quantum-developments-458106"
+},
+{
 "t": "2026-12-31 18:45",
 "src": "CryptoSlate",
 "title": "XRP buy orders at Bithumb’s best price shrank by 27,091 XRP in 15 seconds",
@@ -48,6 +103,14 @@
 "link": "https://decrypt.co/385830/crypto-ai-why-treasury-firms-swapped-tokens-data-centers"
 },
 {
+"t": "2026-12-31 17:51",
+"src": "BBC World",
+"title": "'This is no way to live': Cubans call for change after US strikes",
+"link": "https://www.bbc.co.uk/news/videos/cqe882jrwwweo?at_medium=RSS&amp;at_campaign=rss",
+"cat": "geo",
+"desc": "Cubans in Havana tell the BBC about what change they wish to see in their country."
+},
+{
 "t": "2026-12-31 17:45",
 "src": "CryptoSlate",
 "title": "Open interest in CME’s standard Bitcoin futures fell 7%. What did traders unwind?",
@@ -78,6 +141,13 @@
 "src": "CryptoSlate",
 "title": "Bitcoin came within $105 of a liquidation zone as Binance and Coinbase traders lined up on opposite sides",
 "link": "https://cryptoslate.com/bitcoin-came-within-105-of-a-liquidation-zone-as-binance-and-coinbase-traders-lined-up-on-opposite-sides/"
+},
+{
+"t": "2026-12-31 16:26",
+"src": "Google News World",
+"title": "Why Putin finally admitted that a Russian cruise missile entered NATO territory - France 24",
+"link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPMHNpY3NoMURZbFpWekhkZ0ZyTk9kdEdjcFJmUDJ2RVIxdFg2OF92ekRQSWp1SEJ5eVpCdjJVRkR0dzBFWW52ZlE1WEZ3UTB5WkZxeXhxbW9oemhiaGRlUjRwMDlyZkxEQThaWXp2TkVJcEN1WjRBYmxyNEtoSnpJRjh4dTlfUWNiOE4xYXFTRmJWMU1fZUdiOVFqR21hY19vbi1takREVUZ0dlEzMVRCWWd0Sl96MEI4a1YteG9WSm0?oc=5",
+"cat": "geo"
 },
 {
 "t": "2026-12-31 16:12",
@@ -249,7 +319,7 @@
 "title": "Al Jazeera Journalist Killed in Strikes on Sudan Hotel",
 "link": "https://www.nytimes.com/2026/12/31/world/africa/aljazeera-cameraman-killed-sudan-ethiopa.html",
 "cat": "geo",
-"desc": "The cameraman Eltayib Hassan was among three civilians killed in drone strikes, as clashes between Sudan and Ethiopia risk a wider conflict between the two countries."
+"desc": "Eltayib Hassan, a cameraman, was among three civilians killed in drone strikes, as clashes between Sudan and Ethiopia risk a wider conflict between the two countries."
 },
 {
 "t": "2026-12-31 12:12",
@@ -598,6 +668,13 @@
 "cat": "geo"
 },
 {
+"t": "2026-12-31 00:16",
+"src": "Google News World",
+"title": "Why does Gadarif matter in Sudan’s war? - Al Jazeera",
+"link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPVmVLXzFiYWVpNjhjN3V5VlNva1NEbDY2VmNGaTBlMXM3M3JOaFpEUFhURjdHMFh1T1ZzQkdEemc1b0p3d1VybDhLZVI2NENPWFNZY21wUk5lYnVXTUo3c0pPb1diaWs5NWkxa2U3b1dZRUd3aUpsNk5nMkJ3NkhXaWs3angyZ9IBiwFBVV95cUxNMVBHYUI1c3RPdVBxUFQtWl9CVGtYUnpxVWdIOEFTMVBMazFnS3hjNjdYQ3N6aC1uQlpHMVEtQk9BbE5RdXQya2pYSnZKX3dNTkdpajlMZ25MRUYyVWtUN0J1ME9ldC04MGNJV0d4YlgxOTVGaENXc1lSOG5sakU3U2ZTa09sUFRxdEQ4?oc=5",
+"cat": "geo"
+},
+{
 "t": "2026-12-31 00:06",
 "src": "Al Jazeera",
 "title": "Why does Gadarif matter in Sudan’s war?",
@@ -757,7 +834,7 @@
 "title": "Second 48-hour ceasefire between Ukraine and Russia takes effect",
 "link": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&amp;at_campaign=rss",
 "cat": "geo",
-"desc": "A teenager was killed by a Russian drone in the Ukrainian city of Kharkiv on the first day of the 48-hour truce, the mayor said."
+"desc": "The 48-hour truce appears to be largely holding despite claims of violations from both sides, as Ukraine says three people were killed in the first day."
 },
 {
 "t": "2026-12-30 21:00",
@@ -984,80 +1061,5 @@
 "src": "CryptoSlate",
 "title": "Why a Bitcoin block with 10 fewer transactions took up over twice the space",
 "link": "https://cryptoslate.com/why-a-bitcoin-block-with-10-fewer-transactions-took-up-over-twice-the-space/"
-},
-{
-"t": "2026-12-30 17:00",
-"src": "Bitcoin.com",
-"title": "Federal Judge Blocks CFTC Single-Stock Perpetuals Approvals",
-"link": "https://news.bitcoin.com/regulation-and-legal/federal-judge-blocks-cftc-single-stock-perpetuals-approvals/"
-},
-{
-"t": "2026-12-30 16:57",
-"src": "Al Jazeera",
-"title": "Cuban president says US claims of drone threat ‘completely ridiculous’",
-"link": "https://www.aljazeera.com/news/2026/12/30/cuban-president-says-us-claims-of-drone-threat-completely-ridiculous?traffic_source=rss",
-"cat": "geo",
-"desc": "Experts say images shared by Washington of drones it targeted do not have major offensive capabilities."
-},
-{
-"t": "2026-12-30 16:36",
-"src": "Decrypt",
-"title": "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Bug",
-"link": "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug"
-},
-{
-"t": "2026-12-30 16:27",
-"src": "NYT World",
-"title": "Russian Missiles Pound Kyiv and Ukrainian Cities Hours Before Truce",
-"link": "https://www.nytimes.com/2026/12/30/world/europe/ukraine-russia-strikes-kyiv-cease-fire.html",
-"cat": "geo",
-"desc": "At least nine regions of Ukraine reported major power cuts as Russia tried to break the backs of cities by shutting off heat and electricity."
-},
-{
-"t": "2026-12-30 16:25",
-"src": "Google News World",
-"title": "Ukraine hit by huge missile and drone attack as Trump says Putin wants peace - The Guardian",
-"link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQd3pBR2tGYmVvQURvMDlzak5qVTJjU3NRdmhUY2NYeFpHQUZxMGJIYlFhSE9KaGFXbmdjUGNnLTR4REJya3Z6UGcyQW5qR1ljUjlJalhoTzhwNWIyNDlQV0xPWEJpZHpOT3B1cTBES1BpbnAzNXVmUmVmbkwwY2ktZEZRTFd5Vm1naC1Nc05RZ0Ricml0Ul9ZVGZjN1JiUlg5aWJJdWd3am94SWdkYnliSXNRZzZHTnIyQ3Fv?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-30 16:21",
-"src": "Cointelegraph",
-"title": "Why Coinbase may need a new clearinghouse for Bitcoin perpetuals",
-"link": "https://cointelegraph.com/news/why-coinbase-may-need-new-clearinghouse-bitcoin-perpetuals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-30 16:16",
-"src": "Bitcoin Magazine",
-"title": "Coinbase (COIN) Puts Christmas Exploit Loss at $87.5 Million as Security Chief Says Customers Lost Nothing",
-"link": "https://bitcoinmagazine.com/news/coinbase-coin-puts-christmas-exploit-loss"
-},
-{
-"t": "2026-12-30 16:12",
-"src": "Google News World",
-"title": "Vessel ablaze after being struck off the United Arab Emirates’ coast, and other Mideast news - AP News",
-"link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQMnFucWNnTVZzVENWQWd1VUhuOHg5SHJXSVczRmhpMEdZRDRUanpMekpDcVIxVWFkZWY4QXVCQ29JWjBqclYxWTdvbDY5cmZZdFZ6d3IwWlYwN25IcWFMbVdMYmdZUnlXSGprTms5bEhVYnZ1Skdzb2d4cl9iRFF5NmgyYnZyUHJCdTdkaTlPMmpmaURrQ2w5M2lBRHhNZzY1VVl0aUFDcw?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-30 16:02",
-"src": "Google News World",
-"title": "Nicola Jennings on Donald Trump and the attack on Cuba – cartoon - The Guardian",
-"link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPTWxjQXo2dGVuSmtyNGE1NjBhVGlmTGphYkNZaW5QNjNyck1rSGRScVl3elRqSkJtRmxpb0NTZU5FZUlJY1NEbmgyUzZyQnNBbW1KRzJacFZLX2lBMFFSS2Y2cDk3X2lLREsyYXVCbVRSbjdMRnRYLWEwWFppU1R3NmVhQ1VCMTlYTjJjYnFJMmE3UjRTSzBBeWZMY28xU3EyaVp0TlZqMU9WTXFLdnV3?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-30 16:02",
-"src": "Guardian World",
-"title": "Ukraine hit by huge missile and drone attack as Trump says Putin wants peace",
-"link": "https://www.theguardian.com/world/2026/dec/30/ukraine-hit-by-huge-missile-and-drone-attack-on-eve-of-new-year-ceasefire",
-"cat": "geo",
-"desc": "Russian attacks came as Trump said call with Putin had left him with ‘strong feeling’ that Moscow wanted to end war"
-},
-{
-"t": "2026-12-30 16:00",
-"src": "CryptoSlate",
-"title": "Bitcoin’s 30-minute rally beat every two-hour net move after Fed minutes this year",
-"link": "https://cryptoslate.com/bitcoins-30-minute-rally-beat-every-two-hour-net-move-after-fed-minutes-this-year/"
 }
 ]
