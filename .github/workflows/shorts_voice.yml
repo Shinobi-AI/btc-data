@@ -1,0 +1,49 @@
+# 31.12.2026: голос коротких роликов для ТикТока (tools/shorts/plan.json). Каждый ролик — своя машина, результат — ветка shorts, voice/NN/es_XX.wav.
+name: shorts_voice
+on:
+  workflow_dispatch:
+    inputs:
+      ns: {description: 'номера роликов списком JSON, 0 — концовка', default: '[2,3,4]'}
+permissions:
+  contents: write
+jobs:
+  say:
+    strategy:
+      fail-fast: false
+      matrix: {n: '${{ fromJSON(inputs.ns) }}'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: pip install -q torch==2.7.1 torchaudio==2.7.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q f5-tts ruaccent soundfile huggingface_hub && (pip uninstall -y -q torchcodec || true)
+      - run: |
+          python - <<'E'
+          import json
+          P=json.load(open('tools/shorts/plan.json'));n=${{ matrix.n }}
+          L=[P['outro']] if n==0 else next(x for x in P['items'] if x['n']==n)
+          L=L if isinstance(L,list) else (L.get('say') or L['lines'])
+          assert L,'нет текста';open('/tmp/lines.txt','w').write('\n'.join(L)+'\n')
+          E
+          python tools/espeech_probe.py /tmp/lines.txt
+          mkdir -p out && cp /tmp/espeech/es_*.wav /tmp/espeech/accent.txt out/
+      - uses: actions/upload-artifact@v4
+        with: {name: 'v${{ matrix.n }}', path: out, retention-days: 3}
+  put:
+    needs: say
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: shorts}
+        continue-on-error: true
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/v}
+      - env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          [ -d .git ] || git init -q -b shorts
+          for d in /tmp/v/v*; do n=$(basename $d); n=${n#v}; mkdir -p voice/$n && cp $d/* voice/$n/; done
+          git add -A && git -c user.name=kairos-bot -c user.email=kairos-bot@users.noreply.github.com commit -qm "голос роликов" || exit 0
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:shorts
