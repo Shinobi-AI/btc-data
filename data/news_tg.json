@@ -1,5 +1,87 @@
 [
 {
+"t": "2026-12-31 07:38",
+"tag": "подтверждено_СМИ",
+"title": "🌍 Кратковременное прекращение огня между Россией и Украиной вступило в силу после обмена пленными",
+"en": "Russia-Ukraine brief ceasefire takes effect after prisoner swap",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/video/newsfeed/2026/12/31/russia-ukraine-brief-ceasefire-takes-effect-after-prisoner-swap?traffic_source=rss"
+],
+[
+"BBC World",
+"https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&amp;at_campaign=rss"
+]
+],
+"add": "2026-12-31 07:38"
+},
+{
+"t": "2026-12-31 07:38",
+"tag": "не_проверено",
+"title": "🌍 Кто может привлечь США к ответственности за нападение в Гаване?",
+"en": "Who can hold the US accountable for the Havana strike?",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/opinions/2026/12/31/who-can-hold-the-us-accountable-for-the-havana-strike?traffic_source=rss"
+]
+],
+"add": "2026-12-31 07:38"
+},
+{
+"t": "2026-12-31 07:38",
+"tag": "не_проверено",
+"title": "🌍 На улицах Судана надежды на единство угасают, поскольку война переходит в 2027 год",
+"en": "On the streets of Sudan, hopes of unity fade as war barrels into 2027",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/news/2026/12/31/on-the-streets-of-sudan-hopes-of-unity-fade-as-war-barrels-into-2027?traffic_source=rss"
+]
+],
+"add": "2026-12-31 07:38"
+},
+{
+"t": "2026-12-31 07:38",
+"tag": "не_проверено",
+"title": "Ethereum может стать квантовоустойчивым, а ваш кошелек будет продолжать принимать уязвимые подписи",
+"en": "Ethereum could go quantum-resistant while your wallet keeps accepting vulnerable signatures",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/ethereum-could-go-quantum-resistant-while-your-wallet-keeps-accepting-vulnerable-signatures/"
+]
+],
+"add": "2026-12-31 07:38"
+},
+{
+"t": "2026-12-31 07:38",
+"tag": "не_проверено",
+"title": "🌍 По сообщениям, Трамп обдумывает новые атаки на Иран",
+"en": "Trump reportedly mulling new attacks on Iran",
+"src": [
+[
+"Guardian World",
+"https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports"
+]
+],
+"add": "2026-12-31 07:38"
+},
+{
+"t": "2026-12-31 07:38",
+"tag": "не_проверено",
+"title": "Биткоин ненадолго превысил отметку в $51 000, когда были ликвидированы короткие позиции по BTC на сумму $350 млн",
+"en": "Bitcoin briefly tops $51K as $350M in BTC shorts liquidated",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/markets/bitcoin-briefly-tops-51k-as-350m-in-btc-shorts-liquidated?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+],
+"add": "2026-12-31 07:38"
+},
+{
 "t": "2026-12-31 06:57",
 "tag": "подтверждено_СМИ",
 "title": "🌍 Как секретные планы Тегерана и критическая ошибка изменили иранскую войну",
@@ -1070,104 +1152,5 @@
 ]
 ],
 "add": "2026-12-30 09:30"
-},
-{
-"t": "2026-12-30 09:30",
-"tag": "не_проверено",
-"title": "🌍 Он получил ранения во время удара по Кубе. Сейчас ему лучше",
-"en": "He Was Injured in the Cuba Strike. He’s Feeling Better Now",
-"src": [
-[
-"NYT World",
-"https://www.nytimes.com/2026/12/29/world/americas/cuba-attack-injured-man.html"
-]
-],
-"add": "2026-12-30 09:30"
-},
-{
-"t": "2026-12-29 08:29",
-"tag": "проверено_Kairos",
-"title": "Спотовые BTC-ETF: +$449 млн за три торговых дня",
-"note": "Сходится с таблицей Farside в нашем репозитории: 23.12 +$19,8M, 24.12 +$281,7M, 28.12 +$147,8M = +$449,3M; данных за 29.12 ещё нет.",
-"en": "Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/markets/bitcoin-etf-inflow-streak-449-million-three-day"
-]
-],
-"add": "2026-12-29 23:33"
-},
-{
-"t": "2026-12-29 23:33",
-"tag": "подтверждено_СМИ",
-"title": "🌍 Некоторые страны, в том числе союзники США, стараются смягчить критику ударов по Кубе.",
-"en": "Some nations, including U.S. allies, take pains to soften criticism of the Cuba strikes.",
-"src": [
-[
-"BBC World",
-"https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&amp;at_campaign=rss"
-],
-[
-"NYT World",
-"https://www.nytimes.com/live/2026/12/29/world/cuba-us-strikes-trump/britain-france-australia-cuba-condemn"
-],
-[
-"Reuters",
-"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5qTnVIZjUwN3V1R3VIOGowbFNSSFYySVotMERfazlWZnJhNlBtaEJIY0RCWWNmV3ZFTkwtTG5ZclNaWlA0Zk90NGhTRHZjajNKbzhoa3NpcFVkalhCLXhBUWM3d2tjSXc?oc=5"
-]
-],
-"add": "2026-12-29 23:33"
-},
-{
-"t": "2026-12-29 23:33",
-"tag": "подтверждено_СМИ",
-"title": "🌍 Авиакомпании приостанавливают полеты на Кубу из-за военных ударов США - Reuters",
-"en": "Airlines suspend flights to Cuba following US military strikes - Reuters",
-"src": [
-[
-"Google News World",
-"https://news.google.com/rss/articles/CBMiywFBVV95cUxPdWtRdWJGX1dXb0NsQmpsdmNqdnJId3RnVHptN2l0X1BDTDNhTnBHd0VxaFduWmlYNWRSLVVwekNLS1VPVEp0UTRaUTlZQnhWaG9mWVZMZGtTbi1TYkZ3S0xCWWhiRzFwZmpyYlVSSXhnX0xqS0tvWnZpaWZRanJhTFBGQk5JTlUwWGl3NE9mSWl6b2N0eTNOZ1BJVll1azdHNkhRLXFLT3Y1cW8tT0ZvNUVQSTlCOExrU254UU91NkRKRXkxQWFibHBjdw?oc=5"
-],
-[
-"Guardian World",
-"https://www.theguardian.com/australia-news/2026/dec/29/pro-cuba-rallies-held-across-australia-to-denounce-us-military-strikes"
-],
-[
-"NYT World",
-"https://www.nytimes.com/2026/12/28/world/americas/cuba-us-attack-strikes.html"
-],
-[
-"Reuters",
-"https://news.google.com/rss/articles/CBMirwFBVV95cUxNNlJyMzdRZERIOExSak1XOExyT0dvQUwwUDloSGw2SVphUVpITmRHMXF3Tm15VUZBY0F2aXg5QWw2R2UySm1zb1Q4Wmx5Z1REaHdwcVdNTlp3VG5OdjA5Z1NFdU5aaDROcFphLVZNSnpXWjYtZ2hzcnJYS0RTSk9LeTdWNGxwMkR1N09aeGRGS3ZVd3JKR2l0UzFOT0tuQUk3ZjltY2MwanpfTGZ4eTZr?oc=5"
-]
-],
-"add": "2026-12-29 23:33"
-},
-{
-"t": "2026-12-29 23:33",
-"tag": "не_проверено",
-"title": "🌍 Бразилия, Канада и Мексика выступили с совместным осуждением нападения США на Кубу",
-"en": "Brazil, Canada and Mexico issue joint condemnation of US attack on Cuba",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/news/2026/12/29/brazil-canada-and-mexico-issue-joint-condemnation-of-us-attack-on-cuba?traffic_source=rss"
-]
-],
-"add": "2026-12-29 23:33"
-},
-{
-"t": "2026-12-29 23:33",
-"tag": "не_проверено",
-"title": "🌍 Годы санкций США не помешали этому человеку помочь Ирану - WSJ",
-"en": "Years of U.S. Sanctions Didn’t Stop This Man From Helping Iran - WSJ",
-"src": [
-[
-"Google News World",
-"https://news.google.com/rss/articles/CBMihAFBVV95cUxOamdfNlAwZXFhXzEyRHdHMm5iakg4TEMxWTB3M2JEbHFXN0xLczV6bnQ4dzhTeEpHX21hR3NOeVhoSU82RzNyODhOYlR6ZURlN0lRXy0xVldyZW41Q3JsOVI3eHF5UnZKS0h2c3R6SW9sdDRjakxYNDdzV3NSS251dDczVVI?oc=5"
-]
-],
-"add": "2026-12-29 23:33"
 }
 ]
