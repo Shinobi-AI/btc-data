@@ -20,10 +20,10 @@ def voice(f):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
     x = np.frombuffer(raw, np.float32).copy(); k = np.where(np.abs(x) > .012)[0]; x = x[max(0, k[0] - 2400):k[-1] + 4800]
     return x * (.09 / np.sqrt((x[np.abs(x) > .01] ** 2).mean()))
-VO = [voice(f'{VD}/{N}/es_{i:02d}.wav') for i in range(len(LN))] + [voice(f'{VD}/0/es_00.wav')]
-D = [len(v) / SR for v in VO]; ST = []; t = .35
-for i, d in enumerate(D): ST.append(t); t += d + (.45 if i < len(D) - 2 else .6 if i == len(D) - 2 else 0)
-END = ST[-1] - .35; TOT = t + 1.5
+VO = [voice(f'{VD}/{N}/es_{i:02d}.wav') for i in range(len(LN))] + [voice(f'{VD}/{100 + N}/es_00.wav'), voice(f'{VD}/0/es_00.wav')]
+D = [len(v) / SR for v in VO]; ST = []; t = .35; L_ = len(LN)          # фразы, потом мудрость из книги (100+N), потом концовка
+for i, d in enumerate(D): ST.append(t); t += d + (.45 if i < L_ - 1 else .8 if i == L_ - 1 else 1.0 if i == L_ else 0)
+END = ST[L_] - .5; END2 = ST[-1] - .45; TOT = t + 1.5
 # ── снимки сайта ──
 VW, VH, SF = 390, 1100, 3
 # mark — рамка ровно по словам; text — по элементу с этими словами (css сужает, up — на сколько родителей выше)
@@ -98,6 +98,20 @@ def endl(d):
     ctext(d, 'Shinobi_Di', 860, font(FB, 104), PAP + (255,)); ctext(d, 'Сначала дисциплина,', 990, font(FM, 58), GOLD + (255,)); ctext(d, 'потом результат', 1062, font(FM, 58), GOLD + (255,))
     d.rounded_rectangle((250, 1180, 830, 1300), 60, fill=GOLD + (255,)); ctext(d, 'Сайт в профиле', 1240, font(FB, 58), INK_ + (255,)); ctext(d, 'учебный проект, не финансовый совет', 1400, font(FM, 38), (165, 165, 172, 255))
 EL = layer(endl)
+def wisl(d):
+    d.text((W / 2, 520), IT.get('kanji', '道'), font=ImageFont.truetype(FJ, 230), fill=(178, 40, 34, 255), anchor='mm')
+    L = []                                                   # строка на мысль; длинную делим
+    for q in IT['wis'].replace('. ', '.|').split('|'):
+        w = q.split(); c = ''
+        for x in w:
+            if len(c + ' ' + x) > 21 and c: L.append(c); c = x
+            else: c = (c + ' ' + x).strip()
+        L.append(c)
+    f = ImageFont.truetype(FJ, 74)
+    while max(d.textlength(x, font=f) for x in L) > 940: f = ImageFont.truetype(FJ, f.size - 2)
+    y0 = 910 - (len(L) - 1) * 52; [ctext(d, x, y0 + k * 104, f, PAP + (255,)) for k, x in enumerate(L)]
+    y1 = y0 + len(L) * 104 + 20; d.line((440, y1, 640, y1), fill=GOLD + (255,), width=4); ctext(d, 'из книги «Кодекс Shinobi_Di»', y1 + 60, font(FM, 40), GOLD + (255,))
+WL = layer(wisl)
 def window(i, t, dur):
     im, (x, y, w, h) = SH[i]; s = SC[i]; k = ease(t / 1.1); z1 = s.get('zoom', max(1., min(1.7, 330 / max(w, 60), 300 / max(h, 60)))); z = 1 + (z1 - 1) * k + .03 * t / dur
     side = VW / z; cx = VW / 2 + (x + w / 2 - VW / 2) * k; cy = (y + h / 2) + (1 - k) * -90
@@ -123,7 +137,7 @@ def frame(t):
         for a, b, L in CP:
             if a <= t < b: fr = over(fr, L, ease((t - a + .08) / .12))
     if t > END:
-        k = ease((t - END) / .35); fr = fr * (1 - k) + BG * k; fr = over(fr, EL, k)
+        k = ease((t - END) / .35); fr = fr * (1 - k) + BG * k; fr = over(fr, WL, k * (1 - ease((t - END2) / .3)), int(18 * (1 - k))); fr = over(fr, EL, ease((t - END2 - .15) / .3))
     return np.clip(fr, 0, 255).astype(np.uint8)
 # ── музыка: своя, спокойная, минор; тон и рисунок меняются от номера ──
 def music():
@@ -146,7 +160,7 @@ def audio(path):
     env = np.clip(np.convolve(np.abs(v), np.ones(9600) / 9600, 'same') / .04, 0, 1); m = music(); m *= .055 / np.sqrt((m ** 2).mean()); u = np.arange(n) / SR
     y = (v + m * (1 - .5 * env)) * np.clip(u / .04, 0, 1) * np.clip((TOT - u) / .9, 0, 1); y *= .92 / np.abs(y).max(); wf.write(path, SR, (y * 32767).astype(np.int16))
 if ONLY:
-    ts = [ST[0] + .3] + [CUT[i + 1] - .5 for i in range(len(LN))] + [TOT - 1.2]; S = np.concatenate([cv2.resize(frame(t), (405, 720), interpolation=cv2.INTER_AREA) for t in ts], 1); Image.fromarray(S).save(OUT + '.png'); print('кадры', [round(t, 1) for t in ts], 'длина', round(TOT, 1)); sys.exit()
+    ts = [ST[0] + .3] + [CUT[i + 1] - .5 for i in range(len(LN))] + [END2 - .3, TOT - 1.2]; S = np.concatenate([cv2.resize(frame(t), (405, 720), interpolation=cv2.INTER_AREA) for t in ts], 1); Image.fromarray(S).save(OUT + '.png'); print('кадры', [round(t, 1) for t in ts], 'длина', round(TOT, 1)); sys.exit()
 audio(f'{TMP}/a.wav')
 ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', f'{TMP}/a.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-af', 'loudnorm=I=-15:TP=-1.5', '-ar', '48000', '-movflags', '+faststart', '-shortest', OUT], stdin=subprocess.PIPE)
 for k in range(int(TOT * FPS)): ff.stdin.write(frame(k / FPS).tobytes())
