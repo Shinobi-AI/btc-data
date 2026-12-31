@@ -1,5 +1,21 @@
 [
 {
+"t": "2026-12-31 07:24",
+"src": "Al Jazeera",
+"title": "Who can hold the US accountable for the Havana strike?",
+"link": "https://www.aljazeera.com/opinions/2026/12/31/who-can-hold-the-us-accountable-for-the-havana-strike?traffic_source=rss",
+"cat": "geo",
+"desc": "The UN must not allow a permanent member of the Security Council to use the veto as a licence for impunity."
+},
+{
+"t": "2026-12-31 07:14",
+"src": "Al Jazeera",
+"title": "On the streets of Sudan, hopes of unity fade as war barrels into 2027",
+"link": "https://www.aljazeera.com/news/2026/12/31/on-the-streets-of-sudan-hopes-of-unity-fade-as-war-barrels-into-2027?traffic_source=rss",
+"cat": "geo",
+"desc": "Sudanese families want to return home, reopen businesses, and get their children back to school."
+},
+{
 "t": "2026-12-31 06:35",
 "src": "Al Jazeera",
 "title": "I study war for a living. Here’s why I’m hopeful about 2027",
@@ -122,6 +138,13 @@
 "src": "Al Jazeera",
 "title": "Russia-Ukraine brief ceasefire takes effect after prisoner swap",
 "link": "https://www.aljazeera.com/video/newsfeed/2026/12/31/russia-ukraine-brief-ceasefire-takes-effect-after-prisoner-swap?traffic_source=rss",
+"cat": "geo"
+},
+{
+"t": "2026-12-31 02:20",
+"src": "Google News World",
+"title": "France under 'unprecedented' wave of AI-powered cyberattacks, PM Lecornu says - DW.com",
+"link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNd0JRMUc1eVVpU1BPNmxBY1lBWWU4SUtnVDhoYUtqVUR2Q3NRUW0welFUZ2FRczZuZjRiSWhSN0xnWXdVZW9mSzRTa0VxcW5WWXJjaXQwWXcxSFlwUjZaRWtjeEVmcHoyMVBMaFhWQ1k0OWZuZVplSmkyWEdfTXN4dkw5djlwU2xVMm5FU2Z6N0Y3a1VEZURYcG9R0gGaAUFVX3lxTFB6bk9qOGk3TGFxY2VYMmVEeS0zVlVoTjViaXY3TWxQcU9mRG5LMFBJN2ZFMVU3QmdVTnVLZFJ6R21zM2FhOGhMeVVGMm1MNnJsbUEwdWF2RW9oTVJGVGpCZWNLb2c2clNWZjRJMDY3SS03aGZYSHpFRnRZakhfcmhrRkwxREI5NU1LNUlpMWIxajdNRzhKM25sNVE?oc=5",
 "cat": "geo"
 },
 {
@@ -305,6 +328,14 @@
 "src": "CryptoSlate",
 "title": "Satoshi Nakamoto may own another $1 billion in Bitcoin and 50 BTC reveal why counting it is so difficult",
 "link": "https://cryptoslate.com/satoshi-nakamoto-may-own-another-1-billion-in-bitcoin-and-50-btc-reveal-why-counting-it-is-so-difficult/"
+},
+{
+"t": "2026-12-30 21:25",
+"src": "NYT World",
+"title": "After U.S. Strike on Cuba, Kim Jong-un Vows North Korea Will Deploy More Long-Range Missiles",
+"link": "https://www.nytimes.com/2026/12/29/world/asia/north-korea-missiles-trump-cuba.html",
+"cat": "geo",
+"desc": "The North Korean leader said the American attack on Cuba provided his country with a fresh incentive to defend his country with a nuclear arsenal against U.S. “savagery.”"
 },
 {
 "t": "2026-12-30 21:03",
@@ -1012,45 +1043,17 @@
 "desc": "Gaza correspondent Maram Humaid writes on trying to return to normal in Gaza, even when the reality is anything but that"
 },
 {
+"t": "2026-12-30 07:20",
+"src": "NYT World",
+"title": "He Was Injured in the Cuba Strike. He’s Feeling Better Now",
+"link": "https://www.nytimes.com/2026/12/29/world/americas/cuba-attack-injured-man.html",
+"cat": "geo",
+"desc": "The man, Armando Iznaga Pérez, is a security guard at the naval facility that was hit in Havana. He suffered an injury to his right leg and was hospitalized for a day."
+},
+{
 "t": "2026-12-30 07:00",
 "src": "Bitcoin.com",
 "title": "Altcoin ETFs in 2026: How Zcash and Hyperliquid Emerged as Wall Street Winners",
 "link": "https://news.bitcoin.com/altcoins/altcoin-etfs-2026-how-zcash-hyperliquid-emerged-wall-street-winners/"
-},
-{
-"t": "2026-12-30 06:51",
-"src": "Reuters",
-"title": "EXCLUSIVE: India asks banks to simulate cyberattacks as AI-powered threats mount, sources say - Reuters",
-"link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNRHJfTTlVbzFzRXJhN1dWVm1UVGd3enN4MVpFWlE0SUVjTmZCQTFfMDhfWlktUW9wT3R5MjNFTVRldVc5LXVfQnV5NVlZTjljRTE3b1Q1QXo3QkhBTXlNeWZCSkZGSEg4WTY2SWNrX3gwTFVkQ3I1aHBobWxsNmdpXzhFa2ZkcksydmkycHJ1RENWbkhkRldnS0JySHotT3JNcTFIbExPT09pVnktSktGZ0NSWG84Vmd3ZmJBa3FtNC0?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-30 06:32",
-"src": "Reuters",
-"title": "Trump vows 'free Cuba' as he defends attack at summit of Latin American allies - Reuters",
-"link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQNXk2VGtpWkRqOW9GbTItMDdfRXB5cmFsVVcxMWY3dGdLRHZBSHBVNVl5SDZ3RzhPX1pGcXBEWGk5RWJ4YXpKcnk5a1ZSMW9wT1VYNmp4SEpjWjJSdjdmX25Xd21TN3NxTHpPS3cwb19lM1k4VHl2NXQzdG5EbWVMU1JZd2szUFJKdWtTeE1vb1VNZTJvR3JfTkIxazgwbE85Q0xINnMzaEF0ZHN6OUJYVWlZMktYV0gxMWc?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-30 06:26",
-"src": "NYT World",
-"title": "Ripple Effects From the Cuba Strikes",
-"link": "https://www.nytimes.com/2026/12/29/world/cuba-strikes-taiwan-china-iran.html",
-"cat": "geo",
-"desc": "President Trump is claiming the U.S. right to dominate the Western Hemisphere. Experts say that could embolden China to assert its power in Asia."
-},
-{
-"t": "2026-12-30 06:05",
-"src": "Reuters",
-"title": "Trump pressured to justify Cuba attack as US vows to drive out communism - Reuters",
-"link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNZHBqYWV3SklKbU53TC10N1R2RU5pYldDVTRHUHpiVl9MSllwRWRSa0Roa190WVA5ZTROQUYySHE0TmxoemVadVhsQ19kWnFteDhmclNtX05mQ3h1a0Z6NUo5N3Y5ZkhJM1VubDZOMWpLR2dXSFowU0paQ3JSMDVFVzNjYmlybVEyX1JiUDRRcVhzOGppRWdzVnV0Sm9Pb1k2M0JKV0h1TlhsLXhrSEtsNHNYek56cEk0NnBoRGF1Zw?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-30 05:48",
-"src": "Google News World",
-"title": "Sudan’s year of war in numbers: Drones, displacement and hunger - Al Jazeera",
-"link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPU2FRQjR1WGZWNklyNFVhSm5RWTRXVk5RQkU2a0JNMkM0OGRGXzZIQ1QzLTVFdk1MazZzenlGZHc2Rzk1bDhUN0RKZm1pd0pJNW51OW9od09DdFlSWExmYU9laTR1MVNmd1c2TF9NOFRYUG56R083S1NfVFFqeUJNR3BUQkdDZVlsQllfc3pwZzRWVGNpT0NWWkVlMU1KaERaUVFpM9IBqgFBVV95cUxPZ1FNOFFSWllEaWgzUy16VnlLSFhwQUlidVBnNl82Q1JFbmdCcnZPbmkta1U1aTFja3R0TzJtQ0U2QUw5M2E0VGdBXzRyZGpuSmdUQjB0SmE3M0lXckZuSDRKcWNwWC1lTDY0c1ptU1hoTUdqYndEU3JRaGV5TzFGWnZpT1l2TDA2SGd2WHFmcVB1bV9kRnE2SXB6NUdCN0dEN255YWVLWjZJQQ?oc=5",
-"cat": "geo"
 }
 ]
