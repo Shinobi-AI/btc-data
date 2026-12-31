@@ -40,70 +40,83 @@ def spoken(s):
     s = re.sub(r'\s+', ' ', s).strip(); s = s[:1].upper() + s[1:]
     return s if s.endswith(('.', '!', '?', '…', ':')) else s + '.'
 
+def _js(f):
+    try: return json.load(open(os.path.join(HERE, '..', f), encoding='utf-8'))
+    except Exception: return {}
+
+def nums(t): return len(re.findall(r'\d[\d   .,]*', t))
+
+def say_ok(x, most=9):
+    """текст, который Kairos написал для уха: список фраз, без тегов и ссылок, цифр немного"""
+    if not isinstance(x, list): return None
+    x = [clean(str(t)) for t in x if str(t).strip()]; n = sum(map(len, x)); k = sum(map(nums, x))
+    if not 300 <= n <= 2400 or k > most or any('http' in t for t in x): print(f'текст для голоса не подошёл: {n} зн, чисел {k}'); return None
+    return [spoken(t) for t in x]
+
+def _ev(e):
+    e = re.sub(r'^\d\d\.\d\d ', '', e)
+    for a, b in (('NFP', 'отчёт по рынку труда в США'), ('CPI', 'данные по инфляции в США'), ('PCE', 'данные по инфляции в США'), ('FOMC', 'решение ФРС по ставке')):
+        if a in e: return b
+    return e
+
+def _move(x, pt):
+    a = abs(x)
+    if a < 0.7: return f'{pt} почти не изменился'
+    return f"{pt} {'немного' if a < 2 else 'заметно' if a < 5 else 'резко'} {'вырос' if x > 0 else 'снизился'}"
+
+def plain(L, slot, info):
+    """запасной путь: Kairos не успел написать текст для уха — складываем общую картину сами, словами вместо цифр"""
+    D = _js('build/data.json'); C = (D.get('conf') or {}).get('now') or {}; px = info.get('lp') or info['c']; out = []
+    x = (info['lp'] / info['c'] - 1) * 100 if info.get('lp') else info['ch']
+    out.append(f"Главное. Биткоин около ${round(px / 1000)} тыс., {_move(x, 'со вчерашнего дня')}.")
+    try:
+        w = (px / D['day'][-7][3] - 1) * 100
+        out.append(f"{_move(w, 'За неделю он')}.")
+    except Exception: pass
+    bg = []
+    if C.get('wind'): bg.append('деньги в мире дешёвые, это попутный ветер' if C['wind'] > 0 else 'деньги в мире дорогие, это встречный ветер')
+    e = C.get('etf5')
+    if e is not None: bg.append('в биржевые фонды биткоина деньги приходят' if e > 150 else 'из биржевых фондов биткоина деньги уходят' if e < -150 else 'в биржевых фондах тихо')
+    if bg: out.append('Фон: ' + ', '.join(bg) + '.')
+    T = []
+    for k, r in enumerate(L):
+        if 'Новости с прошлого выпуска</b>' in r:
+            for q in L[k + 1:]:
+                if not q or q.startswith('<i>'): break
+                T.append(clean(re.split(r' — <a ', q)[0]))
+    T.sort(key=nums)                                               # сначала то, что легко понять на слух
+    if T: out.append('Из новостей.'); out += [spoken(t) for t in T[:3]]
+    else: out.append('Новых важных новостей нет.')
+    V_ = ((_js('data/views.json').get('items') or [None])[0]) or {}; P = V_.get('p') or {}
+    if V_.get('slot') == slot and P:
+        lean = P.get('up', 0) - P.get('down', 0)
+        out.append('Мой взгляд на сутки: ' + ('скорее боковик' if P.get('flat', 0) >= max(P.get('up', 0), P.get('down', 0)) else 'скорее рост' if lean > 0 else 'скорее снижение')
+                   + ('' if abs(lean) < 5 else ', с небольшим перевесом ' + ('вверх' if lean > 0 else 'вниз')) + '.')
+    out.append('Вывод: ' + ('робот увидел сигнал, дальше решают его правила.' if info.get('sig') else 'новой звезды нет, поэтому робот ждёт. Торопиться некуда.'))
+    return out
+
 def speech(L, slot, now, info):
-    """выпуск (строки L из tg_shot.py) → куски текста для голоса, по порядку"""
-    out = [f"Kairos. {({'утро': 'Утренний', 'обед': 'Дневной', 'вечер': 'Вечерний'}).get(slot, 'Новый')} выпуск, {now[:5]}."]
-    ch = f"{info['ch']:+.1f}".replace('.', ',').replace('-', '−')
-    usd = lambda x: '$' + format(int(round(x)), ',').replace(',', ' ')
-    if info.get('lp'):   # 23.12: сначала живая цена, потом закрытие дня, по которому решает робот
-        out.append(f"Биткоин сейчас — {usd(info['lp'])}.")
-        out.append(f"Закрытие дня {info['d'][8:10]}.{info['d'][5:7]} — {usd(info['c'])}, за день {ch}%.")
-    else: out.append(f"Биткоин — {usd(info['c'])}, за день {ch}%.")
-    evening = any('Итог дня</b>' in x for x in L)
-    i, n = 2, len(L)
-    while i < n:
-        raw = L[i]; c = clean(raw); i += 1
-        if not c or raw.startswith('<i>цена и решения') or raw.startswith('<i>закрытие дня') or 'цена сейчас' in raw or raw.startswith('<i>✅ проверено'): continue
-        if 'Робот Kairos</b>' in raw:
-            pos = []
-            while i < n and L[i]: pos.append(clean(L[i])); i += 1
-            if all(p.endswith('вне рынка') for p in pos): out.append('Робот Kairos на учебном демо-счёте: все системы вне рынка.')
-            else:
-                out.append('Робот Kairos на учебном демо-счёте.')
-                out += [spoken(('В' + p[1:]) if p.startswith('все системы') else 'Система ' + p) for p in pos]
-            continue
-        if 'Новости с прошлого выпуска</b>' in raw:
-            T = []
-            while i < n and L[i] and not L[i].startswith('<i>'): T.append(clean(re.split(r' — <a ', L[i])[0])); i += 1
-            out.append(f'Новости с прошлого выпуска: {len(T)}.')
-            out += [spoken(t) for t in T[:5]]
-            if len(T) > 5: out.append(f'И ещё {len(T) - 5} — в тексте выпуска.')
-            continue
-        if 'Отпечатки дельты' in raw:
-            out.append('Отпечатки дельты на четырёх часах — наблюдение, не сигнал.')
-            while i < n and L[i]:
-                m = re.search(r'(покупатель|продавец) · (\d\d\.\d\d)', L[i]); a = re.search(r'ср\. цена (\$[\d ]+)', L[i]); i += 1
-                if m: out.append(spoken(f"Скрытый {m.group(1)}, {m.group(2)}" + (f", средняя цена {a.group(1).strip()}" if a else '')))
-            continue
-        if 'Совокупность</b>' in raw:
-            if evening: continue                                       # вечером то же самое скажет итог дня
-            w = re.search(r'ветер (▲ попутный|▼ встречный|нейтральный)', c + raw); e = re.search(r'ETF 5 дн (нет данных|[+−]\$[\d ]+ млн)', raw)
-            bits = ([f"ветер {w.group(1).strip('▲▼ ')}"] if w else []) + ([f"поток в ETF за пять дней {e.group(1)}"] if e and e.group(1) != 'нет данных' else [])
-            if bits: out.append(spoken('Фон: ' + ', '.join(bits) + '. Это наблюдение, не сигнал'))
-            continue
-        if 'Взгляд Kairos</b>' in raw:   # 27.12: свод всех данных перед выпуском — взгляд, не сигнал
-            pp = re.search(r'▲ (\d+)% · ↔ (\d+)% · ▼ (\d+)%', raw)
-            if pp: out.append(f'Взгляд Kairos на сутки: рост — {pp.group(1)} процентов, боковик — {pp.group(2)}, падение — {pp.group(3)}.')
-            else: out.append('Взгляд Kairos на сутки.')
-            while i < n and L[i] and not L[i].startswith('<i>'): out.append(spoken(clean(L[i]))); i += 1
-            if i < n and L[i].startswith('<i>'): out.append('Это взгляд, а не сигнал: робот входит только по своим правилам.'); i += 1
-            continue
-        if 'Месяц Kairos</b>' in raw:
-            out.append('Kairos подводит итог месяца.')
-            while i < n and L[i] and not L[i].startswith('<i>'): out.append(spoken(clean(L[i]))); i += 1
-            continue
-        if 'Неделя Kairos</b>' in raw:
-            out.append('Kairos подводит итог недели.')
-            while i < n and L[i] and not L[i].startswith('<i>'): out.append(spoken(clean(L[i]))); i += 1
-            continue
-        if 'Итог дня</b>' in raw:
-            out.append('Kairos подводит итог дня.')
-            while i < n and L[i] and not L[i].startswith('<i>'): out.append(spoken(clean(L[i]))); i += 1
-            continue
-        if raw.startswith('<i>') and 'Учебный робот' in raw:
-            out.append('Это журнал решений учебного робота на демо-счёте, а не рекомендация и не сигнал к сделке. Сначала дисциплина, потом результат.'); continue
-        c = c.replace('РОБОТ ПРИНЯЛ РЕШЕНИЕ', 'Робот принял решение')
-        out.append(spoken(c))
+    """выпуск → куски текста для голоса. 31.12.2026 (314; Shinobi_Di: «много цифр проговаривается, сложно представить… общее понимание, куда
+    движется, какой фон, вывод; перестрой подачу»): говорим смысл, цифры остаются в тексте и на карте. Основа — поле say взгляда Kairos
+    (docs/README_KAIROS.md → «Текст для голоса»); нет его — plain(). Срочное про робота и день события добавляем сами, по данным."""
+    nm = {'утро': 'Утренний', 'обед': 'Дневной', 'вечер': 'Вечерний'}.get(slot, 'Новый')
+    out = [f"Kairos. {nm} выпуск, {now[:5]}."]
+    VW = _js('data/views.json'); VI = (VW.get('items') or [{}])[0] or {}
+    import datetime as _d
+    from zoneinfo import ZoneInfo
+    H = _d.datetime.now(ZoneInfo('Europe/Amsterdam')); today = H.strftime('%Y-%m-%d')
+    body = say_ok(VI.get('say')) if VI.get('id') == f'{today}-{slot}' and VI.get('say') else None
+    print('голос: текст Kairos' if body else 'голос: запасной текст'); out += body or plain(L, slot, info)
+    if info.get('sig'): out.append('Робот на учебном счёте принял новое решение. Почему и чем кончилось, разберём после закрытия сделки.')
+    elif info.get('pos') and any(q.get('dir') for q in info['pos']): out.append('У робота открыта учебная сделка, он ведёт её по своим правилам.')
+    if info.get('ev'): out.append(spoken('Впереди важное событие: ' + '; '.join(_ev(e) for e in info['ev'][:2]) + '. Новых входов в эти дни нет'))
+    if slot == 'вечер':
+        for k, on, head in (('weekly', H.weekday() == 6 and (VW.get('weekly') or {}).get('id') == H.strftime('%G-W%V'), 'Коротко о неделе.'),
+                            ('monthly', H.day == 1 and (VW.get('monthly') or {}).get('id') == (H.replace(day=1) - _d.timedelta(days=1)).strftime('%Y-%m'), 'Коротко о месяце.')):
+            if not on: continue
+            z = say_ok(VW[k].get('say')); z = z or [spoken(clean(VW[k]['lines'][-1]))]
+            out += [head] + z
+    out.append('Цифры и источники — на сайте, во вкладке «Новости». Это журнал учебного робота, а не совет. Сначала дисциплина, потом результат.')
     return [x for x in out if len(x) > 2]
 
 def chunks(items, target=190, most=18):
