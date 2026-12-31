@@ -1,5 +1,104 @@
 [
 {
+"t": "2026-12-31 06:57",
+"tag": "подтверждено_СМИ",
+"title": "🌍 Как секретные планы Тегерана и критическая ошибка изменили иранскую войну",
+"en": "How Tehran’s Secret Plans, and a Critical Mistake, Reshaped the Iran War",
+"src": [
+[
+"Google News World",
+"https://news.google.com/rss/articles/CBMixAFBVV95cUxNcGd0U3BaWkpvQ3hVcFo2T0xEanZURjIyVGdneEdnSDRXY0Z2QTZ5RG0xRHB2ekNWWk5yRnV6eDF1YTdCdU41QVRQNW9UbEdqd2h0MUc1WURvZk1WNmE5V0tlem9iaXVSVkxSVmxkMEVDaFg2dmgwQV9kN1RsRlNpanNSVkVFZjdGeTVta3dVeWZmWXhxT2NVXzdKMS1CTTFQTXVVNjctZmhLUzFaR1F2TFNPMU5tS0FZd0JRNUw2d2NFLVF4?oc=5"
+],
+[
+"NYT World",
+"https://www.nytimes.com/2026/12/31/world/middleeast/how-tehrans-secret-plans-and-a-critical-mistake-reshaped-the-iran-war.html"
+]
+],
+"add": "2026-12-31 06:57"
+},
+{
+"t": "2026-12-31 06:57",
+"tag": "подтверждено_СМИ",
+"title": "🌍 Президент Кубы обещает никогда не сдаваться, поскольку мировые лидеры осуждают авиаудары Трампа",
+"en": "Cuban president vows never to surrender as world leaders condemn Trump’s airstrikes",
+"src": [
+[
+"Guardian World",
+"https://www.theguardian.com/world/2026/dec/30/cuban-president-vows-never-to-surrender-as-world-leaders-condemn-trumps-airstrike"
+],
+[
+"NYT World",
+"https://www.nytimes.com/2026/12/29/world/americas/us-trump-cuba-strikes-un-security-council.html"
+]
+],
+"add": "2026-12-31 06:57"
+},
+{
+"t": "2026-12-31 06:57",
+"tag": "не_проверено",
+"title": "🌍 Я изучаю войну, чтобы заработать на жизнь. Вот почему я надеюсь на 2027 год",
+"en": "I study war for a living. Here’s why I’m hopeful about 2027",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/opinions/2026/12/31/i-study-war-for-a-living-heres-why-im-hopeful-about-2027?traffic_source=rss"
+]
+],
+"add": "2026-12-31 06:57"
+},
+{
+"t": "2026-12-31 06:57",
+"tag": "не_проверено",
+"title": "🌍 «Все было разбито и сломано»: последствия июньских расистских нападений в Белфасте",
+"en": "‘Everything was smashed and broken’: the aftermath of June’s racist attacks in Belfast",
+"src": [
+[
+"Guardian World",
+"https://www.theguardian.com/uk-news/2026/dec/31/belfast-racist-attacks-june-2026-victims-aftermath"
+]
+],
+"add": "2026-12-31 06:57"
+},
+{
+"t": "2026-12-31 06:57",
+"tag": "не_проверено",
+"title": "🌍 Woolworths объявляет о потере продаж в размере 1 миллиарда долларов из-за кибератак, а Дэвид Джонс приостанавливает подарочные карты",
+"en": "Woolworths announces $1bn in lost sales from cyber-attacks while David Jones pauses gift cards",
+"src": [
+[
+"Guardian World",
+"https://www.theguardian.com/technology/2026/dec/31/woolworths-announces-1bn-in-lost-sales-from-cyber-attacks"
+]
+],
+"add": "2026-12-31 06:57"
+},
+{
+"t": "2026-12-31 06:57",
+"tag": "не_проверено",
+"title": "Разработчик Биткойна поддерживает компромисс Waystone, несмотря на предупреждение АНБ",
+"en": "Bitcoin dev stands by Waystone compromise despite NSA warning",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/bitcoin-dev-stands-by-waystone-compromise-despite-nsa-warning?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+],
+"add": "2026-12-31 06:57"
+},
+{
+"t": "2026-12-31 06:57",
+"tag": "не_проверено",
+"title": "🌍 Китайские двигатели приводят в действие новую волну российских дронов, говорят эксперты",
+"en": "Chinese engines are powering new wave of Russian drones, experts say",
+"src": [
+[
+"Guardian World",
+"https://www.theguardian.com/world/2026/dec/31/russia-drones-engines-made-china-ukraine"
+]
+],
+"add": "2026-12-31 06:57"
+},
+{
 "t": "2026-12-28 14:04",
 "tag": "проверено_Kairos",
 "title": "Strategy приостановила покупки биткоина и выкупила привилегированные акции STRC на $242,6 млн",
@@ -1070,111 +1169,5 @@
 ]
 ],
 "add": "2026-12-29 23:33"
-},
-{
-"t": "2026-12-29 23:33",
-"tag": "не_проверено",
-"title": "🌍 Десятки убиты в результате ударов Саудовской Аравии по портовому городу на Красном море в Йемене, говорят хуситы",
-"en": "Dozens Killed in Saudi Strikes on Red Sea Port City in Yemen, Houthis Say",
-"src": [
-[
-"NYT World",
-"https://www.nytimes.com/2026/12/29/world/middleeast/saudi-strikes-mokha-yemen-houthis.html"
-]
-],
-"add": "2026-12-29 23:33"
-},
-{
-"t": "2026-12-29 23:33",
-"tag": "не_проверено",
-"title": "Биткойн-ETF привлекли 449 миллионов долларов за три торговых дня, но только два фонда получали приток каждый день.",
-"en": "Bitcoin ETFs drew $449 million in three trading days, but only two funds saw inflows every day",
-"src": [
-[
-"CryptoSlate",
-"https://cryptoslate.com/bitcoin-etfs-drew-449-million-in-three-trading-days-but-only-two-funds-saw-inflows-every-day/"
-]
-],
-"add": "2026-12-29 23:33"
-},
-{
-"t": "2026-12-29 23:33",
-"tag": "не_проверено",
-"title": "Initia прекращает работу блокчейна после потери $6,8 млн в результате ряда эксплойтов и переносит токен в Ethereum",
-"en": "Initia sunsets blockchain after losing $6.8 million in string of exploits, migrates token to Ethereum",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/ecosystems/2026-12-29-initia-sunsets-blockchain-losing-6-8-million-string-exploits-migrates-token-ethereum-457994"
-]
-],
-"add": "2026-12-29 23:33"
-},
-{
-"t": "2026-12-28 17:50",
-"tag": "проверено_Kairos",
-"title": "США нанесли удар по Кубе, биткоин опустился ниже $48 000",
-"note": "Удары 28.12 по военному объекту и верфи в порту Гаваны подтвердили Трамп (Truth Social) и министр обороны Хегсет, пишут Breaking Defense, CNBC, NPR, CBS; минимум BTC на Binance 4Ч — $47 676 (04–08 UTC).",
-"en": "Trump Drops Bombs on Cuba, Bitcoin Drops Below $48,000",
-"src": [
-[
-"Decrypt",
-"https://breakingdefense.com/2026/12/us-launches-military-strikes-on-cuba-in-what-trump-calls-precision-strikes/"
-]
-],
-"add": "2026-12-29 18:14"
-},
-{
-"t": "2026-12-22 11:40",
-"tag": "проверено_Kairos",
-"title": "Корейская Bitmax продаёт все 551,5 BTC за USDT",
-"note": "Решение совета директоров 21.12 раскрыто в DART: продажа 551,5 BTC частями до ~31.12, ≈25,8M USDT; ~$26M — для рынка мелочь, но сигнал капитуляции казначейств.",
-"en": "South Korea’s top Bitcoin treasury firm plans to sell all its Bitcoin",
-"src": [
-[
-"Cointelegraph",
-"https://bitcoinmagazine.com/news/south-korean-bitmax-plans-to-sell-all"
-]
-],
-"add": "2026-12-29 18:14"
-},
-{
-"t": "2026-12-29 18:14",
-"tag": "подтверждено_СМИ",
-"title": "🌍 Президент Финляндии рассказал BBC, как Путин извинился за сбившую самолет российскую ракету",
-"en": "Finland's president tells BBC how Putin apologised for downed Russian missile",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/news/2026/12/29/finland-boosts-air-defences-after-shooting-down-russian-missile?traffic_source=rss"
-],
-[
-"BBC World",
-"https://www.bbc.co.uk/news/videos/c64gg0w0x2j3o?at_medium=RSS&amp;at_campaign=rss"
-],
-[
-"Google News World",
-"https://news.google.com/rss/articles/CBMisgFBVV95cUxNdV96WkppNjRlSlB2Zmx6V01GS1RTbEMyTDRhYVRYUVRUakw3QW9wYW9oSTF4TnJXd082TG4yTUdiS2ZJbVB4NU0yenVydGdBeUxFR2sxeGh6V2RTa2oxMlRhTjBFX3g4bkVRU2dXdjktQWJrZU1oZG1aUzkxOFF0b29iMXpRcXhzaklXcWQtS2NRYlExMUdHdjVXMWJqdUVudkx1b0NGeFotQ1JGUkR6QTd3?oc=5"
-]
-],
-"note": "Александр Стубб сказал, что Владимиру Путину «довольно редко» приходится приносить такие извинения. Al Jazeera: Страна-член НАТО Финляндия покупает современный радар обнаружения беспилотников за 85 млн долларов США после перехвата российской ракеты.",
-"add": "2026-12-29 18:14"
-},
-{
-"t": "2026-12-29 18:14",
-"tag": "подтверждено_СМИ",
-"title": "🌍 Рост акций на фоне того, как рынки игнорируют нападение США на Кубу — Reuters",
-"en": "Stocks rise as markets shrug off US attack on Cuba - Reuters",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/news/2026/12/29/fight-submit-or-rise-up-what-are-cubas-options-after-us-attack?traffic_source=rss"
-],
-[
-"Reuters",
-"https://news.google.com/rss/articles/CBMigwFBVV95cUxQVzdtTGxvbzF3R25xM0d0MUgwSGgwNVdhYkcxQU1tdjJvN3pMMFFzNk5NbEJQUHlYbFI0aGRFMUdCQVJtRGw4eWJqMWNfSW1yTW1ONVl6ZzNQTGZ4ekNhcDdOMWN4RDktRDBvOWZVb293Y21ZQmZtMC1LZGRpdGFWN3VEOA?oc=5"
-]
-],
-"add": "2026-12-29 18:14"
 }
 ]
