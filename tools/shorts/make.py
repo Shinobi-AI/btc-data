@@ -118,12 +118,12 @@ def window(i, t, dur):
     cx = VW / 2 if side > VW else min(max(cx, side / 2), VW - side / 2); cy = min(max(cy, side / 2), VH - side / 2); q = WS / (side * SF); X0, Y0 = cx - side / 2, cy - side / 2
     o = cv2.warpAffine(im, np.float32([[q, 0, -X0 * SF * q], [0, q, -Y0 * SF * q]]), (WS, WS), flags=cv2.INTER_AREA if q < 1 else cv2.INTER_CUBIC, borderValue=(17, 17, 22))
     if s.get('ring', 1):
-        a = ease((t - 1.0) / .3)
+        q0 = .25 if s.get('toast') else 1.0; a = ease((t - q0) / .3)       # с окном-отказом всё раньше: его надо успеть прочесть
         if a > 0:
             u = WS / side; p = 7; A = (int(max(6, (x - X0 - p) * u)), int(max(6, (y - Y0 - p) * u))); B = (int(min(WS - 7, (x + w - X0 + p) * u)), int(min(WS - 7, (y + h - Y0 + p) * u)))
             l = o.copy(); cv2.rectangle(l, A, B, GOLD, 7, cv2.LINE_AA); o = cv2.addWeighted(l, a, o, 1 - a, 0)
-            if s.get('tap') and 1.2 < t < 1.9:
-                l = o.copy(); g = (t - 1.2) / .7; cv2.circle(l, ((A[0] + B[0]) // 2, (A[1] + B[1]) // 2), int(30 + 90 * g), (255, 255, 255), 10, cv2.LINE_AA); o = cv2.addWeighted(l, 1 - g, o, g, 0)
+            if s.get('tap') and q0 + .1 < t < q0 + .8:
+                l = o.copy(); g = (t - q0 - .1) / .7; cv2.circle(l, ((A[0] + B[0]) // 2, (A[1] + B[1]) // 2), int(30 + 90 * g), (255, 255, 255), 10, cv2.LINE_AA); o = cv2.addWeighted(l, 1 - g, o, g, 0)
     return o.astype(np.float32)
 CUT = [0] + [ST[i] - .22 for i in range(1, len(LN))] + [END]
 def frame(t):
@@ -132,7 +132,7 @@ def frame(t):
         i = max(j for j in range(len(LN)) if CUT[j] <= t); i = min(i, len(LN) - 1); tl = t - CUT[i]; du = CUT[i + 1] - CUT[i]; o = window(i, tl, du)
         if i and tl < .25: o = window(i - 1, CUT[i] - CUT[i - 1] + tl, CUT[i] - CUT[i - 1]) * (1 - tl / .25) + o * tl / .25
         fr[WY:WY + WS, WX:WX + WS] = fr[WY:WY + WS, WX:WX + WS] * (1 - WM) + o * WM; fr = over(fr, FRM)
-        if TS[i]: fr = over(fr, TS[i], ease((tl - 1.45) / .18))
+        if TS[i]: fr = over(fr, TS[i], ease((tl - .75) / .18))
         fr = over(fr, HOOK, 1, int(-26 * (1 - ease((t + .1) / .4))))
         for a, b, L in CP:
             if a <= t < b: fr = over(fr, L, ease((t - a + .08) / .12))
