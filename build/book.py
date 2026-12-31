@@ -139,6 +139,8 @@ def md(text):
             cover='cover.' in im.group(2)
             cap=f'<figcaption>{inline(im.group(1))}</figcaption>' if im.group(1) and not cover else ''
             out.append(f'<figure class="{"bkf bkcover" if cover else "bkf"}">{body}{cap}</figure>');i+=1;continue
+        em=re.match(r'^\[строка\] (.+)$',l)   # 31.12 (312): строка-изречение в начале главы; обычный <p>, поэтому её читает и голос
+        if em:out.append(f'<p class="bkep" style="margin:4px auto 20px;max-width:21em;text-align:center;font:italic 600 1.13em/1.5 Georgia,serif;color:#6b1d14">{inline(em.group(1))}</p>');i+=1;continue
         if l.strip()=='[сделки робота]':out.append('<!--TRADES-->');i+=1;continue
         pm=re.match(r'^\[часть\] (.+)$',l)
         if pm:out.append(f'<div class="bkpartsep"><span>{inline(pm.group(1))}</span></div>');i+=1;continue
