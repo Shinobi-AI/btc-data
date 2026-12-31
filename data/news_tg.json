@@ -1,5 +1,87 @@
 [
 {
+"t": "2026-12-31 15:55",
+"tag": "подтверждено_СМИ",
+"title": "🌍 «Я просто хочу, чтобы это закончилось»: кубинцы размышляют об ударах США в Гаване",
+"en": "‘I just want it to end’: Cubans reflect on the US strikes in Havana",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/features/longform/2026/12/31/i-just-want-it-to-end-cubans-reflect-on-the-us-strikes-in-havana?traffic_source=rss"
+],
+[
+"BBC World",
+"https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&amp;at_campaign=rss"
+]
+],
+"add": "2026-12-31 15:55"
+},
+{
+"t": "2026-12-31 15:55",
+"tag": "не_проверено",
+"title": "Один фонд BlackRock не позволил ETF США Ether закончить день в минусе",
+"en": "One BlackRock fund kept US Ether ETFs from ending the day in the red",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/one-blackrock-fund-kept-us-ether-etfs-from-ending-the-day-in-the-red/"
+]
+],
+"add": "2026-12-31 15:55"
+},
+{
+"t": "2026-12-31 15:55",
+"tag": "не_проверено",
+"title": "🌍 Индекс FTSE 100 завершил год с ростом на 10%, несмотря на войну и рост процентных ставок",
+"en": "FTSE 100 ends the year 10% up despite war and rising interest rates",
+"src": [
+[
+"Guardian World",
+"https://www.theguardian.com/business/2026/dec/31/ftse-100-shares-up-despite-war-rising-interest-rates"
+]
+],
+"add": "2026-12-31 15:55"
+},
+{
+"t": "2026-12-31 15:55",
+"tag": "не_проверено",
+"title": "Крупнейшие крипто-ограбления 2026 года, во главе с рекордной потерей Binance в 6,3 миллиарда долларов",
+"en": "The Biggest Crypto Heists of 2026, Led by Binance’s Record $6.3B Loss",
+"src": [
+[
+"Bitcoin.com",
+"https://news.bitcoin.com/security/biggest-crypto-heists-2026-binance-record-6-3b-loss/"
+]
+],
+"add": "2026-12-31 15:55"
+},
+{
+"t": "2026-12-31 15:55",
+"tag": "не_проверено",
+"title": "Поддельное приложение Android VPN дает хакерам доступ к закрытым ключам криптокошелька: Касперский",
+"en": "Fake Android VPN app gives hackers access to crypto wallet private keys: Kaspersky",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/ecosystems/2026-12-31-fake-android-vpn-app-gives-hackers-access-to-crypto-wallet-private-keys-kaspersky-458087"
+]
+],
+"add": "2026-12-31 15:55"
+},
+{
+"t": "2026-12-31 15:55",
+"tag": "не_проверено",
+"title": "Разработчики Bittensor не смогли применить исправление безопасности до кражи 229 000 TAO, сообщает фонд",
+"en": "Bittensor developers failed to apply security fix before 229,000 TAO theft, foundation says",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/ecosystems/2026-12-31-bittensor-developers-failed-to-apply-security-fix-before-229000-tao-theft-foundation-says-458084"
+]
+],
+"add": "2026-12-31 15:55"
+},
+{
 "t": "2026-12-30 13:07",
 "tag": "проверено_Kairos",
 "title": "Суд США заморозил одобрение «вечных» фьючерсов на акции у Coinbase и Kalshi",
@@ -1059,91 +1141,5 @@
 ]
 ],
 "add": "2026-12-30 12:29"
-},
-{
-"t": "2026-12-30 12:29",
-"tag": "не_проверено",
-"title": "🌍 В результате последней забастовки на Украине в детском саду выбиты окна - Reuters",
-"en": "A kindergarten's windows are blown out in the latest strike on Ukraine - Reuters",
-"src": [
-[
-"Reuters",
-"https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBsTkQxSGE2T0JHVDFzdnRyOHNPLW1zWG9pUl9vVTF6eVdJNVNneVZyYks1UXpJeWJPQi1oMkZwbG04MnEteUJTQnVoUzdpMkJsLVVJN29fVlVRS0J3cXMtbzVBSzdacmc?oc=5"
-]
-],
-"add": "2026-12-30 12:29"
-},
-{
-"t": "2026-12-30 12:29",
-"tag": "не_проверено",
-"title": "Взлом бразильской криптовалютной биржи раскрывает пределы доказательства резервов",
-"en": "Brazilian crypto exchange hack exposes the limits of proof of reserves",
-"src": [
-[
-"CryptoSlate",
-"https://cryptoslate.com/brazilian-crypto-exchange-hack-exposes-the-limits-of-proof-of-reserves/"
-]
-],
-"add": "2026-12-30 12:29"
-},
-{
-"t": "2026-12-30 12:29",
-"tag": "не_проверено",
-"title": "Bittensor прекращает производить блоки из-за подозрения в криптоэксплойте",
-"en": "Bittensor stops producing blocks amid suspected crypto exploit",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/bittensor-halts-block-production-suspected-12m-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-],
-"add": "2026-12-30 12:29"
-},
-{
-"t": "2026-12-30 11:27",
-"tag": "подтверждено_СМИ",
-"title": "2026 год в крипто-ETF: Уолл-стрит открыла больше дверей, поскольку инвесторы направились к выходу",
-"en": "The Year in Crypto ETFs 2026: Wall Street Built More Doors as Investors Headed for the Exits",
-"src": [
-[
-"Bitcoin.com",
-"https://news.bitcoin.com/altcoins/altcoin-etfs-2026-how-zcash-hyperliquid-emerged-wall-street-winners/"
-],
-[
-"Decrypt",
-"https://decrypt.co/385785/year-crypto-etfs-2026-wall-street-built-more-doors-investors-head-exits"
-]
-],
-"add": "2026-12-30 11:27"
-},
-{
-"t": "2026-12-30 11:27",
-"tag": "подтверждено_СМИ",
-"title": "🌍 Россия снова наносит удары по украинским городам за несколько часов до перемирия",
-"en": "Russia Strikes Ukrainian Cities Hours Before a Truce, Again",
-"src": [
-[
-"Google News World",
-"https://news.google.com/rss/articles/CBMikwFBVV95cUxNYTJsaXJNcmNJdmdLMEttTmZSZ0JsckJ6TlRCT196SE5ORDRCMjk1Rm9PZDZqTzVhYVdiU3NjTGFoWGRWbFFxNjNKcTYtcjNUUUpOYVRRQkctS1FEdnZJV0Nac1pzRG9CeERtWGxJd09jdFBUaWlKU2g3TFJvVWhiRjVrb0Q0dnlpVWRZM19SbnFmSVE?oc=5"
-],
-[
-"NYT World",
-"https://www.nytimes.com/2026/12/30/world/europe/ukraine-russia-strikes-cease-fire.html"
-]
-],
-"add": "2026-12-30 11:27"
-},
-{
-"t": "2026-12-30 11:27",
-"tag": "не_проверено",
-"title": "🌍 КОММЕНТАРИЙ: Огромные дисбалансы в мировой торговле – это бомба замедленного действия – Reuters",
-"en": "COMMENTARY: Super-sized global trade imbalances are a ticking time bomb - Reuters",
-"src": [
-[
-"Reuters",
-"https://news.google.com/rss/articles/CBMixAFBVV95cUxNbUFUbk1MeHFiZHpiMkxOX0xrNXJGXzMxTUNKeXZ4YzBSNEtkaW1YaUZXWW9wcmtBNkRFZHBoRXh5RGVybjJ0OTc1LWp1QUNnUEQxR0VMTm5EZVpBZU9tVl9nc3FyamtETEdGSzBOdGNJQWxBN05pU2ZUVVV4ei1iVjNBdWFDY1V5NTBPYld1OE0wcnM5aDhIMDJ3ZXBUMXJMM2x4NnRkRS1DZ2RHSFQxOGZKY3l6Ykg0cENjVWpsR3FvVC1i?oc=5"
-]
-],
-"add": "2026-12-30 11:27"
 }
 ]
