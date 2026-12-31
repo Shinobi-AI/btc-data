@@ -1,11 +1,190 @@
 [
 {
+"t": "2026-12-31 15:45",
+"src": "CryptoSlate",
+"title": "One BlackRock fund kept US Ether ETFs from ending the day in the red",
+"link": "https://cryptoslate.com/one-blackrock-fund-kept-us-ether-etfs-from-ending-the-day-in-the-red/"
+},
+{
+"t": "2026-12-31 15:45",
+"src": "Guardian World",
+"title": "FTSE 100 ends the year 10% up despite war and rising interest rates",
+"link": "https://www.theguardian.com/business/2026/dec/31/ftse-100-shares-up-despite-war-rising-interest-rates",
+"cat": "geo",
+"desc": "UK’s blue-chip share index extends its winning streak to a record-equalling six years in a row"
+},
+{
+"t": "2026-12-31 15:08",
+"src": "NYT World",
+"title": "Iran ‘Ready for War,’ Foreign Minister Says, as Trump Considers Renewed Strikes",
+"link": "https://www.nytimes.com/2026/12/31/world/middleeast/iran-war-reaction-trump-us-strikes.html",
+"cat": "geo",
+"desc": "The comments by the Iranian minister, Abbas Araghchi, came after reports that President Trump was thinking about new military action."
+},
+{
+"t": "2026-12-31 15:00",
+"src": "Bitcoin.com",
+"title": "The Biggest Crypto Heists of 2026, Led by Binance’s Record $6.3B Loss",
+"link": "https://news.bitcoin.com/security/biggest-crypto-heists-2026-binance-record-6-3b-loss/"
+},
+{
+"t": "2026-12-31 14:58",
+"src": "Reuters",
+"title": "Sudan says drone launched from Ethiopia killed Al Jazeera cameraman - Reuters",
+"link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNbzVuc1JieGJKbnh1bDRyU0M4blUtSG1GcFNuN0JXak1fRDZUTTJLUjhqUHJ4bGZmTVB6NGVDbUdIOFlfLTZuSTRUakIyYU9zNEthWTRKTUs4THlkcmlmTk9BT1N2OEt3WnA3VVRITFpHTklqVThISTdPRmtBZ1d2N0NIRENKMUNuVTBLU09wTHpSMFNIb0lPYWZBQ3F4THVWZUZTM0ZESnFoUEl0Z1pCU0lrdU9ORTEweGF0RnpjRTc?oc=5",
+"cat": "geo"
+},
+{
+"t": "2026-12-31 14:54",
+"src": "The Block",
+"title": "Fake Android VPN app gives hackers access to crypto wallet private keys: Kaspersky",
+"link": "https://www.theblock.co/news/ecosystems/2026-12-31-fake-android-vpn-app-gives-hackers-access-to-crypto-wallet-private-keys-kaspersky-458087"
+},
+{
+"t": "2026-12-31 14:37",
+"src": "The Block",
+"title": "Bittensor developers failed to apply security fix before 229,000 TAO theft, foundation says",
+"link": "https://www.theblock.co/news/ecosystems/2026-12-31-bittensor-developers-failed-to-apply-security-fix-before-229000-tao-theft-foundation-says-458084"
+},
+{
+"t": "2026-12-31 14:04",
+"src": "Google News World",
+"title": "Amid fears of war with Iran: Two Israeli cities open bomb shelters for weekend - The Jerusalem Post",
+"link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE83S0Z4d3Z0ZGhsaVJqS09aQWIyLVJDVS1qdXQwOTVweFVnRG54N29odnFBbWxvUS13aVlKclBQb3hMQVBsT19BczYxWXNYa0JzTXgtNFhtTjBCOWNORzFCcmJvekt3ZHM1QlctOElB?oc=5",
+"cat": "geo"
+},
+{
+"t": "2026-12-31 13:51",
+"src": "Google News World",
+"title": "Russia and Ukraine enter 2-day New Year ceasefire and swap hundreds more prisoners - AP News",
+"link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQVC1BZzFBYkJaa1Q2TE15WVdXdkF4M0ZIZWFUS3BYMlQzSkVzSUxKaEhQeGVGdlRVdEFub0g2YzU0MnJmN1Q5SkdZd3AtQkFvNTN1MHp4elkyY0h5WnpJVUFsZEplUUpYZllFR3BHYm84UmZiOWdJV2lIekUtUzNKLUFMRDU0ZkJKc2c1YlF5NGlJZFBYNmdZbDFTdHdVY1pCZXgxUXd5bXpRQQ?oc=5",
+"cat": "geo"
+},
+{
+"t": "2026-12-31 13:42",
+"src": "Al Jazeera",
+"title": "Why was JD Vance missing when Trump announced the Cuba strikes?",
+"link": "https://www.aljazeera.com/news/2026/12/31/why-was-jd-vance-missing-when-trump-announced-the-cuba-strikes?traffic_source=rss",
+"cat": "geo",
+"desc": "Trump, Rubio and Hegseth have all defended Monday's attack, but the vice president has stayed out of public view."
+},
+{
+"t": "2026-12-31 13:24",
+"src": "Guardian World",
+"title": "Palestinian-American goes on hunger strike in Israeli detention",
+"link": "https://www.theguardian.com/world/2026/dec/31/palestinian-american-goes-on-hunger-strike-in-israeli-detention",
+"cat": "geo",
+"desc": "Hatem Mohtaseb being held without charge in West Bank prison after visiting family in East Jerusalem"
+},
+{
+"t": "2026-12-31 13:19",
+"src": "Al Jazeera",
+"title": "‘I just want it to end’: Cubans reflect on the US strikes in Havana",
+"link": "https://www.aljazeera.com/features/longform/2026/12/31/i-just-want-it-to-end-cubans-reflect-on-the-us-strikes-in-havana?traffic_source=rss",
+"cat": "geo",
+"desc": "Residents in Havana's Casablanca neighbourhood say they were terrified by Monday's US bombing campaign at a nearby site."
+},
+{
+"t": "2026-12-31 13:13",
+"src": "Guardian World",
+"title": "Ukrainians to enter new year with power outages and threat of attacks as ceasefire ends",
+"link": "https://www.theguardian.com/world/2026/dec/31/ukraine-new-year-power-outages-threat-attacks-ceasefire-ends",
+"cat": "geo",
+"desc": "As conflict nears fifth anniversary there is little evidence that the end is in sight despite Trump’s claims"
+},
+{
+"t": "2026-12-31 13:05",
+"src": "Guardian World",
+"title": "Nick Minchin casts doubt on 9/11 attacks, saying there is ‘some dispute’ about Pentagon crash",
+"link": "https://www.theguardian.com/us-news/2027/jan/01/nick-minchin-911-attacks-pentagon-crash-comments-ntwnfb",
+"cat": "geo",
+"desc": "Former Liberal minister says he is not a conspiracy theorist, but promotes false claim no wreckage was found and says suggestion it was an inside job is an ‘interesting question’"
+},
+{
+"t": "2026-12-31 13:00",
+"src": "Bitcoin.com",
+"title": "Saylor’s 2140 Bitcoin Prediction: Satoshi’s Stash Intact, Last Coin Mined, Network Stronger",
+"link": "https://news.bitcoin.com/featured/saylors-2140-bitcoin-prediction-satoshis-stash-intact-last-coin-mined-network-stronger/"
+},
+{
+"t": "2026-12-31 12:59",
+"src": "Al Jazeera",
+"title": "Yemeni parties demand UN action after Houthi attack kills two in Taiz",
+"link": "https://www.aljazeera.com/news/2026/12/31/yemeni-parties-demand-un-action-after-houthi-attack-kills-two-in-taiz?traffic_source=rss",
+"cat": "geo",
+"desc": "Political bloc says Houthi attack hit residential areas in besieged Taiz, killing two and wounding at least 47."
+},
+{
+"t": "2026-12-31 12:45",
+"src": "CryptoSlate",
+"title": "How reversing two Bitcoin trades can change a Canadian investor’s gain by C$15,000",
+"link": "https://cryptoslate.com/how-reversing-two-bitcoin-trades-can-change-a-canadian-investors-gain-by-c15000/"
+},
+{
+"t": "2026-12-31 12:40",
+"src": "Cointelegraph",
+"title": "A serial hacker? Bittensor attacker’s wallets linked to 19 incidents",
+"link": "https://cointelegraph.com/news/bittensor-exploit-points-serial-hacker-19-incidents?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+},
+{
+"t": "2026-12-31 12:33",
+"src": "BBC World",
+"title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
+"link": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&amp;at_campaign=rss",
+"cat": "geo",
+"desc": "Oil prices jump more than 6% on the reports that the US president discussed resuming major combat operations at a meeting on Wednesday."
+},
+{
+"t": "2026-12-31 12:21",
+"src": "NYT World",
+"title": "Al Jazeera Journalist Killed in Strikes on Sudan Hotel",
+"link": "https://www.nytimes.com/2026/12/31/world/africa/aljazeera-cameraman-killed-sudan-ethiopa.html",
+"cat": "geo",
+"desc": "The cameraman Eltayib Hassan was among three civilians killed in drone strikes, as clashes between Sudan and Ethiopia risk a wider conflict between the two countries."
+},
+{
+"t": "2026-12-31 12:12",
+"src": "Al Jazeera",
+"title": "Tehran says scientists assassinated: Israel’s history of killings in Iran",
+"link": "https://www.aljazeera.com/news/2026/12/31/iran-says-scientists-assassinated-how-israel-carried-out-killings-in-iran?traffic_source=rss",
+"cat": "geo",
+"desc": "Assassinations mark the continuation of Israel’s covert operations, alongside open conflict."
+},
+{
+"t": "2026-12-31 12:00",
+"src": "CryptoSlate",
+"title": "Selling Bitcoin before midnight may save Dutch holders nothing if they buy back in January",
+"link": "https://cryptoslate.com/selling-bitcoin-before-midnight-may-save-dutch-holders-nothing-if-they-buy-back-in-january/"
+},
+{
+"t": "2026-12-31 12:00",
+"src": "NYT World",
+"title": "U.S. Airlines Ask Trump Not to Impose Tariffs on Brazilian Jets",
+"link": "https://www.nytimes.com/2026/12/31/us/tariffs-airplanes-brazil-trump.html",
+"cat": "geo",
+"desc": "Several airlines and industry groups said the proposed 10 percent tariff on aircraft from Brazil could disrupt operations and lead to higher fares."
+},
+{
+"t": "2026-12-31 11:35",
+"src": "CryptoSlate",
+"title": "Why Bitcoin longs can still pay shorts when Binance perpetuals trade below spot",
+"link": "https://cryptoslate.com/why-bitcoin-longs-can-still-pay-shorts-when-binance-perpetuals-trade-below-spot/"
+},
+{
 "t": "2026-12-31 11:14",
 "src": "NYT World",
 "title": "Iran ‘Ready for War,’ Foreign Minister Says, as U.S. Considers Strikes",
 "link": "https://www.nytimes.com/2026/12/31/world/middleeast/iran-reaction-united-states-strikes.html",
 "cat": "geo",
 "desc": "The comments by the Iranian minister, Abbas Araghchi, came after reports that President Trump was thinking about new military action."
+},
+{
+"t": "2026-12-31 11:01",
+"src": "NYT World",
+"title": "How Tehran’s Secret Plans, and a Critical Mistake, Reshaped the Iran War",
+"link": "https://www.nytimes.com/2026/12/31/world/middleeast/iran-planning-israel-us-strikes-khamenei.html",
+"cat": "geo",
+"desc": "An early salvo of the Israeli and American attack killed Ayatollah Ali Khamenei and top military officials. The regime turned to Plan 110."
 },
 {
 "t": "2026-12-31 11:00",
@@ -188,6 +367,14 @@
 },
 {
 "t": "2026-12-31 05:01",
+"src": "NYT World",
+"title": "Cuba’s Leaders Say They Are Ready for a Fight After U.S. Strikes on Havana",
+"link": "https://www.nytimes.com/2026/12/31/world/americas/cuba-fight-us-trump.html",
+"cat": "geo",
+"desc": "The Trump administration wants Cuba’s leaders to give up power. Those officials say over their dead bodies."
+},
+{
+"t": "2026-12-31 05:01",
 "src": "Google News World",
 "title": "How Tehran’s Secret Plans, and a Critical Mistake, Reshaped the Iran War - The New York Times",
 "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcGd0U3BaWkpvQ3hVcFo2T0xEanZURjIyVGdneEdnSDRXY0Z2QTZ5RG0xRHB2ekNWWk5yRnV6eDF1YTdCdU41QVRQNW9UbEdqd2h0MUc1WURvZk1WNmE5V0tlem9iaXVSVkxSVmxkMEVDaFg2dmgwQV9kN1RsRlNpanNSVkVFZjdGeTVta3dVeWZmWXhxT2NVXzdKMS1CTTFQTXVVNjctZmhLUzFaR1F2TFNPMU5tS0FZd0JRNUw2d2NFLVF4?oc=5",
@@ -200,6 +387,13 @@
 "link": "https://www.theguardian.com/world/2026/dec/31/russia-drones-engines-made-china-ukraine",
 "cat": "geo",
 "desc": "Many of latest jet-powered drones wreaking havoc in Ukraine appear to include Chinese dual-use technologies"
+},
+{
+"t": "2026-12-31 04:52",
+"src": "Google News World",
+"title": "China Extends Tariff Relief on Canada Under Deal With Carney - Bloomberg",
+"link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNRVJFTE5EdWg2NFZFYnQzaTlCR1FjSGtlNUF3VnJCVm41Nk9MZWJzaVhDUVV1cnFoeld6cFBMVjl1ZnkwTXBtQ0xRN1ZMM1JRRDU0SXlROWxHNXFXVC1BaFJQa0owWlNKVnBZY2VhSzllVFczOGtCMS1IUVBRQ0J3dUZJZ2VreENLVnBMWHZ1bHdndl9uV05Xb2k0cTRpeS0zb3E5bFdzVkhHSDl4OGxKOA?oc=5",
+"cat": "geo"
 },
 {
 "t": "2026-12-31 04:50",
@@ -228,7 +422,7 @@
 "title": "Trump reportedly mulling new attacks on Iran",
 "link": "https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports",
 "cat": "geo",
-"desc": "Trump administration said to be frustrated by 10-month conflict and may act before Democrats seize control of Congress next week"
+"desc": "Foreign minister says Iranian forces are more prepared for war than at any time since conflict began in February"
 },
 {
 "t": "2026-12-31 02:25",
@@ -447,7 +641,7 @@
 "title": "Second 48-hour ceasefire between Ukraine and Russia takes effect",
 "link": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&amp;at_campaign=rss",
 "cat": "geo",
-"desc": "The truce, which is due to remain in place until the evening of 1 January, follows deadly strikes from both sides."
+"desc": "A teenager was killed by a Russian drone in the Ukrainian city of Kharkiv on the first day of the 48-hour truce, the mayor said."
 },
 {
 "t": "2026-12-30 21:00",
@@ -865,193 +1059,5 @@
 "src": "CryptoSlate",
 "title": "21Shares shuts down Solana ETF after $100 million in net outflows",
 "link": "https://cryptoslate.com/21shares-shuts-down-solana-etf-after-100-million-in-net-outflows/"
-},
-{
-"t": "2026-12-30 13:09",
-"src": "Google News World",
-"title": "Mozambique confirms attacks on \"religious communities\" after reported beheadings of 34 Christians - CBS News",
-"link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNT3BwdXotZy1WUWh0TFpNaWVlWmN0TU1iT1Vxc3QxWGFTMFdwSVBBWVJRUzRLQW42RXBiWDNmQ0UtS3lMaU05LTRiVnRKYTFsbVl6enFuNmtzY3k1RDJzOEJxNjdvNVRTLXdkNG45ZU5nSXNaOVNmMGF2VmNRNUo4UzBXbmtreG1rV0FDdFRQd1dIZw?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-30 13:07",
-"src": "Cointelegraph",
-"title": "US judge freezes approvals for stock perps on Coinbase and Kalshi",
-"link": "https://cointelegraph.com/news/us-judge-cftc-stock-perpetual-coinbase-bitnomial-kalshi?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-30 13:05",
-"src": "NYT World",
-"title": "World Leaders Condemn U.S. Strike on Cuba but Show Little Will to Stop Trump",
-"link": "https://www.nytimes.com/2026/12/29/world/americas/us-trump-cuba-strikes-un-security-council.html",
-"cat": "geo",
-"desc": "The Trump administration accused Havana of amassing offensive weapons, while Cuba said it posed no threat. Much of the world criticized the attack but offered Cuba little beyond words."
-},
-{
-"t": "2026-12-30 13:03",
-"src": "Cointelegraph",
-"title": "Would Bitcoin survive a zombie apocalypse? Big Questions",
-"link": "https://cointelegraph.com/magazine/would-bitcoin-survive-a-zombie-apocalypse-big-questions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-30 13:02",
-"src": "Guardian World",
-"title": "Pope Leo urges US and Cuba to open ‘sincere dialogue’ after Havana strike",
-"link": "https://www.theguardian.com/world/2026/dec/30/pope-concern-welfare-cuba-us-attack",
-"cat": "geo",
-"desc": "First US pope says wellbeing of Cuban people should be prioritised, in first public response to strike on naval shipyard"
-},
-{
-"t": "2026-12-30 13:00",
-"src": "Bitcoin.com",
-"title": "Bitcoin Survives ‘Going to Zero’ Fears as Strategist Calls the Bottom",
-"link": "https://news.bitcoin.com/market-updates/bitcoin-survives-going-to-zero-fears-as-strategist-calls-the-bottom/"
-},
-{
-"t": "2026-12-30 12:54",
-"src": "Google News World",
-"title": "German police suspect Leverkusen explosion that killed eight was deliberate - Al Jazeera",
-"link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPTzE3QW1vQ2ZFYlVBVm0yQ2F5eDdYTFJqcE9FUTVOM3F6THF4QWU5MEl1VEVWbG93NjJ5T0RYejNWXzdkLW1yLVhiZXlVa3Rkc1RSOVh4RGR1SGRkZkJmaE0tMzR3WGpFZklJTEZOVUpIMjJFb25WZXNqQ3ZyUzRtb1FxZFBfMmlZWmlhMTlGQnY4bXQ0dzlpVUEyR01pQ0JDcGd5Z0hjTzJrMnpaVk1yM0hBalVyQm5F0gG-AUFVX3lxTE5jeE8tRmstSDdaU05HTzZxV3NJd0tqVnVLLVp0WFgxSHJrSXdjUG9PRmFxNUpBYlBoSktURDF4R1kxaFJBU3ZNVVc4cVllZW9mZl9DZ180RWhaNlU3QVQ1MGJXT2JlMHFHdm1iQ0hGUnRqR3o4eVdGNTRlTDBfWVp6MEpmcEY1SnVvUlJxUWhYdDFRRm1vanZ1OVE4SHpLN0dCb0o2Rm5IQldmNWVqQ2JSZ2hCSFFjaXVHbF96Wmc?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-30 12:53",
-"src": "Google News World",
-"title": "Three Ukrainian villages are clear of Russian troops all the way to the border, a Ukrainian corps says. The front-line map shows Russian-held ground on both sides of them - Euromaidan Press",
-"link": "https://news.google.com/rss/articles/CBMisgJBVV95cUxOX0VPaXh5M3RKM0k5a0gyYTRpaDRRa2IxN0tkWC1BdFAteUc2N0NqVlRHMHNpdm1YYVM2WG0yYlFHR2tKUi1iM005bmN6Y2FtNHJJOUFsendkVFpZYy03dVY4cUlQaDFjY0Yta2pBRE5ndkpvRnBiQzBibkhZNnpaUDhzajhQTHVvMGhqbWRDNGFkMG9GbDM2WVZrVWV5bHhjcnliQWxnY21rNW90WmU0MnllanBKMWlySDBBaFRxc2VpRDd6VkVTRGxLSFVkclNRNlhaN210VlUtekxmMG1SXzVMWEloQXlQOGxhckNvN29FNlliUk5uLWMtZm8tV0JnMURtVF9yMTVGVlFYNzZnYUZrckpzTERmQTBVU1JVeXI3RDd1WEFvaWZKNDJYazdaaEE?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-30 12:49",
-"src": "Al Jazeera",
-"title": "German police suspect Leverkusen explosion that killed eight was deliberate",
-"link": "https://www.aljazeera.com/news/2026/12/30/german-police-suspect-leverkusen-explosion-that-killed-eight-was-deliberate?traffic_source=rss",
-"cat": "geo",
-"desc": "A 56-year-old suspect was seriously injured during the incident and remains in a critical condition."
-},
-{
-"t": "2026-12-30 12:39",
-"src": "Google News World",
-"title": "Flydubai co-pilot faces trial after attacking captain with axe in 9/11-style suicide plot - NBC News",
-"link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQYV9ZdWNBWk9LeUxIREloVGRYcmdxSTVONHcwMWxUNEk1ZjRnSy1NOUVHV0RzdWxBWmlBWV9qQlpKOXFrYmJJcGV1Q2RHQzhuWnpvSE05T0ZoZXNfaUkwNHZlVFpuM3ZMTVk4ZFZ2SmZFcmdQdElhM2lGbmNwWVp4V2dOYmVqZTlWSUJFVmIzbnRRMXZ1cjFzalM2VkN0djM0MDZncFRwMm96RFM0cXBsQ01VY01pT1U1UGJ6cXJTTQ?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-30 12:36",
-"src": "Google News World",
-"title": "Trump Shares Misleading ‘Cuba Rally’ Markets Chart Following Havana Strikes - Newsweek",
-"link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQYXBYMm1zX3FfVUFHLVRkLTFVeDdzbXlEbDA1UU9vM3lYU0Y1ckx6VjVCMnNFMFlackhXWGFfMG1JTXZzdjFzVnR5YlNfdHV0eHBfamdkdW1fSTlzdFBkOWVUTG8xamdYODNXOFhLNlZxSHBkVG85R182VmlhamhzZEl0NVJTUzctaXYzeVlfQko2TE1RclFJWjRjWmhuUQ?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-30 12:07",
-"src": "Google News World",
-"title": "Hezbollah military chief attended engagement party before fatal Israeli strike, report says - Yahoo",
-"link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPTWN5V0N0aGxMeUlhYWxpX1dieUVnVndQZ3BESlp6LUtaTkJGa2N0YWdqbHltaTYtdHg2cmxVem1tQnpzem1nZnV0d2hrZVJVN0ludlV2aHBjdVlsNnJudVZFWFpWNHZfWTVXM21fSThCcEZFOGFJbnZfSzk5Ti0xUnpMYWdjOFpUTVlEZWFzbFlSTGlIVVZLd0ZrVlRiUTJRc0Rn?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-30 12:03",
-"src": "Reuters",
-"title": "UN experts condemn US military strikes on Cuba - Reuters",
-"link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPanluZFhKcFF1WU5QRXQtNWJWV2lKeXVsRlhLcTZFQXVfUm1lUEhmdkZpZ2NERmFfalMzYTgwWEExTndKWW1mY2RIQ2tTRXVUR2E2cHlyXy1xOFBUWTRwS0czeEZyaElOZVhHWVRpc005algySHV4VkFNdmkwenNRWFcyX1dfTVhaTWhKUDBTYTd4dXVvVkR4YnhB?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-30 11:52",
-"src": "Reuters",
-"title": "France facing wave of cyberattacks of \"unprecedented\" intensity, PM Lecornu says - Reuters",
-"link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQb0h6WnBGN21VcUttZGc3QzdWSUVnSlZZR3VaTThBUEt5Y284U2hidzNoblh2cGE1YzdXY09JaHljOGxGLTc5U0tmX3VFUG5FUVJZUG00aVd5dkFRZ2NYR0JfN3BNOUd3VUJENGhEeWpuWnIzcHBHWFpDSHFWTHVidXM4MlhXYVF1X3ZpVVp5cDlscTA3WHVYc09rWlA4STVXNnJaVEx2bzdmRHNTQ3VsZ2hhMGNZd2dXdU5Id2xXRU1vZw?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-30 11:51",
-"src": "Google News World",
-"title": "Germany blames Russia for foiled arson attack on key defence supplier - Financial Times",
-"link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOYXh2eUNDNkVHWFlaVWhCNVNteENlQVhUQzhFQ0I5NkhWSGNrTkc5OEVOY2dhbXU2MzkwNTJnWWNhZnBPWnVFUklTdjh3cnZBVVpxUkJJYW5RUElRcGlnNkJFeDlrQk5oTDNDdXd2TzBTRGJJWjRQc0dTQmQ2THJsNk1vQjk?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-30 11:51",
-"src": "Reuters",
-"title": "Iranian scientist was assassinated by Israel, Tasnim news agency reports - Reuters",
-"link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPaEV1RkM3YWN3bExZWHBacWJJdTdleThWaWc3dUlmYUQ2Q0dLaUd5ZVA1clhqeE1iRjF5SjRjb0NCUklZRG1Za0hvV0lrd3VwUjktRllucHFtOFl6dW9EWE12U0RkbGtEX0RoMXZFWEZzTlhpTUwzUmhoanBXTzR5SWQycGJkMzROSmdCVGlmXzF1TWh2cmE0Vi1mN2trS0t1LWVnZHJ2TUppZFlqdGt0dGtxWmpkaFpTRGUtWWtUaWg1Zms?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-30 11:46",
-"src": "Google News World",
-"title": "Russian strikes leave 223 miners trapped underground ahead of New Year truce - TVP World",
-"link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNbWFQTlJyUm9Gb2MzUmdkZ1Z4VzlrTVFxUElYaTgtLVZhVDg4Um52UU9VNnVaNVFhOHhPcXk0c1hNVjR0dGhVUkktZFFDMWk1X1NYRENvQXU3SThUcjQ3bUthakEtM3ZpamdvY3FDQTM5UFdJczBkR3A4NTc3dEJ3b2JqeXFmaE51d2VzVnJTQTc4VVBVVi0yWnhOaEItZzRH?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-30 11:44",
-"src": "Cointelegraph",
-"title": "Coinbase exec links another $1B in Bitcoin to Satoshi Nakamoto",
-"link": "https://cointelegraph.com/news/satoshi-nakamoto-extra-20800-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-30 11:43",
-"src": "BBC World",
-"title": "What reasons are US leaders giving for Cuba strikes?",
-"link": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&amp;at_campaign=rss",
-"cat": "geo",
-"desc": "Trump says the US struck a naval facility in Havana after days of speculation that military action would be launched."
-},
-{
-"t": "2026-12-30 11:33",
-"src": "Reuters",
-"title": "A kindergarten's windows are blown out in the latest strike on Ukraine - Reuters",
-"link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBsTkQxSGE2T0JHVDFzdnRyOHNPLW1zWG9pUl9vVTF6eVdJNVNneVZyYks1UXpJeWJPQi1oMkZwbG04MnEteUJTQnVoUzdpMkJsLVVJN29fVlVRS0J3cXMtbzVBSzdacmc?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-30 11:31",
-"src": "CryptoSlate",
-"title": "Brazilian crypto exchange hack exposes the limits of proof of reserves",
-"link": "https://cryptoslate.com/brazilian-crypto-exchange-hack-exposes-the-limits-of-proof-of-reserves/"
-},
-{
-"t": "2026-12-30 11:29",
-"src": "BBC World",
-"title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
-"link": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&amp;at_campaign=rss",
-"cat": "geo",
-"desc": "The attacks took place as a large prisoner exchange between Moscow and Kyiv was due to be carried out."
-},
-{
-"t": "2026-12-30 11:03",
-"src": "Reuters",
-"title": "Ten people killed in Ukrainian attack on Russia's Kursk region, governor says - Reuters",
-"link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNalJaRGM2bTVBSTJDdTZxYWd6TTVBMWkwaDJnVkp3RXhZQ3dZR1FGbU5BRmw1Y19IdGM3c0NKOXhjZFFVNS0wV1JDX1I0NEhqaXVER29CR0JheWt3UVVWUm1KUUduZ1ZZZzRiTElMNEhpZE9Xeld1RDNlNXdxOE94WENpaXk1akhHRjhRX1d0ZUlieThSaThYV09LcF9IRXFRcXcyaGVhUzAwWjNsVkVBXw?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-30 11:01",
-"src": "Decrypt",
-"title": "The Year in Crypto ETFs 2026: Wall Street Built More Doors as Investors Headed for the Exits",
-"link": "https://decrypt.co/385785/year-crypto-etfs-2026-wall-street-built-more-doors-investors-head-exits"
-},
-{
-"t": "2026-12-30 11:01",
-"src": "Reuters",
-"title": "COMMENTARY: Super-sized global trade imbalances are a ticking time bomb - Reuters",
-"link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNbUFUbk1MeHFiZHpiMkxOX0xrNXJGXzMxTUNKeXZ4YzBSNEtkaW1YaUZXWW9wcmtBNkRFZHBoRXh5RGVybjJ0OTc1LWp1QUNnUEQxR0VMTm5EZVpBZU9tVl9nc3FyamtETEdGSzBOdGNJQWxBN05pU2ZUVVV4ei1iVjNBdWFDY1V5NTBPYld1OE0wcnM5aDhIMDJ3ZXBUMXJMM2x4NnRkRS1DZ2RHSFQxOGZKY3l6Ykg0cENjVWpsR3FvVC1i?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-30 11:00",
-"src": "Bitcoin.com",
-"title": "Why Solo Bitcoin Miners Kept Beating Astronomical Odds in 2026",
-"link": "https://news.bitcoin.com/featured/why-solo-bitcoin-miners-kept-beating-astronomical-odds-2026/"
-},
-{
-"t": "2026-12-30 10:46",
-"src": "Guardian World",
-"title": "Trump claims Rubio held ‘good talks’ with Cuba as world warns against fresh strikes – live updates",
-"link": "https://www.theguardian.com/world/live/2026/dec/30/cuba-strikes-us-donald-trump-marco-rubio-latest-news-updates",
-"cat": "geo",
-"desc": "This live blog is now closed. You can read our latest full report here:"
 }
 ]
