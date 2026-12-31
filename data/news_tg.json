@@ -1,5 +1,98 @@
 [
 {
+"t": "2026-12-31 10:42",
+"tag": "проверено_Kairos",
+"title": "Иран заявил о готовности к новой войне: Трамп, по данным прессы, обдумывает новые удары",
+"note": "О том, что Трамп рассматривает новые удары, первой сообщила NYT 30.12; заявление главы МИД Ирана Аракчи «готовы к войне» передают Yahoo/AFP, ABC, The New Arab; нефть WTI подскочила до $81,64 (+6,6% от минимума среды, Cointelegraph) — решения об ударах пока нет.",
+"en": "Iran warns it is ready for return to war as Trump said to mull resuming strikes",
+"src": [
+[
+"Reuters",
+"https://www.yahoo.com/news/articles/iran-says-us-attack-threaten-085154309.html"
+]
+],
+"add": "2026-12-31 21:40"
+},
+{
+"t": "2026-12-31 08:38",
+"tag": "проверено_Kairos",
+"title": "Биржевые фонды BTC получили $53 млн притока в предпоследний торговый день года",
+"note": "Сходится с таблицей Farside в репозитории: 30.12 +$53,2 млн (FBTC +56,7, Grayscale BTC +3,0, MSBT +2,2, IBIT −8,7); за декабрь, по Cointelegraph/SoSoValue, всё равно отток ~$1,5 млрд.",
+"en": "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/bitcoin-etfs-53m-inflows-final-trading-2026"
+]
+],
+"add": "2026-12-31 21:40"
+},
+{
+"t": "2026-12-31 21:40",
+"tag": "не_проверено",
+"title": "Coinbase может указать затраты на покупку биткойнов в вашей налоговой форме, не сообщая о них в IRS.",
+"en": "Coinbase can put Bitcoin purchase costs on your tax form without reporting them to the IRS",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/coinbase-can-put-bitcoin-purchase-costs-on-your-tax-form-without-reporting-them-to-the-irs/"
+]
+],
+"add": "2026-12-31 21:40"
+},
+{
+"t": "2026-12-31 21:40",
+"tag": "не_проверено",
+"title": "🌍 Президент Колумбии предупредил об «усилении наступления» после новой атаки дронов",
+"en": "Colombian president warns of ‘intensified offensive’ after new drone attack",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/news/2026/12/31/colombian-president-warns-of-intensified-offensive-after-new-drone-attack?traffic_source=rss"
+]
+],
+"add": "2026-12-31 21:40"
+},
+{
+"t": "2026-12-31 21:40",
+"tag": "не_проверено",
+"title": "🌍 О лавине Гурез в Кашмире сообщили через несколько дней после ее обрушения",
+"en": "Gurez avalanche in Kashmir region reported days after it struck",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/video/newsfeed/2026/12/31/31-12-quotable-zafar-kashmir-gurez-avalanche-rescue-challenges?traffic_source=rss"
+]
+],
+"add": "2026-12-31 21:40"
+},
+{
+"t": "2026-12-31 21:40",
+"tag": "не_проверено",
+"title": "Квантовое обновление Биткойна может оставить ваши монеты там, где они есть",
+"en": "Bitcoin’s quantum upgrade could leave your coins exactly where they are",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/bitcoins-quantum-upgrade-could-leave-your-coins-exactly-where-they-are/"
+]
+],
+"add": "2026-12-31 21:40"
+},
+{
+"t": "2026-12-31 21:40",
+"tag": "не_проверено",
+"title": "Лучшие и худшие криптовалютные акции 2026 года: тренд Riot Platforms по мере падения Coinbase, Strategy и других",
+"en": "Best and worst crypto stocks of 2026: Riot Platforms bucks trend as Coinbase, Strategy and more slide",
+"src": [
+[
+"The Block",
+"https://www.theblock.co/news/markets/2026-12-31-best-worst-crypto-stocks-2026-strategy-riot-coinbase-456332"
+]
+],
+"add": "2026-12-31 21:40"
+},
+{
 "t": "2026-12-31 18:56",
 "tag": "не_проверено",
 "title": "Ордера на покупку XRP по лучшей цене Bithumb сократились на 27 091 XRP за 15 секунд.",
@@ -1019,109 +1112,6 @@
 [
 "Guardian World",
 "https://www.theguardian.com/world/2026/dec/30/ukraine-hit-by-huge-missile-and-drone-attack-on-eve-of-new-year-ceasefire"
-]
-],
-"add": "2026-12-30 18:56"
-},
-{
-"t": "2026-12-30 18:56",
-"tag": "подтверждено_СМИ",
-"title": "🌍 Немецкая полиция подозревает, что взрыв в Леверкузене, в результате которого погибли восемь человек, был преднамеренным - Аль-Джазира",
-"en": "German police suspect Leverkusen explosion that killed eight was deliberate - Al Jazeera",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/news/2026/12/30/german-police-suspect-leverkusen-explosion-that-killed-eight-was-deliberate?traffic_source=rss"
-],
-[
-"Google News World",
-"https://news.google.com/rss/articles/CBMiuAFBVV95cUxPTzE3QW1vQ2ZFYlVBVm0yQ2F5eDdYTFJqcE9FUTVOM3F6THF4QWU5MEl1VEVWbG93NjJ5T0RYejNWXzdkLW1yLVhiZXlVa3Rkc1RSOVh4RGR1SGRkZkJmaE0tMzR3WGpFZklJTEZOVUpIMjJFb25WZXNqQ3ZyUzRtb1FxZFBfMmlZWmlhMTlGQnY4bXQ0dzlpVUEyR01pQ0JDcGd5Z0hjTzJrMnpaVk1yM0hBalVyQm5F0gG-AUFVX3lxTE5jeE8tRmstSDdaU05HTzZxV3NJd0tqVnVLLVp0WFgxSHJrSXdjUG9PRmFxNUpBYlBoSktURDF4R1kxaFJBU3ZNVVc4cVllZW9mZl9DZ180RWhaNlU3QVQ1MGJXT2JlMHFHdm1iQ0hGUnRqR3o4eVdGNTRlTDBfWVp6MEpmcEY1SnVvUlJxUWhYdDFRRm1vanZ1OVE4SHpLN0dCb0o2Rm5IQldmNWVqQ2JSZ2hCSFFjaXVHbF96Wmc?oc=5"
-]
-],
-"add": "2026-12-30 18:56"
-},
-{
-"t": "2026-12-30 18:56",
-"tag": "подтверждено_СМИ",
-"title": "🌍 Йеменские хуситы заявляют об атаках на саудовские энергетические объекты и предупреждают порты Красного моря",
-"en": "Yemen’s Houthis claim attacks on Saudi energy sites, warn Red Sea ports",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/news/2026/12/30/yemens-houthis-claim-attacks-on-saudi-energy-sites-warn-red-sea-ports?traffic_source=rss"
-],
-[
-"Reuters",
-"https://news.google.com/rss/articles/CBMiwgFBVV95cUxQVUdSSkk2elVkYTRmY29uYjdSQ3ZON0FWdWJ0RFhWRmNpZ0RhODRyVmpla1U0TWNNLWt0R1FpNVBEdml5aWwwcmczTzVySm9oT0V4bXNOQi1qOFR2bXJrR21udnBEY3hMNTJ2YlpIbGY4SGV4LWNwcUZOUmkwVTNiUXVxME5JbTRydjhQQ1prWDNaRmNhNFc3RHMybUlwaVV3Skk5dngwM1RCcHIzZU40dnUzSVhQUlhyNkZ0bWw5N2Y5UQ?oc=5"
-]
-],
-"add": "2026-12-30 18:56"
-},
-{
-"t": "2026-12-30 18:56",
-"tag": "подтверждено_СМИ",
-"title": "🌍 Финляндия впервые со времен Второй мировой войны сбила российскую ракету, способную нести ядерное оружие, несмотря на предупреждение Путина – Fox News",
-"en": "Finland shoots down nuclear-capable Russian missile in first since WWII amid Putin warning - Fox News",
-"src": [
-[
-"Google News World",
-"https://news.google.com/rss/articles/CBMiowFBVV95cUxNSzkzdlRjZUl3ci01d1R1di1fWEhITzBhNFRLZElRakZteFpmekJwYU1tdW0tZzZuc2R1ZDF4N3NvS1JwVFJlbkN5bE9sQko2eldqQ3R0bjU0T0Q3VEhxNWV4YXp2cVBuMVVsQThvdG9EV3doNmctbW40VVZkUlIyVjRkSlVOQ1JKSzIzRm82eHVoOHd2SWdIT0h5ZllLdHNrckRJ0gGoAUFVX3lxTFBKUW1MeHBYUXY1MU9zVEZUaDA3TG8zWC1uRFhVM2hhajhTd1ZacWZQMWQ4MjA0TnFTaXBpV2JXSDZRV2FpcW85TDU2MlZ2QkV6Z1IxRW9JUHdsaWRZOU9KdTlwMDR3VlE3YWpxcVhNd3I3YUhNZmFub29RM1hWakQ2R3FIZFYxc1ZKWmlONjh4NTA4Wi1JOTh1c2FmQllndk5wSWthVU5hcQ?oc=5"
-],
-[
-"NYT World",
-"https://www.nytimes.com/2026/12/29/world/europe/finland-russia-missile-putin-apology.html"
-]
-],
-"add": "2026-12-30 18:56"
-},
-{
-"t": "2026-12-30 18:56",
-"tag": "не_проверено",
-"title": "🌍 Анализ: Вэнс и Рубио идут по канату выборов 2028 года после нападения на Кубу",
-"en": "Analysis: Vance and Rubio navigate 2028 election tightrope after Cuba attack",
-"src": [
-[
-"BBC World",
-"https://www.bbc.co.uk/news/articles/c9gkkg7pr32no?at_medium=RSS&amp;at_campaign=rss"
-]
-],
-"add": "2026-12-30 18:56"
-},
-{
-"t": "2026-12-30 18:56",
-"tag": "не_проверено",
-"title": "🌍 Баденоха и Фараджа раскритиковали за молчание по поводу нападения США на Кубу",
-"en": "Badenoch and Farage criticised for silence over US attack on Cuba",
-"src": [
-[
-"Guardian World",
-"https://www.theguardian.com/politics/2026/dec/30/badenoch-farage-criticised-for-silence-us-attack-on-cuba"
-]
-],
-"add": "2026-12-30 18:56"
-},
-{
-"t": "2026-12-30 18:56",
-"tag": "не_проверено",
-"title": "Соучредитель Bittensor обещает вернуть долг пользователям после взлома на 39 миллионов долларов",
-"en": "Bittensor co-founder pledges to repay users after $39M hack",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/bittensor-co-founder-pledges-reimburse-users-following-39m-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-],
-"add": "2026-12-30 18:56"
-},
-{
-"t": "2026-12-30 18:56",
-"tag": "не_проверено",
-"title": "Акции SpaceX упали после того, как инженеров Маска поймали на тайном использовании Клода для обучения Грока",
-"en": "SpaceX Stock Sinks After Musk’s Engineers Get Caught Secretly Using Claude to Train Grok",
-"src": [
-[
-"Decrypt",
-"https://decrypt.co/385814/spacex-stock-sinks-musk-engineers-secretly-using-claude-train-grok"
 ]
 ],
 "add": "2026-12-30 18:56"
