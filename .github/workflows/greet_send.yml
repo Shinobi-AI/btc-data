@@ -1,0 +1,22 @@
+# 31.12.2026: поздравление в чат (Shinobi_Di: «отправь новогоднее поздравление в тг… анимированное… с добрым напутствием»). Только ручной запуск.
+# Ролик и текст — ветка tg-greet (greet.mp4 без звука = анимация Telegram, greet.txt). Ключи — из секретов, токен не печатается.
+name: greet_send
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: tg-greet}
+      - name: отправить
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
+        run: |
+          R=$(curl -s -F "animation=@greet.mp4;type=video/mp4" --form-string "chat_id=$TG_CHAT" --form-string "caption=$(cat greet.txt)" \
+               --form-string "width=1080" --form-string "height=1350" --form-string "duration=12" "https://api.telegram.org/bot${TG_TOKEN}/sendAnimation")
+          echo "$R" | python3 -c "import sys,json;r=json.load(sys.stdin);print(('ok message_id='+str(r['result']['message_id'])) if r.get('ok') else 'ошибка: '+str(r.get('description')));sys.exit(0 if r.get('ok') else 1)"
