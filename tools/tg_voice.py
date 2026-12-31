@@ -4,7 +4,7 @@
 # голос Kairos по кускам, тот же клон book/voice/ref.wav, что и у книги) → send (график + текст + голосовое одним заходом,
 # потом отметка «уже отправлено»). Голос не вышел (хоть один кусок) — выпуск уходит без голосового, текст не теряется.
 # Ключи — только из секретов (TG_TOKEN, TG_CHAT), токен не печатается.
-import os, sys, re, json, html
+import os, sys, re, json, html, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'build'))
 import voice_text as V
@@ -167,6 +167,16 @@ def build_voice():
             subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), '-y', '-loglevel', 'error', '-i', '/tmp/tgv.wav', '-b:a', '64k', '-ac', '1', out], check=True)
     d = len(a) / sr; print(f'голосовое: {d:.0f} с, {os.path.getsize(out) // 1024} КБ'); return out, int(round(d))
 
+def site_voice(voice, dur, R):
+    """31.12.2026 (313; Shinobi_Di: «добавь на сайт кнопку „Прослушать новости“… не надо переозвучивать, используй то, что уже есть»):
+    тот же файл, что ушёл голосовым в Телеграм, → .nv/news.mp3 (айфон не везде играет OGG) + news.json; tg.yml кладёт их в ветку news-voice"""
+    import subprocess, imageio_ffmpeg
+    os.makedirs('.nv', exist_ok=True)
+    subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), '-y', '-loglevel', 'error', '-i', voice, '-c:a', 'libmp3lame', '-b:a', '48k', '-ac', '1', '.nv/news.mp3'], check=True)
+    t = os.environ.get('NV_T', '').strip()[:16].replace('T', ' ') or time.strftime('%Y-%m-%d %H:%M', time.gmtime())
+    json.dump({'t': t, 'slot': R['slot'], 'd': dur}, open('.nv/news.json', 'w'), ensure_ascii=False)
+    print('на сайт:', t, R['slot'], os.path.getsize('.nv/news.mp3') // 1024, 'КБ')
+
 def parts(text, n=3800):
     """28.12.2026: текст выпуска кусками до 4096 знаков (лимит Telegram). Вечерний выпуск 28.12 вырос до ~6000 знаков
     (итог дня + взгляд + 8 новостей) — Telegram ответил 400 и на HTML, и на простой текст: дошёл только график, без текста
@@ -215,6 +225,9 @@ def send():
         vo = subprocess.run(['curl', '-s', '-F', f'chat_id={chat}', '-F', f'voice=@{voice}', '--form-string', f'duration={dur}',
                              '--form-string', 'caption=🔊 Kairos читает выпуск', API + 'sendVoice'], capture_output=True, text=True).stdout
         print('голосовое', 'ok' if '"ok":true' in vo else vo[:300])
+        if '"ok":true' in vo:
+            try: site_voice(voice, dur, R)
+            except Exception as e: print('на сайт не вышло:', type(e).__name__, e)   # Телеграм от этого не страдает
     if r.get('ok') or '"ok":true' in ph:                      # отметка «уже отправлено» — та же, что в конце tg_shot.py
         os.makedirs('.tgd', exist_ok=True); S = R['state']
         for f, k in (('day', 'day'), ('slots', 'slots'), ('slot_t', 'slot_t'), ('count', 'count'), ('sigs', 'sigs'), ('evs', 'evs')):
@@ -224,3 +237,7 @@ def send():
 if __name__ == '__main__':
     if sys.argv[1] == 'say': say(int(sys.argv[2]))
     elif sys.argv[1] == 'send': send()
+    elif sys.argv[1] == 'site':                              # разово: выпуск, который уже ушёл в Телеграм (news_voice.yml)
+        R_ = json.load(open('.tgv/rel.json')); v_, d_ = build_voice()
+        if not v_: sys.exit('голоса нет')
+        site_voice(v_, d_, R_)

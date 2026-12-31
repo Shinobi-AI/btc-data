@@ -1,0 +1,32 @@
+# 31.12.2026 (313): разово положить на сайт голос выпуска, который УЖЕ ушёл в Телеграм (собрать из файлов того запуска, без озвучки).
+name: news-voice
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: {description: 'номер запуска tg-shots', required: true}
+      t: {description: 'время выпуска UTC, 2026-12-31 12:10', default: ''}
+permissions:
+  contents: write
+  actions: read
+jobs:
+  put:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q numpy soundfile imageio-ffmpeg
+      - uses: actions/download-artifact@v4
+        with: {name: tgv, path: .tgv, run-id: '${{ inputs.run_id }}', github-token: '${{ github.token }}'}
+      - uses: actions/download-artifact@v4
+        with: {path: /tmp/tgvparts, pattern: 'tgvp-*', merge-multiple: true, run-id: '${{ inputs.run_id }}', github-token: '${{ github.token }}'}
+      - run: python tools/tg_voice.py site
+        env: {NV_T: '${{ inputs.t }}'}
+      - name: в ветку news-voice
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          [ -f .nv/news.mp3 ] || exit 0
+          cd .nv && rm -rf .git && git init -q -b news-voice && git add -A
+          git -c user.name=kairos-bot -c user.email=kairos-bot@users.noreply.github.com commit -qm "голос выпуска $(date -u +%FT%TZ)"
+          for i in 1 2 3; do git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" news-voice && break; sleep 3; done

@@ -142,3 +142,12 @@ jobs:
           cd .tgd && rm -rf .git && git init -q -b tg-state && git add -A
           git -c user.name=kairos-bot -c user.email=kairos-bot@users.noreply.github.com commit -qm "tg state $(date -u +%FT%TZ)"
           for i in 1 2 3; do git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" tg-state && break; sleep 3; done
+      # 31.12 (313): тот же голос — на сайт, вкладка «Новости»; ветка из одного коммита, репозиторий не растёт
+      - name: голос выпуска на сайт (ветка news-voice)
+        if: inputs.voice_test != '1'
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          [ -f .nv/news.mp3 ] || exit 0
+          cd .nv && rm -rf .git && git init -q -b news-voice && git add -A
+          git -c user.name=kairos-bot -c user.email=kairos-bot@users.noreply.github.com commit -qm "голос выпуска $(date -u +%FT%TZ)"
+          for i in 1 2 3; do git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" news-voice && break; sleep 3; done
