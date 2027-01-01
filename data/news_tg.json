@@ -1,5 +1,87 @@
 [
 {
+"t": "2027-01-01 09:59",
+"tag": "подтверждено_СМИ",
+"title": "🌍 В результате ударов Израиля в Газе погибли 12 человек, заявили палестинские чиновники - Reuters",
+"en": "Israeli strikes kill 12 people in Gaza, Palestinian officials say - Reuters",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children?traffic_source=rss"
+],
+[
+"Reuters",
+"https://news.google.com/rss/articles/CBMiuAFBVV95cUxQNUg5LWRvZk1tajhWN3FOblNoTExhVkRkUmwzZE5BeWtoajRMSExUTmlFd01uSy1ZX3hHQl9pQXZBQTdVbnlzaWVWRjBjMEQtbnhMMzFTR1JpbmlEOTRNR2tvUjhPR1F6b1lSemhTU2Z6cG5DcTgxZ0pJaUVHTFh6UTBMWW5Ib2tKTXZoaGdqRVNPbXJmU2tzNF9sTUk4a0dqcUhsNkxEcm9wMDBUTWJJV0xrQmdDcUdK?oc=5"
+]
+],
+"add": "2027-01-01 09:59"
+},
+{
+"t": "2027-01-01 09:59",
+"tag": "не_проверено",
+"title": "Инвесторы XRP ETF сталкиваются с издержками, которые не может компенсировать даже удвоение цены.",
+"en": "XRP ETF investors face a cost that even a doubling in price cannot erase",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/why-your-xrp-etf-holds-less-xrp-every-year/"
+]
+],
+"add": "2027-01-01 09:59"
+},
+{
+"t": "2027-01-01 09:59",
+"tag": "не_проверено",
+"title": "🌍 Из Гаваны: Куба в напряжении из-за опасений нового нападения США",
+"en": "From Havana: Cuba on edge amid fears of another US attack",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/video/newsfeed/2027/1/1/01-01-reported-galiano-in-havana?traffic_source=rss"
+]
+],
+"add": "2027-01-01 09:59"
+},
+{
+"t": "2027-01-01 09:59",
+"tag": "не_проверено",
+"title": "🌍 Великобритания вводит тарифы на импорт с высоким содержанием углерода, чтобы уравнять правила игры для отечественных компаний",
+"en": "UK launches tariffs on high-carbon imports to level playing field for domestic firms",
+"src": [
+[
+"Guardian World",
+"https://www.theguardian.com/environment/2027/jan/01/uk-launches-tariffs-on-high-carbon-imports"
+]
+],
+"add": "2027-01-01 09:59"
+},
+{
+"t": "2027-01-01 09:59",
+"tag": "не_проверено",
+"title": "🌍 Брифинг по войне на Украине: Россия почти не добилась никаких успехов на поле боя в 2026 году, как показывает анализ - The Guardian",
+"en": "Ukraine war briefing: Russia made almost no battlefield advances in 2026, analysis shows - The Guardian",
+"src": [
+[
+"Google News World",
+"https://news.google.com/rss/articles/CBMiygFBVV95cUxONTFCbFhoX2tzeWxXRGJFODlGLVB5dzJMSlhFQnB4NHV3dmdMdHB4T1h2VkNLUmV4MWladVBXM0J5cTBkZkpNNGg4Qm1oN2tiMS05WkEzT0NpbDhJYVhoVHZrMG5VSnZ0eDBrQmNpSU84OHJGY3Z1NC1oS09UQjBQSUtXaGRSWDRzUUVNX28zSHliNVFoRnloeFh2NnZLSktCWENxQUFid2hOS2EzdWFoNGdvLU1rOVFGenlsbXVtOXVQWGRMWW9PR25n?oc=5"
+]
+],
+"add": "2027-01-01 09:59"
+},
+{
+"t": "2027-01-01 09:59",
+"tag": "не_проверено",
+"title": "🌍 По мере того, как война в Судане перемещается к границе с Эфиопией, растут опасения по поводу более широкого конфликта",
+"en": "As Sudan war shifts to Ethiopian border, fears of a wider conflict mount",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/news/2027/1/1/as-sudan-war-shifts-to-ethiopian-border-fears-of-a-wider-conflict-mount?traffic_source=rss"
+]
+],
+"add": "2027-01-01 09:59"
+},
+{
 "t": "2027-01-01 08:13",
 "tag": "подтверждено_СМИ",
 "title": "🌍 Россия и Украина заключили двухдневное новогоднее перемирие и обменялись еще сотнями пленных – AP News",
@@ -1020,84 +1102,5 @@
 ]
 ],
 "add": "2026-12-31 00:50"
-},
-{
-"t": "2026-12-31 00:50",
-"tag": "не_проверено",
-"title": "🌍 Гонконг озарил небо самым масштабным в истории шоу дронов",
-"en": "Hong Kong lights up skies with its largest-ever drone show",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/video/newsfeed/2026/12/31/hong-kong-lights-up-skies-with-its-largest-ever-drone-show?traffic_source=rss"
-]
-],
-"add": "2026-12-31 00:50"
-},
-{
-"t": "2026-12-31 00:50",
-"tag": "не_проверено",
-"title": "🌍 Война в Иране в прямом эфире: еще больше танкеров загорелось после подрыва на минах в Ормузском проливе",
-"en": "Iran war live: More tankers catch fire after hitting Strait of Hormuz mines",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/news/liveblog/2026/12/31/iran-war-live-more-tankers-catch-fire-after-hitting-strait-of-hormuz-mines?traffic_source=rss"
-]
-],
-"add": "2026-12-31 00:50"
-},
-{
-"t": "2026-12-30 19:00",
-"tag": "проверено_Kairos",
-"title": "Протокол ФРС: почти все члены ждут новых повышений ставки",
-"note": "Протокол заседания 8–9.12 (опубликован 30.12): повышение на 0,25 п.п. до 4–4,25% поддержали все, двое видели основания для 0,5 п.п., почти все считают дальнейшие повышения вероятными (Quartz, Bloomberg, Yahoo Finance).",
-"en": "Fed minutes show nearly all officials see more rate hikes ahead",
-"src": [
-[
-"Bloomberg / Quartz",
-"https://qz.com/fed-minutes-december-quarter-point-hike-half-point-123026"
-]
-],
-"add": "2026-12-30 21:20"
-},
-{
-"t": "2026-12-30 21:20",
-"tag": "не_проверено",
-"title": "🌍 Угрозы вооруженных нападений стали причиной срочного предупреждения США для путешественников: «Разработайте планы действий в чрезвычайных ситуациях» — Fox News",
-"en": "Armed attack threats prompt urgent US warning to travelers: 'Develop contingency plans' - Fox News",
-"src": [
-[
-"Google News World",
-"https://news.google.com/rss/articles/CBMisgFBVV95cUxQNGtoN0FqdXdfaFRCRnQ0ZGxIcWgwTFRkZXoyR09mX0gzTl8xU19QaFZRMVZObElidHhFTXhPUkRsMGszS2lXeUVhWUpaZ1d2aFlsUFpIamljUEpJM0ViSklWUGhGVjV0dzB3OWhicnBrU3NzU21aMG81WTZfdW5MNFBTb1RjeVBmRE92anY4ZEU5U2d0NHVfLVlHVEt2UXBBQVJzM3BlOGJ0UUxHazlmLUln0gG3AUFVX3lxTE9lU214RjJtWWdnZ3YtMDFBM1JtOFRzcEFNa3dDOTEtWWpZN1ZkMDc0ZjhHdHZrcGZhZ2t5WVNWMDBwblVjYW1fR2FFUzFBX1gwVl83RTlXZ3NUUnVUd3RCTk9lMFZxaERzVmZlVDhUSXF3NlV6MldHUExrdHhqb2h0b0xQUDEzX0xPNlAxNTh1N201ZHdxaUtlNkpEcjFhV0dSM19DUXNpMTJqOXJ1RDIyMHRZWlNROA?oc=5"
-]
-],
-"add": "2026-12-30 21:20"
-},
-{
-"t": "2026-12-30 21:20",
-"tag": "не_проверено",
-"title": "Почему блок биткоина с 10 транзакциями меньше занял более чем в два раза больше места",
-"en": "Why a Bitcoin block with 10 fewer transactions took up over twice the space",
-"src": [
-[
-"CryptoSlate",
-"https://cryptoslate.com/why-a-bitcoin-block-with-10-fewer-transactions-took-up-over-twice-the-space/"
-]
-],
-"add": "2026-12-30 21:20"
-},
-{
-"t": "2026-12-30 21:20",
-"tag": "не_проверено",
-"title": "🌍 Президент Кубы назвал заявления США об угрозе со стороны беспилотников «совершенно нелепыми»",
-"en": "Cuban president says US claims of drone threat ‘completely ridiculous’",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/news/2026/12/30/cuban-president-says-us-claims-of-drone-threat-completely-ridiculous?traffic_source=rss"
-]
-],
-"add": "2026-12-30 21:20"
 }
 ]
