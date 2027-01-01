@@ -9,7 +9,7 @@ import os, sys, json, subprocess, datetime, pathlib
 import requests
 from zoneinfo import ZoneInfo
 T = os.environ['TG_TOKEN']; CHAT = os.environ['TG_CHAT']; S = pathlib.Path(os.environ.get('SHORTS', '/tmp/shorts')); D = S / 'story'; D.mkdir(exist_ok=True)
-ENC, ST = D / 'conn.enc', D / 'state.json'; SITE = 'https://shinobi-ai.github.io/btc-data/?ref=telegram'
+ENC, ST = D / 'conn.enc', D / 'state.json'; SITE = 'shinobi-ai.github.io/btc-data'
 
 def api(m, files=None, **k):
     try: r = requests.post(f'https://api.telegram.org/bot{T}/{m}', data={a: json.dumps(b) if isinstance(b, (dict, list)) else b for a, b in k.items()}, files=files, timeout=300).json()
@@ -60,7 +60,7 @@ subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(src), '-vf', 'scale=720
                 '-x265-params', 'keyint=30:min-keyint=30:scenecut=0:open-gop=0:log-level=error', '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', out], check=True)
 dur = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', out])); mb = os.path.getsize(out) / 1e6
 assert dur <= 60 and mb < 30, (dur, mb)
-cap = it['post'].split('\n#')[0].replace('Сайт в профиле.', '').strip() + '\n\n' + SITE
+cap = SITE   # 01.01 19:56 Shinobi_Di: «описание не надо, просто ссылку… урезать до короткой»
 if sys.argv[1] == 'dry': print(cap, f'\n{dur:.1f} с, {mb:.1f} МБ'); sys.exit(0)
 r = api('postStory', files={'v': open(out, 'rb')}, business_connection_id=c['id'], content={'type': 'video', 'video': 'attach://v', 'duration': round(dur, 2), 'cover_frame_timestamp': 2.0}, active_period=86400, caption=cap)
 if not r.get('ok'): sys.exit('postStory: ' + r.get('description', '?'))
