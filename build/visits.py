@@ -1,18 +1,34 @@
 #!/usr/bin/env python3
-"""Заходы на сайт по дням для крошечного графика у счётчика (01.01.2027, Shinobi_Di).
-GoatCounter отдаёт открыто только общее число; раз в сборку пишем его в data.json → visits = [["ГГГГ-ММ-ДД", всего к концу дня], …].
-Без ключей и личных данных. Не ответил — оставляем прежнее."""
-import json, re, datetime, urllib.request, urllib.error
+"""Заходы на сайт для счётчика и таблички под ним (01.01.2027, Shinobi_Di). Запускается раз в сборку.
+data.json → visits = [["ГГГГ-ММ-ДД", всего к концу дня], …] и visitx = {t, tabs, stay, refs, loc, dev}.
+Открытые числа GoatCounter берём без ключа. Откуда пришли, страны и устройства — только с ключом GC_TOKEN (секрет GitHub,
+право «Read statistics»); нет ключа — этих строк просто нет. Только суммы: ни имён, ни адресов. Не ответил — оставляем прежнее."""
+import json, os, re, time, datetime, urllib.request, urllib.error, urllib.parse
 from zoneinfo import ZoneInfo
-U = 'https://shinobi-btc.goatcounter.com/counter/%2Fbtc-data%2F.json'
-try:
-    try: raw = urllib.request.urlopen(urllib.request.Request(U, headers={'User-Agent': 'btc-data robot'}), timeout=20).read()
+B = 'https://shinobi-btc.goatcounter.com'; K = os.environ.get('GC_TOKEN', '').strip()
+TABS = ['map', 'sim', 'mac', 'kai', 'how', 'sig', 'book', 'rp', 'fc', 'news', 'w4']
+
+def get(u, key=False):
+    h = {'User-Agent': 'btc-data robot', 'Content-Type': 'application/json'}
+    if key: h['Authorization'] = 'Bearer ' + K
+    time.sleep(.4)
+    try: return json.loads(urllib.request.urlopen(urllib.request.Request(B + u, headers=h), timeout=20).read())
     except urllib.error.HTTPError as e:
-        if e.code != 404: raise
-        raw = e.read()                       # 404 — счётчик включён, заходов ещё нет
-    n = int(re.sub(r'\D', '', str(json.loads(raw)['count'])) or 0)
+        if e.code == 404 and not key: return {'count': '0'}      # счётчик включён, такой страницы ещё не открывали
+        raise
+def num(p): return int(re.sub(r'\D', '', str(get('/counter/' + urllib.parse.quote(p, safe='') + '.json')['count'])) or 0)
+
+try: n = num('/btc-data/')
 except Exception as e: print('заходы: счётчик не ответил', type(e).__name__, getattr(e, 'code', '')); raise SystemExit(0)
-D = json.load(open('data.json')); V = D.get('visits') or []; d = datetime.datetime.now(ZoneInfo('Europe/Amsterdam')).strftime('%Y-%m-%d')
+now = datetime.datetime.now(ZoneInfo('Europe/Amsterdam')); d = now.strftime('%Y-%m-%d')
+D = json.load(open('data.json')); V = D.get('visits') or []; X = D.get('visitx') or {}
 if V and V[-1][0] == d: V[-1][1] = max(n, V[-1][1])
 else: V.append([d, max(n, V[-1][1] if V else 0)])
-D['visits'] = V[-120:]; json.dump(D, open('data.json', 'w'), ensure_ascii=False, separators=(',', ':')); print('заходы:', V[-1])
+try: X['tabs'] = {k: v for k in TABS if (v := num('tab/' + k))}; X['stay'] = num('stay/1m'); X['t'] = now.strftime('%d.%m %H:%M')
+except Exception as e: print('вкладки: не ответил', type(e).__name__, getattr(e, 'code', ''))
+if K:
+    for f, page in (('refs', 'toprefs'), ('loc', 'locations'), ('dev', 'sizes')):
+        try: X[f] = [[str((s.get('id') if f == 'loc' and len(s.get('id') or '') == 2 else s.get('name')) or '')[:40], int(s['count'])] for s in get(f'/api/v0/stats/{page}?start=2027-01-01&limit=6', True)['stats'] if s.get('count')]
+        except Exception as e: print(f, 'не получено:', type(e).__name__, getattr(e, 'code', ''))
+D['visits'] = V[-120:]; D['visitx'] = X; json.dump(D, open('data.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+print('заходы:', V[-1], '| вкладок:', len(X.get('tabs') or {}), '| ключ:', 'есть' if K else 'нет')
