@@ -1,5 +1,98 @@
 [
 {
+"t": "2027-01-01 16:30",
+"tag": "проверено_Kairos",
+"title": "Strategy потратила $243 млн на выкуп своих привилегированных акций, а не на биткоин",
+"note": "По форме 8-K от 28.12 Strategy выкупила STRC на $243 млн и на той неделе биткоин не покупала; на 27.12 у неё 855 000 BTC и $4,8 млрд (Bitbo, Cointelegraph); новость не сегодняшняя — пересказ от 28.12.",
+"en": "Strategy pays $243 million to make waiting for Bitcoin’s recovery cheaper",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/strategy-bitcoin-preferred-stock-buyback/"
+]
+],
+"add": "2027-01-01 22:44"
+},
+{
+"t": "2027-01-01 13:33",
+"tag": "проверено_Kairos",
+"title": "Биткоин-ETF США впервые закрыли год оттоком — минус $7,3 млрд",
+"note": "По нашей таблице Farside сумма за 2026 г. −$7 293 млн; Bloomberg (21.12) писал о ~$7 млрд, Cryptobriefing — 133 491 BTC; при этом за последние 5 торговых дней года — приток +$437,6 млн.",
+"en": "US Bitcoin ETFs post first annual net outflows as investors pull $7.3B",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/bitcoin-etfs-2026-first-year-net-sales"
+]
+],
+"add": "2027-01-01 22:44"
+},
+{
+"t": "2027-01-01 22:44",
+"tag": "не_проверено",
+"title": "🌍 Губернатор Вирджинии объявил чрезвычайное положение для борьбы с киберугрозами",
+"en": "Virginia governor declares state of emergency to tackle cyber threats",
+"src": [
+[
+"Guardian World",
+"https://www.theguardian.com/us-news/2027/jan/01/virginia-state-of-emergency-cyber-threats"
+]
+],
+"add": "2027-01-01 22:44"
+},
+{
+"t": "2027-01-01 22:44",
+"tag": "не_проверено",
+"title": "Опционы на биткоин демонстрируют небольшое облегчение после публикации отчетов о занятости и инфляции в США",
+"en": "Bitcoin options show little relief in sight after US jobs and inflation reports",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/bitcoin-options-show-little-relief-in-sight-after-us-jobs-and-inflation-reports/"
+]
+],
+"add": "2027-01-01 22:44"
+},
+{
+"t": "2027-01-01 22:44",
+"tag": "не_проверено",
+"title": "🌍 По данным разведки США, Куба и Никарагуа зависят от Китая в вопросах поставок беспилотных систем — Reuters",
+"en": "Cuba, Nicaragua depending on China for drone systems, US intelligence says - Reuters",
+"src": [
+[
+"Reuters",
+"https://news.google.com/rss/articles/CBMiswFBVV95cUxNQ2tWeVpuNFNWWm5DdkFfcVZ3SmFQenNIdlZCSUlXUHY2Ml84VGJhc0FQRUtwaHlnbnZCM1lEVlJkMTNMQ0JaOUg3bG1pZ1BOWUdncUVKSUxsSDY0RjFjSFpyY3d5a2NXS1lBbXEzemRQTjNNbURKX1gxOThuVzF0ZWdkSnVTTUJIWXpSb0FCRlJpbmljVDI4bVhqb0kyX1FlZ3BuSTBpRko3M0htWkVWZXlvdw?oc=5"
+]
+],
+"add": "2027-01-01 22:44"
+},
+{
+"t": "2027-01-01 22:44",
+"tag": "не_проверено",
+"title": "🌍 Верфь в Гаване, ставшая целью ударов США",
+"en": "Inside Havana shipyard targeted by US strikes",
+"src": [
+[
+"BBC World",
+"https://www.bbc.co.uk/news/videos/c6pww7z5782ko?at_medium=RSS&amp;at_campaign=rss"
+]
+],
+"add": "2027-01-01 22:44"
+},
+{
+"t": "2027-01-01 22:44",
+"tag": "не_проверено",
+"title": "🌍 Двое палестинских детей получили ранения во время нападения израильских поселенцев на Западном берегу реки Иордан",
+"en": "Two Palestinian children injured during Israeli settler attack in West Bank",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/news/2027/1/1/two-palestinian-children-injured-during-israeli-settler-attack-in-west-bank?traffic_source=rss"
+]
+],
+"add": "2027-01-01 22:44"
+},
+{
 "t": "2027-01-01 18:57",
 "tag": "подтверждено_СМИ",
 "title": "🌍 Возмущение после того, как Трамп пытается использовать антикоммунистический закон времен холодной войны",
@@ -1006,104 +1099,5 @@
 ]
 ],
 "add": "2026-12-31 10:49"
-},
-{
-"t": "2026-12-31 07:38",
-"tag": "подтверждено_СМИ",
-"title": "🌍 Кратковременное прекращение огня между Россией и Украиной вступило в силу после обмена пленными",
-"en": "Russia-Ukraine brief ceasefire takes effect after prisoner swap",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/video/newsfeed/2026/12/31/russia-ukraine-brief-ceasefire-takes-effect-after-prisoner-swap?traffic_source=rss"
-],
-[
-"BBC World",
-"https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&amp;at_campaign=rss"
-]
-],
-"add": "2026-12-31 07:38"
-},
-{
-"t": "2026-12-31 07:38",
-"tag": "не_проверено",
-"title": "🌍 Кто может привлечь США к ответственности за нападение в Гаване?",
-"en": "Who can hold the US accountable for the Havana strike?",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/opinions/2026/12/31/who-can-hold-the-us-accountable-for-the-havana-strike?traffic_source=rss"
-]
-],
-"add": "2026-12-31 07:38"
-},
-{
-"t": "2026-12-31 07:38",
-"tag": "не_проверено",
-"title": "🌍 На улицах Судана надежды на единство угасают, поскольку война переходит в 2027 год",
-"en": "On the streets of Sudan, hopes of unity fade as war barrels into 2027",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/news/2026/12/31/on-the-streets-of-sudan-hopes-of-unity-fade-as-war-barrels-into-2027?traffic_source=rss"
-]
-],
-"add": "2026-12-31 07:38"
-},
-{
-"t": "2026-12-31 07:38",
-"tag": "не_проверено",
-"title": "Ethereum может стать квантовоустойчивым, а ваш кошелек будет продолжать принимать уязвимые подписи",
-"en": "Ethereum could go quantum-resistant while your wallet keeps accepting vulnerable signatures",
-"src": [
-[
-"CryptoSlate",
-"https://cryptoslate.com/ethereum-could-go-quantum-resistant-while-your-wallet-keeps-accepting-vulnerable-signatures/"
-]
-],
-"add": "2026-12-31 07:38"
-},
-{
-"t": "2026-12-31 07:38",
-"tag": "не_проверено",
-"title": "🌍 По сообщениям, Трамп обдумывает новые атаки на Иран",
-"en": "Trump reportedly mulling new attacks on Iran",
-"src": [
-[
-"Guardian World",
-"https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports"
-]
-],
-"add": "2026-12-31 07:38"
-},
-{
-"t": "2026-12-31 07:38",
-"tag": "не_проверено",
-"title": "Биткоин ненадолго превысил отметку в $51 000, когда были ликвидированы короткие позиции по BTC на сумму $350 млн",
-"en": "Bitcoin briefly tops $51K as $350M in BTC shorts liquidated",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/markets/bitcoin-briefly-tops-51k-as-350m-in-btc-shorts-liquidated?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-],
-"add": "2026-12-31 07:38"
-},
-{
-"t": "2026-12-31 06:57",
-"tag": "подтверждено_СМИ",
-"title": "🌍 Как секретные планы Тегерана и критическая ошибка изменили иранскую войну",
-"en": "How Tehran’s Secret Plans, and a Critical Mistake, Reshaped the Iran War",
-"src": [
-[
-"Google News World",
-"https://news.google.com/rss/articles/CBMixAFBVV95cUxNcGd0U3BaWkpvQ3hVcFo2T0xEanZURjIyVGdneEdnSDRXY0Z2QTZ5RG0xRHB2ekNWWk5yRnV6eDF1YTdCdU41QVRQNW9UbEdqd2h0MUc1WURvZk1WNmE5V0tlem9iaXVSVkxSVmxkMEVDaFg2dmgwQV9kN1RsRlNpanNSVkVFZjdGeTVta3dVeWZmWXhxT2NVXzdKMS1CTTFQTXVVNjctZmhLUzFaR1F2TFNPMU5tS0FZd0JRNUw2d2NFLVF4?oc=5"
-],
-[
-"NYT World",
-"https://www.nytimes.com/2026/12/31/world/middleeast/how-tehrans-secret-plans-and-a-critical-mistake-reshaped-the-iran-war.html"
-]
-],
-"add": "2026-12-31 06:57"
 }
 ]
