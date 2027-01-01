@@ -16,12 +16,11 @@ def get(u, key=False):
     except urllib.error.HTTPError as e:
         if e.code == 404 and not key: return {'count': '0'}      # счётчик включён, такой страницы ещё не открывали
         raise
-def num(p): return int(re.sub(r'\D', '', str(get('/counter/' + urllib.parse.quote(p, safe='') + '.json')['count'])) or 0)
+# 01.01 (324): общее число застряло на самом первом ответе «0». Ответы у GoatCounter хранятся отдельно для каждой даты начала,
+# поэтому раз в полчаса просим с другой даты до открытия сайта: сумма та же, а старый ответ не мешает. Чаще не дёргаем.
+def since(): return (datetime.date(2020, 1, 1) + datetime.timedelta(days=int(time.time() // 1800) % 2000)).isoformat()
+def num(p): return int(re.sub(r'\D', '', str(get('/counter/' + urllib.parse.quote(p, safe='') + '.json?start=' + since())['count'])) or 0)
 
-def probe(q):
-    try: return str(get(q)['count'])
-    except Exception as e: return type(e).__name__ + str(getattr(e, 'code', ''))
-print('проба:', {q: probe(q) for q in ('/counter/%2Fbtc-data%2F.json', '/counter/%2Fbtc-data.json?start=2026-12-01', '/counter/%2Fbtc-data%2F.json?start=2026-12-02', '/counter/btc-data.json?start=2026-12-03', '/counter/%2F.json?start=2026-12-04', '/counter/TOTAL.json?start=2026-12-05')})
 try: n = num('/btc-data/')
 except Exception as e: print('заходы: счётчик не ответил', type(e).__name__, getattr(e, 'code', '')); raise SystemExit(0)
 now = datetime.datetime.now(ZoneInfo('Europe/Amsterdam')); d = now.strftime('%Y-%m-%d')
