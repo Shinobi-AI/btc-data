@@ -1,5 +1,47 @@
 [
 {
+"t": "2027-01-01 18:43",
+"src": "Reuters",
+"title": "Yemen's Houthi-run Al Masirah TV says 11 killed in Saudi airstrike north of Sanaa - Reuters",
+"link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPZEdoN1o0VzVhVWRNbXg3eHhBQzExbGtqcGZ6bFBCZkRDWmZUNGM2YW9DamdIc0FsMDQ2b0NSUXFtVW0zbmVmZ2tESEE4UjYtVW03YjlrUVp6RFF2QXo3ejhtUy1PVWlhVlZCWVlwVk05THlXS1ViSjlIUm9PQkNTLWFYSXdVRjRyUUkwMVZEMDVHYndsMWFtbHlDUzNEajk4WmZnWU5tNDc1RU1jLU4tdzhnT1J4Qnp6NlVUc19IV0pXTm9YSmww?oc=5",
+"cat": "geo"
+},
+{
+"t": "2027-01-01 18:18",
+"src": "BBC World",
+"title": "Cuba says drones targeted in US strikes were for 'defensive' use",
+"link": "https://www.bbc.co.uk/news/articles/c94ggked2rzjo?at_medium=RSS&amp;at_campaign=rss",
+"cat": "geo",
+"desc": "The head of the military complex said it housed up to 30 aerial and 50 naval drones, none of which were intended for offensive use."
+},
+{
+"t": "2027-01-01 18:01",
+"src": "The Block",
+"title": "New year, new Congress poised to crash crypto’s party as Warren, Waters and Brown take charge",
+"link": "https://www.theblock.co/news/regulation/2027-01-01-new-year-new-congress-crash-cryptos-party-warren-waters-brown-take-charge-455986"
+},
+{
+"t": "2027-01-01 18:01",
+"src": "Decrypt",
+"title": "Satoshi-Era Wallets Keep Waking Up. Here's Who Moved Their Bitcoin in 2026",
+"link": "https://decrypt.co/385838/satoshi-era-wallets-waking-up-who-moved-bitcoin-2026"
+},
+{
+"t": "2027-01-01 17:47",
+"src": "Google News World",
+"title": "Israeli attacks kill 20 Palestinians in deadly start to new year in Gaza - Al Jazeera",
+"link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQc29kVG5rRU5FVUhzUThnQW5Dano1N2p1djhZa1JfTzJXYTRTa19MeHRtN3J3MWtCRTZjZHRYN2FUQ3NtUS01WVhQY21CT1lhMjhmUHZRNlpzTFQ2N0ZVdkdBbVFraWdjX1lGdEFpSmhPT0ktaWVrTURyY0FhbmtpOEMyV2Fqd2N4TWhNUzI3RVpfMkx3cUJSTGpn0gGfAUFVX3lxTE1BWmdFV0luUXBkR24yWktrSGloUjR5bGN2ajZ4R1QxT2E5UVVmenBVXzhhRW1WV19pcXFQWTd4M3hMN3d2ckU2NHVZa1hmdzNLTlMzN1FfVllKS1RwczhuandudzhhOXpkUVU4M1MySnBsdlB5U1pnOHVUYXNaTFQxTEVXdlpCMlN6aG4yV3M3RTAzZzVDeGQzX3puUVRtOA?oc=5",
+"cat": "geo"
+},
+{
+"t": "2027-01-01 17:42",
+"src": "Al Jazeera",
+"title": "Cuba relying on China to develop drones, US intel assessment claims",
+"link": "https://www.aljazeera.com/news/2027/1/1/cuba-relying-on-china-to-develop-drones-us-intel-assessment-claims-report?traffic_source=rss",
+"cat": "geo",
+"desc": "The new report reveals Havana's growing military ties with Beijing amid growing questions over the US attack."
+},
+{
 "t": "2027-01-01 17:41",
 "src": "Guardian World",
 "title": "Virginia governor declares state of emergency to tackle cyber threats",
@@ -19,6 +61,14 @@
 "title": "Cuba, Nicaragua depending on China for drone systems, US intelligence says - Reuters",
 "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNQ2tWeVpuNFNWWm5DdkFfcVZ3SmFQenNIdlZCSUlXUHY2Ml84VGJhc0FQRUtwaHlnbnZCM1lEVlJkMTNMQ0JaOUg3bG1pZ1BOWUdncUVKSUxsSDY0RjFjSFpyY3d5a2NXS1lBbXEzemRQTjNNbURKX1gxOThuVzF0ZWdkSnVTTUJIWXpSb0FCRlJpbmljVDI4bVhqb0kyX1FlZ3BuSTBpRko3M0htWkVWZXlvdw?oc=5",
 "cat": "geo"
+},
+{
+"t": "2027-01-01 17:12",
+"src": "BBC World",
+"title": "Inside Havana shipyard targeted by US strikes",
+"link": "https://www.bbc.co.uk/news/videos/c6pww7z5782ko?at_medium=RSS&amp;at_campaign=rss",
+"cat": "geo",
+"desc": "BBC correspondent Will Grant sees inside the destroyed Cuban military facility and naval shipyard, days after a US strike."
 },
 {
 "t": "2027-01-01 17:06",
@@ -91,7 +141,7 @@
 "title": "Israeli Strikes Kill 14 People in Gaza, Health Officials Say",
 "link": "https://www.nytimes.com/2027/01/01/world/middleeast/gaza-israel-strikes.html",
 "cat": "geo",
-"desc": "The death toll was one of the highest since Prime Minister Gadi Eisenkot assumed office last month. The Israeli military said it had carried out attacks targeting militants."
+"desc": "The death toll was among the highest since Prime Minister Gadi Eisenkot assumed office last month. The Israeli military said it had carried out attacks targeting militants."
 },
 {
 "t": "2027-01-01 14:16",
@@ -948,6 +998,14 @@
 "desc": "Several airlines and industry groups said the proposed 10 percent tariff on aircraft from Brazil could disrupt operations and lead to higher fares."
 },
 {
+"t": "2026-12-31 11:43",
+"src": "Guardian World",
+"title": "Iran says it is ‘locked and loaded’ after reports Trump is planning large-scale attack",
+"link": "https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports",
+"cat": "geo",
+"desc": "Foreign minister says Iranian forces are more prepared for war than at any time since conflict began in February"
+},
+{
 "t": "2026-12-31 11:35",
 "src": "CryptoSlate",
 "title": "Why Bitcoin longs can still pay shorts when Binance perpetuals trade below spot",
@@ -983,6 +1041,14 @@
 "cat": "geo"
 },
 {
+"t": "2026-12-31 10:52",
+"src": "BBC World",
+"title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
+"link": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&amp;at_campaign=rss",
+"cat": "geo",
+"desc": "Al-Tayeb Hassan died in an attack on a hotel, Al Jazeera says, amid reports of multiple explosions across Gedaref city."
+},
+{
 "t": "2026-12-31 10:42",
 "src": "Reuters",
 "title": "Iran warns it is ready for return to war as Trump said to mull resuming strikes - Reuters",
@@ -1016,69 +1082,5 @@
 "link": "https://www.aljazeera.com/video/newsfeed/2026/12/31/palestinians-hope-2027-finally-brings-peace-after-years-of-israels-war?traffic_source=rss",
 "cat": "geo",
 "desc": "After more than three years of Israel’s genocidal war on Gaza, Palestinians are hoping 2027 brings peace and security."
-},
-{
-"t": "2026-12-31 09:13",
-"src": "The Block",
-"title": "Cambodia detains North Korean man over fraud, money laundering charges linked to $1.2 billion in bitcoin transfers: report",
-"link": "https://www.theblock.co/news/regulation/2026-12-31-cambodia-detains-north-korean-man-bitcoin-458079"
-},
-{
-"t": "2026-12-31 08:39",
-"src": "Al Jazeera",
-"title": "Oil prices spike after reports Trump considering new strikes on Iran",
-"link": "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran?traffic_source=rss",
-"cat": "geo",
-"desc": "Brent crude rises more than 4 percent following reports the Trump administration could resume major combat operations."
-},
-{
-"t": "2026-12-31 08:38",
-"src": "Cointelegraph",
-"title": "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026",
-"link": "https://cointelegraph.com/news/bitcoin-etfs-53m-inflows-final-trading-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-31 08:35",
-"src": "BBC World",
-"title": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
-"link": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&amp;at_campaign=rss",
-"cat": "geo",
-"desc": "Following the US airstrikes on Cuba, people on the island worry about what may lie in store."
-},
-{
-"t": "2026-12-31 08:23",
-"src": "Google News World",
-"title": "Russia began 2026 advancing on the battlefield and expecting a peace deal to hand it Donbas. Ukraine ended the year counterattacking and bringing the war deeper into Russia. - Meduza",
-"link": "https://news.google.com/rss/articles/CBMitgJBVV95cUxQMk1ZX3o2R25iQjk0dGp4eUdOVEpqbnN4ODdCM1A1ekVvOFhXMWlSX1lwM3hvdkxZVnNXRXNoQkFic3hRckYtdTZkUHU1R1VqSmZCX0JzbDJRNHJiSWJkdThMUEJ0Q0FJdTA1eU40Q2VfWHhCc08wNzZkQjgyYXNGLWhEQy1kLXdrbkVFUU9GTFczd3BUdk5jaXJZWENuV01mYXN0RmE4bVJObHhCYXhYeG10TElSRzE3cDNYVkxLRl9sMmw1c3ZZNlhKRGlUOVVLbFlVM3ZuQVQ3VHNzem5xb0FlRjJoMjVyT0lJRUhvM0RybGxkbFlCYmVTWmVHdy0zSEc2WXhWVDR0YVpObUxwNC1ETE5YeW1memY2NjFWSHB3VmtGQ0hwQlRJdmdOSy1PeGFJSTJR0gG7AkFVX3lxTFBJUk5ZQWJGZU8xTUVKbm1YYmpWRmpuSzJaR0VEOW9fN0N3WEhVUTJnTS16R0NKcHlUX1hwN1MxQmtrTWZweEY5Nmk4V3RSeVdpRmJUMlRWYnFrMjc3Z2NaOVp2WWNxbldsUjBhdXNCclBCSU9STG51REs3S2JZQlZITkFuMVlCTXVwa1JPbndzam5yNjNVRDRJd0VaWXVSTVpEN3NVdXJFekptNl94a3lzOVVxeS1qUldZNkdXck9TQW5laEZWRXEwUHJ1YUR3em80TTlrQURDUFF4VndvZHJZSXBsMVpSdlBFd0FHOC00SkxQWnI5eGE4RUEyQ1FkQ1M0TElWZmFlVF93Z2hoejJjQnRJNDM1eXRCUTdrdXdmQ0dnaTZYSFFsNDBnNFYyM0JtS0JfVlI3Wkd2UQ?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-31 08:06",
-"src": "Al Jazeera",
-"title": "Al Jazeera mourns cameraman Eltayib Hassan killed in Sudan strike",
-"link": "https://www.aljazeera.com/video/newsfeed/2026/12/31/al-jazeera-mourns-cameraman-eltayib-hassan-killed-in-sudan-strike?traffic_source=rss",
-"cat": "geo"
-},
-{
-"t": "2026-12-31 07:42",
-"src": "The Block",
-"title": "NSA issues follow-up notice flagging elliptic-curve algorithms for urgent post-quantum migration",
-"link": "https://www.theblock.co/news/defi/2026-12-31-nsa-follow-up-notice-post-quantum-migration-458072"
-},
-{
-"t": "2026-12-31 07:24",
-"src": "Al Jazeera",
-"title": "Who can hold the US accountable for the Havana strike?",
-"link": "https://www.aljazeera.com/opinions/2026/12/31/who-can-hold-the-us-accountable-for-the-havana-strike?traffic_source=rss",
-"cat": "geo",
-"desc": "The UN must not allow a permanent member of the Security Council to use the veto as a licence for impunity."
-},
-{
-"t": "2026-12-31 07:14",
-"src": "Al Jazeera",
-"title": "On the streets of Sudan, hopes of unity fade as war barrels into 2027",
-"link": "https://www.aljazeera.com/news/2026/12/31/on-the-streets-of-sudan-hopes-of-unity-fade-as-war-barrels-into-2027?traffic_source=rss",
-"cat": "geo",
-"desc": "Sudanese families want to return home, reopen businesses and get their children back to school."
 }
 ]
