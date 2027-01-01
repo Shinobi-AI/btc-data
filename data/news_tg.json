@@ -1,5 +1,108 @@
 [
 {
+"t": "2027-01-01 02:21",
+"tag": "подтверждено_СМИ",
+"title": "🌍 Трамп объявил 15-процентный тариф на импорт меди в США",
+"en": "Trump announces 15 percent tariff on copper imports to US",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/economy/2027/1/1/trump-announces-15-percent-tariff-on-copper-imports-to-us?traffic_source=rss"
+],
+[
+"Reuters",
+"https://news.google.com/rss/articles/CBMiswFBVV95cUxQWXpIMlZpQVJEd0Z3Rm10UmxQY3Awd2JFejFxdHR3cTlrazg3VzdGMjFFRzhVcDU5M2xWOWVjbHdFekhRb2dQSDFUNllibXBBWWNCX3cyaTJKakYyWlJIMWFaTzVRdURSLUhoNDg5amh2Q29XZHdiRGljY0hFQWhCM2hpWGlWSVE2alljVkhsZUF4UjZEVFJZdHFmRlhsbG1YUXhYRDVMMUtYNjVOR1ZUQVd6MA?oc=5"
+]
+],
+"add": "2027-01-01 02:21"
+},
+{
+"t": "2027-01-01 02:21",
+"tag": "подтверждено_СМИ",
+"title": "🌍 Канадская автомобильная промышленность, пострадавшая от тарифов Трампа, готовится к новым",
+"en": "Canadian Auto Industry, Battered by Trump Tariffs, Prepares for New Ones",
+"src": [
+[
+"BBC World",
+"https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&amp;at_campaign=rss"
+],
+[
+"Guardian World",
+"https://www.theguardian.com/world/2026/dec/31/trump-raises-tariffs-canadian-cars-auto-parts"
+],
+[
+"NYT World",
+"https://www.nytimes.com/2026/12/31/world/canada/canada-auto-us-tariffs.html"
+]
+],
+"add": "2027-01-01 02:21"
+},
+{
+"t": "2027-01-01 02:21",
+"tag": "не_проверено",
+"title": "Нью-Йорк ослабляет ограничения на листинг стейблкоинов, действующие с 2023 года",
+"en": "New York eases stablecoin listing restrictions that have been in place since 2023",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/new-york-eases-stablecoin-listing-restrictions-that-have-been-in-place-since-2023/"
+]
+],
+"add": "2027-01-01 02:21"
+},
+{
+"t": "2027-01-01 02:21",
+"tag": "не_проверено",
+"title": "🌍 Европейские лидеры обращаются к войне и экономическим проблемам в новогодних посланиях",
+"en": "European leaders address war, economic challenges in New Year messages",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/news/2027/1/1/european-leaders-address-war-economic-challenges-in-new-year-messages?traffic_source=rss"
+]
+],
+"add": "2027-01-01 02:21"
+},
+{
+"t": "2027-01-01 02:21",
+"tag": "не_проверено",
+"title": "🌍 Ставки на забастовку на Кубе: что мы знаем",
+"en": "Betting on the Cuba strike: What we know",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/news/2027/1/1/betting-on-the-cuba-strike-what-we-know?traffic_source=rss"
+]
+],
+"add": "2027-01-01 02:21"
+},
+{
+"t": "2027-01-01 02:21",
+"tag": "не_проверено",
+"title": "Биткойн движется почти идеально против сигнала ликвидности, который трейдеры используют для прогнозирования ралли",
+"en": "Bitcoin is moving almost perfectly against a liquidity signal traders use to predict rallies",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/bitcoin-is-moving-almost-perfectly-against-a-liquidity-signal-traders-use-to-predict-rallies/"
+]
+],
+"add": "2027-01-01 02:21"
+},
+{
+"t": "2027-01-01 02:21",
+"tag": "не_проверено",
+"title": "🌍 Южноафриканцы обращаются к дронам, чтобы помочь справиться с заоблачным уровнем преступности",
+"en": "South Africans turn to drones to help tackle sky-high crime rate",
+"src": [
+[
+"BBC World",
+"https://www.bbc.co.uk/news/articles/cwj33n44y14zo?at_medium=RSS&amp;at_campaign=rss"
+]
+],
+"add": "2027-01-01 02:21"
+},
+{
 "t": "2026-12-31 10:42",
 "tag": "проверено_Kairos",
 "title": "Иран заявил о готовности к новой войне: Трамп, по данным прессы, обдумывает новые удары",
@@ -1004,116 +1107,5 @@
 ]
 ],
 "add": "2026-12-30 19:52"
-},
-{
-"t": "2026-12-30 19:52",
-"tag": "не_проверено",
-"title": "🌍 Общение в «Клубе укушенных»: группа выживших после нападения акул, к которой вы надеетесь никогда не присоединиться",
-"en": "Bonding at Bite Club: The shark attack survivor group you hope to never join",
-"src": [
-[
-"BBC World",
-"https://www.bbc.co.uk/news/articles/cmwy07x8xn96o?at_medium=RSS&amp;at_campaign=rss"
-]
-],
-"add": "2026-12-30 19:52"
-},
-{
-"t": "2026-12-30 19:52",
-"tag": "не_проверено",
-"title": "Исследователь Ethereum заявляет о прогрессе в области ИИ, который может снизить уровень безопасности криптокошельков",
-"en": "Ethereum researcher claims AI advance that could weaken crypto wallet security",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/ethereum-foundation-researcher-claims-unverified-advance-in-elliptic-curve-cryptography?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-],
-"add": "2026-12-30 19:52"
-},
-{
-"t": "2026-12-30 19:52",
-"tag": "не_проверено",
-"title": "🌍 Нетаньяху отрицает, что ему известно о передаче Израилем разведывательных данных о беспилотниках Ирана на Кубе",
-"en": "Netanyahu denies knowledge of Israel intel-sharing on Iran drones in Cuba",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/news/2026/12/30/netanyahu-denies-knowledge-of-israel-intel-sharing-on-iran-drones-in-cuba?traffic_source=rss"
-]
-],
-"add": "2026-12-30 19:52"
-},
-{
-"t": "2026-12-30 19:52",
-"tag": "не_проверено",
-"title": "Эфириум в 2026 году: жестокий рынок, квантовая угроза и возвращение в основную сеть",
-"en": "Ethereum in 2026: A Brutal Market, Quantum Reckoning and Return to Mainnet",
-"src": [
-[
-"Bitcoin.com",
-"https://news.bitcoin.com/featured/ethereum-2026-brutal-market-quantum-reckoning-return-mainnet/"
-]
-],
-"add": "2026-12-30 19:52"
-},
-{
-"t": "2026-12-30 18:56",
-"tag": "подтверждено_СМИ",
-"title": "21Shares закрывает свои ETF Dogecoin, Ethereum и Solana",
-"en": "21Shares Is Closing Its Dogecoin, Ethereum and Solana ETFs",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/21shares-to-shutter-9-us-crypto-etfs-in-january?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-],
-[
-"CryptoSlate",
-"https://cryptoslate.com/21shares-shuts-down-solana-etf-after-100-million-in-net-outflows/"
-],
-[
-"Decrypt",
-"https://decrypt.co/385812/21shares-closing-dogecoin-ethereum-solana-etfs"
-]
-],
-"add": "2026-12-30 18:56"
-},
-{
-"t": "2026-12-30 18:56",
-"tag": "подтверждено_СМИ",
-"title": "Coinbase подтверждает, что взлом на Рождество обошелся ему в 87,5 миллионов долларов, и винит в этом ошибку Соланы",
-"en": "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Bug",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/news/coinbase-coin-puts-christmas-exploit-loss"
-],
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/coinbase-confirms-875m-loss-from-christmas-day-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-],
-[
-"Decrypt",
-"https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug"
-]
-],
-"add": "2026-12-30 18:56"
-},
-{
-"t": "2026-12-30 18:56",
-"tag": "подтверждено_СМИ",
-"title": "🌍 Украина подверглась мощной ракетной атаке и атаке беспилотников, поскольку Трамп говорит, что Путин хочет мира – The Guardian",
-"en": "Ukraine hit by huge missile and drone attack as Trump says Putin wants peace - The Guardian",
-"src": [
-[
-"Google News World",
-"https://news.google.com/rss/articles/CBMiuwFBVV95cUxQd3pBR2tGYmVvQURvMDlzak5qVTJjU3NRdmhUY2NYeFpHQUZxMGJIYlFhSE9KaGFXbmdjUGNnLTR4REJya3Z6UGcyQW5qR1ljUjlJalhoTzhwNWIyNDlQV0xPWEJpZHpOT3B1cTBES1BpbnAzNXVmUmVmbkwwY2ktZEZRTFd5Vm1naC1Nc05RZ0Ricml0Ul9ZVGZjN1JiUlg5aWJJdWd3am94SWdkYnliSXNRZzZHTnIyQ3Fv?oc=5"
-],
-[
-"Guardian World",
-"https://www.theguardian.com/world/2026/dec/30/ukraine-hit-by-huge-missile-and-drone-attack-on-eve-of-new-year-ceasefire"
-]
-],
-"add": "2026-12-30 18:56"
 }
 ]
