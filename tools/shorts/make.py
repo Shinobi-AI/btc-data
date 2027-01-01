@@ -46,6 +46,7 @@ def shots():
         g.goto('http://localhost:8768/index.html', wait_until='domcontentloaded'); g.wait_for_timeout(3000)
         g.add_style_tag(content='canvas[id*=sak],canvas[id*=pet]{visibility:hidden!important}')
         for i, s in enumerate(SC):
+            if s.get('img'): a_ = np.array(Image.open(f'{HERE}/../../{s["img"]}').convert('RGB')); R.append((cv2.resize(a_, (980, a_.shape[0] * 980 // a_.shape[1]), interpolation=cv2.INTER_CUBIC), None)); continue      # готовая картинка из репозитория, прокручивается y0→y1 (доли)
             g.evaluate(f"setTab('{s['tab']}')"); g.wait_for_timeout(1500)
             if s.get('js'): g.evaluate(s['js']); g.wait_for_timeout(900)
             r = g.evaluate(FIND, [s, True]); assert r, f'сцена {i}: не нашёл {s}'
@@ -177,8 +178,18 @@ def endl(d):
     ctext(d, 'Shinobi_Di', 860, font(FB, 104), PAP + (255,)); ctext(d, 'Сначала дисциплина,', 990, font(FM, 58), GOLD + (255,)); ctext(d, 'потом результат', 1062, font(FM, 58), GOLD + (255,))
     d.rounded_rectangle((250, 1180, 830, 1300), 60, fill=GOLD + (255,)); ctext(d, 'Сайт в профиле', 1240, font(FB, 58), INK_ + (255,)); ctext(d, 'учебный проект, не финансовый совет', 1400, font(FM, 38), (165, 165, 172, 255))
 EL = layer(endl)
+def wave(o, s, t, on):
+    """wave:1 — золотая звуковая волна внизу окна: сейчас звучит голос"""
+    if not s.get('wave') or not on: return o
+    o[WS - 190:] = (o[WS - 190:] * np.linspace(1, .12, 190)[:, None, None]).astype(o.dtype)
+    for k in range(25):
+        h_ = int(12 + 62 * abs(math.sin(t * 7 + k * .9) * math.cos(t * 3.1 + k * .47)) * (1 - abs(k - 12) / 15)); x_ = 490 + (k - 12) * 26; cv2.line(o, (x_, WS - 84 - h_), (x_, WS - 84 + h_), GOLD, 12, cv2.LINE_AA)
+    return o
 def window(i, t, dur):
-    im, (x, y, w, h) = SH[i]; s = SC[i]; k = ease(t / 1.1); z1 = s.get('zoom', max(1., min(1.7, 330 / max(w, 60), 300 / max(h, 60)))); z = 1 + (z1 - 1) * k + .03 * t / dur
+    s = SC[i]
+    if s.get('img'):
+        im = SH[i][0]; m_ = im.shape[0] - WS; y = int(m_ * (s['y0'] + (s['y1'] - s['y0']) * ease((t - .5) / max(.5, dur - 1.3)))); return wave(im[y:y + WS].copy(), s, t, t > dur * .72).astype(np.float32)
+    im, (x, y, w, h) = SH[i]; k = ease(t / 1.1); z1 = s.get('zoom', max(1., min(1.7, 330 / max(w, 60), 300 / max(h, 60)))); z = 1 + (z1 - 1) * k + .03 * t / dur
     side = VW / z; cx = VW / 2 + (x + w / 2 - VW / 2) * k; cy = (y + h / 2) + (1 - k) * -90
     cx = VW / 2 if side > VW else min(max(cx, side / 2), VW - side / 2); cy = min(max(cy, side / 2), VH - side / 2); q = WS / (side * SF); X0, Y0 = cx - side / 2, cy - side / 2
     o = cv2.warpAffine(im, np.float32([[q, 0, -X0 * SF * q], [0, q, -Y0 * SF * q]]), (WS, WS), flags=cv2.INTER_AREA if q < 1 else cv2.INTER_CUBIC, borderValue=(17, 17, 22))
@@ -189,7 +200,7 @@ def window(i, t, dur):
             l = o.copy(); cv2.rectangle(l, A, B, GOLD, 7, cv2.LINE_AA); o = cv2.addWeighted(l, a, o, 1 - a, 0)
             if s.get('tap') and q0 + .1 < t < q0 + .8:
                 l = o.copy(); g = (t - q0 - .1) / .7; cv2.circle(l, ((A[0] + B[0]) // 2, (A[1] + B[1]) // 2), int(30 + 90 * g), (255, 255, 255), 10, cv2.LINE_AA); o = cv2.addWeighted(l, 1 - g, o, g, 0)
-    return o.astype(np.float32)
+    return wave(o, s, t, t > 1.7).astype(np.float32)
 CUT = [HK] + [ST[i] - .22 for i in range(1, len(LN))] + [END]
 def frame(t):
     fr = BG.copy()
