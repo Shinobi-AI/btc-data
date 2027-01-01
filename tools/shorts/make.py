@@ -21,10 +21,11 @@ def voice(f):
     x = np.frombuffer(raw, np.float32).copy(); k = np.where(np.abs(x) > .012)[0]; x = np.concatenate([x[max(0, k[0] - 2400):k[-1] + 4800], np.zeros(2400, np.float32)])
     e = min(len(x) - 2400, 99999999); x[e - 1440:e] *= np.linspace(1, 0, 1440, dtype=np.float32)     # мягкий край, без щелчка
     return x * (.09 / np.sqrt((x[np.abs(x) > .01] ** 2).mean()))
-VO = [voice(f'{VD}/{N}/es_{i:02d}.wav') for i in range(len(LN))] + [voice(f'{VD}/{100 + N}/es_00.wav'), voice(f'{VD}/0/es_00.wav')]
-D = [len(v) / SR for v in VO]; ST = []; t = .12; L_ = len(LN)          # фразы, потом мудрость из книги (100+N), потом концовка
-for i, d in enumerate(D): ST.append(t); t += d + (.45 if i < L_ - 1 else .8 if i == L_ - 1 else 1.0 if i == L_ else 0)
-END = ST[L_] - .5; END2 = ST[-1] - .45; TOT = t + 1.5
+# порядок с 01.01.2027 (Shinobi_Di): мудрость на свитке → знакомство с сайтом → «сайт в профиле»
+VO = [voice(f'{VD}/{100 + N}/es_00.wav')] + [voice(f'{VD}/{N}/es_{i:02d}.wav') for i in range(len(LN))] + [voice(f'{VD}/0/es_00.wav')]
+D = [len(v) / SR for v in VO]; SA = []; t = .3
+for i, d in enumerate(D): SA.append(t); t += d + (.95 if i == 0 else .45 if i < len(LN) else .75 if i == len(LN) else 0)
+WD = D[0]; HK = SA[1] - .5; ST = SA[1:]; D = D[1:]; END = ST[-1] - .45; TOT = t + 1.5      # HK — свиток уходит вверх, снизу выезжает сайт
 # ── снимки сайта ──
 VW, VH, SF = 390, 1100, 3
 # mark — рамка ровно по словам; text — по элементу с этими словами (css сужает, up — на сколько родителей выше)
@@ -51,34 +52,39 @@ def shots():
         b.close()
     return R
 SH = shots()
-# ── магнитная заставка: своя картинка на весь экран с нулевого кадра (tools/shorts/hooks.html), потом разрез катаной в сцену сайта ──
-import csv, re
+# ── свиток с мудростью (tools/shorts/hooks.html → S.scroll): разворачивается с нулевого кадра ──
+def wl(w, m=15):
+    """строки на свитке: ровные по длине, без предлога или тире на краю"""
+    from itertools import combinations
+    R = []
+    for q in w.replace('. ', '.|').split('|'):
+        w_ = q.split(); best = None
+        for k in range(1, len(w_) + 1):
+            for c in combinations(range(1, len(w_)), k - 1):
+                e = [0, *c, len(w_)]; L = [' '.join(w_[i:j]) for i, j in zip(e, e[1:])]; mx = max(map(len, L))
+                bad = sum(4 for x in L[:-1] if len(x.split()[-1]) < 3 and not x.endswith('—')) + sum(6 for x in L[1:] if x.startswith('—')) + max(0, mx - m) * 5 + mx - min(map(len, L)) + k * 5
+                if best is None or bad < best[0]: best = (bad, L)
+        R.append(best[1])
+    return R
+SLD = .55
 def art():
-    pr = {}
-    for r in csv.DictReader(open(f'{HERE}/../../data/btc_daily.csv')): pr[r['date'][:7]] = float(r['close'])   # последняя цена каждого месяца — свежая
-    em = [e for e in json.load(open(f'{HERE}/../../build/data.json'))['emb'] if e[0] not in pr]; em = sorted(em + [[k, v] for k, v in pr.items() if k >= '2017-08'])
-    pg = open(f'{HERE}/../../build/btc_cycle_map.html', encoding='utf-8').read(); j = pg.index('const RANKS2='); rk = re.findall(r"jp:'([^']+)',ru:'([^']+)'", pg[j:j + 12000])[:9]
-    o = {'hook': IT['hook'], 'big': IT.get('big'), 'good': IT.get('good', 0), 'night': IT.get('night', 0), 'em': em, 'ranks': rk}; n = int(math.ceil((HK + .4) * FPS)); R = []
-    want = range(n) if not ONLY else sorted({0, min(n - 1, int(HK * .5 * FPS)), min(n - 1, int((HK - .1) * FPS))})
+    A = {}; q = wl(IT['wis']); k0 = len(' '.join(q[0])) / max(1, len(IT['wis'])); o = {'art': IT['art'], 'wl': q, 't2': .3 + WD * k0 - .1, 'hook': IT['hook']}; n = int(math.ceil((HK + SLD) * FPS)) + 1
+    want = range(n) if not ONLY else sorted({0, int(HK * .5 * FPS), int((HK - .1) * FPS), int((HK + SLD / 2) * FPS)})
     with sync_playwright() as p:
-        b = p.chromium.launch(); g = b.new_page(viewport={'width': W, 'height': H}); g.goto('file://' + HERE + '/hooks.html'); g.wait_for_timeout(500); A = {}
-        for k in want:
-            g.evaluate('([k,t,o])=>draw(k,t,o)', [IT['art'], k / FPS, o]); A[k] = g.screenshot(type='jpeg', quality=95)
+        b = p.chromium.launch(); g = b.new_page(viewport={'width': W, 'height': H}); g.goto('file://' + HERE + '/hooks.html'); g.wait_for_timeout(500)
+        for k in want: g.evaluate('([t,o])=>draw("scroll",t,o)', [k / FPS, o]); A[k] = g.screenshot(type='jpeg', quality=95)
         b.close()
     return A
-C1 = ST[1] - .22; HK = min(C1, 2.7); HK = C1 if C1 - HK < .9 else HK          # остаток первой фразы короче 0,9 с — сайт сразу со второй
-ART = art() if IT.get('art') else None
+ART = art()
 def artf(t):
     k = int(t * FPS); k = k if k in ART else min(ART, key=lambda q: abs(q - k)); return cv2.cvtColor(cv2.imdecode(np.frombuffer(ART[k], np.uint8), 1), cv2.COLOR_BGR2RGB).astype(np.float32)
-DG = (np.mgrid[0:H, 0:W][0] - H * .5 + (np.mgrid[0:H, 0:W][1] - W / 2) * .55).astype(np.float32)      # косая линия разреза
-def cut(fr, t):
-    """заставка разрезана наискось: клинок-вспышка, половины разъезжаются"""
-    a = artf(t); k = max(0., (t - HK) / .34); ln = np.exp(-(DG / (5 + 10 * max(0, 1 - k * 3))) ** 2)[..., None]
-    if t < HK: return a
-    if k < .25: return np.clip(a + ln * 255, 0, 255)
-    q = ease((k - .25) / .75); d = int(q * 1250); out_ = fr
-    for sg in (-1, 1):
-        M = np.float32([[1, 0, sg * -d * .35], [0, 1, sg * d]]); h_ = cv2.warpAffine(a, M, (W, H)); m = cv2.warpAffine((DG * sg > 0).astype(np.float32), M, (W, H))[..., None]; out_ = out_ * (1 - m) + h_ * m
+def slide(fr, t):
+    """свиток прокручивается дальше: мудрость уходит вверх, следом идёт сайт"""
+    d = int(ease((t - HK) / SLD) * H); a = artf(t); out_ = np.empty_like(fr)
+    if d < H: out_[:H - d] = a[d:]
+    if d > 0: out_[H - d:] = fr[:d]
+    y = H - d
+    if 0 < y < H: m = np.clip(1 - np.abs(np.arange(H) - y) / 60, 0, 1)[:, None, None]; out_ = out_ * (1 - .75 * m)
     return out_
 # ── слои ──
 def layer(fn):
@@ -123,25 +129,12 @@ CP = []
 for i, s in enumerate(LN):
     C = chunks(s); tot = sum(len(c) + 6 for c in C); a = ST[i]
     for c in C: e = a + D[i] * (len(c) + 6) / tot; CP.append((a, e + (.3 if c is C[-1] else 0), capl(c))); a = e
+TAG = layer(lambda d: ctext(d, 'написано в книге  →  сделано на сайте', 118, font(FM, 40), (178, 150, 96, 255)))
 def endl(d):
     d.text((W / 2, 560), '忍', font=ImageFont.truetype(FJ, 300), fill=(178, 40, 34, 255), anchor='mm')
     ctext(d, 'Shinobi_Di', 860, font(FB, 104), PAP + (255,)); ctext(d, 'Сначала дисциплина,', 990, font(FM, 58), GOLD + (255,)); ctext(d, 'потом результат', 1062, font(FM, 58), GOLD + (255,))
     d.rounded_rectangle((250, 1180, 830, 1300), 60, fill=GOLD + (255,)); ctext(d, 'Сайт в профиле', 1240, font(FB, 58), INK_ + (255,)); ctext(d, 'учебный проект, не финансовый совет', 1400, font(FM, 38), (165, 165, 172, 255))
 EL = layer(endl)
-def wisl(d):
-    d.text((W / 2, 520), IT.get('kanji', '道'), font=ImageFont.truetype(FJ, 230), fill=(178, 40, 34, 255), anchor='mm')
-    L = []                                                   # строка на мысль; длинную делим
-    for q in IT['wis'].replace('. ', '.|').split('|'):
-        w = q.split(); c = ''
-        for x in w:
-            if len(c + ' ' + x) > 21 and c: L.append(c); c = x
-            else: c = (c + ' ' + x).strip()
-        L.append(c)
-    f = ImageFont.truetype(FJ, 74)
-    while max(d.textlength(x, font=f) for x in L) > 940: f = ImageFont.truetype(FJ, f.size - 2)
-    y0 = 910 - (len(L) - 1) * 52; [ctext(d, x, y0 + k * 104, f, PAP + (255,)) for k, x in enumerate(L)]
-    y1 = y0 + len(L) * 104 + 20; d.line((440, y1, 640, y1), fill=GOLD + (255,), width=4); ctext(d, 'из книги «Кодекс Shinobi_Di»', y1 + 60, font(FM, 40), GOLD + (255,))
-WL = layer(wisl)
 def window(i, t, dur):
     im, (x, y, w, h) = SH[i]; s = SC[i]; k = ease(t / 1.1); z1 = s.get('zoom', max(1., min(1.7, 330 / max(w, 60), 300 / max(h, 60)))); z = 1 + (z1 - 1) * k + .03 * t / dur
     side = VW / z; cx = VW / 2 + (x + w / 2 - VW / 2) * k; cy = (y + h / 2) + (1 - k) * -90
@@ -155,21 +148,21 @@ def window(i, t, dur):
             if s.get('tap') and q0 + .1 < t < q0 + .8:
                 l = o.copy(); g = (t - q0 - .1) / .7; cv2.circle(l, ((A[0] + B[0]) // 2, (A[1] + B[1]) // 2), int(30 + 90 * g), (255, 255, 255), 10, cv2.LINE_AA); o = cv2.addWeighted(l, 1 - g, o, g, 0)
     return o.astype(np.float32)
-CUT = [HK if ART else 0] + [ST[i] - .22 for i in range(1, len(LN))] + [END]
+CUT = [HK] + [ST[i] - .22 for i in range(1, len(LN))] + [END]
 def frame(t):
     fr = BG.copy()
-    if ART and t < HK: return np.clip(artf(t), 0, 255).astype(np.uint8)
+    if t < HK: return np.clip(artf(t), 0, 255).astype(np.uint8)
     if t < END + .35:
         i = max([j for j in range(len(LN)) if CUT[j] <= t] or [0]); i = min(i, len(LN) - 1); tl = t - CUT[i]; du = CUT[i + 1] - CUT[i]; o = window(i, tl, du)
-        if i and tl < .25 and not (ART and i == 1 and HK == C1): o = window(i - 1, CUT[i] - CUT[i - 1] + tl, CUT[i] - CUT[i - 1]) * (1 - tl / .25) + o * tl / .25
+        if i and tl < .25: o = window(i - 1, CUT[i] - CUT[i - 1] + tl, CUT[i] - CUT[i - 1]) * (1 - tl / .25) + o * tl / .25
         fr[WY:WY + WS, WX:WX + WS] = fr[WY:WY + WS, WX:WX + WS] * (1 - WM) + o * WM; fr = over(fr, FRM)
         if TS[i]: fr = over(fr, TS[i], ease((tl - .75) / .18))
-        fr = over(fr, HOOK, 1, int(-26 * (1 - ease((t + .1) / .4))))
+        fr = over(over(fr, HOOK), TAG)
         for a, b, L in CP:
             if a <= t < b: fr = over(fr, L, ease((t - a + .08) / .12))
-    if ART and t < HK + .36: fr = cut(fr, t)
+    if t < HK + SLD: fr = slide(fr, t)
     if t > END:
-        k = ease((t - END) / .35); fr = fr * (1 - k) + BG * k; fr = over(fr, WL, k * (1 - ease((t - END2) / .3)), int(18 * (1 - k))); fr = over(fr, EL, ease((t - END2 - .15) / .3))
+        k = ease((t - END) / .35); fr = fr * (1 - k) + BG * k; fr = over(fr, EL, k)
     return np.clip(fr, 0, 255).astype(np.uint8)
 # ── музыка: своя, спокойная, минор; тон и рисунок меняются от номера ──
 def music():
@@ -186,28 +179,22 @@ def music():
         for q, v in ((0, 1), (2.5, .5)):
             u3 = np.arange(int(.9 * SR)) / SR; add(np.sin(2 * np.pi * (50 * u3 + 1.7 * (1 - np.exp(-u3 * 22)))) * np.exp(-u3 * 5), (k * 4 + q) * B, .22 * v)
     return o
-EV = {} if IT.get('good') else {'stamp': .6, 'robot': .5, 'lock': .55, 'katana': .9, 'wind': 1.05}
 def fx(n):
     o = np.zeros(n); R = np.random.default_rng(3); sos = lambda x, c, b: sosfilt(butter(2, c, b, fs=SR, output='sos'), x)
     def add(x, a, g): i = max(0, int(a * SR)); j = min(n, i + len(x)); o[i:j] += x[:j - i] * g
-    def boom(d=1.3): u = np.arange(int(d * SR)) / SR; return np.sin(2 * np.pi * (44 * u + 2.4 * (1 - np.exp(-u * 20)))) * np.exp(-u * 4) + sos(R.normal(0, 1, len(u)), 1400, 'low') * np.exp(-u * 40) * .9
-    def swoosh(d=.42): u = np.arange(int(d * SR)) / SR; return sos(R.normal(0, 1, len(u)), [900, 5200], 'band') * np.sin(np.pi * u / d) ** 3
-    def ring(d=1.1): u = np.arange(int(d * SR)) / SR; return sum(np.sin(2 * np.pi * f * u) * np.exp(-u * (5 + k)) for k, f in enumerate((2310, 3470, 5190))) / 3
-    soft = IT.get('good') or IT.get('art') in ('shield', 'ring', 'bamboo', 'coffee', 'wind')
-    add(boom(), 0, .3 if soft else .5)
-    if soft: u = np.arange(int(1.8 * SR)) / SR; [add(np.sin(2 * np.pi * f * u) * np.exp(-u * 3.2) * np.clip(u / .004, 0, 1), .09 * k, .13) for k, f in enumerate((587.3, 740, 880, 1174.7))]
-    if IT.get('art') in EV: add(boom(), EV[IT['art']] - .02, .62); add(swoosh(), EV[IT['art']] - .34, .3)
-    if IT.get('art') == 'katana': add(ring(), .9, .22)
-    if IT.get('art') == 'ranks': [add(boom(.35), .27 * k, .2) for k in range(1, 9)]
-    if ART: add(swoosh(), HK - .2, .55); add(ring(), HK + .02, .16); add(boom(), HK + .06, .4)
+    def boom(d=1.3): u = np.arange(int(d * SR)) / SR; return np.sin(2 * np.pi * (44 * u + 2.4 * (1 - np.exp(-u * 20)))) * np.exp(-u * 4)
+    def paper(d): u = np.arange(int(d * SR)) / SR; g = np.interp(u, np.linspace(0, d, int(d * 46)), R.random(int(d * 46)) ** 2); return sos(R.normal(0, 1, len(u)), [1300, 7000], 'band') * (.25 + g) * np.sin(np.pi * np.clip(u / d, 0, 1)) ** .6
+    def koto(f, d=2.0): u = np.arange(int(d * SR)) / SR; return sum(np.sin(2 * np.pi * f * k * u) * np.exp(-u * (2.4 + 1.8 * k)) / k for k in (1, 2, 3, 4)) * np.clip(u / .003, 0, 1)
+    add(boom(), 0, .34); add(paper(.95), 0, .5); [add(koto(f), .05 + .11 * k, .13) for k, f in enumerate((293.7, 440, 587.3))]
+    add(paper(SLD + .15), HK - .05, .55); add(boom(), HK + SLD - .12, .3); add(koto(440), HK + SLD - .12, .1)
     return o
 def audio(path):
     n = int(TOT * SR); v = np.zeros(n)
     for x, a in zip(VO, ST): i = int(a * SR); v[i:i + len(x)] += x[:n - i]
     env = np.clip(np.convolve(np.abs(v), np.ones(9600) / 9600, 'same') / .04, 0, 1); m = music(); m *= .055 / np.sqrt((m ** 2).mean()); u = np.arange(n) / SR
-    y = (v + m * (1 - .5 * env) + (fx(n) * .55 if ART else 0)) * np.clip(u / .004, 0, 1) * np.clip((TOT - u) / .9, 0, 1); y *= .92 / np.abs(y).max(); wf.write(path, SR, (y * 32767).astype(np.int16))
+    y = (v + m * (1 - .5 * env) + fx(n) * .55) * np.clip(u / .004, 0, 1) * np.clip((TOT - u) / .9, 0, 1); y *= .92 / np.abs(y).max(); wf.write(path, SR, (y * 32767).astype(np.int16))
 if ONLY:
-    ts = ([0, HK * .5, HK - .1, HK + .22] if ART else [ST[0] + .3]) + [CUT[i + 1] - .5 for i in range(len(LN)) if CUT[i + 1] - CUT[i] > .6] + [END2 - .3, TOT - 1.2]; S = np.concatenate([cv2.resize(frame(t), (270, 480), interpolation=cv2.INTER_AREA) for t in ts], 1); Image.fromarray(S).save(OUT + '.png'); print('кадры', [round(t, 1) for t in ts], 'длина', round(TOT, 1)); sys.exit()
+    ts = [0, HK * .5, HK - .1, HK + SLD / 2] + [CUT[i + 1] - .5 for i in range(len(LN)) if CUT[i + 1] - CUT[i] > .6] + [TOT - 1.2]; S = np.concatenate([cv2.resize(frame(t), (270, 480), interpolation=cv2.INTER_AREA) for t in ts], 1); Image.fromarray(S).save(OUT + '.png'); print('кадры', [round(t, 1) for t in ts], 'длина', round(TOT, 1)); sys.exit()
 audio(f'{TMP}/a.wav')
 ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', f'{TMP}/a.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-af', 'loudnorm=I=-15:TP=-1.5', '-ar', '48000', '-movflags', '+faststart', '-shortest', OUT], stdin=subprocess.PIPE)
 for k in range(int(TOT * FPS)): ff.stdin.write(frame(k / FPS).tobytes())
