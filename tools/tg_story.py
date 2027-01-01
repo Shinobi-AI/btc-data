@@ -29,15 +29,18 @@ def conn():
         c = api('getBusinessConnection', business_connection_id=crypt(ENC.read_text(), True))
         if c.get('ok') and c['result'].get('is_enabled') and ours(c['result']): return c['result']
         print('сохранённое подключение больше не действует, ищу новое')
-    off, got = None, {}
+    w = api('getWebhookInfo').get('result') or {}; print('вебхук:', 'есть' if w.get('url') else 'нет', '| ждёт:', w.get('pending_update_count'), '| виды:', w.get('allowed_updates') or 'обычные')
+    off, got, kinds = None, {}, {}
     while True:
         r = api('getUpdates', limit=100, allowed_updates=['message', 'business_connection'], **({'offset': off} if off else {}))
         if not r.get('ok'): sys.exit('getUpdates: ' + r.get('description', '?'))
         for u in r['result']:
+            for k in u:
+                if k != 'update_id': kinds[k] = kinds.get(k, 0) + 1
             if 'business_connection' in u: b = u['business_connection']; got[b['user']['id']] = b
         if len(r['result']) < 100: break
         off = r['result'][-1]['update_id'] + 1
-    print('подключений в очереди:', len(got))
+    print('подключений в очереди:', len(got), '| всего:', kinds)
     for b in got.values():
         if b.get('is_enabled') and ours(b): ENC.write_text(crypt(b['id'])); return b
     sys.exit('подключения владельца группы нет: в Телеграме убрать бота из «Чат-ботов» и добавить снова')
