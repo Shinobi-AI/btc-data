@@ -188,7 +188,9 @@ def wave(o, s, t, on):
 def window(i, t, dur):
     s = SC[i]
     if s.get('img'):
-        im = SH[i][0]; m_ = im.shape[0] - WS; y = int(m_ * (s['y0'] + (s['y1'] - s['y0']) * ease((t - .5) / max(.5, dur - 1.3)))); return wave(im[y:y + WS].copy(), s, t, t > dur * .72).astype(np.float32)
+        im = SH[i][0]; m_ = im.shape[0] - WS; y = int(m_ * (s['y0'] + (s['y1'] - s['y0']) * ease((t - .5) / max(.5, dur - 1.3)))); o = im[y:y + WS].copy()
+        if s.get('tapxy') and y > m_ * s['y1'] - 4: X_, Y_ = s['tapxy']; o = tapfx(o, (X_ - 40, Y_ - y - 40, 80, 80), t, dur - .75, 0)      # палец жмёт «Play»
+        return wave(o, s, t, t > dur * .72).astype(np.float32)
     im, (x, y, w, h) = SH[i]; k = ease(t / 1.1); z1 = s.get('zoom', max(1., min(1.7, 330 / max(w, 60), 300 / max(h, 60)))); z = 1 + (z1 - 1) * k + .03 * t / dur
     side = VW / z; cx = VW / 2 + (x + w / 2 - VW / 2) * k; cy = (y + h / 2) + (1 - k) * -90
     cx = VW / 2 if side > VW else min(max(cx, side / 2), VW - side / 2); cy = min(max(cy, side / 2), VH - side / 2); q = WS / (side * SF); X0, Y0 = cx - side / 2, cy - side / 2
