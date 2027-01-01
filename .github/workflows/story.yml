@@ -1,0 +1,31 @@
+# 01.01.2027: ролик дня в историю Телеграма Shinobi_Di (tools/tg_story.py). Утром запускает Kairos, запас — по расписанию; дважды в сутки не выложит.
+name: story
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: 'check — только проверить подключение, post — выложить', default: 'post'}
+  schedule:
+    - cron: '20 9 * * *'
+permissions:
+  contents: write
+concurrency: story
+jobs:
+  story:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: shorts, path: shorts}
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip install -q requests
+      - env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
+          SHORTS: shorts
+          MODE: ${{ inputs.mode || 'post' }}
+        run: python tools/tg_story.py "$MODE"
+      - if: always()
+        run: |
+          cd shorts && git add -A story 2>/dev/null; git diff --cached --quiet && exit 0
+          git -c user.name=kairos-bot -c user.email=kairos-bot@users.noreply.github.com commit -qm "история Телеграма"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done; exit 1
