@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 import scipy.io.wavfile as wf
 from scipy.signal import butter, sosfilt, resample_poly
 HERE = os.path.dirname(os.path.abspath(__file__)); W, H, FPS, SR = 1080, 1920, 30, 48000
-N = int(sys.argv[1]); VD = sys.argv[2]; OUT = sys.argv[3]; ONLY = '--frames' in sys.argv
+N = int(sys.argv[1]); VD = sys.argv[2]; OUT = sys.argv[3]; ONLY = '--frames' in sys.argv; AUD = '--audio' in sys.argv      # --audio: картинка готового OUT не трогается, меняется только звук
 P = json.load(open(f'{HERE}/plan.json', encoding='utf-8')); IT = next(x for x in P['items'] if x['n'] == N)
 LN = IT['lines']; SC = IT['shots']; assert LN and len(LN) == len(SC), 'на каждую фразу нужна сцена'
 TMP = tempfile.mkdtemp(); GOLD, INK_, PAP = (240, 185, 60), (13, 13, 17), (240, 234, 222)
@@ -54,7 +54,7 @@ def shots():
             R.append((cv2.cvtColor(cv2.imread(f), cv2.COLOR_BGR2RGB), r))
         b.close()
     return R
-SH = shots()
+SH = [] if AUD else shots()
 def nav():
     """главная страница и настоящая кнопка, с которой начинается эта часть сайта"""
     lb = IT.get('go') or {'map': 'Карта', 'sim': 'Зеркало', 'mac': 'Макро', 'kai': 'Kairos'}.get(SC[0].get('tab'), 'Ещё')
@@ -63,7 +63,7 @@ def nav():
         g = c.new_page(); g.goto('http://localhost:8768/index.html', wait_until='domcontentloaded'); g.wait_for_timeout(3500)
         q = g.evaluate("t=>{const r=[...document.querySelectorAll('button')].filter(e=>e.offsetParent&&e.textContent.trim().endsWith(t))[0].getBoundingClientRect();return[r.x,r.y,r.width,r.height]}", lb); g.screenshot(path=f'{TMP}/n.png'); b.close()
     im = cv2.resize(cv2.cvtColor(cv2.imread(f'{TMP}/n.png'), cv2.COLOR_BGR2RGB), (W, H)); return im, [v * W / 390 for v in q]
-NV = nav()
+NV = None if AUD else nav()
 def tapfx(o, q, t, t0, box=1):
     """палец: кнопка подсвечена, круг расходится"""
     a = ease((t - t0 + .25) / .2)
@@ -100,7 +100,7 @@ def film():
             if q / 1000 > end: break
         R = g.evaluate("()=>{const r=window.__q.getBoundingClientRect(),s=[...window.__q.children].map(e=>e.getBoundingClientRect());return[Math.min(...s.map(x=>x.x)),r.y,Math.max(...s.map(x=>x.right)),r.bottom]}"); b.close()
     return F, [v * 4 for v in R]
-FLM, QR = film(); print('снято кадров', len(FLM), 'шаг', round(FLM[-1][0] / len(FLM) * 1000 / SP), 'мс')
+FLM, QR = ([(1, b'')], [0, 0, 1, 1]) if AUD else film(); print('снято кадров', len(FLM), 'шаг', round(FLM[-1][0] / len(FLM) * 1000 / SP), 'мс')
 FT = np.array([x[0] for x in FLM]); DEC = {}
 def still(k):
     if k not in DEC:
@@ -235,11 +235,14 @@ def fx(n):
     o = np.zeros(n); R = np.random.default_rng(3); sos = lambda x, c, b: sosfilt(butter(2, c, b, fs=SR, output='sos'), x)
     def add(x, a, g): i = max(0, int(a * SR)); j = min(n, i + len(x)); o[i:j] += x[:j - i] * g
     def boom(d=1.3): u = np.arange(int(d * SR)) / SR; return np.sin(2 * np.pi * (44 * u + 2.4 * (1 - np.exp(-u * 20)))) * np.exp(-u * 4)
-    def paper(d): u = np.arange(int(d * SR)) / SR; g = np.interp(u, np.linspace(0, d, int(d * 46)), R.random(int(d * 46)) ** 2); return sos(R.normal(0, 1, len(u)), [1300, 7000], 'band') * (.25 + g) * np.sin(np.pi * np.clip(u / d, 0, 1)) ** .6
+    def paper(k, rms, d):
+        """настоящий шорох со вкладки «Книга» (book/snd), тихо под голосом: 01.01 16:07 Shinobi_Di — «очень громко шумит звук бумаги»"""
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{HERE}/../../book/snd/{k}.mp3', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout; x = np.frombuffer(raw, np.float32)[:int(d * SR)].copy(); u = np.arange(len(x)) / SR
+        x = sos(x, 5200, 'low'); x *= np.clip(u / .06, 0, 1) * np.clip((len(x) / SR - u) / .35, 0, 1); return x * rms / np.sqrt((x ** 2).mean())
     def koto(f, d=2.0): u = np.arange(int(d * SR)) / SR; return sum(np.sin(2 * np.pi * f * k * u) * np.exp(-u * (2.4 + 1.8 * k)) / k for k in (1, 2, 3, 4)) * np.clip(u / .003, 0, 1)
     def tick(): u = np.arange(int(.12 * SR)) / SR; return (np.sin(2 * np.pi * 900 * u) + .6 * np.sin(2 * np.pi * 1500 * u)) * np.exp(-u * 60)
-    add(boom(), 0, .45); add(paper(1.0), 0, .85); add(koto(293.7), 0, .16); add(koto(440), .12, .12); add(koto(587.3), .24, .12)
-    add(paper(.5), HK - .04, .6); add(tick(), HK + .12 + .42, .34); add(boom(), HK + .12 + HN, .22)
+    add(boom(), 0, .1); add(paper('paper_open', .009, 1.15), 0, 1 / .55); add(koto(293.7), 0, .07); add(koto(440), .12, .06); add(koto(587.3), .24, .06)
+    add(paper('paper_close', .006, .6), HK - .04, 1 / .55); add(tick(), HK + .12 + .42, .34); add(boom(), HK + .12 + HN, .22)
     return o
 def audio(path):
     n = int(TOT * SR); v = np.zeros(n)
@@ -251,9 +254,13 @@ def audio(path):
 if ONLY:
     ts = [0, .3, .8, SA[0] + WD * .6, HK - .05, HK + SLD / 2, HK + .12 + .5] + [CUT[i + 1] - .5 for i in range(len(LN)) if CUT[i + 1] - CUT[i] > .6] + [TOT - 1.2]; S = np.concatenate([cv2.resize(frame(t), (270, 480), interpolation=cv2.INTER_AREA) for t in ts], 1); Image.fromarray(S).save(OUT + '.png'); print('кадры', [round(t, 1) for t in ts], 'длина', round(TOT, 1)); sys.exit()
 audio(f'{TMP}/a.wav')
-ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', f'{TMP}/a.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-af', 'loudnorm=I=-15:TP=-1.5', '-ar', '48000', '-movflags', '+faststart', '-shortest', OUT], stdin=subprocess.PIPE)
-for k in range(int(TOT * FPS)): ff.stdin.write(frame(k / FPS).tobytes())
-ff.stdin.close(); assert ff.wait() == 0; 
+if AUD:
+    t_ = f'{TMP}/o.mp4'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', OUT, '-i', f'{TMP}/a.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-af', 'loudnorm=I=-15:TP=-1.5', '-ar', '48000', '-movflags', '+faststart', '-shortest', t_], check=True); os.replace(t_, OUT) if os.stat(TMP).st_dev == os.stat(os.path.dirname(os.path.abspath(OUT))).st_dev else __import__('shutil').move(t_, OUT)
+else:
+    ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', f'{TMP}/a.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-af', 'loudnorm=I=-15:TP=-1.5', '-ar', '48000', '-movflags', '+faststart', '-shortest', OUT], stdin=subprocess.PIPE)
+    for k in range(int(TOT * FPS)): ff.stdin.write(frame(k / FPS).tobytes())
+    ff.stdin.close(); assert ff.wait() == 0
+ 
 # проверка готового файла: каждая фраза слышна ровно один раз и на своём месте
 def envl(x): k = SR // 50; x = np.abs(x[:len(x) // k * k]).reshape(-1, k).mean(1); return x
 def heard():
