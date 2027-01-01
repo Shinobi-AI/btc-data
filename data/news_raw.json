@@ -1,5 +1,52 @@
 [
 {
+"t": "2027-01-01 06:01",
+"src": "Al Jazeera",
+"title": "Putin hails war effort as Russians wish for peace",
+"link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/putin-hails-war-effort-as-russians-wish-for-peace?traffic_source=rss",
+"cat": "geo",
+"desc": "Russian President Vladimir Putin has thanked the public for supporting the war in Ukraine and vowed victory."
+},
+{
+"t": "2027-01-01 05:27",
+"src": "Guardian World",
+"title": "Mother of girl killed in Melbourne jetski strike calls for greater regulation of water craft",
+"link": "https://www.theguardian.com/australia-news/2027/jan/01/mother-of-girl-killed-in-melbourne-jetski-strike-calls-regulation-ntwnfb",
+"cat": "geo",
+"desc": "Latoya Fulupualasi Tonuia, 16, and Hajj Walid Akoumi, 66, died after jetski collision at Altona Beach in Victoria"
+},
+{
+"t": "2027-01-01 04:54",
+"src": "Guardian World",
+"title": "Chemist Warehouse says customer data stolen in cyber-attack as it shuts down website",
+"link": "https://www.theguardian.com/technology/2027/jan/01/chemist-warehouse-says-customer-data-stolen-in-cyber-attack-as-it-shuts-down-website",
+"cat": "geo",
+"desc": "Hackers accessed 4,300 Australian and New Zealand customers’ details, as sleepwear brand Peter Alexander also notifies customers of website breach"
+},
+{
+"t": "2027-01-01 04:05",
+"src": "Google News World",
+"title": "Iran’s deeply buried nuclear site poses a challenge for biggest U.S. bombs - The Washington Post",
+"link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNMGRoUGhGV1JjTzY5RDBJNmM5b1VzbXVmamNOY0lSNmVyaWdEeUdwS290LXFtLVd2OHJIaWVRcW1jMXN2bENYUlZqUENKeGxpMW5ZUVNDVFBQYUowR08wejFaUHRMbnVvNkdKWHZBYXl3c2tSUmFGbndGLTc3U1NnaGs3TFZkQjZZcExsRGlYbFMxMFQ4WGoweXpFaTYxUmlueVctdzR0b2pBQ3pvbnZPcXI3QTZZczdRbEtjWEhZM3pqY3d5X2psaXJ5RzA0U01S?oc=5",
+"cat": "geo"
+},
+{
+"t": "2027-01-01 02:47",
+"src": "Al Jazeera",
+"title": "Kim Jong Un urges Cuba to ‘safeguard its sovereignty’ following US strikes",
+"link": "https://www.aljazeera.com/news/2027/1/1/kim-jong-un-urges-cuba-to-safeguard-its-sovereignty-following-us-strikes?traffic_source=rss",
+"cat": "geo",
+"desc": "North Korean leader backs Havana after US attack and praises advances in Pyongyang’s missile defence capabilities."
+},
+{
+"t": "2027-01-01 02:18",
+"src": "Al Jazeera",
+"title": "Trump triggers Cold War-era anti-communist law to target ties to Cuba",
+"link": "https://www.aljazeera.com/news/2027/1/1/trump-triggers-cold-war-era-anti-communist-law-to-target-ties-to-cuba?traffic_source=rss",
+"cat": "geo",
+"desc": "Presidential memo says US attorney general will determine how to apply the 1954 Communist Control Act."
+},
+{
 "t": "2027-01-01 02:10",
 "src": "CryptoSlate",
 "title": "New York eases stablecoin listing restrictions that have been in place since 2023",
@@ -12,6 +59,20 @@
 "link": "https://www.aljazeera.com/economy/2027/1/1/trump-announces-15-percent-tariff-on-copper-imports-to-us?traffic_source=rss",
 "cat": "geo",
 "desc": "White House says tariff will take effect from Friday and double to 30 percent in January 2028."
+},
+{
+"t": "2027-01-01 01:38",
+"src": "Google News World",
+"title": "Russian Offensive Campaign Assessment, December 31, 2026 - Institute for the Study of War",
+"link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOenpPMlJta3JONVBvYmJyTm02aGxaMm1Oei1rNmE2Zm1lWi04dGlUd2dmZkVfQjRXbzFSMllvcV90ZzRyXy1pM1JZa1A1YXhBd0FNTGFyelRkUnRRUEZmUFE2azFNbkxFTURyXzFRUFpFZkdlS2QtNmJYQkE2eW9VZEhkWFpOc3VaZkthWG1QeXB4dU5helVHQXdablE3ZkhRWUFuNFRSalJpT2lI?oc=5",
+"cat": "geo"
+},
+{
+"t": "2027-01-01 01:09",
+"src": "Google News World",
+"title": "Cuban drones could reach Mar-a-Lago, Trump says - The Hill",
+"link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPYTMxdFVxdzYxM3dHZ0RISF9rXzczaTJEZUMwWUR3aTRwTWprNEptb2FaTjNfMklwZEp3S2hEZi1vM1QzTWRmeWNOd3JaQWgzQk5IY3NfalVGMWtuV3R4dGtXNnFaN2otcmNQX0tENTBRZk5kQVduV0IwaTZrNnMxZkhCT1dSRXJXXzRFLXV3OGR0UmVaN2lCYzlBRWg0eE830gGmAUFVX3lxTE5zbGVHRExZSUNINVc1OXBzSjFFR2JKMFp1YzllUkgwYTZUQTJwcWY3SFhacHRBbmMzdTZOOHViLU5qcVJVVFRkVkZCX2tQOFgwaEhfODdnOFJqM0JSdTM4ZEFrQXRUdmk1UzltVHRDNW1zUGJfWmNOck11RWJ6aXo3ak1kbmlWcXVlSDhoV3BYT2JiZFJzbTRpRDRjSVEybzQ2TkhTT1E?oc=5",
+"cat": "geo"
 },
 {
 "t": "2027-01-01 01:05",
@@ -109,7 +170,7 @@
 "title": "Fireworks, drones and bell tolling at new year celebrations across the world",
 "link": "https://www.bbc.co.uk/news/videos/c3qjj4x7vvjeo?at_medium=RSS&amp;at_campaign=rss",
 "cat": "geo",
-"desc": "Asia, Middle East, Africa and large parts of Europe have welcomed 2027."
+"desc": "Revellers in Asia, the Middle East, Africa and Europe have welcomed in 2027."
 },
 {
 "t": "2026-12-31 21:17",
@@ -255,6 +316,13 @@
 "link": "https://www.theguardian.com/business/2026/dec/31/oil-price-donald-trump-weighing-up-fresh-strikes-iran",
 "cat": "geo",
 "desc": "Brent crude on track to close year 45% higher than at start of 2026 after reports president met national security aides"
+},
+{
+"t": "2026-12-31 16:50",
+"src": "Google News World",
+"title": "China’s Xi strikes a different tone in New Year address after Trump’s Taiwan remarks - The Independent",
+"link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQRFVSeEc0T1BfVjE4QmZCa1FKWVprTXVjS1Y5TUVwcFpXRXhkR3gwaVl5bU9QZWZTeDBYRXpiU0VaZ0dVeXpEUnhDVHZjel8zaWViWnRfeXkxTzFqUTlUeDhpc2xJcEFvSms5MC1hQmt2bUxJeHk5SjFldVJtMmNoSjU5UHRwclJZRFZnbVZn?oc=5",
+"cat": "geo"
 },
 {
 "t": "2026-12-31 16:45",
@@ -412,6 +480,13 @@
 "link": "https://www.theguardian.com/us-news/2027/jan/01/nick-minchin-911-attacks-pentagon-crash-comments-ntwnfb",
 "cat": "geo",
 "desc": "Former Liberal minister says he is not a conspiracy theorist, but promotes false claim no wreckage was found and says suggestion it was an inside job is an ‘interesting question’"
+},
+{
+"t": "2026-12-31 13:04",
+"src": "Google News World",
+"title": "In New Year’s Address, Putin Thanks Russians for ‘Nationwide Support’ of War - The Moscow Times",
+"link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOOTNfQjJINTlIZ1FxbTdhamJTcmNxR0dCZmkxeGlHT0M0STM2Sjk4ZXBnRURuUXB1OHJmdE9VeWRPN053eUtrd2pmcHpCaVozMjFnX21WeHVfTmlFR3JzZ0lxNndKSmZwREstTTdYazBvdFFTUlBJOEFFQmZIX0FFSC1EQmFvOEdfdG1ROEgzcWxOYVgxR1B5WGVLbEc3RDhkLTBiNmJjbXhXWFlXSVVKTmszTEZvaW03VC1adlJWTQ?oc=5",
+"cat": "geo"
 },
 {
 "t": "2026-12-31 13:00",
@@ -581,6 +656,13 @@
 "link": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&amp;at_campaign=rss",
 "cat": "geo",
 "desc": "Following the US airstrikes on Cuba, people on the island worry about what may lie in store."
+},
+{
+"t": "2026-12-31 08:23",
+"src": "Google News World",
+"title": "Russia began 2026 advancing on the battlefield and expecting a peace deal to hand it Donbas. Ukraine ended the year counterattacking and bringing the war deeper into Russia. - Meduza",
+"link": "https://news.google.com/rss/articles/CBMitgJBVV95cUxQMk1ZX3o2R25iQjk0dGp4eUdOVEpqbnN4ODdCM1A1ekVvOFhXMWlSX1lwM3hvdkxZVnNXRXNoQkFic3hRckYtdTZkUHU1R1VqSmZCX0JzbDJRNHJiSWJkdThMUEJ0Q0FJdTA1eU40Q2VfWHhCc08wNzZkQjgyYXNGLWhEQy1kLXdrbkVFUU9GTFczd3BUdk5jaXJZWENuV01mYXN0RmE4bVJObHhCYXhYeG10TElSRzE3cDNYVkxLRl9sMmw1c3ZZNlhKRGlUOVVLbFlVM3ZuQVQ3VHNzem5xb0FlRjJoMjVyT0lJRUhvM0RybGxkbFlCYmVTWmVHdy0zSEc2WXhWVDR0YVpObUxwNC1ETE5YeW1memY2NjFWSHB3VmtGQ0hwQlRJdmdOSy1PeGFJSTJR0gG7AkFVX3lxTFBJUk5ZQWJGZU8xTUVKbm1YYmpWRmpuSzJaR0VEOW9fN0N3WEhVUTJnTS16R0NKcHlUX1hwN1MxQmtrTWZweEY5Nmk4V3RSeVdpRmJUMlRWYnFrMjc3Z2NaOVp2WWNxbldsUjBhdXNCclBCSU9STG51REs3S2JZQlZITkFuMVlCTXVwa1JPbndzam5yNjNVRDRJd0VaWXVSTVpEN3NVdXJFekptNl94a3lzOVVxeS1qUldZNkdXck9TQW5laEZWRXEwUHJ1YUR3em80TTlrQURDUFF4VndvZHJZSXBsMVpSdlBFd0FHOC00SkxQWnI5eGE4RUEyQ1FkQ1M0TElWZmFlVF93Z2hoejJjQnRJNDM1eXRCUTdrdXdmQ0dnaTZYSFFsNDBnNFYyM0JtS0JfVlI3Wkd2UQ?oc=5",
+"cat": "geo"
 },
 {
 "t": "2026-12-31 08:06",
@@ -867,6 +949,13 @@
 "link": "https://cryptoslate.com/ethereum-etf-outflows-fell-85-in-december-but-blackrock-accounted-for-the-entire-improvement/"
 },
 {
+"t": "2026-12-30 22:46",
+"src": "Google News World",
+"title": "First Footage of Sapsan Missile Launches: What Ukraine's 19th Missile Brigade Revealed About Its Ballistic Missiles - Defense Express",
+"link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQOXVMMzFmZjhLTHFnVGhVZlBESHFuamVPSC1FaWRJMmk3NXp4cU5BTmZELTNOYXZVYUxRRm0yUFFRVXAxTTk5Q3htQVNwUDI2Qk1YeHg3cExOeFFYckUtRGFyVXY1eUJPSkxEa29iQUdyRkxhM0dELUlrRFludlA1cTZfczdTR1p1blFPOUlPUTRpVURHM3N3MXVXV3lqVVFwSDZSSGE0RkRwUmFOWVlNYlk5R3hDUGtuNExTamtUMWNtN1NwcUJIMVpzT25OOFgwR01tWEZSam9IYXVieVBxVVVnYWhoT0JCWnJZ?oc=5",
+"cat": "geo"
+},
+{
 "t": "2026-12-30 22:42",
 "src": "Al Jazeera",
 "title": "How are Cubans reacting to the US attack on Havana?",
@@ -983,95 +1072,5 @@
 "link": "https://www.nytimes.com/2026/12/30/world/europe/ukraine-russia-strikes-kyiv-cease-fire.html",
 "cat": "geo",
 "desc": "At least nine regions of Ukraine reported major power cuts as Russia tried to break the backs of cities by shutting off heat and electricity."
-},
-{
-"t": "2026-12-30 21:03",
-"src": "BBC World",
-"title": "Second 48-hour ceasefire between Ukraine and Russia takes effect",
-"link": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&amp;at_campaign=rss",
-"cat": "geo",
-"desc": "The 48-hour truce appears to be largely holding despite claims of violations from both sides, as Ukraine says three people were killed in the first day."
-},
-{
-"t": "2026-12-30 21:00",
-"src": "Al Jazeera",
-"title": "Will the US strike on Cuba bolster China’s claim on Taiwan?",
-"link": "https://www.aljazeera.com/video/inside-story/2026/12/30/will-the-us-strike-on-cuba-bolster-chinas-claim-on-taiwan?traffic_source=rss",
-"cat": "geo",
-"desc": "Trump seems to have thrown his weight behind Beijing on the issue."
-},
-{
-"t": "2026-12-30 20:41",
-"src": "Al Jazeera",
-"title": "Three Colombian soldiers killed in drone attacks blamed on rebel group",
-"link": "https://www.aljazeera.com/news/2026/12/30/three-colombian-soldiers-killed-in-drone-attacks-blamed-on-rebel-group?traffic_source=rss",
-"cat": "geo",
-"desc": "President Abelardo de la Espriella has blamed Cuba for supporting groups allegedly behind a series of attacks."
-},
-{
-"t": "2026-12-30 20:40",
-"src": "Al Jazeera",
-"title": "Israeli strike in Tripoli marks first attack in northern Lebanon since June",
-"link": "https://www.aljazeera.com/news/2026/12/30/israeli-strike-in-tripoli-marks-first-attack-in-northern-lebanon-since-june?traffic_source=rss",
-"cat": "geo",
-"desc": "The Israeli military said it targeted an arms shipment for Hezbollah, but the Lebanese army said no weapons were found."
-},
-{
-"t": "2026-12-30 20:34",
-"src": "Google News World",
-"title": "Moscow is trying to scare Russians with talk of a NATO blockade of Kaliningrad. Meduza visited the exclave and met just one person who believes a major war is coming — a radical pro-Kremlin activist. - Meduza",
-"link": "https://news.google.com/rss/articles/CBMi1gJBVV95cUxNVWlQeFh2QXpHcmFMNmtFZzF0LWlSQ05RZ0VNeGNKSU9DaXVwZHVzZy1FXzJJYjJmTHhKM0hzQzI3TTFSeDRLNnBySkV3Sk1tYnhjRmNOTzlRYklwX0hrZXpwYkdwS1Z1QUZFZzktSldMZ2lTMEdrYjNlVjRPZ2JhZjVvZEV2dFRyNFpjbWpTUzVsT0xvNmNPeVc4NEpaRURBbmpwQ1J6SVkzakl1WFoyc3lzVnJJU0FGdzUxMlNEc1lIR1Q1NXpkeEJlLUFqRVloMGUxMWZaU212ak9xb29TcWxmWnFVbllkS2ZqcEF6RkZlOEJMQWd5b2RkSERtT3hLUUh1aEVtYjlDRFZJVkp6dEhfa3VadTBpRmxWVEdnSWNJMWV3LWJHNmlXZXVsTE9nZHlXMFhMaHdkbFVFeWthQi1LcjNxVFo4dGdfUjU2ZkZPNGl3S0HSAdsCQVVfeXFMTmNNX256OHlSYnR1VWFLYVpDRXhaemswXzdUMXhlY0tfMENSMHVmdFRHNGZWR0J2bHRNQmNzek00cnNhSG95SDIwQTY3YVEzUWEyUHBKakNLNHlDaDlzUV9DeUtXb3RvbWlnZVQway15U2E5LWt1XzZnSDZzYmllU1R3cFFhMHZHMFI5US13YkVIOGFYYllhU1l2aEwwSnkzRkVKQ2pzZU9WSW83bUpNMWNnb2dmWTZFUkpzWUV3NGZfdzBkYmhENUdfY0RLZnpFVlVoOFV1eFRzeWp0U1NpWVMycnFKUXlHTHlZcUNWeS1sNDdVUi1FNk52OHo1NDRBZ0ZZV1RfeHdNMEpZcXBuOE15YTFab2ZzZTBsWHVqeGVqUU9wUnJpMjN6RWYyNGhHMzhaWE0zSW1YdnZJSzVzTldBZEFSRVpQLV80WUxIOWpLUEg5Q251ZlBCUVU?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-30 20:30",
-"src": "CryptoSlate",
-"title": "A Bitcoin ETF promising full downside protection needs a 72.5% rebound before investors see gains",
-"link": "https://cryptoslate.com/a-bitcoin-etf-promising-full-downside-protection-needs-a-72-5-rebound-before-investors-see-gains/"
-},
-{
-"t": "2026-12-30 20:05",
-"src": "NYT World",
-"title": "FlyDubai Pilot Faces Trial on Terrorism Charges for Attack in Flight to Tel Aviv",
-"link": "https://www.nytimes.com/2026/12/30/world/middleeast/flydubai-pilot-israel-terrorism-charges.html",
-"cat": "geo",
-"desc": "The co-pilot who attacked the captain in the cockpit was inspired by Al Qaeda to try to hijack the plane, the Emirati authorities say."
-},
-{
-"t": "2026-12-30 20:02",
-"src": "Google News World",
-"title": "Why Putin’s Apology for Wayward Missiles Landed Right on Target - Newsweek",
-"link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOVmVKclRpblBYWEEtZXdpdk9wSGpXbG5CZlo1OWJoRm9jQTgzSVo3NWtIT2g2MVlQMmZjSkxXSzVwNDFDRldHUFduUWtRT0ZwM1dzeGJubDBCb1Btb2FkR1c5cDRMNXhrVTN0ZHN5ZldUX0JrbmFETzFZZFp0ZVhqT1NpTkI0c0FlaTgyUHliMndzdG9GRy1ZRA?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-30 19:59",
-"src": "BBC World",
-"title": "Watch: On the ground in Cuba after US strikes",
-"link": "https://www.bbc.co.uk/news/videos/c83vv9ry3v1ro?at_medium=RSS&amp;at_campaign=rss",
-"cat": "geo",
-"desc": "The BBC's Will Grant has landed on the island just days after the US attacked a warehouse in the Port of Havana, claiming it was an \"attack drone\" facility."
-},
-{
-"t": "2026-12-30 19:59",
-"src": "NYT World",
-"title": "Turkey, Seeking U.S. Stealth Jets, Says It Rid Itself of Russian Missiles",
-"link": "https://www.nytimes.com/2026/12/30/world/europe/turkey-russia-missiles-f-35.html",
-"cat": "geo",
-"desc": "The Turkish government has long coveted the American-made F-35 fighter, but was forbidden to acquire it while the Russian weapons were on its soil."
-},
-{
-"t": "2026-12-30 19:38",
-"src": "Cointelegraph",
-"title": "New York overhauls stablecoin rules ahead of GENIUS Act rollout",
-"link": "https://cointelegraph.com/news/new-york-overhauls-stablecoin-rules-genius-act-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-},
-{
-"t": "2026-12-30 19:22",
-"src": "Guardian World",
-"title": "Cuban president vows never to surrender as world leaders condemn Trump’s airstrikes",
-"link": "https://www.theguardian.com/world/2026/dec/30/cuban-president-vows-never-to-surrender-as-world-leaders-condemn-trumps-airstrike",
-"cat": "geo",
-"desc": "Miguel Díaz-Canel says attack on Havana was ‘ridiculous’ because his country poses no threat to the US"
 }
 ]
