@@ -9,7 +9,7 @@ import os, sys, json, subprocess, datetime, pathlib
 import requests
 from zoneinfo import ZoneInfo
 T = os.environ['TG_TOKEN']; CHAT = os.environ['TG_CHAT']; S = pathlib.Path(os.environ.get('SHORTS', '/tmp/shorts')); D = S / 'story'; D.mkdir(exist_ok=True)
-ENC, ST = D / 'conn.enc', D / 'state.json'; SITE = 'shinobi-ai.github.io/btc-data'
+ENC, ST = D / 'conn.enc', D / 'state.json'; SITE = 'shinobi-ai.github.io/btc-data/tg'
 
 def api(m, files=None, **k):
     try: r = requests.post(f'https://api.telegram.org/bot{T}/{m}', data={a: json.dumps(b) if isinstance(b, (dict, list)) else b for a, b in k.items()}, files=files, timeout=300).json()
