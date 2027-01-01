@@ -1,5 +1,75 @@
 [
 {
+"t": "2027-01-01 11:03",
+"src": "BBC World",
+"title": "Israeli strikes kill 13 Palestinians in Gaza, rescuers say",
+"link": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&amp;at_campaign=rss",
+"cat": "geo",
+"desc": "There have been near daily attacks since Israeli Prime Minister Gadi Eisenkot took office vowing to end Hamas rule."
+},
+{
+"t": "2027-01-01 11:00",
+"src": "Bitcoin.com",
+"title": "Stablecoins Face Their Biggest Real-World Test in 2027, Industry Leaders Say",
+"link": "https://news.bitcoin.com/featured/stablecoins-face-biggest-real-world-test-2027-industry-leaders-say/"
+},
+{
+"t": "2027-01-01 10:56",
+"src": "Guardian World",
+"title": "Manhunt under way in WA after woman dies and another hospitalised following alleged attack",
+"link": "https://www.theguardian.com/australia-news/2027/jan/01/significant-police-operation-in-hunt-for-allegedly-armed-man-after-person-dies-ntwnfb",
+"cat": "geo",
+"desc": "Western Australian police are searching for Tristan Lemuel Archer, 37, in the Wagin and Dumbleyung area south of Perth"
+},
+{
+"t": "2027-01-01 10:45",
+"src": "Guardian World",
+"title": "DR Congo agrees one-month ‘humanitarian’ ceasefire with rebel groups",
+"link": "https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups",
+"cat": "geo",
+"desc": "Agreement covers areas of country’s east where conflict has made it harder to contain deadly outbreak of Ebola"
+},
+{
+"t": "2027-01-01 10:37",
+"src": "Al Jazeera",
+"title": "Cuba ready for ‘serious’ US talks after attack: What do Havana, Trump want?",
+"link": "https://www.aljazeera.com/news/2027/1/1/cuba-ready-for-serious-us-talks-after-attack-what-do-havana-trump-want?traffic_source=rss",
+"cat": "geo",
+"desc": "Cuba has stressed that the US should respect Havana's sovereignty and international law."
+},
+{
+"t": "2027-01-01 10:31",
+"src": "Al Jazeera",
+"title": "Why is Trump invoking a Cold War-era anti-communist law after Cuba attack?",
+"link": "https://www.aljazeera.com/news/2027/1/1/why-is-trump-invoking-a-cold-war-era-anti-communist-law-after-cuba-attack?traffic_source=rss",
+"cat": "geo",
+"desc": "The Communist Control Act has rarely been used. Critics fear Trump might use it to target opponents on the left."
+},
+{
+"t": "2027-01-01 10:08",
+"src": "NYT World",
+"title": "Attacks Bring War Home to Saudi Arabia’s Capital, Stirring Fear and Resolve",
+"link": "https://www.nytimes.com/2027/01/01/world/middleeast/riyadh-saudi-arabia-houthi-attacks.html",
+"cat": "geo",
+"desc": "Missile and drone attacks by the Houthi militia of Yemen have killed and wounded dozens of people in Riyadh, and left scars on towers. Life, by necessity, goes on."
+},
+{
+"t": "2027-01-01 10:02",
+"src": "NYT World",
+"title": "Despite U.S. Strike, Many Cubans Doubt Their Leaders Will Give In to Trump",
+"link": "https://www.nytimes.com/2027/01/01/world/americas/despite-us-strike-many-cubans-doubt-their-leaders-will-give-in-to-trump.html",
+"cat": "geo",
+"desc": "Whether they love or fear it, Cubans do not believe their Communist government is about to collapse. “Cuba doesn’t bow to much of anything,” one said."
+},
+{
+"t": "2027-01-01 10:00",
+"src": "NYT World",
+"title": "From Manicures to Munitions: Ukraine’s Drone Makers Find a Hidden Weapon",
+"link": "https://www.nytimes.com/2027/01/01/world/europe/ukraine-drones-russia-war.html",
+"cat": "geo",
+"desc": "Ukraine’s booming defense industry has been looking to recruit more women. Beauticians with their fine motor skills, it turns out, provide a great talent pool."
+},
+{
 "t": "2027-01-01 09:47",
 "src": "Reuters",
 "title": "US raises tariff on Canadian autos, intensifying trade war - Reuters",
@@ -19,7 +89,7 @@
 "title": "Israeli attacks in Gaza kill 14, including two children",
 "link": "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children?traffic_source=rss",
 "cat": "geo",
-"desc": "The dead include seven members of the same family, who were cousins of a Gaza-based Al Jazeera correspondent."
+"desc": "The dead include seven members of the same family, all of whom were cousins of a Gaza-based Al Jazeera correspondent."
 },
 {
 "t": "2027-01-01 08:30",
@@ -1017,64 +1087,5 @@
 "link": "https://www.aljazeera.com/news/2026/12/30/israeli-president-condemns-racism-after-attacks-on-palestinian-citizens?traffic_source=rss",
 "cat": "geo",
 "desc": "Herzog tells Palestinian citizens of Israel that there is ‘zero tolerance’ for racism in any form."
-},
-{
-"t": "2026-12-30 23:20",
-"src": "Google News World",
-"title": "Xi Has Reason to Wait on Taiwan After Trump Invasion Warning - Bloomberg.com",
-"link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQlY4ZHg1WTZTbXJGaFVVa29hWWhPSW9LLXV2SWt1eXpIeEdRU3Rma01MVUNDRFBIeGd2LVFsY2VYSExvS1JSYXZ2ajFoazc2U2VqUUVYTDdOcm93Nld0cVdfbkZfY0ltR0FUcFVSRWlZQ3dESXZXUXFlVnY2YXJJd0lzenFpZGsxOUFWamtGaW9pNjZuWFVNRWZtSXVNOTBPU2pCMC1sY1dER29QeWZCeGxUcW0?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-30 23:10",
-"src": "Google News World",
-"title": "VIDEO: Hong Kong's largest-ever drone show lights up night sky - ABC News & Headlines – Australian Broadcasting Corporation",
-"link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOV0lxMlVsZ3JUMjdsOXNGWmRKYmFpWEFYVVRHcjVOQnpqelg0YkZzNng3Q2ZCRG93a3RZN3ItbkpyQjQ2TkQ1a1R5Z1RmS2RSeDdjX3pCUVJmY01nVFlUREl2TTZPbUNNMzZaWGRWbll2bWlVSHlNeGZjQ1kxVEJrRUlWMzV3SXY4bUdhX0NLdFdQMU9GUXpaeThrWWVpVW5jaVVicGN4QQ?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-30 23:00",
-"src": "Bitcoin.com",
-"title": "Coinbase’s 2026 Highlights: Stock Trading, 700 Job Cuts, and a $719M Profit Rebound",
-"link": "https://news.bitcoin.com/exchanges/coinbase-2026-highlights-stock-trading-700-job-cuts-719m-profit-rebound/"
-},
-{
-"t": "2026-12-30 22:50",
-"src": "CryptoSlate",
-"title": "Ethereum ETF outflows fell 85% in December but BlackRock accounted for the entire improvement",
-"link": "https://cryptoslate.com/ethereum-etf-outflows-fell-85-in-december-but-blackrock-accounted-for-the-entire-improvement/"
-},
-{
-"t": "2026-12-30 22:46",
-"src": "Google News World",
-"title": "First Footage of Sapsan Missile Launches: What Ukraine's 19th Missile Brigade Revealed About Its Ballistic Missiles - Defense Express",
-"link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQOXVMMzFmZjhLTHFnVGhVZlBESHFuamVPSC1FaWRJMmk3NXp4cU5BTmZELTNOYXZVYUxRRm0yUFFRVXAxTTk5Q3htQVNwUDI2Qk1YeHg3cExOeFFYckUtRGFyVXY1eUJPSkxEa29iQUdyRkxhM0dELUlrRFludlA1cTZfczdTR1p1blFPOUlPUTRpVURHM3N3MXVXV3lqVVFwSDZSSGE0RkRwUmFOWVlNYlk5R3hDUGtuNExTamtUMWNtN1NwcUJIMVpzT25OOFgwR01tWEZSam9IYXVieVBxVVVnYWhoT0JCWnJZ?oc=5",
-"cat": "geo"
-},
-{
-"t": "2026-12-30 22:42",
-"src": "Al Jazeera",
-"title": "How are Cubans reacting to the US attack on Havana?",
-"link": "https://www.aljazeera.com/news-analysis/2026/12/30/how-are-cubans-reacting-to-the-us-attack-on-havana?traffic_source=rss",
-"cat": "geo",
-"desc": "Cuban leaders rally against US attacks, call for unity as uncertainty lingers over capital."
-},
-{
-"t": "2026-12-30 22:36",
-"src": "Bitcoin Magazine",
-"title": "Bitcoin Price Roars Toward $50,000 in Sudden Late-Day Rally",
-"link": "https://bitcoinmagazine.com/markets/bitcoin-price-roars-toward-50000"
-},
-{
-"t": "2026-12-30 22:34",
-"src": "Bitcoin Magazine",
-"title": "Waystone Compromise Brings Bitcoin Developers Closer to Post-Quantum Upgrade",
-"link": "https://bitcoinmagazine.com/news/waystone-compromise-bitcoin-post-quantum-upgrade"
-},
-{
-"t": "2026-12-30 22:32",
-"src": "Bitcoin Magazine",
-"title": "NSA Issues Updated Post-Quantum Warning Covering Elliptic Curves Like Bitcoin’s",
-"link": "https://bitcoinmagazine.com/news/nsa-urges-faster-post-quantum-migration"
 }
 ]
