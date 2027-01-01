@@ -18,7 +18,8 @@ ease = lambda x: (lambda v: v * v * (3 - 2 * v))(max(0., min(1., x)))
 # ── голос: обрезаем тишину по краям, выравниваем громкость ──
 def voice(f):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
-    x = np.frombuffer(raw, np.float32).copy(); k = np.where(np.abs(x) > .012)[0]; x = x[max(0, k[0] - 2400):k[-1] + 4800]
+    x = np.frombuffer(raw, np.float32).copy(); k = np.where(np.abs(x) > .012)[0]; x = np.concatenate([x[max(0, k[0] - 2400):k[-1] + 4800], np.zeros(2400, np.float32)])
+    e = min(len(x) - 2400, 99999999); x[e - 1440:e] *= np.linspace(1, 0, 1440, dtype=np.float32)     # мягкий край, без щелчка
     return x * (.09 / np.sqrt((x[np.abs(x) > .01] ** 2).mean()))
 VO = [voice(f'{VD}/{N}/es_{i:02d}.wav') for i in range(len(LN))] + [voice(f'{VD}/{100 + N}/es_00.wav'), voice(f'{VD}/0/es_00.wav')]
 D = [len(v) / SR for v in VO]; ST = []; t = .12; L_ = len(LN)          # фразы, потом мудрость из книги (100+N), потом концовка

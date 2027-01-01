@@ -27,7 +27,7 @@ jobs:
           L=L if isinstance(L,list) else (L.get('say') or L['lines'])
           assert L,'нет текста';open('/tmp/lines.txt','w').write('\n'.join(L)+'\n')
           E
-          python tools/espeech_probe.py /tmp/lines.txt
+          SP=0.93 TAIL=1 python tools/espeech_probe.py /tmp/lines.txt
           mkdir -p out && cp /tmp/espeech/es_*.wav /tmp/espeech/accent.txt out/
       - uses: actions/upload-artifact@v4
         with: {name: 'v${{ matrix.n }}', path: out, retention-days: 3}

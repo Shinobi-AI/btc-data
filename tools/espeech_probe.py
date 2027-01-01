@@ -34,6 +34,14 @@ for i, l in enumerate(lines):
     g = re.sub(r'Шин\+?об\+?и', 'Шин+оби', g)                      # ник — по нашему правилу «Шинòби», RUAccent ставит на «и»
     print(f'{i:02d} ударения: {g}'); log.write(f'{i:02d}\t{g}\n')
     torch.manual_seed(42)
-    wave, sr, _ = infer_process(REF, ref_text, g, model, voc, cross_fade_duration=0.15, nfe_step=32, speed=1.0, device='cpu')
+    # 01.01.2027: модель отводила фразе мало времени и срезала последний слог (Shinobi_Di: «слова обрываемые»). SP<1 — запас; TAIL — проверка: последние 40 мс должны быть тихими
+    sp = float(os.environ.get('SP', '1.0')); best = None
+    for k in range(4 if os.environ.get('TAIL') else 1):
+        wave, sr, _ = infer_process(REF, ref_text, g, model, voc, cross_fade_duration=0.15, nfe_step=32, speed=sp - .05 * k, device='cpu')
+        z = np.asarray(wave, dtype='float32')[-int(.04 * sr):]; db = 20 * np.log10(float(np.sqrt((z ** 2).mean())) + 1e-7)
+        print(f'{i:02d} попытка {k + 1}: конец {db:.0f} дБ')
+        if best is None or db < best[0]: best = (db, wave)
+        if db < -48: break
+    wave = best[1]
     sf.write(f'{OUT}/es_{i:02d}.wav', wave, sr); print(f'{i:02d} готово, {len(wave) / sr:.2f} с')
 log.close()
