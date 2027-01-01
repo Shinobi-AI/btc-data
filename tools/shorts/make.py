@@ -58,7 +58,7 @@ def art():
     for r in csv.DictReader(open(f'{HERE}/../../data/btc_daily.csv')): pr[r['date'][:7]] = float(r['close'])   # последняя цена каждого месяца — свежая
     em = [e for e in json.load(open(f'{HERE}/../../build/data.json'))['emb'] if e[0] not in pr]; em = sorted(em + [[k, v] for k, v in pr.items() if k >= '2017-08'])
     pg = open(f'{HERE}/../../build/btc_cycle_map.html', encoding='utf-8').read(); j = pg.index('const RANKS2='); rk = re.findall(r"jp:'([^']+)',ru:'([^']+)'", pg[j:j + 12000])[:9]
-    o = {'hook': IT['hook'], 'big': IT.get('big'), 'em': em, 'ranks': rk}; n = int(math.ceil((HK + .4) * FPS)); R = []
+    o = {'hook': IT['hook'], 'big': IT.get('big'), 'good': IT.get('good', 0), 'night': IT.get('night', 0), 'em': em, 'ranks': rk}; n = int(math.ceil((HK + .4) * FPS)); R = []
     want = range(n) if not ONLY else sorted({0, min(n - 1, int(HK * .5 * FPS)), min(n - 1, int((HK - .1) * FPS))})
     with sync_playwright() as p:
         b = p.chromium.launch(); g = b.new_page(viewport={'width': W, 'height': H}); g.goto('file://' + HERE + '/hooks.html'); g.wait_for_timeout(500); A = {}
@@ -186,14 +186,16 @@ def music():
         for q, v in ((0, 1), (2.5, .5)):
             u3 = np.arange(int(.9 * SR)) / SR; add(np.sin(2 * np.pi * (50 * u3 + 1.7 * (1 - np.exp(-u3 * 22)))) * np.exp(-u3 * 5), (k * 4 + q) * B, .22 * v)
     return o
-EV = {'stamp': .6, 'robot': .5, 'lock': .55, 'katana': .9, 'wind': 1.05}
+EV = {} if IT.get('good') else {'stamp': .6, 'robot': .5, 'lock': .55, 'katana': .9, 'wind': 1.05}
 def fx(n):
     o = np.zeros(n); R = np.random.default_rng(3); sos = lambda x, c, b: sosfilt(butter(2, c, b, fs=SR, output='sos'), x)
     def add(x, a, g): i = max(0, int(a * SR)); j = min(n, i + len(x)); o[i:j] += x[:j - i] * g
     def boom(d=1.3): u = np.arange(int(d * SR)) / SR; return np.sin(2 * np.pi * (44 * u + 2.4 * (1 - np.exp(-u * 20)))) * np.exp(-u * 4) + sos(R.normal(0, 1, len(u)), 1400, 'low') * np.exp(-u * 40) * .9
     def swoosh(d=.42): u = np.arange(int(d * SR)) / SR; return sos(R.normal(0, 1, len(u)), [900, 5200], 'band') * np.sin(np.pi * u / d) ** 3
     def ring(d=1.1): u = np.arange(int(d * SR)) / SR; return sum(np.sin(2 * np.pi * f * u) * np.exp(-u * (5 + k)) for k, f in enumerate((2310, 3470, 5190))) / 3
-    add(boom(), 0, .5)
+    soft = IT.get('good') or IT.get('art') in ('shield', 'ring', 'bamboo', 'coffee', 'wind')
+    add(boom(), 0, .3 if soft else .5)
+    if soft: u = np.arange(int(1.8 * SR)) / SR; [add(np.sin(2 * np.pi * f * u) * np.exp(-u * 3.2) * np.clip(u / .004, 0, 1), .09 * k, .13) for k, f in enumerate((587.3, 740, 880, 1174.7))]
     if IT.get('art') in EV: add(boom(), EV[IT['art']] - .02, .62); add(swoosh(), EV[IT['art']] - .34, .3)
     if IT.get('art') == 'katana': add(ring(), .9, .22)
     if IT.get('art') == 'ranks': [add(boom(.35), .27 * k, .2) for k in range(1, 9)]
