@@ -129,6 +129,20 @@ S.book=(t,o)=>{bg('#4a1d10','#0b0a0e',540,900,1150);const r=rn(2);for(let i=0;i<
  X.globalCompositeOperation='multiply';X.globalAlpha=.34;X.beginPath();X.rect(x0+50,PY-380,Wd-100,780);X.clip();for(let y=by;y<B;y+=mh-2)X.drawImage(BK.mid,x0,y,Wd,mh);X.restore();
  const g=X.createLinearGradient(0,by,0,by+50);g.addColorStop(0,'rgba(60,24,6,.5)');g.addColorStop(1,'rgba(60,24,6,0)');X.fillStyle=g;X.fillRect(x0+52,by,Wd-104,50);
  X.save();glow('rgba(0,0,0,.6)',34);X.drawImage(BK.top,x0,T,Wd,th);const bh=230*k,sw=Math.sin(t*9)*.006*(1-Math.abs(2*o1-1));X.translate(540,B-bh*.234);X.rotate(sw);X.drawImage(BK.bot,-Wd/2,0,Wd,bh);X.restore();finish()};
+/* ── КРЮЧОК (01.01.2027 15:36, Shinobi_Di: «меня быстрее скипнут… давай переделай»): свиток распахивается с нулевого кадра, цитата крупная и уже читается,
+   вторая половина бьёт красным. Глава — мелкой строкой сверху. */
+S.hit=(t,o)=>{const hit=t-o.t2,pu=hit>0?Math.exp(-hit*7):0;bg(hit>0?'#7a1c12':'#4a1d10','#0b0a0e',540,900,1200);const r=rn(2);
+ for(let i=0;i<34;i++){const p=(r()+t*(.12+r()*.16))%1,x=(r()*1300-100+p*220)%1180-50,y=p*2000-60;X.save();X.translate(x,y);X.rotate(t*(1+r()*3)+i);X.globalAlpha=.85;X.fillStyle=i%3?'#e9a7ab':'#f6d3d2';const q=8+r()*13;P([[0,-q],[q,-q*.4,0,q],[-q,-q*.4,0,-q]]);X.fill();X.restore()}X.globalAlpha=1;
+ X.save();X.translate(540,900);const zz=lerp(1.16,1,out(t/.45))+.018*t+.05*pu;X.scale(zz,zz);X.translate(-540,-900);if(hit>0&&hit<.35)X.translate(16*Math.exp(-hit*10)*Math.sin(hit*90),12*Math.exp(-hit*10)*Math.cos(hit*80));
+ const Wd=1040,k=Wd/600,x0=540-Wd/2,T=110,th=114*k,by=T+th-4,op=1600-by,o1=lerp(.5,1,out(t/.5)),h=op*o1,B=by+h,mh=904*k;
+ glow('rgba(0,0,0,.85)',70);X.fillStyle='#caa078';X.fillRect(x0+46,by,Wd-92,h);noglow();X.save();X.beginPath();X.rect(0,by-2,W,h+4);X.clip();for(let y=by;y<B;y+=mh-2)X.drawImage(BK.mid,x0,y,Wd,mh);
+ X.textAlign='center';X.textBaseline='middle';const ch=o.ch.replace(/^(Глава \d+)\.\s*/,'$1 · ');let cf=40;do{X.font=`900 ${cf}px ${SER}`;cf-=1}while(X.measureText(ch).width>790&&cf>22);X.fillStyle='#7a4a2c';X.fillText(ch,540,by+46);
+ const A=o.wl,all=A.flat(),ps=all.length>3?.78:.9,PY=by+op-50-ps*372,top=by+86,bot=PY-ps*(o.art=='mirror'?395:330)-6;let f=190;do{X.font=`900 ${f}px ${SER}`;f-=2}while((Math.max(...all.map(q=>X.measureText(q).width))>846||all.length*f*1.14>bot-top)&&f>46);const lh=f*1.14;let y=(top+bot)/2-(all.length-1)*lh/2;
+ X.save();X.translate(540,PY);X.scale(ps*(1+.03*t),ps*(1+.03*t));X.beginPath();X.rect(-480,-430,960,840);X.clip();D[o.art](t+.45);X.restore();
+ A.forEach((L,i)=>{const a=i?ez(hit/.1):1;L.forEach(q=>{X.save();X.globalAlpha=a;X.translate(540,y);const z=1+(i?.55:0)*(1-out(hit/.16));X.scale(z,z);X.fillStyle=i?'#b01a14':'#1d0e08';X.lineWidth=f*.1;X.lineJoin='round';X.strokeStyle='rgba(244,222,190,.85)';X.strokeText(q,0,0);X.fillText(q,0,0);X.restore();y+=lh})});X.restore();
+ const g=X.createLinearGradient(0,by,0,by+50);g.addColorStop(0,'rgba(60,24,6,.5)');g.addColorStop(1,'rgba(60,24,6,0)');X.fillStyle=g;X.fillRect(x0+52,by,Wd-104,50);
+ glow('rgba(0,0,0,.6)',34);X.drawImage(BK.top,x0,T,Wd,th);const bh=230*k;X.translate(540,B-bh*.234);X.rotate(.02*Math.exp(-t*4)*Math.sin(t*22));X.drawImage(BK.bot,-Wd/2,0,Wd,bh);X.restore();
+ if(hit>0&&hit<.12){X.globalAlpha=.5*(1-hit/.12);X.fillStyle='#ffe9c8';X.fillRect(0,0,W,H);X.globalAlpha=1}finish()};
 const GOOD={shield:1,ring:1,bamboo:1,coffee:1,wind:1};
 /* ── СВИТОК (01.01.2027, Shinobi_Di: «каждый ролик начинается с мудрости… с разворачиваемого свитка, а дальше сайт: мы написали, потом сделали») ──
    Рисунки тушью в поле 900×820, центр (0,0), земля y≈250. Красное солнце — печать стиля. */
@@ -164,5 +178,5 @@ S.scroll=(t,o)=>{bg('#5e1712','#0c0404',540,900,1250);const r=rn(2);for(let i=0;
  X.save();X.translate(540,1275);X.globalAlpha=1;D[o.art](t);X.restore();
  const A=o.wl;let f=150;const fo=q=>`900 ${q}px "Noto Serif CJK JP"`;X.textAlign='center';X.textBaseline='middle';const all=A.flat();do{X.font=fo(f);f-=2}while((Math.max(...all.map(x=>X.measureText(x).width))>850||all.length*f*1.24>590)&&f>50);const lh=f*1.24;let y=530-(all.length-1)*lh/2;A.forEach((L,i)=>{const a=i?ez((t-o.t2)/.22):1;L.forEach((x,j)=>{X.save();X.globalAlpha=a;X.translate(540,y);const z=1+(i?.18:.0)*(1-a);X.scale(z,z);X.fillStyle=i?'#a3201a':'#1a1010';X.fillText(x,0,0);X.restore();y+=lh})});
  X.restore();const sh=X.createLinearGradient(0,y1-120,0,y1);sh.addColorStop(0,'rgba(60,24,6,0)');sh.addColorStop(1,'rgba(60,24,6,.55)');X.fillStyle=sh;X.fillRect(62,y1-120,956,120);roller(y0,0);roller(y1,y1/300);finish()};
-window.draw=(k,t,o)=>{X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.fillStyle='#000';X.fillRect(0,0,W,H);X.save();S[k](t,o);X.restore();X.setTransform(1,0,0,1,0,0);if(k!='scroll'&&k!='book')hook(o.hook,t,GOOD[k]||o.good?{plate:'#ffcf4a',txt:'#1a1006'}:{})};
+window.draw=(k,t,o)=>{X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;X.fillStyle='#000';X.fillRect(0,0,W,H);X.save();S[k](t,o);X.restore();X.setTransform(1,0,0,1,0,0);if(k!='scroll'&&k!='book'&&k!='hit')hook(o.hook,t,GOOD[k]||o.good?{plate:'#ffcf4a',txt:'#1a1006'}:{})};
 </script>
