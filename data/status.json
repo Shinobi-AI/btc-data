@@ -1,19 +1,19 @@
 {
- "run_utc": "2027-01-01 00:01",
+ "run_utc": "2027-01-01 01:00",
  "sources": {
   "btc_daily": {
    "ok": true,
    "rows": 4418,
    "last": "2027-01-01",
    "src": "Bitstamp BTC/USD",
-   "sec": 1.2
+   "sec": 1.1
   },
   "btc_4h": {
    "ok": true,
    "rows": 878,
    "last": "2027-01-01T00",
    "src": "Bitstamp BTC/USD",
-   "sec": 1.9
+   "sec": 1.5
   },
   "binance_4h": {
    "ok": true,
@@ -27,14 +27,14 @@
    "rows": 362,
    "last": "2027-01-01T00",
    "src": "OKX BTC-USDT-SWAP",
-   "sec": 1.9
+   "sec": 2.0
   },
   "open_interest": {
    "ok": true,
    "rows": 206,
    "last": "2026-12-31",
    "src": "OKX rubik (все контракты BTC)",
-   "sec": 0.1
+   "sec": 0.2
   },
   "long_short": {
    "ok": true,
@@ -62,7 +62,7 @@
     "M2SL": "2026-11-01"
    },
    "src": "FRED (St. Louis Fed)",
-   "sec": 25.3
+   "sec": 21.1
   },
   "stablecoins": {
    "ok": true,
@@ -76,21 +76,21 @@
    "rows": 762,
    "last": "2026-12-31",
    "src": "Farside Investors",
-   "sec": 2.2
+   "sec": 1.0
   },
   "delta": {
    "ok": true,
    "rows": 3423,
    "last": "2026-12-30",
    "src": "Binance data.binance.vision (BTCUSDT спот и USDT-фьючерс)",
-   "sec": 1.0
+   "sec": 2.0
   },
   "coinmetrics": {
    "ok": true,
-   "rows": 5478,
-   "last": "2026-12-30",
+   "rows": 5479,
+   "last": "2026-12-31",
    "metrics": {
-    "PriceUSD": 5478,
+    "PriceUSD": 5479,
     "CapMrktCurUSD": 5478,
     "CapRealUSD": "нет: HTTP Error 403: Forbidden",
     "CapMVRVCur": 5478,
@@ -110,14 +110,14 @@
     "FeeTotUSD",
     "TxTfrValAdjUSD"
    ],
-   "sec": 54.5
+   "sec": 54.6
   },
   "hashrate": {
    "ok": true,
    "rows": 6572,
    "last": "2026-12-31",
    "src": "mempool.space",
-   "sec": 2.5
+   "sec": 0.8
   },
   "fred_first": {
    "ok": true,
@@ -132,7 +132,7 @@
     }
    },
    "src": "ALFRED (FRED, первые публикации)",
-   "sec": 1.9
+   "sec": 1.1
   },
   "binance_lev": {
    "ok": true,
@@ -142,7 +142,7 @@
    "funding_rows": 2526,
    "funding_last": "2026-11-30",
    "src": "Binance data.binance.vision (metrics, fundingRate)",
-   "sec": 38.4
+   "sec": 68.4
   },
   "coinbase": {
    "ok": true,
