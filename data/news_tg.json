@@ -1,5 +1,87 @@
 [
 {
+"t": "2027-01-01 08:13",
+"tag": "подтверждено_СМИ",
+"title": "🌍 Россия и Украина заключили двухдневное новогоднее перемирие и обменялись еще сотнями пленных – AP News",
+"en": "Russia and Ukraine enter 2-day New Year ceasefire and swap hundreds more prisoners - AP News",
+"src": [
+[
+"Google News World",
+"https://news.google.com/rss/articles/CBMiqgFBVV95cUxQVC1BZzFBYkJaa1Q2TE15WVdXdkF4M0ZIZWFUS3BYMlQzSkVzSUxKaEhQeGVGdlRVdEFub0g2YzU0MnJmN1Q5SkdZd3AtQkFvNTN1MHp4elkyY0h5WnpJVUFsZEplUUpYZllFR3BHYm84UmZiOWdJV2lIekUtUzNKLUFMRDU0ZkJKc2c1YlF5NGlJZFBYNmdZbDFTdHdVY1pCZXgxUXd5bXpRQQ?oc=5"
+],
+[
+"Guardian World",
+"https://www.theguardian.com/world/2026/dec/31/ukraine-new-year-power-outages-threat-attacks-ceasefire-ends"
+]
+],
+"add": "2027-01-01 08:13"
+},
+{
+"t": "2027-01-01 08:13",
+"tag": "не_проверено",
+"title": "🌍 Путин приветствует военные действия, поскольку россияне желают мира",
+"en": "Putin hails war effort as Russians wish for peace",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/video/newsfeed/2027/1/1/putin-hails-war-effort-as-russians-wish-for-peace?traffic_source=rss"
+]
+],
+"add": "2027-01-01 08:13"
+},
+{
+"t": "2027-01-01 08:13",
+"tag": "не_проверено",
+"title": "🌍 Мать девочки, погибшей во время забастовки водного мотоцикла в Мельбурне, призывает к более строгому регулированию водного транспорта",
+"en": "Mother of girl killed in Melbourne jetski strike calls for greater regulation of water craft",
+"src": [
+[
+"Guardian World",
+"https://www.theguardian.com/australia-news/2027/jan/01/mother-of-girl-killed-in-melbourne-jetski-strike-calls-regulation-ntwnfb"
+]
+],
+"add": "2027-01-01 08:13"
+},
+{
+"t": "2027-01-01 08:13",
+"tag": "не_проверено",
+"title": "🌍 Chemist Warehouse сообщает, что данные клиентов были украдены в результате кибератаки, поскольку компания закрыла веб-сайт",
+"en": "Chemist Warehouse says customer data stolen in cyber-attack as it shuts down website",
+"src": [
+[
+"Guardian World",
+"https://www.theguardian.com/technology/2027/jan/01/chemist-warehouse-says-customer-data-stolen-in-cyber-attack-as-it-shuts-down-website"
+]
+],
+"add": "2027-01-01 08:13"
+},
+{
+"t": "2027-01-01 08:13",
+"tag": "не_проверено",
+"title": "🌍 Глубоко зарытый ядерный объект в Иране представляет собой проблему для крупнейших американских бомб - The Washington Post",
+"en": "Iran’s deeply buried nuclear site poses a challenge for biggest U.S. bombs - The Washington Post",
+"src": [
+[
+"Google News World",
+"https://news.google.com/rss/articles/CBMi0AFBVV95cUxNMGRoUGhGV1JjTzY5RDBJNmM5b1VzbXVmamNOY0lSNmVyaWdEeUdwS290LXFtLVd2OHJIaWVRcW1jMXN2bENYUlZqUENKeGxpMW5ZUVNDVFBQYUowR08wejFaUHRMbnVvNkdKWHZBYXl3c2tSUmFGbndGLTc3U1NnaGs3TFZkQjZZcExsRGlYbFMxMFQ4WGoweXpFaTYxUmlueVctdzR0b2pBQ3pvbnZPcXI3QTZZczdRbEtjWEhZM3pqY3d5X2psaXJ5RzA0U01S?oc=5"
+]
+],
+"add": "2027-01-01 08:13"
+},
+{
+"t": "2027-01-01 08:13",
+"tag": "не_проверено",
+"title": "🌍 Ким Чен Ын призвал Кубу «защищать свой суверенитет» после ударов США",
+"en": "Kim Jong Un urges Cuba to ‘safeguard its sovereignty’ following US strikes",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/news/2027/1/1/kim-jong-un-urges-cuba-to-safeguard-its-sovereignty-following-us-strikes?traffic_source=rss"
+]
+],
+"add": "2027-01-01 08:13"
+},
+{
 "t": "2027-01-01 02:21",
 "tag": "подтверждено_СМИ",
 "title": "🌍 Трамп объявил 15-процентный тариф на импорт меди в США",
@@ -1017,95 +1099,5 @@
 ]
 ],
 "add": "2026-12-30 21:20"
-},
-{
-"t": "2026-12-30 21:20",
-"tag": "не_проверено",
-"title": "Почему Coinbase может понадобиться новая клиринговая палата для бессрочных контрактов на биткоин",
-"en": "Why Coinbase may need a new clearinghouse for Bitcoin perpetuals",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/why-coinbase-may-need-new-clearinghouse-bitcoin-perpetuals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-]
-],
-"add": "2026-12-30 21:20"
-},
-{
-"t": "2026-12-30 21:20",
-"tag": "не_проверено",
-"title": "🌍 Судно загорелось после столкновения у берегов Объединенных Арабских Эмиратов, и другие новости Ближнего Востока — AP News",
-"en": "Vessel ablaze after being struck off the United Arab Emirates’ coast, and other Mideast news - AP News",
-"src": [
-[
-"Google News World",
-"https://news.google.com/rss/articles/CBMipwFBVV95cUxQMnFucWNnTVZzVENWQWd1VUhuOHg5SHJXSVczRmhpMEdZRDRUanpMekpDcVIxVWFkZWY4QXVCQ29JWjBqclYxWTdvbDY5cmZZdFZ6d3IwWlYwN25IcWFMbVdMYmdZUnlXSGprTms5bEhVYnZ1Skdzb2d4cl9iRFF5NmgyYnZyUHJCdTdkaTlPMmpmaURrQ2w5M2lBRHhNZzY1VVl0aUFDcw?oc=5"
-]
-],
-"add": "2026-12-30 21:20"
-},
-{
-"t": "2026-12-30 19:52",
-"tag": "подтверждено_СМИ",
-"title": "Нью-Йорк пересматривает правила, касающиеся стейблкоинов, в преддверии введения в действие закона GENIUS",
-"en": "New York overhauls stablecoin rules ahead of GENIUS Act rollout",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/new-york-overhauls-stablecoin-rules-genius-act-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
-],
-[
-"The Block",
-"https://www.theblock.co/news/regulation/2026-12-30-new-york-regulator-aligns-stablecoin-rules-with-genius-act-ahead-of-january-rollout-458052"
-]
-],
-"add": "2026-12-30 19:52"
-},
-{
-"t": "2026-12-30 19:52",
-"tag": "подтверждено_СМИ",
-"title": "🌍 Израильские военные заявляют, что нанесли удар по партии оружия в Ливане, предназначенной для «Хезболлы» — Reuters",
-"en": "Israeli military says it struck weapons shipment in Lebanon intended for Hezbollah - Reuters",
-"src": [
-[
-"Google News World",
-"https://news.google.com/rss/articles/CBMiowFBVV95cUxPTWN5V0N0aGxMeUlhYWxpX1dieUVnVndQZ3BESlp6LUtaTkJGa2N0YWdqbHltaTYtdHg2cmxVem1tQnpzem1nZnV0d2hrZVJVN0ludlV2aHBjdVlsNnJudVZFWFpWNHZfWTVXM21fSThCcEZFOGFJbnZfSzk5Ti0xUnpMYWdjOFpUTVlEZWFzbFlSTGlIVVZLd0ZrVlRiUTJRc0Rn?oc=5"
-],
-[
-"Reuters",
-"https://news.google.com/rss/articles/CBMiyAFBVV95cUxNVy1JWWhOeGJIdk82by12RmlrWTd6NXZrS084Z1FsWjJPOVlVSi1MMExRWFdKTkc4M1NzY3hMZmNsbm5NeTNVNnJLVTlIcjJFc1FtVW9BNUs5ekFBTTFuTGZTV2w0VGMwaGUzclZjTFFWbHZWZ0Q0QThMTloxVVVEY3hHdVhKdGdJTzgxT2xkWDViQ3kwbWdvT1JacU0wd3JjSFV3SzlpOEFpVTBYOE1pQXowcklVdzc3M2k2cWJqdm04MU01dENMQw?oc=5"
-]
-],
-"add": "2026-12-30 19:52"
-},
-{
-"t": "2026-12-30 19:52",
-"tag": "подтверждено_СМИ",
-"title": "🌍 По словам губернатора, в результате украинского нападения на Курскую область России погибли десять человек — Reuters",
-"en": "Ten people killed in Ukrainian attack on Russia's Kursk region, governor says - Reuters",
-"src": [
-[
-"Google News World",
-"https://news.google.com/rss/articles/CBMipwFBVV95cUxPTXgtSURtWHFsMVUzcW5QdmlndzNNSTV1ZFdmYnNQeE8taTRoRUxkX0ZHLXpHTXFqM1dhY0NodVBWdktjZkhScFZvelF2MzVjR1pNdnFELXFqX3F0alJucjJnc0Z4MjlsQzk5cEVkX04ycW9UUVZiRHNvMnJqXzhFSW9rVWN5eTZsWGd5Y3NWNFkySmJFZmJINUNrSjhsNTlJZ0FFZGhqTQ?oc=5"
-],
-[
-"Reuters",
-"https://news.google.com/rss/articles/CBMisAFBVV95cUxNalJaRGM2bTVBSTJDdTZxYWd6TTVBMWkwaDJnVkp3RXhZQ3dZR1FGbU5BRmw1Y19IdGM3c0NKOXhjZFFVNS0wV1JDX1I0NEhqaXVER29CR0JheWt3UVVWUm1KUUduZ1ZZZzRiTElMNEhpZE9Xeld1RDNlNXdxOE94WENpaXk1akhHRjhRX1d0ZUlieThSaThYV09LcF9IRXFRcXcyaGVhUzAwWjNsVkVBXw?oc=5"
-]
-],
-"add": "2026-12-30 19:52"
-},
-{
-"t": "2026-12-30 19:52",
-"tag": "не_проверено",
-"title": "🌍 Украинский военнопленный сделал предложение своей девушке на камеру после освобождения — Reuters",
-"en": "Ukrainian prisoner of war proposes to girlfriend on camera after release - Reuters",
-"src": [
-[
-"Reuters",
-"https://news.google.com/rss/articles/CBMiqAFBVV95cUxQTjFndF9DcGZpNXBVNk9tRFF4cE1zaUM4VXVHVnJ2dmUzTDExOWdhcFBrbElxYnZmQ3ZjRG5jWnRWV1J2ci11NFlZQWl3aEp2SlRRXy1lT3gxQkM0RlZnUjE2a280ZF94dU9yVHhZMUt1THdIdG90Q0ZUS2RCQ0NOZmV6T1NNTkJQeV9NaDJwQjRidXRnanRJWkdZTzBJYjVvUFY0Qi1WV1I?oc=5"
-]
-],
-"add": "2026-12-30 19:52"
 }
 ]
