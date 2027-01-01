@@ -1,5 +1,95 @@
 [
 {
+"t": "2027-01-01 11:27",
+"tag": "подтверждено_СМИ",
+"title": "🌍 «Ничего неизбежного» не планируется против Ирана, — заявил Трамп после сообщений о том, что он рассматривает возможность нанесения ударов.",
+"en": "'Nothing imminent' planned against Iran, Trump says after reports he was weighing strikes",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/news/liveblog/2027/1/1/iran-war-live-tehran-warns-of-immediate-response-as-trump-mulls-strikes?traffic_source=rss"
+],
+[
+"BBC World",
+"https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o?at_medium=RSS&amp;at_campaign=rss"
+],
+[
+"Guardian World",
+"https://www.theguardian.com/business/2026/dec/31/oil-price-donald-trump-weighing-up-fresh-strikes-iran"
+],
+[
+"NYT World",
+"https://www.nytimes.com/2026/12/31/world/middleeast/iran-war-reaction-trump-us-strikes.html"
+]
+],
+"add": "2027-01-01 11:27"
+},
+{
+"t": "2027-01-01 11:27",
+"tag": "не_проверено",
+"title": "По словам лидеров отрасли, в 2027 году стейблкоины пройдут самое серьезное испытание в реальном мире",
+"en": "Stablecoins Face Their Biggest Real-World Test in 2027, Industry Leaders Say",
+"src": [
+[
+"Bitcoin.com",
+"https://news.bitcoin.com/featured/stablecoins-face-biggest-real-world-test-2027-industry-leaders-say/"
+]
+],
+"add": "2027-01-01 11:27"
+},
+{
+"t": "2027-01-01 11:27",
+"tag": "не_проверено",
+"title": "🌍 В Западной Австралии ведутся поиски мужчины после того, как одна женщина погибла, а другая была госпитализирована в результате предполагаемого нападения.",
+"en": "Manhunt under way in WA after woman dies and another hospitalised following alleged attack",
+"src": [
+[
+"Guardian World",
+"https://www.theguardian.com/australia-news/2027/jan/01/significant-police-operation-in-hunt-for-allegedly-armed-man-after-person-dies-ntwnfb"
+]
+],
+"add": "2027-01-01 11:27"
+},
+{
+"t": "2027-01-01 11:27",
+"tag": "не_проверено",
+"title": "🌍 ДР Конго договорилась о месячном «гуманитарном» прекращении огня с повстанческими группировками",
+"en": "DR Congo agrees one-month ‘humanitarian’ ceasefire with rebel groups",
+"src": [
+[
+"Guardian World",
+"https://www.theguardian.com/world/2027/jan/01/dr-congo-ceasefire-rebel-groups"
+]
+],
+"add": "2027-01-01 11:27"
+},
+{
+"t": "2027-01-01 11:27",
+"tag": "не_проверено",
+"title": "🌍 Атаки приносят войну в столицу Саудовской Аравии, вызывая страх и решимость",
+"en": "Attacks Bring War Home to Saudi Arabia’s Capital, Stirring Fear and Resolve",
+"src": [
+[
+"NYT World",
+"https://www.nytimes.com/2027/01/01/world/middleeast/riyadh-saudi-arabia-houthi-attacks.html"
+]
+],
+"add": "2027-01-01 11:27"
+},
+{
+"t": "2027-01-01 11:27",
+"tag": "не_проверено",
+"title": "🌍 Несмотря на удар США, многие кубинцы сомневаются, что их лидеры уступят Трампу",
+"en": "Despite U.S. Strike, Many Cubans Doubt Their Leaders Will Give In to Trump",
+"src": [
+[
+"NYT World",
+"https://www.nytimes.com/2027/01/01/world/americas/despite-us-strike-many-cubans-doubt-their-leaders-will-give-in-to-trump.html"
+]
+],
+"add": "2027-01-01 11:27"
+},
+{
 "t": "2027-01-01 09:59",
 "tag": "подтверждено_СМИ",
 "title": "🌍 В результате ударов Израиля в Газе погибли 12 человек, заявили палестинские чиновники - Reuters",
@@ -1012,95 +1102,5 @@
 ]
 ],
 "add": "2026-12-31 02:38"
-},
-{
-"t": "2026-12-31 00:50",
-"tag": "подтверждено_СМИ",
-"title": "🌍 Удар Израиля по Триполи — первая атака на севере Ливана с июня",
-"en": "Israeli strike in Tripoli marks first attack in northern Lebanon since June",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/news/2026/12/30/israeli-strike-in-tripoli-marks-first-attack-in-northern-lebanon-since-june?traffic_source=rss"
-],
-[
-"Google News World",
-"https://news.google.com/rss/articles/CBMiT0FVX3lxTE5QMWtuaTZjR0lhTWxVSi1LQzFIQmVYdDNIX01DU0Z3RnZnMlJ3WVNmZEU4dDVBc3JxQlprQl9xWW5sbHN5VDZIdENtelJVOXc?oc=5"
-]
-],
-"add": "2026-12-31 00:50"
-},
-{
-"t": "2026-12-31 00:50",
-"tag": "подтверждено_СМИ",
-"title": "🌍 Пилоту FlyDubai грозит суд по обвинению в терроризме за нападение во время рейса в Тель-Авив",
-"en": "FlyDubai Pilot Faces Trial on Terrorism Charges for Attack in Flight to Tel Aviv",
-"src": [
-[
-"Google News World",
-"https://news.google.com/rss/articles/CBMivwFBVV95cUxQYV9ZdWNBWk9LeUxIREloVGRYcmdxSTVONHcwMWxUNEk1ZjRnSy1NOUVHV0RzdWxBWmlBWV9qQlpKOXFrYmJJcGV1Q2RHQzhuWnpvSE05T0ZoZXNfaUkwNHZlVFpuM3ZMTVk4ZFZ2SmZFcmdQdElhM2lGbmNwWVp4V2dOYmVqZTlWSUJFVmIzbnRRMXZ1cjFzalM2VkN0djM0MDZncFRwMm96RFM0cXBsQ01VY01pT1U1UGJ6cXJTTQ?oc=5"
-],
-[
-"NYT World",
-"https://www.nytimes.com/2026/12/30/world/middleeast/flydubai-pilot-israel-terrorism-charges.html"
-]
-],
-"add": "2026-12-31 00:50"
-},
-{
-"t": "2026-12-31 00:50",
-"tag": "подтверждено_СМИ",
-"title": "🌍 Трамп игнорирует уроки промежуточных выборов и риски 2028 года, нанося удары по Кубе — USA Today",
-"en": "Trump defies midterm lessons, 2028 risks with strikes on Cuba - USA Today",
-"src": [
-[
-"Google News World",
-"https://news.google.com/rss/articles/CBMitwFBVV95cUxOYjNkT0dJcE9JLVZJSXhnYzVWSnNBelJvb1VkUkpZQ2hJaGdqMHBfZFFzSHZ3a1hGdE9OLTVDdm1abDU4R0praVRSck10Sk1Kcm1oRmh5RTZtbWNsb0ZlUUwtTTZ1eFZLZlp3QS1XT3VVUWUxa0dJVVB3VWNFaHpfbXJ5SklpQXJTOW80SDBEN1hIbktPaWFRVnB2WXJ0VmZtcS1fcDIxVzlHZFNKWkRGRkYtMl9rTkU?oc=5"
-],
-[
-"Guardian World",
-"https://www.theguardian.com/world/live/2026/dec/30/cuba-strikes-us-donald-trump-marco-rubio-latest-news-updates"
-]
-],
-"add": "2026-12-31 00:50"
-},
-{
-"t": "2026-12-31 00:50",
-"tag": "не_проверено",
-"title": "🌍 Оператор «Аль-Джазиры» погиб при ударе беспилотника по гостинице на востоке Судана",
-"en": "Al Jazeera cameraman killed in drone strike on hotel in eastern Sudan",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/news/2026/12/31/al-jazeera-cameraman-killed-in-drone-strike-on-hotel-in-eastern-sudan?traffic_source=rss"
-]
-],
-"add": "2026-12-31 00:50"
-},
-{
-"t": "2026-12-31 00:50",
-"tag": "не_проверено",
-"title": "🌍 Авиакомпании США призывают Трампа не вводить 10%-ные пошлины на импорт бразильских самолетов — Reuters",
-"en": "US airlines urge Trump not to impose 10% tariffs on imports of Brazilian airplanes - Reuters",
-"src": [
-[
-"Reuters",
-"https://news.google.com/rss/articles/CBMi0AFBVV95cUxNUFNvLXNaQkNxdTZRbkpQNkVZMlZ1OG1Od0FKTGtZbUJGX2ZZWVB5QVdfTHdtR3ROMXN1REpmZ2loaUEwV2xMVFRLTUJ3NWFzOVE5TVl3MmM0eWR3TktORHlYMDZBZjJacTNUcTRza0ZjdGI5UnJKM2dNWEE1dnRZUmpXVDNaeTNkX2FFT3g3OUNzQk95eUh6S1psdFlZS2xjU1FxalBzOWktUjEyMkVITW9PSjkyLXExdGkyVDhWc1R6TnRMc2xJYWYwUHJJOWNQ?oc=5"
-]
-],
-"add": "2026-12-31 00:50"
-},
-{
-"t": "2026-12-31 00:50",
-"tag": "не_проверено",
-"title": "🌍 Почему Гедареф имеет значение в войне в Судане?",
-"en": "Why does Gadarif matter in Sudan’s war?",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/news/2026/12/31/why-does-gadarif-matter-in-sudans-war?traffic_source=rss"
-]
-],
-"add": "2026-12-31 00:50"
 }
 ]
