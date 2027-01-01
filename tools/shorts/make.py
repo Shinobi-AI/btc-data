@@ -22,10 +22,12 @@ def voice(f):
     e = min(len(x) - 2400, 99999999); x[e - 1440:e] *= np.linspace(1, 0, 1440, dtype=np.float32)     # мягкий край, без щелчка
     return x * (.09 / np.sqrt((x[np.abs(x) > .01] ** 2).mean()))
 # порядок с 01.01.2027 (Shinobi_Di): мудрость на свитке → знакомство с сайтом → «сайт в профиле»
-VO = [voice(f'{VD}/{100 + N}/es_00.wav')] + [voice(f'{VD}/{N}/es_{i:02d}.wav') for i in range(len(LN))] + [voice(f'{VD}/0/es_00.wav')]
-D = [len(v) / SR for v in VO]; SA = []; t = .3
-for i, d in enumerate(D): SA.append(t); t += d + (.95 if i == 0 else .45 if i < len(LN) else .75 if i == len(LN) else 0)
-WD = D[0]; HK = SA[1] - .5; ST = SA[1:]; D = D[1:]; END = ST[-1] - .45; TOT = t + 1.5      # HK — свиток уходит вверх, снизу выезжает сайт
+VO = [voice(f'{VD}/{200 + N}/es_00.wav'), voice(f'{VD}/{100 + N}/es_00.wav')] + [voice(f'{VD}/{N}/es_{i:02d}.wav') for i in range(len(LN))] + [voice(f'{VD}/0/es_00.wav')]
+D = [len(v) / SR for v in VO]; # 14:12 Shinobi_Di: «с титульной страницы клик в Ещё, клик Книга, клик глава; озвучка — подготовка к цитируемому»
+SA = []; t = .15; L_ = len(LN)
+for i, d in enumerate(D): SA.append(t); t += d + (.6 if i == 0 else .95 if i == 1 else .45 if i < L_ + 1 else .75 if i == L_ + 1 else 0)
+TB = SA[1] - .95; T1, T2 = .95, 1.85                         # TB — на экране закрытая глава; T1, T2 — открылось меню, открылась книга
+WD = D[1]; HK = SA[2] - .5; ST = SA[2:]; DP = D[0]; D = D[2:]; END = ST[-1] - .45; TOT = t + 1.5      # HK — свиток уходит вверх, снизу выезжает сайт
 # ── снимки сайта ──
 VW, VH, SF = 390, 1100, 3
 # mark — рамка ровно по словам; text — по элементу с этими словами (css сужает, up — на сколько родителей выше)
@@ -52,8 +54,37 @@ def shots():
         b.close()
     return R
 SH = shots()
+def nav():
+    """настоящие нажатия: главная → «Ещё» → «Книга»; снимки с рамкой кнопки"""
+    R = []
+    with sync_playwright() as p:
+        b = p.chromium.launch(); c = b.new_context(viewport={'width': 390, 'height': 693}, device_scale_factor=W / 390); c.add_init_script("try{localStorage.setItem('tourSeen','1')}catch(e){}")
+        g = c.new_page(); g.goto('http://localhost:8768/index.html', wait_until='domcontentloaded'); g.wait_for_timeout(3500)
+        for js in ("[...document.querySelectorAll('button')].filter(e=>e.offsetParent&&e.textContent.trim().endsWith('Ещё'))[0]", "[...document.querySelectorAll('#moreSheet button')].find(e=>e.textContent.includes('Книга'))"):
+            q = g.evaluate('(()=>{const r=' + js + '.getBoundingClientRect();return[r.x,r.y,r.width,r.height]})()'); g.screenshot(path=f'{TMP}/n.png'); R.append((cv2.cvtColor(cv2.imread(f'{TMP}/n.png'), cv2.COLOR_BGR2RGB), [v * W / 390 for v in q]))
+            g.evaluate(js + '.click()'); g.wait_for_timeout(1000)
+        g.set_viewport_size({'width': 390, 'height': 1180}); g.wait_for_timeout(1800); g.screenshot(path=f'{TMP}/n.png'); R.append((cv2.cvtColor(cv2.imread(f'{TMP}/n.png'), cv2.COLOR_BGR2RGB), None)); b.close()
+    return R
+NV = nav()
+def tapfx(o, q, t, t0, box=1):
+    """палец: кнопка подсвечена, круг расходится"""
+    a = ease((t - t0 + .25) / .2)
+    if a <= 0: return o
+    l = o.copy(); x, y, w, h = q; box and cv2.rectangle(l, (int(x - 6), int(y - 6)), (int(x + w + 6), int(y + h + 6)), GOLD, 7, cv2.LINE_AA); C = (int(x + w / 2), int(y + h / 2)); g = max(0., (t - t0) / .35)
+    cv2.circle(l, C, int(46 - 10 * min(1, max(0, 1 - abs(t - t0) / .12))), (255, 255, 255), -1, cv2.LINE_AA)
+    o = cv2.addWeighted(l, .8 * a, o, 1 - .8 * a, 0)
+    if 0 < g < 1: l = o.copy(); cv2.circle(l, C, int(50 + 130 * g), (255, 255, 255), 9, cv2.LINE_AA); o = cv2.addWeighted(l, 1 - g, o, g, 0)
+    return o
+def navf(t):
+    if t < T2:
+        i = 0 if t < T1 else 1; im, q = NV[i]; t0 = T1 - .22 if i == 0 else T2 - .22; im = im[:H]; im = im if im.shape[0] == H else cv2.copyMakeBorder(im, 0, H - im.shape[0], 0, 0, cv2.BORDER_REPLICATE)
+        o = tapfx(im, q, t, t0)
+        if i and t < T1 + .16: k = (t - T1) / .16; o = cv2.addWeighted(o, k, NV[0][0][:H], 1 - k, 0) if NV[0][0].shape[0] >= H else o
+        return o.astype(np.float32)
+    im = NV[2][0]; y = int(ease((t - T2 - .25) / .8) * max(0, min(im.shape[0] - H, 1000))); o = im[y:y + H]
+    return o.astype(np.float32)
 # ── свиток с мудростью (tools/shorts/hooks.html → S.scroll): разворачивается с нулевого кадра ──
-def wl(w, m=15):
+def wl(w, m=17):
     """строки на свитке: ровные по длине, без предлога или тире на краю"""
     from itertools import combinations
     R = []
@@ -62,22 +93,28 @@ def wl(w, m=15):
         for k in range(1, len(w_) + 1):
             for c in combinations(range(1, len(w_)), k - 1):
                 e = [0, *c, len(w_)]; L = [' '.join(w_[i:j]) for i, j in zip(e, e[1:])]; mx = max(map(len, L))
-                bad = sum(4 for x in L[:-1] if len(x.split()[-1]) < 3 and not x.endswith('—')) + sum(6 for x in L[1:] if x.startswith('—')) + max(0, mx - m) * 5 + mx - min(map(len, L)) + k * 5
+                bad = sum(4 for x in L[:-1] if len(x.split()[-1]) < 3 and not x.endswith('—')) + sum(6 for x in L[1:] if x.startswith('—')) + max(0, mx - m) * 5 + mx - min(map(len, L)) + k * 6
                 if best is None or bad < best[0]: best = (bad, L)
         R.append(best[1])
     return R
 SLD = .55
+def chapter():
+    h = ''; w = IT['wis'].rstrip('.')
+    for l in open(f'{HERE}/../../book/kodeks.md', encoding='utf-8'):
+        if l.startswith('## '): h = l[3:].strip()
+        elif l.startswith('[строка]') and w in l: return h
+    raise SystemExit('мудрости нет в книге дословно: ' + IT['wis'])
 def art():
-    A = {}; q = wl(IT['wis']); k0 = len(' '.join(q[0])) / max(1, len(IT['wis'])); o = {'art': IT['art'], 'wl': q, 't2': .3 + WD * k0 - .1, 'hook': IT['hook']}; n = int(math.ceil((HK + SLD) * FPS)) + 1
-    want = range(n) if not ONLY else sorted({0, int(HK * .5 * FPS), int((HK - .1) * FPS), int((HK + SLD / 2) * FPS)})
+    A = {}; q = wl(IT['wis']); k0 = len(' '.join(q[0])) / max(1, len(IT['wis'])); o = {'art': IT['art'], 'wl': q, 't2': .95 + WD * k0 - .1, 'ch': chapter(), 'hook': IT['hook']}; n = int(math.ceil((HK - TB + SLD) * FPS)) + 1
+    want = range(n) if not ONLY else sorted({0, int(.4 * FPS), int((HK - TB - .1) * FPS), int((HK - TB + SLD / 2) * FPS)})
     with sync_playwright() as p:
-        b = p.chromium.launch(); g = b.new_page(viewport={'width': W, 'height': H}); g.goto('file://' + HERE + '/hooks.html'); g.wait_for_timeout(500)
-        for k in want: g.evaluate('([t,o])=>draw("scroll",t,o)', [k / FPS, o]); A[k] = g.screenshot(type='jpeg', quality=95)
+        b = p.chromium.launch(); g = b.new_page(viewport={'width': W, 'height': H}); g.goto('file://' + HERE + '/hooks.html'); g.evaluate('sc=>loadBook(sc)', json.load(open(f'{HERE}/../../build/data.json'))['book']['sc']); g.wait_for_timeout(500)
+        for k in want: g.evaluate('([t,o])=>draw("book",t,o)', [k / FPS, o]); A[k] = g.screenshot(type='jpeg', quality=95)
         b.close()
     return A
 ART = art()
 def artf(t):
-    k = int(t * FPS); k = k if k in ART else min(ART, key=lambda q: abs(q - k)); return cv2.cvtColor(cv2.imdecode(np.frombuffer(ART[k], np.uint8), 1), cv2.COLOR_BGR2RGB).astype(np.float32)
+    k = max(0, int((t - TB) * FPS)); k = k if k in ART else min(ART, key=lambda q: abs(q - k)); return cv2.cvtColor(cv2.imdecode(np.frombuffer(ART[k], np.uint8), 1), cv2.COLOR_BGR2RGB).astype(np.float32)
 def slide(fr, t):
     """свиток прокручивается дальше: мудрость уходит вверх, следом идёт сайт"""
     d = int(ease((t - HK) / SLD) * H); a = artf(t); out_ = np.empty_like(fr)
@@ -130,6 +167,11 @@ for i, s in enumerate(LN):
     C = chunks(s); tot = sum(len(c) + 6 for c in C); a = ST[i]
     for c in C: e = a + D[i] * (len(c) + 6) / tot; CP.append((a, e + (.3 if c is C[-1] else 0), capl(c))); a = e
 TAG = layer(lambda d: ctext(d, 'написано в книге  →  сделано на сайте', 118, font(FM, 40), (178, 150, 96, 255)))
+def capp(s):                                                 # титр подводки — на тёмной плашке, под ним экран сайта
+    c, m = capl(s); ys = np.where(m.max(1) > 0)[0]; xs = np.where(m.max(0) > 0)[0]
+    P_ = layer(lambda d: d.rounded_rectangle((xs[0] - 40, ys[0] - 30, xs[-1] + 40, ys[-1] + 30), 34, fill=(10, 9, 12, 225), outline=GOLD + (150,), width=3)); q = P_[1] * (1 - m) + m; return (P_[0] * P_[1] * (1 - m) + c * m) / np.maximum(q, 1e-4), q
+PC = []; a = SA[0]; C = chunks(IT['pre']); tot = sum(len(c) + 6 for c in C)
+for c in C: e = a + DP * (len(c) + 6) / tot; PC.append((a, e + (.1 if c is C[-1] else 0), capp(c))); a = e
 def endl(d):
     d.text((W / 2, 560), '忍', font=ImageFont.truetype(FJ, 300), fill=(178, 40, 34, 255), anchor='mm')
     ctext(d, 'Shinobi_Di', 860, font(FB, 104), PAP + (255,)); ctext(d, 'Сначала дисциплина,', 990, font(FM, 58), GOLD + (255,)); ctext(d, 'потом результат', 1062, font(FM, 58), GOLD + (255,))
@@ -151,7 +193,17 @@ def window(i, t, dur):
 CUT = [HK] + [ST[i] - .22 for i in range(1, len(LN))] + [END]
 def frame(t):
     fr = BG.copy()
-    if t < HK: return np.clip(artf(t), 0, 255).astype(np.uint8)
+    if t < HK:
+        if t < TB: o = navf(t)
+        else:
+            o = artf(t)
+            if t < TB + .45: o = tapfx(np.clip(o, 0, 255).astype(np.uint8), (500, 1120, 80, 70), t, TB + .36, 0).astype(np.float32)
+        if TB - .3 < t < TB + .05:                          # страница книги прокручивается к главе
+            d = int(ease((t - TB + .3) / .35) * H); x = navf(min(t, TB - .01)) if d < H else None; z = artf(TB); o = np.empty((H, W, 3), np.float32); o[:H - d] = x[d:] if d < H else 0
+            if d: o[H - d:] = z[:d]
+        for a, b, L in PC:
+            if a <= t < b: o = over(o, L, ease((t - a + .08) / .12))
+        return np.clip(o, 0, 255).astype(np.uint8)
     if t < END + .35:
         i = max([j for j in range(len(LN)) if CUT[j] <= t] or [0]); i = min(i, len(LN) - 1); tl = t - CUT[i]; du = CUT[i + 1] - CUT[i]; o = window(i, tl, du)
         if i and tl < .25: o = window(i - 1, CUT[i] - CUT[i - 1] + tl, CUT[i] - CUT[i - 1]) * (1 - tl / .25) + o * tl / .25
@@ -185,7 +237,8 @@ def fx(n):
     def boom(d=1.3): u = np.arange(int(d * SR)) / SR; return np.sin(2 * np.pi * (44 * u + 2.4 * (1 - np.exp(-u * 20)))) * np.exp(-u * 4)
     def paper(d): u = np.arange(int(d * SR)) / SR; g = np.interp(u, np.linspace(0, d, int(d * 46)), R.random(int(d * 46)) ** 2); return sos(R.normal(0, 1, len(u)), [1300, 7000], 'band') * (.25 + g) * np.sin(np.pi * np.clip(u / d, 0, 1)) ** .6
     def koto(f, d=2.0): u = np.arange(int(d * SR)) / SR; return sum(np.sin(2 * np.pi * f * k * u) * np.exp(-u * (2.4 + 1.8 * k)) / k for k in (1, 2, 3, 4)) * np.clip(u / .003, 0, 1)
-    add(boom(), 0, .34); add(paper(.95), 0, .5); [add(koto(f), .05 + .11 * k, .13) for k, f in enumerate((293.7, 440, 587.3))]
+    def tick(): u = np.arange(int(.12 * SR)) / SR; return (np.sin(2 * np.pi * 900 * u) + .6 * np.sin(2 * np.pi * 1500 * u)) * np.exp(-u * 60)
+    [add(tick(), a, .32) for a in (T1 - .22, T2 - .22, TB + .36)]; add(boom(), 0, .25); add(boom(), TB + .5, .32); add(paper(1.05), TB + .45, .55); add(paper(.5), T2 + .1, .3); [add(koto(f), TB + .5 + .11 * k, .13) for k, f in enumerate((293.7, 440, 587.3))]
     add(paper(SLD + .15), HK - .05, .55); add(boom(), HK + SLD - .12, .3); add(koto(440), HK + SLD - .12, .1)
     return o
 def audio(path):
@@ -194,7 +247,7 @@ def audio(path):
     env = np.clip(np.convolve(np.abs(v), np.ones(9600) / 9600, 'same') / .04, 0, 1); m = music(); m *= .055 / np.sqrt((m ** 2).mean()); u = np.arange(n) / SR
     y = (v + m * (1 - .5 * env) + fx(n) * .55) * np.clip(u / .004, 0, 1) * np.clip((TOT - u) / .9, 0, 1); y *= .92 / np.abs(y).max(); wf.write(path, SR, (y * 32767).astype(np.int16))
 if ONLY:
-    ts = [0, HK * .5, HK - .1, HK + SLD / 2] + [CUT[i + 1] - .5 for i in range(len(LN)) if CUT[i + 1] - CUT[i] > .6] + [TOT - 1.2]; S = np.concatenate([cv2.resize(frame(t), (270, 480), interpolation=cv2.INTER_AREA) for t in ts], 1); Image.fromarray(S).save(OUT + '.png'); print('кадры', [round(t, 1) for t in ts], 'длина', round(TOT, 1)); sys.exit()
+    ts = [T1 - .2, T2 - .2, TB - .5, TB + .4, HK - .1, HK + SLD / 2] + [CUT[i + 1] - .5 for i in range(len(LN)) if CUT[i + 1] - CUT[i] > .6] + [TOT - 1.2]; S = np.concatenate([cv2.resize(frame(t), (270, 480), interpolation=cv2.INTER_AREA) for t in ts], 1); Image.fromarray(S).save(OUT + '.png'); print('кадры', [round(t, 1) for t in ts], 'длина', round(TOT, 1)); sys.exit()
 audio(f'{TMP}/a.wav')
 ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', f'{TMP}/a.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-af', 'loudnorm=I=-15:TP=-1.5', '-ar', '48000', '-movflags', '+faststart', '-shortest', OUT], stdin=subprocess.PIPE)
 for k in range(int(TOT * FPS)): ff.stdin.write(frame(k / FPS).tobytes())
