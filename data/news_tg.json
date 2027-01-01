@@ -1,5 +1,108 @@
 [
 {
+"t": "2027-01-01 23:27",
+"tag": "подтверждено_СМИ",
+"title": "🌍 Сообщения о взрывах в иранских городах после встречи Трампа с советниками по вопросам безопасности",
+"en": "Explosions reported in Iranian cities after Trump meets with security aides",
+"src": [
+[
+"Google News World",
+"https://news.google.com/rss/articles/CBMihwFBVV95cUxPVU5abzVmNmFlZWdnZDBBRlVORi1CWF9DeDlSVEV3VzhZZ19BQXI4d2trcFlWZjgzNGxGV1lRa3lrNVQtRkllZERuR0FUb01yRlpxSDlxNktCZW1UT1FQUWdVMzBzRUh4bXdnbHpKUi1uamJKc1Y0NVJTQ1hNQU5NY3pBZFMxeUXSAYwBQVVfeXFMTjJGaTRKUUVab3R1Z3d0UGszYXRudDJ0R3NmT3RsTnQwbVVDZG9FYUVGYWlNUDkxcDFWZC14Umo5ajNvMVBXRmg5dmVQWjBTR09EYVM2ZEJGaTJVTFQ0UG5jVEVjYXEybnRFY1pxNnBUMzZWT29zVU15N3VnRExjYjY4ZkpaZ1RCU3FRQzg?oc=5"
+],
+[
+"Guardian World",
+"https://www.theguardian.com/world/2027/jan/01/iran-explosions-trump"
+],
+[
+"NYT World",
+"https://www.nytimes.com/2027/01/01/world/middleeast/iran-us-war-regional-talks-planned-tehran.html"
+]
+],
+"add": "2027-01-01 23:27"
+},
+{
+"t": "2027-01-01 23:27",
+"tag": "подтверждено_СМИ",
+"title": "🌍 В результате взрыва самодельной печи в грузовике на Манхэттене пострадали восемь человек",
+"en": "Manhattan explosion linked to makeshift stove on truck injures eight",
+"src": [
+[
+"BBC World",
+"https://www.bbc.co.uk/news/articles/ck3008qlzrg3o?at_medium=RSS&amp;at_campaign=rss"
+],
+[
+"Guardian World",
+"https://www.theguardian.com/us-news/2027/jan/01/new-york-explosion-truck-street"
+]
+],
+"add": "2027-01-01 23:27"
+},
+{
+"t": "2027-01-01 23:27",
+"tag": "не_проверено",
+"title": "🌍 По меньшей мере 31 человек погиб в результате авиаудара по позициям военизированных формирований в Колумбии",
+"en": "At Least 31 Killed in Colombia Airstrike Targeting Paramilitaries",
+"src": [
+[
+"NYT World",
+"https://www.nytimes.com/2027/01/01/world/americas/colombia-airstrike-kills-29-suspected-paramilitaries.html"
+]
+],
+"add": "2027-01-01 23:27"
+},
+{
+"t": "2027-01-01 23:27",
+"tag": "не_проверено",
+"title": "🌍 Дым поднимается после смертоносного военного удара по колумбийской вооруженной группировке — Reuters",
+"en": "Smoke rises after deadly military strike on Colombian armed group - Reuters",
+"src": [
+[
+"Reuters",
+"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9CR1hjRk1Gc1R2RzZsX1pWb1B2eXJTd1JTQUZVeG5Kbl9TbWVOdDVNZ1BsZGFQYzhKeXdJQVc2LWhWRlQ3VFpnbTcxeHJfNThjZC03UU01anh3WC1RVDJsdkkzeExVTk0?oc=5"
+]
+],
+"add": "2027-01-01 23:27"
+},
+{
+"t": "2027-01-01 23:27",
+"tag": "не_проверено",
+"title": "🌍 Французская полиция расследует взрыв, произошедший в новогоднюю ночь, в результате которого пострадали десятки человек",
+"en": "French police investigate new year explosion that injured dozens",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/video/newsfeed/2027/1/1/french-police-investigate-new-year-explosion-that-injured-dozens?traffic_source=rss"
+]
+],
+"add": "2027-01-01 23:27"
+},
+{
+"t": "2027-01-01 23:27",
+"tag": "не_проверено",
+"title": "🌍 Премьер-министр Эфиопии обвиняет неназванные «внешние стороны» в использовании войны в Судане в своих интересах",
+"en": "Ethiopia’s PM accuses unnamed ‘external parties’ of exploiting Sudan war",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/news/2027/1/1/ethiopias-pm-accuses-unnamed-external-parties-of-exploiting-sudan-war?traffic_source=rss"
+]
+],
+"add": "2027-01-01 23:27"
+},
+{
+"t": "2027-01-01 23:27",
+"tag": "не_проверено",
+"title": "Почему налоговые льготы могут оставить зарубежных инвесторов в ETF на Ethereum с теми же выплатами за стейкинг",
+"en": "Why IRS relief may leave overseas Ethereum ETF investors with the same staking payout",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/why-irs-relief-may-leave-overseas-ethereum-etf-investors-with-the-same-staking-payout/"
+]
+],
+"add": "2027-01-01 23:27"
+},
+{
 "t": "2027-01-01 16:30",
 "tag": "проверено_Kairos",
 "title": "Strategy потратила $243 млн на выкуп своих привилегированных акций, а не на биткоин",
@@ -1000,104 +1103,5 @@
 ]
 ],
 "add": "2026-12-31 11:28"
-},
-{
-"t": "2026-12-31 11:28",
-"tag": "не_проверено",
-"title": "По сообщениям, в Камбодже задержан гражданин Северной Кореи по обвинению в мошенничестве и отмывании денег, связанном с переводами биткоинов на сумму 1,2 млрд долларов США",
-"en": "Cambodia detains North Korean man over fraud, money laundering charges linked to $1.2 billion in bitcoin transfers: report",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/regulation/2026-12-31-cambodia-detains-north-korean-man-bitcoin-458079"
-]
-],
-"add": "2026-12-31 11:28"
-},
-{
-"t": "2026-12-31 10:49",
-"tag": "подтверждено_СМИ",
-"title": "🌍 Украинцы надеются на передышку перед новогодним прекращением огня",
-"en": "Ukrainians hope for respite ahead of new year ceasefire",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/video/newsfeed/2026/12/30/30-12-clip-russia-strikes-kyiv-kindergarten-ceasefire?traffic_source=rss"
-],
-[
-"BBC World",
-"https://www.bbc.co.uk/news/videos/c6233085kvjpo?at_medium=RSS&amp;at_campaign=rss"
-],
-[
-"Google News World",
-"https://news.google.com/rss/articles/CBMioAFBVV95cUxNbWFQTlJyUm9Gb2MzUmdkZ1Z4VzlrTVFxUElYaTgtLVZhVDg4Um52UU9VNnVaNVFhOHhPcXk0c1hNVjR0dGhVUkktZFFDMWk1X1NYRENvQXU3SThUcjQ3bUthakEtM3ZpamdvY3FDQTM5UFdJczBkR3A4NTc3dEJ3b2JqeXFmaE51d2VzVnJTQTc4VVBVVi0yWnhOaEItZzRH?oc=5"
-]
-],
-"add": "2026-12-31 10:49"
-},
-{
-"t": "2026-12-31 10:49",
-"tag": "не_проверено",
-"title": "🌍 Woolworths заявляет, что кибератака обошлась австралийскому гиганту супермаркетов в 647 млн долларов США",
-"en": "Woolworths says cyber-attack cost the Australian supermarket giant $647m",
-"src": [
-[
-"BBC World",
-"https://www.bbc.co.uk/news/articles/cm933gg8dwl2o?at_medium=RSS&amp;at_campaign=rss"
-]
-],
-"add": "2026-12-31 10:49"
-},
-{
-"t": "2026-12-31 10:49",
-"tag": "не_проверено",
-"title": "Zcash и NEAR составили 97% объёма торгов 11 новыми ETF на альткоины в США в декабре",
-"en": "Zcash and NEAR captured 97% of December trading among 11 new US altcoin ETFs",
-"src": [
-[
-"CryptoSlate",
-"https://cryptoslate.com/zcash-and-near-captured-97-of-december-trading-among-11-new-us-altcoin-etfs/"
-]
-],
-"add": "2026-12-31 10:49"
-},
-{
-"t": "2026-12-31 10:49",
-"tag": "не_проверено",
-"title": "🌍 Израильский беспилотник нанес удар по сирийскому пассажирскому автобусу на севере Ливана",
-"en": "Israeli drone strikes Syrian passenger bus in north Lebanon",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/video/newsfeed/2026/12/31/aje-onl-nf_israeli-drone-strikes-syrian-bus-in-north-lebanon-301226?traffic_source=rss"
-]
-],
-"add": "2026-12-31 10:49"
-},
-{
-"t": "2026-12-31 10:49",
-"tag": "не_проверено",
-"title": "🌍 У Си Цзиньпина есть причины подождать с Тайванем после предупреждения Трампа о вторжении — Bloomberg.com",
-"en": "Xi Has Reason to Wait on Taiwan After Trump Invasion Warning - Bloomberg.com",
-"src": [
-[
-"Google News World",
-"https://news.google.com/rss/articles/CBMitAFBVV95cUxQQlY4ZHg1WTZTbXJGaFVVa29hWWhPSW9LLXV2SWt1eXpIeEdRU3Rma01MVUNDRFBIeGd2LVFsY2VYSExvS1JSYXZ2ajFoazc2U2VqUUVYTDdOcm93Nld0cVdfbkZfY0ltR0FUcFVSRWlZQ3dESXZXUXFlVnY2YXJJd0lzenFpZGsxOUFWamtGaW9pNjZuWFVNRWZtSXVNOTBPU2pCMC1sY1dER29QeWZCeGxUcW0?oc=5"
-]
-],
-"add": "2026-12-31 10:49"
-},
-{
-"t": "2026-12-31 10:49",
-"tag": "не_проверено",
-"title": "Компромисс Waystone приближает разработчиков биткоина к постквантовому обновлению",
-"en": "Waystone Compromise Brings Bitcoin Developers Closer to Post-Quantum Upgrade",
-"src": [
-[
-"Bitcoin Magazine",
-"https://bitcoinmagazine.com/news/waystone-compromise-bitcoin-post-quantum-upgrade"
-]
-],
-"add": "2026-12-31 10:49"
 }
 ]
