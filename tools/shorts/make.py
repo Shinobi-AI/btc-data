@@ -243,7 +243,9 @@ def fx(n):
     return o
 def audio(path):
     n = int(TOT * SR); v = np.zeros(n)
-    for x, a in zip(VO, ST): i = int(a * SR); v[i:i + len(x)] += x[:n - i]
+    # 01.01.2027: голос стоял по меткам сцен (ST), а не фраз (SA) — фразы наложились, Shinobi_Di услышал «двойную озвучку»
+    assert len(VO) == len(SA) and all(SA[k] + len(VO[k]) / SR < SA[k + 1] for k in range(len(SA) - 1)) and SA[-1] + len(VO[-1]) / SR < TOT, 'фразы накладываются'
+    for x, a in zip(VO, SA): i = int(a * SR); v[i:i + len(x)] += x[:n - i]
     env = np.clip(np.convolve(np.abs(v), np.ones(9600) / 9600, 'same') / .04, 0, 1); m = music(); m *= .055 / np.sqrt((m ** 2).mean()); u = np.arange(n) / SR
     y = (v + m * (1 - .5 * env) + fx(n) * .55) * np.clip(u / .004, 0, 1) * np.clip((TOT - u) / .9, 0, 1); y *= .92 / np.abs(y).max(); wf.write(path, SR, (y * 32767).astype(np.int16))
 if ONLY:
@@ -251,4 +253,15 @@ if ONLY:
 audio(f'{TMP}/a.wav')
 ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', f'{TMP}/a.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-crf', '19', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-af', 'loudnorm=I=-15:TP=-1.5', '-ar', '48000', '-movflags', '+faststart', '-shortest', OUT], stdin=subprocess.PIPE)
 for k in range(int(TOT * FPS)): ff.stdin.write(frame(k / FPS).tobytes())
-ff.stdin.close(); assert ff.wait() == 0; print('готово', OUT, round(TOT, 1), 'с')
+ff.stdin.close(); assert ff.wait() == 0; 
+# проверка готового файла: каждая фраза слышна ровно один раз и на своём месте
+def envl(x): k = SR // 50; x = np.abs(x[:len(x) // k * k]).reshape(-1, k).mean(1); return x
+def heard():
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', OUT, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout; y = np.frombuffer(raw, np.float32); F_ = np.fft.rfft; bad = []
+    m = len(y)
+    for j, x in enumerate(VO):
+        L = 2 ** int(np.ceil(np.log2(m + len(x)))); c = np.fft.irfft(F_(y, L) * np.conj(F_(x, L)), L)[:m]; p = int(np.argmax(np.abs(c))) / SR
+        if abs(p - SA[j]) > .06: bad.append((j, round(SA[j], 2), round(p, 2)))
+    return bad
+b_ = heard(); assert not b_, f'фраза не на месте (номер, ждали, нашли): {b_}'
+print('готово, голос на месте', OUT, round(TOT, 1), 'с')
