@@ -1,19 +1,19 @@
 {
- "run_utc": "2027-01-02 11:23",
+ "run_utc": "2027-01-02 11:47",
  "sources": {
   "btc_daily": {
    "ok": true,
    "rows": 4419,
    "last": "2027-01-02",
    "src": "Bitstamp BTC/USD",
-   "sec": 0.7
+   "sec": 1.1
   },
   "btc_4h": {
    "ok": true,
    "rows": 886,
    "last": "2027-01-02T08",
    "src": "Bitstamp BTC/USD",
-   "sec": 1.3
+   "sec": 1.2
   },
   "binance_4h": {
    "ok": true,
@@ -69,7 +69,7 @@
    "rows": 3322,
    "last": "2027-01-02",
    "src": "DefiLlama",
-   "sec": 0.6
+   "sec": 0.2
   },
   "etf_flows": {
    "ok": true,
@@ -83,7 +83,7 @@
    "rows": 3425,
    "last": "2027-01-01",
    "src": "Binance data.binance.vision (BTCUSDT спот и USDT-фьючерс)",
-   "sec": 1.3
+   "sec": 1.7
   },
   "coinmetrics": {
    "ok": true,
@@ -110,7 +110,7 @@
     "FeeTotUSD",
     "TxTfrValAdjUSD"
    ],
-   "sec": 54.2
+   "sec": 54.3
   },
   "hashrate": {
    "ok": true,
@@ -142,14 +142,14 @@
    "funding_rows": 2557,
    "funding_last": "2026-12-31",
    "src": "Binance data.binance.vision (metrics, fundingRate)",
-   "sec": 36.6
+   "sec": 39.2
   },
   "coinbase": {
    "ok": true,
    "rows": 4185,
    "last": "2027-01-02",
    "src": "Coinbase Exchange API",
-   "sec": 7.0
+   "sec": 7.3
   }
  }
 }
