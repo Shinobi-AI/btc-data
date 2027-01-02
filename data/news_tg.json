@@ -1,5 +1,104 @@
 [
 {
+"t": "2027-01-02 11:01",
+"tag": "подтверждено_СМИ",
+"title": "🌍 Почему США и Израиль нанесли новые удары по Ирану?",
+"en": "Why have the US and Israel launched fresh strikes on Iran?",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/features/2027/1/2/as-us-israel-resume-strikes-on-iran-what-happens-next?traffic_source=rss"
+],
+[
+"BBC World",
+"https://www.bbc.co.uk/news/videos/c699915z3329o?at_medium=RSS&amp;at_campaign=rss"
+]
+],
+"add": "2027-01-02 11:01"
+},
+{
+"t": "2027-01-02 11:01",
+"tag": "подтверждено_СМИ",
+"title": "🌍 Война между Израилем, США и Ираном в 2027 году • Правительство Израиля встретится, чтобы обсудить войну, поскольку Иран атакует региональные цели - Гаарец",
+"en": "2027 Israel-U.S.-Iran war • Israel's government meets to discuss war as Iran attacks regional targets - Haaretz",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/news/2027/1/2/iran-pledges-military-response-after-new-us-israel-attacks-on-key-officials?traffic_source=rss"
+],
+[
+"Google News World",
+"https://news.google.com/rss/articles/CBMingJBVV95cUxOYnp4cDVUeUUzaExOelRXTThqLUliblBrRm5vNUlnaG5fS2JfTnBDTk1GOS01UjNQc0xJV1JkNldaYW1sYjhSaE5QRDZ5ZnBzZFBxMFhGNGV5Z1BEYldIa0ZVN1d3TFJxUFNkekpWelpselltWjFJSFJfRGljekJ6azFIemdWUXpJdTZMcmc4Nm5SMGRIdURxeHRrRVo3Vjk1OW1LbUl5VVAwaWZ2SGVBT18zZHhxZHVFUnJ5ellmSGVveWJxNl9FQnF3Qko0eWdmM2JFekRRb0pKVC0zTFVWZmFjU3ltZ0IzbkJQRE1mUjE2dks4OTBWNGhTeS01SDlTd3U0M21tOTZLQjd6bFVHbTFoTFJpbnNEWThzcFFB?oc=5"
+]
+],
+"add": "2027-01-02 11:01"
+},
+{
+"t": "2027-01-02 11:01",
+"tag": "не_проверено",
+"title": "Покупка биткойнов каждый месяц в 2026 году все равно привела к убытку в 3782 доллара при 12 000 долларов.",
+"en": "Buying Bitcoin every month in 2026 still left a $3,782 loss on $12,000",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/what-happened-if-you-bought-bitcoin-every-month-in-2026/"
+]
+],
+"add": "2027-01-02 11:01"
+},
+{
+"t": "2027-01-02 11:01",
+"tag": "не_проверено",
+"title": "🌍 По мнению Айзенкота, война, которой он не хотел, имеет политические преимущества",
+"en": "For Eisenkot, a War He Didn’t Want Has Political Advantages",
+"src": [
+[
+"NYT World",
+"https://www.nytimes.com/2027/01/02/world/middleeast/eisenkot-netanyahu-iran-israel-trump.html"
+]
+],
+"add": "2027-01-02 11:01"
+},
+{
+"t": "2027-01-02 11:01",
+"tag": "не_проверено",
+"title": "🌍 Президент Колумбии заявил, что в результате удара по группе наркоторговцев погиб 31 человек",
+"en": "Colombia’s president says strike on drug trafficking group kills 31",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/news/2027/1/2/colombias-president-says-strike-on-drug-trafficking-group-kills-31?traffic_source=rss"
+]
+],
+"add": "2027-01-02 11:01"
+},
+{
+"t": "2027-01-02 11:01",
+"tag": "не_проверено",
+"title": "Почему два покупателя биткойнов на одной швейцарской бирже могут столкнуться с разными налоговыми проверками",
+"en": "Why two Bitcoin buyers at the same Swiss exchange can face different tax checks",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/why-two-bitcoin-buyers-at-the-same-swiss-exchange-can-face-different-tax-checks/"
+]
+],
+"add": "2027-01-02 11:01"
+},
+{
+"t": "2027-01-02 11:01",
+"tag": "не_проверено",
+"title": "🌍 Фото: Иранцы митингуют против новой волны ударов США и Израиля",
+"en": "Photos: Iranians rally against new wave of US and Israeli strikes",
+"src": [
+[
+"Al Jazeera",
+"https://www.aljazeera.com/gallery/2027/1/2/photos-tehran-protests-erupt-against-us-and-israeli-strikes-on-iran?traffic_source=rss"
+]
+],
+"add": "2027-01-02 11:01"
+},
+{
 "t": "2027-01-02 07:00",
 "tag": "подтверждено_СМИ",
 "title": "🌍 Очевидец запечатлел момент удара США и Израиля по Ирану",
@@ -1033,96 +1132,5 @@
 ]
 ],
 "add": "2026-12-31 21:40"
-},
-{
-"t": "2026-12-31 21:40",
-"tag": "не_проверено",
-"title": "Coinbase может указать затраты на покупку биткойнов в вашей налоговой форме, не сообщая о них в IRS.",
-"en": "Coinbase can put Bitcoin purchase costs on your tax form without reporting them to the IRS",
-"src": [
-[
-"CryptoSlate",
-"https://cryptoslate.com/coinbase-can-put-bitcoin-purchase-costs-on-your-tax-form-without-reporting-them-to-the-irs/"
-]
-],
-"add": "2026-12-31 21:40"
-},
-{
-"t": "2026-12-31 21:40",
-"tag": "не_проверено",
-"title": "🌍 Президент Колумбии предупредил об «усилении наступления» после новой атаки дронов",
-"en": "Colombian president warns of ‘intensified offensive’ after new drone attack",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/news/2026/12/31/colombian-president-warns-of-intensified-offensive-after-new-drone-attack?traffic_source=rss"
-]
-],
-"add": "2026-12-31 21:40"
-},
-{
-"t": "2026-12-31 21:40",
-"tag": "не_проверено",
-"title": "🌍 О лавине Гурез в Кашмире сообщили через несколько дней после ее обрушения",
-"en": "Gurez avalanche in Kashmir region reported days after it struck",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/video/newsfeed/2026/12/31/31-12-quotable-zafar-kashmir-gurez-avalanche-rescue-challenges?traffic_source=rss"
-]
-],
-"add": "2026-12-31 21:40"
-},
-{
-"t": "2026-12-31 21:40",
-"tag": "не_проверено",
-"title": "Квантовое обновление Биткойна может оставить ваши монеты там, где они есть",
-"en": "Bitcoin’s quantum upgrade could leave your coins exactly where they are",
-"src": [
-[
-"CryptoSlate",
-"https://cryptoslate.com/bitcoins-quantum-upgrade-could-leave-your-coins-exactly-where-they-are/"
-]
-],
-"add": "2026-12-31 21:40"
-},
-{
-"t": "2026-12-31 21:40",
-"tag": "не_проверено",
-"title": "Лучшие и худшие криптовалютные акции 2026 года: тренд Riot Platforms по мере падения Coinbase, Strategy и других",
-"en": "Best and worst crypto stocks of 2026: Riot Platforms bucks trend as Coinbase, Strategy and more slide",
-"src": [
-[
-"The Block",
-"https://www.theblock.co/news/markets/2026-12-31-best-worst-crypto-stocks-2026-strategy-riot-coinbase-456332"
-]
-],
-"add": "2026-12-31 21:40"
-},
-{
-"t": "2026-12-31 18:56",
-"tag": "не_проверено",
-"title": "Ордера на покупку XRP по лучшей цене Bithumb сократились на 27 091 XRP за 15 секунд.",
-"en": "XRP buy orders at Bithumb’s best price shrank by 27,091 XRP in 15 seconds",
-"src": [
-[
-"CryptoSlate",
-"https://cryptoslate.com/xrp-buy-orders-at-bithumbs-best-price-shrank-by-27091-xrp-in-15-seconds/"
-]
-],
-"add": "2026-12-31 18:56"
-},
-{
-"t": "2026-12-31 18:56",
-"tag": "не_проверено",
-"title": "🌍 Кубинские власти освободили диссидента, арестованного вскоре после нападения США на базу в Гаване",
-"en": "Cuban authorities release dissident arrested shortly after US attack on Havana base",
-"src": [
-[
-"Guardian World",
-"https://www.theguardian.com/world/2026/dec/31/cuban-authorities-release-activist-manuel-cuesta-morua"
-]
-],
-"add": "2026-12-31 18:56"
 }
 ]
