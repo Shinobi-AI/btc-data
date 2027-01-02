@@ -22,5 +22,12 @@ for x in V.get('items', []):
     if not v or 'brier' not in x: continue
     g = G.setdefault(str(v), [0, 0, 0., 0.]); g[0] += 1; g[1] += bool(x.get('hit')); g[2] += x['brier']; g[3] += sum((B.get(k, 0) - (k == x['out'])) ** 2 for k in ('up', 'flat', 'down'))
 S['res'] = {v: {'n': g[0], 'hit': g[1], 'bss': round(1 - g[2] / g[3], 3) if g[3] else None} for v, g in G.items()}
+# РАНГИ НАВЫКА (02.01.2027, Shinobi_Di: «прикрепим тебе вознаграждение, ранги»). Те же девять ступеней, что у людей, но мерка другая:
+# сколько прогнозов проверено и насколько они лучше простых частот (bss). Доля угаданных не годится: всегда говори «боковик» — угадаешь ~48%.
+# Пороги записаны ДО результатов и проверены на везение (tools/research/skill_ranks.py). Не менять. Ранг можно потерять.
+RK = [('ashigaru', 'Асигару', 0, None), ('samurai', 'Самурай', 30, 0.0005), ('ronin', 'Ронин', 60, .01), ('bushi', 'Буши', 100, .02), ('kenshi', 'Кэнси', 200, .025),
+      ('shihan', 'Сихан', 300, .03), ('busho', 'Бусё', 450, .035), ('shinobi', 'Синоби', 650, .04), ('shogun', 'Сёгун', 900, .05)]
+n, b = V.get('n') or 0, V.get('bss'); i = max(j for j, (_, _, m, t) in enumerate(RK) if n >= m and (t is None or (b is not None and b >= t)))
+S['rank'] = {'i': i, 'n': n, 'bss': b, 'all': RK}
 S['log'] = S['log'][:6]; D['skill'] = S
-json.dump(D, open('data.json', 'w'), ensure_ascii=False, separators=(',', ':')); print('навык: версия', S['ver'], '· шагов', len(S['steps']), '· засчитано по версиям', S['res'] or 'пока нет')
+json.dump(D, open('data.json', 'w'), ensure_ascii=False, separators=(',', ':')); print('навык: версия', S['ver'], '· шагов', len(S['steps']), '· ранг', RK[i][1], '· засчитано по версиям', S['res'] or 'пока нет')
