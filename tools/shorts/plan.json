@@ -90,14 +90,14 @@
     {
      "tab": "sim",
      "text": "Проверка Kairos",
-     "js": "simRobot()",
+     "js": "SF.thesis='План готов: вход, стоп, тейк и объём по правилам';simRobot()",
      "ring": 0,
      "zoom": 1.05
     },
     {
      "tab": "sim",
      "text": "Стоп поставлен",
-     "js": "simRobot()",
+     "js": "SF.thesis='План готов: вход, стоп, тейк и объём по правилам';simRobot()",
      "zoom": 1.15
     },
     {
