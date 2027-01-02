@@ -1,5 +1,5 @@
 {
- "run_utc": "2027-01-02 12:01",
+ "run_utc": "2027-01-02 13:00",
  "sources": {
   "btc_daily": {
    "ok": true,
@@ -13,35 +13,35 @@
    "rows": 887,
    "last": "2027-01-02T12",
    "src": "Bitstamp BTC/USD",
-   "sec": 1.2
+   "sec": 1.5
   },
   "binance_4h": {
    "ok": true,
    "rows": 1094,
    "last": "2027-01-02T08",
    "src": "Binance спот BTCUSDT 4Ч (data-api.binance.vision)",
-   "sec": 1.0
+   "sec": 1.2
   },
   "funding": {
    "ok": true,
    "rows": 366,
    "last": "2027-01-02T08",
    "src": "OKX BTC-USDT-SWAP",
-   "sec": 2.1
+   "sec": 1.9
   },
   "open_interest": {
    "ok": true,
    "rows": 207,
    "last": "2027-01-01",
    "src": "OKX rubik (все контракты BTC)",
-   "sec": 0.2
+   "sec": 0.1
   },
   "long_short": {
    "ok": true,
    "rows": 207,
    "last": "2027-01-01",
    "src": "OKX rubik",
-   "sec": 0.2
+   "sec": 0.1
   },
   "fred": {
    "ok": true,
@@ -62,7 +62,7 @@
     "M2SL": "2026-11-01"
    },
    "src": "FRED (St. Louis Fed)",
-   "sec": 18.6
+   "sec": 15.8
   },
   "stablecoins": {
    "ok": true,
@@ -76,7 +76,7 @@
    "rows": 762,
    "last": "2026-12-31",
    "src": "Farside Investors",
-   "sec": 0.7
+   "sec": 1.1
   },
   "delta": {
    "ok": true,
@@ -110,14 +110,14 @@
     "FeeTotUSD",
     "TxTfrValAdjUSD"
    ],
-   "sec": 51.9
+   "sec": 55.1
   },
   "hashrate": {
    "ok": true,
    "rows": 6574,
    "last": "2027-01-02",
    "src": "mempool.space",
-   "sec": 63.3
+   "sec": 0.7
   },
   "fred_first": {
    "ok": true,
@@ -132,7 +132,7 @@
     }
    },
    "src": "ALFRED (FRED, первые публикации)",
-   "sec": 1.0
+   "sec": 1.1
   },
   "binance_lev": {
    "ok": true,
@@ -142,14 +142,14 @@
    "funding_rows": 2557,
    "funding_last": "2026-12-31",
    "src": "Binance data.binance.vision (metrics, fundingRate)",
-   "sec": 38.9
+   "sec": 54.3
   },
   "coinbase": {
    "ok": true,
    "rows": 4185,
    "last": "2027-01-02",
    "src": "Coinbase Exchange API",
-   "sec": 5.9
+   "sec": 7.3
   }
  }
 }
