@@ -1,33 +1,33 @@
 {
- "run_utc": "2027-01-01 23:00",
+ "run_utc": "2027-01-02 00:00",
  "sources": {
   "btc_daily": {
    "ok": true,
-   "rows": 4418,
-   "last": "2027-01-01",
+   "rows": 4419,
+   "last": "2027-01-02",
    "src": "Bitstamp BTC/USD",
-   "sec": 0.7
+   "sec": 0.8
   },
   "btc_4h": {
    "ok": true,
-   "rows": 883,
-   "last": "2027-01-01T20",
+   "rows": 884,
+   "last": "2027-01-02T00",
    "src": "Bitstamp BTC/USD",
-   "sec": 1.7
+   "sec": 1.2
   },
   "binance_4h": {
    "ok": true,
-   "rows": 1090,
-   "last": "2027-01-01T16",
+   "rows": 1091,
+   "last": "2027-01-01T20",
    "src": "Binance спот BTCUSDT 4Ч (data-api.binance.vision)",
-   "sec": 1.1
+   "sec": 0.9
   },
   "funding": {
    "ok": true,
-   "rows": 364,
-   "last": "2027-01-01T16",
+   "rows": 365,
+   "last": "2027-01-02T00",
    "src": "OKX BTC-USDT-SWAP",
-   "sec": 2.2
+   "sec": 2.0
   },
   "open_interest": {
    "ok": true,
@@ -62,7 +62,7 @@
     "M2SL": "2026-11-01"
    },
    "src": "FRED (St. Louis Fed)",
-   "sec": 27.6
+   "sec": 25.2
   },
   "stablecoins": {
    "ok": true,
@@ -76,14 +76,14 @@
    "rows": 762,
    "last": "2026-12-31",
    "src": "Farside Investors",
-   "sec": 0.6
+   "sec": 1.0
   },
   "delta": {
    "ok": true,
    "rows": 3423,
    "last": "2026-12-30",
    "src": "Binance data.binance.vision (BTCUSDT спот и USDT-фьючерс)",
-   "sec": 1.6
+   "sec": 0.9
   },
   "coinmetrics": {
    "ok": true,
@@ -110,14 +110,14 @@
     "FeeTotUSD",
     "TxTfrValAdjUSD"
    ],
-   "sec": 53.8
+   "sec": 55.0
   },
   "hashrate": {
    "ok": true,
    "rows": 6573,
    "last": "2027-01-01",
    "src": "mempool.space",
-   "sec": 0.9
+   "sec": 0.8
   },
   "fred_first": {
    "ok": true,
@@ -132,24 +132,24 @@
     }
    },
    "src": "ALFRED (FRED, первые публикации)",
-   "sec": 1.4
+   "sec": 1.1
   },
   "binance_lev": {
    "ok": true,
    "rows": 1745,
    "last": "2026-12-31",
-   "new": 3,
+   "new": 2,
    "funding_rows": 2557,
    "funding_last": "2026-12-31",
    "src": "Binance data.binance.vision (metrics, fundingRate)",
-   "sec": 56.9
+   "sec": 45.6
   },
   "coinbase": {
    "ok": true,
-   "rows": 4184,
-   "last": "2027-01-01",
+   "rows": 4185,
+   "last": "2027-01-02",
    "src": "Coinbase Exchange API",
-   "sec": 7.4
+   "sec": 7.5
   }
  }
 }
