@@ -1,5 +1,70 @@
 [
 {
+"t": "2027-01-02 11:23",
+"tag": "не_проверено",
+"title": "🌍 В Иране авиаудары вызывают знакомое чувство страха и ужаса",
+"en": "In Iran, Airstrikes Bring a Familiar Sense of Fear and Dread",
+"src": [
+[
+"NYT World",
+"https://www.nytimes.com/2027/01/02/world/middleeast/iran-war-us-strikes-mood-iranians.html"
+]
+],
+"add": "2027-01-02 11:23"
+},
+{
+"t": "2027-01-02 11:23",
+"tag": "не_проверено",
+"title": "Биткойн упал почти на 4%, поскольку Израиль объявил о совместной операции с США в Иране",
+"en": "Bitcoin fell nearly 4% as Israel announced a joint operation with the US in Iran",
+"src": [
+[
+"CryptoSlate",
+"https://cryptoslate.com/bitcoin-fell-nearly-4-as-israel-announced-a-joint-operation-with-the-us-in-iran/"
+]
+],
+"add": "2027-01-02 11:23"
+},
+{
+"t": "2027-01-02 11:23",
+"tag": "не_проверено",
+"title": "Чего ожидать от регулирования криптовалюты в США в 2027 году, когда демократы захватят власть в Конгрессе",
+"en": "What to Expect From US Crypto Regulation in 2027 as Democrats Take Over Congress",
+"src": [
+[
+"Bitcoin.com",
+"https://news.bitcoin.com/featured/what-expect-us-crypto-regulation-2027-democrats-congress/"
+]
+],
+"add": "2027-01-02 11:23"
+},
+{
+"t": "2027-01-02 11:23",
+"tag": "не_проверено",
+"title": "🌍 Возвращение денег по мере увеличения числа хакерских атак с помощью искусственного интеллекта",
+"en": "A Comeback for Cash as A.I.-Assisted Hacking Attacks Multiply",
+"src": [
+[
+"NYT World",
+"https://www.nytimes.com/2027/01/02/world/canada/cash-ai-hacks.html"
+]
+],
+"add": "2027-01-02 11:23"
+},
+{
+"t": "2027-01-02 11:23",
+"tag": "не_проверено",
+"title": "Декабрьские убытки от взлома криптовалют упали на 25% до $206 млн, говорит PeckShield",
+"en": "December crypto hack losses fall 25% to $206M, PeckShield says",
+"src": [
+[
+"Cointelegraph",
+"https://cointelegraph.com/news/december-crypto-hack-losses-fall-25-to-206m-peckshield-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound"
+]
+],
+"add": "2027-01-02 11:23"
+},
+{
 "t": "2027-01-02 11:01",
 "tag": "подтверждено_СМИ",
 "title": "🌍 Почему США и Израиль нанесли новые удары по Ирану?",
@@ -1065,72 +1130,5 @@
 ]
 ],
 "add": "2027-01-01 02:21"
-},
-{
-"t": "2027-01-01 02:21",
-"tag": "не_проверено",
-"title": "🌍 Ставки на забастовку на Кубе: что мы знаем",
-"en": "Betting on the Cuba strike: What we know",
-"src": [
-[
-"Al Jazeera",
-"https://www.aljazeera.com/news/2027/1/1/betting-on-the-cuba-strike-what-we-know?traffic_source=rss"
-]
-],
-"add": "2027-01-01 02:21"
-},
-{
-"t": "2027-01-01 02:21",
-"tag": "не_проверено",
-"title": "Биткойн движется почти идеально против сигнала ликвидности, который трейдеры используют для прогнозирования ралли",
-"en": "Bitcoin is moving almost perfectly against a liquidity signal traders use to predict rallies",
-"src": [
-[
-"CryptoSlate",
-"https://cryptoslate.com/bitcoin-is-moving-almost-perfectly-against-a-liquidity-signal-traders-use-to-predict-rallies/"
-]
-],
-"add": "2027-01-01 02:21"
-},
-{
-"t": "2027-01-01 02:21",
-"tag": "не_проверено",
-"title": "🌍 Южноафриканцы обращаются к дронам, чтобы помочь справиться с заоблачным уровнем преступности",
-"en": "South Africans turn to drones to help tackle sky-high crime rate",
-"src": [
-[
-"BBC World",
-"https://www.bbc.co.uk/news/articles/cwj33n44y14zo?at_medium=RSS&amp;at_campaign=rss"
-]
-],
-"add": "2027-01-01 02:21"
-},
-{
-"t": "2026-12-31 10:42",
-"tag": "проверено_Kairos",
-"title": "Иран заявил о готовности к новой войне: Трамп, по данным прессы, обдумывает новые удары",
-"note": "О том, что Трамп рассматривает новые удары, первой сообщила NYT 30.12; заявление главы МИД Ирана Аракчи «готовы к войне» передают Yahoo/AFP, ABC, The New Arab; нефть WTI подскочила до $81,64 (+6,6% от минимума среды, Cointelegraph) — решения об ударах пока нет.",
-"en": "Iran warns it is ready for return to war as Trump said to mull resuming strikes",
-"src": [
-[
-"Reuters",
-"https://www.yahoo.com/news/articles/iran-says-us-attack-threaten-085154309.html"
-]
-],
-"add": "2026-12-31 21:40"
-},
-{
-"t": "2026-12-31 08:38",
-"tag": "проверено_Kairos",
-"title": "Биржевые фонды BTC получили $53 млн притока в предпоследний торговый день года",
-"note": "Сходится с таблицей Farside в репозитории: 30.12 +$53,2 млн (FBTC +56,7, Grayscale BTC +3,0, MSBT +2,2, IBIT −8,7); за декабрь, по Cointelegraph/SoSoValue, всё равно отток ~$1,5 млрд.",
-"en": "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026",
-"src": [
-[
-"Cointelegraph",
-"https://cointelegraph.com/news/bitcoin-etfs-53m-inflows-final-trading-2026"
-]
-],
-"add": "2026-12-31 21:40"
 }
 ]
